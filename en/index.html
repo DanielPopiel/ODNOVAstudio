@@ -519,6 +519,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 .wa:focus-visible{outline:2px solid #7C5CFF;outline-offset:3px}
 @media (max-width:760px){.wa{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.85rem;padding:5px 14px 5px 5px}.wa-c{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
+#stage .browser,#stage .phone{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1217,6 +1218,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
   show(0);
   dots.forEach(function(b,j){b.addEventListener('click',function(){show(j)})});
   var hn=d.querySelector('.hnext');if(hn)hn.addEventListener('click',function(){show((i+1)%S.length)});
+  /* klik/tap w podgląd (komputer lub telefon) otwiera daną stronę */
+  d.querySelectorAll('#stage .browser, #stage .phone').forEach(function(el){el.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var l=d.getElementById('slink');if(l&&l.href)window.open(l.href,'_blank','noopener')})});
   if(reduce) timer=setInterval(function(){if(!d.hidden)show((i+1)%S.length)},7000);
 
   /* przewijanie stron: rusza tylko ekran pod kursorem (kółko myszy przewija tylko jego); hero bez kursora — powolne zbliżenie i zmiana strony */
