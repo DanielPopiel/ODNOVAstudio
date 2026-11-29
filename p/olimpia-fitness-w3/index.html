@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olimpia Fitness Club · siłownia, fitness i sauna na Saskiej Kępie od 2000 roku</title>
+<meta name="description" content="Siłownia, sala fitness, sauna i masaż przy Al. Stanów Zjednoczonych 26A. Karnet Month bez umowy, Day Pass 59 zł, ci sami trenerzy od lat.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Olimpia Fitness Club · siłownia, fitness i sauna na Saskiej Kępie od 2000 roku">
+<meta property="og:description" content="Siłownia, sala fitness, sauna i masaż przy Al. Stanów Zjednoczonych 26A. Karnet Month bez umowy, Day Pass 59 zł, ci sami trenerzy od lat.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/olimpia-fitness-w3/a/og.jpg">
+<meta property="og:url" content="https://www.odnovastudio.com/p/olimpia-fitness-w3/">
+<link rel="icon" href="a/favicon.png" type="image/png">
+<link rel="preload" as="image" href="a/hero/h1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;caret-color:var(--acc);accent-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;font-feature-settings:"lnum" 1}
+img,canvas{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,figure,dl,dd{margin:0}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:var(--dispw,400);line-height:1.02}
+ul{padding:0;list-style:none}
+button{font:inherit}
+::selection{background:var(--acc);color:var(--onacc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section[id]{scroll-margin-top:calc(var(--hdr-h,96px) + 8px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* pasek makiety + nagłówek w jednym fixed */
+.fixtop{position:fixed;inset:0 0 auto 0;z-index:50}
+.mock{background:#0c0f20;color:#c9cbd8;font-size:12px;text-align:center;padding:6px 12px;line-height:1.3}
+.mock b{color:#fff;font-weight:600}
+@media(max-width:760px){.mock{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}}
+.hdr{background:var(--hdrbg);border-bottom:1px solid var(--hdrline);color:var(--hdrink);transition:background .3s}
+.hdr .wrap{display:flex;align-items:center;gap:14px 24px;min-height:68px;padding-top:6px;padding-bottom:6px}
+.hdr .logo{display:flex;align-items:center;margin-right:auto}
+.hdr .logo img{height:54px;width:auto}
+.hdr nav{display:flex;gap:4px 24px;font-size:16px;font-weight:500}
+.hdr nav a{text-decoration:none;opacity:1;padding:8px 0}
+.hdr nav a:hover{opacity:1}
+.hdr .tel{text-decoration:none;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:var(--rad,4px);border:1.5px solid transparent;text-decoration:none;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.p{background:var(--acc);color:var(--onacc)}
+.btn.p:hover{background:var(--acc2)}
+.btn.g{background:transparent;color:inherit;border-color:currentColor}
+.btn.g:hover{background:rgba(127,127,127,.14)}
+.mnav{display:none}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--hdrline);border-radius:var(--rad,4px);padding:0 14px;font-weight:600;font-size:14px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;left:0;right:0;top:100%;background:var(--hdrbg2);color:var(--hdrink);border-bottom:1px solid var(--hdrline);padding:8px clamp(16px,4vw,48px) 20px;flex-direction:column;gap:0}
+.mnav nav a{padding:14px 0;text-decoration:none;font-size:19px;border-bottom:1px solid var(--hdrline);opacity:1}
+.mnav nav a:last-child{border:0}
+@media(max-width:1180px){.hdr .tel{display:none}}
+@media(max-width:1020px){.hdr>.wrap>nav{display:none}.mnav{display:block}}
+@media(max-width:760px){.hdr .cta{display:none}.mnav nav .cta{display:flex;margin-top:12px;border-bottom:0}.hdr .logo img{height:46px}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--hdrbg2);color:var(--hdrink);border-top:1px solid var(--hdrline);transform:translateY(110%);transition:transform .35s}
+.mbar .btn{flex:1;min-height:48px}
+html:not(.js) .mbar,.past-hero .mbar{transform:none}
+@media(max-width:760px){.mbar{display:flex}body{padding-bottom:72px}}
+/* odsłanianie: tylko nagłówki i wybrane bloki */
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .stagger>*{opacity:0;transform:translateY(10px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*70ms)}
+.js .stagger.in>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .stagger>*{opacity:1!important;transform:none!important;transition:none}html{scroll-behavior:auto}}
+/* znaczki kart partnerskich, mapa */
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.partners li{border:1.5px solid currentColor;padding:6px 14px;font-weight:600;font-size:.95rem;border-radius:2px}
+.map{display:block;width:100%;aspect-ratio:16/9;border:0;margin-top:26px;background:#d9dce6}
+/* status otwarcia */
+.live{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.live .dot{width:10px;height:10px;border-radius:50%;background:#8a8f9c;flex:none}
+.live.is-open .dot{background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.55);animation:pulse 2.2s infinite}
+.live.is-closed .dot{background:#e2574c}
+.live span{font-weight:500;opacity:.8}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+@media(prefers-reduced-motion:reduce){.live.is-open .dot{animation:none}}
+/* FAQ */
+.faq{border-top:1px solid var(--line);margin-top:30px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:600;font-size:1.14rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:0 0 22px;width:22px;height:22px;transition:transform .25s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;max-width:66ch;opacity:.9}
+/* formularz */
+.form{background:var(--paper);color:#14182b;padding:clamp(22px,3vw,36px);border-radius:var(--rad,4px);display:grid;gap:14px;border:1.5px solid var(--ink)}
+.form label{display:grid;gap:6px;font-size:.95rem;font-weight:600}.form .chk{font-weight:400}
+.form input,.form textarea,.form select{font:inherit;padding:12px 14px;border:1.5px solid #6b7088;border-radius:4px;background:#fff;font-weight:400;color:#14182b;width:100%}
+.form textarea{min-height:112px;resize:vertical}
+.form .btn{justify-self:start}
+@media(max-width:760px){.form .btn{justify-self:stretch;width:100%}}
+.form small{opacity:.7}
+.form .chk{grid-template-columns:auto 1fr;align-items:start;font-size:.88rem;gap:10px}.form .chk input{width:auto;margin-top:4px}
+/* stopka */
+.foot{padding:52px 0 34px;font-size:.96rem}
+.foot .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+.foot .logo img{height:64px;width:auto;margin-bottom:14px}
+.foot ul{display:grid;gap:2px;align-content:start}
+.foot a{text-decoration:none;opacity:.9;display:inline-block;padding:11px 0}
+.foot a:hover{opacity:1}
+.foot .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;opacity:.7;font-size:.85rem;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+
+:root{--bg:#0a0a0a;--bg2:#181818;--card:#202020;--ink:#f4f1ea;--mute:#b9b4a8;--acc:#f2c230;--acc2:#ffd54d;--onacc:#0a0a0a;--line:rgba(244,241,234,.14);--paper:#f4f1ea;
+--hdrbg:rgba(10,10,10,.94);--hdrbg2:#0a0a0a;--hdrink:#f4f1ea;--hdrline:rgba(244,241,234,.12);--disp:'Anton',Impact,sans-serif;--dispw:400;--sans:'Hanken Grotesk',system-ui,sans-serif;--rad:6px}
+body{font-size:17px}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.01em}
+.hdr nav a:hover,.hdr nav a.on{color:var(--acc)}
+.hdr .logo img{height:58px}
+.btn{text-transform:none}
+.btn.p:hover{background:var(--acc2)}
+.btn.g{border-color:rgba(244,241,234,.55)}
+.btn.g:hover{border-color:var(--acc);color:var(--acc);background:transparent}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.h2{font-size:clamp(2.4rem,4.6vw,3.4rem);line-height:1.04;max-width:18ch}
+.h2 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:1.06rem;max-width:52ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+/* ---------- HERO: pokaz kadrów klubu (fade jak hero-slider w FitForge) ---------- */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;background:#050505;color:var(--ink);overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 1.6s}
+.hs.on{opacity:1;visibility:visible;z-index:1}
+.hs .kb{position:absolute;inset:-4% 0;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+.hs img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 9s cubic-bezier(.2,.6,.3,1)}
+.hs.on img{transform:scale(1.02)}
+.hs[data-k="1"] img{object-position:30% 50%}.hs[data-k="3"] img{object-position:70% 50%}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 44%,rgba(5,5,5,.5),rgba(5,5,5,.15) 70%),linear-gradient(180deg,rgba(5,5,5,.75),rgba(5,5,5,0) 30%,rgba(5,5,5,0) 62%,rgba(5,5,5,.95))}
+.hc{position:absolute;inset:0;z-index:3;display:flex;align-items:center;padding-top:var(--hdr-h,80px);transform:translate3d(0,var(--cy,0px),0);opacity:var(--co,1)}
+.hc .wrap{text-align:center}
+.ht{display:grid}
+.ht>div{grid-area:1/1;visibility:hidden}
+.ht>div.on{visibility:visible}
+.hero h1,.hero .h1{font-family:var(--disp);text-transform:uppercase;font-size:clamp(3.2rem,8.4vw,6.4rem);line-height:.96;margin:0 auto;text-shadow:0 4px 40px rgba(0,0,0,.55);text-wrap:balance}
+.hero h1 .g,.hero .h1 .g{color:var(--acc)}
+.hero .sub{max-width:54ch;margin:20px auto 0;font-size:clamp(1.04rem,1.3vw,1.2rem);color:#e6e0d2;text-shadow:0 1px 16px rgba(0,0,0,.6)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.hw{display:inline-block;perspective:500px}.hw>span{display:inline-block;transform-origin:50% 100%}
+.js .ht>div .hw>span{opacity:0;transform:rotateX(-88deg) translateY(.3em)}
+.js .ready .ht>div.on .hw>span{opacity:1;transform:none;transition:opacity .8s,transform 1.1s cubic-bezier(.2,.75,.25,1);transition-delay:calc(.25s + var(--wi)*.1s)}
+.js .ht>div .sub,.js .ht>div .acts{opacity:0;transform:translateY(30px)}
+.js .ready .ht>div.on .sub{opacity:1;transform:none;transition:opacity .9s .7s,transform .9s .7s cubic-bezier(.2,.75,.25,1)}
+.js .ready .ht>div.on .acts{opacity:1;transform:none;transition:opacity .9s .9s,transform .9s .9s cubic-bezier(.2,.75,.25,1)}
+.hnav{position:absolute;z-index:4;left:0;right:0;bottom:30px}
+.hnav .wrap{display:flex;align-items:center;gap:18px}
+.hdots{display:flex;gap:18px;margin-right:auto}
+.hdots button{background:none;border:0;color:#cfc9bb;font:600 .95rem/1 var(--sans);cursor:pointer;padding:10px 0;min-width:64px;text-align:left;font-variant-numeric:tabular-nums}
+.hdots button i{display:block;height:2px;background:rgba(244,241,234,.25);margin-top:10px;overflow:hidden}
+.hdots button i::after{content:"";display:block;height:100%;width:0;background:var(--acc)}
+.hdots button.on{color:var(--acc)}
+.hdots button.on i::after{animation:hbar 7s linear forwards}
+@keyframes hbar{to{width:100%}}
+.harr{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(244,241,234,.4);background:rgba(0,0,0,.25);color:#f4f1ea;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.harr:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.harr svg{width:18px;height:18px}
+.hscroll{position:absolute;z-index:4;left:50%;bottom:34px;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(244,241,234,.5);border-radius:14px}
+.hscroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--acc);animation:mouse 1.8s infinite}
+@keyframes mouse{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+html:not(.js) .hs:first-child{opacity:1;visibility:visible}
+html:not(.js) .ht>div:first-child{visibility:visible}
+html:not(.js) .hnav,html:not(.js) .hscroll{display:none}
+@media(max-width:760px){.hero{height:100svh;min-height:560px}.hc{align-items:flex-end;padding-bottom:110px}.hc .wrap{text-align:left}.hero .sub{margin-left:0}.hero .acts{justify-content:flex-start}.hero h1,.hero .h1{font-size:clamp(2.8rem,12vw,3.6rem)}.hscroll,.harr{display:none}.hnav{bottom:24px}.hs[data-k="1"] img{object-position:22% 50%}}
+/* ---------- historia ---------- */
+.story .wide{position:relative;margin-top:clamp(32px,5vw,56px);border-radius:var(--rad);overflow:hidden;aspect-ratio:21/9;background:#111}
+.story .wide img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;transform:translateY(var(--dy,0%));will-change:transform}
+@media(max-width:760px){.story .wide{aspect-ratio:4/3}}
+/* ---------- strefy (3 karty) ---------- */
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.zone{background:var(--card);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:background .3s}
+.zone .tx{padding:28px 26px 24px;text-align:center;flex:1}
+.zone h3{font-size:clamp(2rem,3vw,2.6rem);color:var(--acc);line-height:1}
+.zone p{color:var(--mute);margin-top:14px;font-size:1rem}
+.zone .ph{aspect-ratio:16/10;overflow:hidden}
+.zone .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.zone:hover{background:#2a2614}
+.zone:hover .ph img{transform:scale(1.05)}
+@media(max-width:900px){.zones{grid-template-columns:1fr}.zone{display:grid;grid-template-columns:1fr 1fr}.zone .tx{text-align:left}.zone .ph{aspect-ratio:auto;min-height:220px;order:-1}}
+@media(max-width:560px){.zone{grid-template-columns:1fr}.zone .ph{aspect-ratio:16/10;min-height:0}}
+/* ---------- panel wyróżników ---------- */
+.panel{background:var(--bg2);border-radius:22px;padding:clamp(30px,5vw,64px)}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:44px}
+.feats svg{width:44px;height:44px;color:var(--acc)}
+.feats h3{font-size:1.5rem;margin-top:16px;line-height:1.05}
+.feats p{color:var(--mute);margin-top:10px;font-size:1rem}
+.panel .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+@media(max-width:980px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feats svg{width:36px;height:36px}.feats h3{font-size:1.25rem}}
+@media(max-width:560px){.zones{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.zone{scroll-snap-align:start;display:flex}.zone .ph{order:0}}
+/* ---------- cennik ---------- */
+.pricing{text-align:center}
+.pricing .h2{margin:0 auto}
+.tog{display:inline-flex;margin-top:24px;border:1.5px solid var(--acc);border-radius:99px;padding:4px;gap:2px}
+.tog button{background:transparent;color:var(--ink);border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:600;cursor:pointer;font-size:.98rem}
+.tog button[aria-pressed="true"]{background:var(--acc);color:var(--onacc)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;text-align:left}
+.plans[hidden]{display:none}
+.plan{background:var(--card);border-radius:var(--rad);padding:30px 28px 30px;display:flex;flex-direction:column;border:1.5px solid transparent;transition:border-color .25s,background .25s,transform .25s}
+.plan:hover{border-color:var(--acc);background:#262213;transform:translateY(-3px)}
+.plan h3{font-size:1.7rem}
+.plan .pr{font-family:var(--disp);color:var(--acc);font-size:3rem;line-height:1;margin-top:10px}
+.plan .pr small{font-family:var(--sans);font-size:.95rem;color:var(--mute);margin-left:6px;font-weight:500}
+.plan .ds{color:var(--mute);margin-top:12px;font-size:1rem}
+.plan ul{margin:22px 0 26px;display:grid;gap:12px;flex:1}
+.plan li{display:flex;justify-content:space-between;gap:14px;font-size:1rem;border-top:1px solid var(--line);padding-top:12px}
+.plan li svg{flex:0 0 20px;width:20px;height:20px;color:var(--acc)}
+.plan .btn{align-self:flex-start}
+.plan.top{border-color:rgba(242,194,48,.55)}
+.plan .tag{display:inline-block;align-self:flex-start;background:var(--acc);color:var(--onacc);font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:99px;margin-bottom:14px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;text-align:left}
+.ex{background:var(--bg2);border-radius:var(--rad);padding:24px 26px}
+.ex h3{font-size:1.25rem}
+.ex li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:1rem;transition:color .2s}
+.ex li:first-child{border-top:0}
+.ex li:hover{color:var(--acc)}
+.ex li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mute);margin-top:20px;font-size:1rem}
+@media(max-width:900px){.plans,.extras{grid-template-columns:1fr}}
+.sec.paper{background:var(--paper);color:#0a0a0a;--line:rgba(10,10,10,.14);--mute:#55524b;--ink:#0a0a0a}
+.paper .h2 em{color:#0a0a0a;background:linear-gradient(transparent 62%,var(--acc) 62%,var(--acc) 92%,transparent 92%)}
+.paper .tog{border-color:#0a0a0a}.paper .tog button{color:#0a0a0a}
+.paper .plan{background:#fff}.paper .plan .pr{color:#0a0a0a}.paper .plan li svg{color:#0a0a0a}
+.paper .plan.top{border-color:#0a0a0a}.paper .plan:hover{background:#fffaf0;border-color:#b98a10}
+.paper .ex{background:#e9e5da}.paper .ex li:hover{color:#8a6400}
+/* ---------- gdzie nas znajdziesz ---------- */
+.where{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:start}
+.loc{margin-top:28px}
+.loc h3{font-size:1.6rem}
+.loc p{color:var(--mute);margin-top:6px}
+.loc a.more{display:inline-block;margin-top:10px;color:var(--acc);font-weight:700;font-size:1rem;text-decoration:none;padding:6px 0}
+.godz li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:1rem}
+.godz li.today{color:var(--acc)}
+.godz b{font-variant-numeric:tabular-nums}
+.where .live{margin-top:18px}
+
+.smap{position:relative;margin:0;border-radius:var(--mrad,8px);overflow:hidden;aspect-ratio:4/3;background:#111}
+.smap>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.smap:hover>img{transform:scale(1.04)}
+.mpin{position:absolute;left:calc(50% + 30px);top:43.3%;transform:translateY(-50%);padding:10px 14px;border-radius:8px;font-size:1rem;line-height:1.3;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+.mpin b{display:block}
+.mpin span{font-size:.92rem;opacity:.8}
+.mact{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px}
+.mact .btn{min-height:44px;padding:8px 18px;font-size:1rem}
+.mattr{position:absolute;right:8px;top:8px;font-size:.72rem;opacity:.7;padding:2px 6px;border-radius:4px}
+.smap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:560px){.smap{aspect-ratio:auto;background:none;overflow:visible}.smap>img{height:auto;aspect-ratio:4/3;border-radius:var(--mrad,8px)}.mpin{left:50%;top:calc((100vw - 32px)*.325 + 24px);transform:translateX(-50%)}.mact{position:static;padding-top:12px}.mact .btn{flex:1}.mattr{top:8px}}
+.smap{--mrad:var(--rad)}.mpin{background:#0a0a0a;color:#f4f1ea;border:1px solid rgba(242,194,48,.5)}.mpin b{color:var(--acc)}.mattr{background:rgba(0,0,0,.55);color:#ccc}
+@media(max-width:900px){.where{grid-template-columns:1fr}}
+/* ---------- po treningu ---------- */
+.after{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.af{position:relative;border-radius:var(--rad);overflow:hidden;margin:0}
+.af .ph{aspect-ratio:4/4.4;overflow:hidden;background:#151515}
+.af .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.af .tx{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.af h3{font-size:1.3rem}
+.af p{color:var(--acc);font-size:1rem;font-weight:600;margin-top:2px}
+.af:hover .ph img{transform:scale(1.06)}
+@media(max-width:980px){.after{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.after{grid-template-columns:1fr}.af .ph{aspect-ratio:16/9}}
+/* ---------- goście klubu ---------- */
+.guests{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start;margin-top:44px}
+.qt svg.q{width:54px;height:40px;color:#3a3a3a}
+.qt blockquote{margin:18px 0 0;font-size:clamp(1.16rem,1.7vw,1.4rem);line-height:1.5}
+.qt cite{display:block;font-style:normal;margin-top:14px;font-family:var(--disp);text-transform:uppercase;font-size:1.3rem}
+.qt cite small{display:block;font-family:var(--sans);text-transform:none;color:var(--acc);font-size:1rem;font-weight:600}
+.qnav{display:flex;gap:10px;margin-top:26px}
+.qnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.qnav button:hover{border-color:var(--acc);color:var(--acc)}
+.qnav svg{width:18px;height:18px}
+.qt .slides{display:grid;gap:30px;margin-top:6px}
+.qt .slide{border-top:1px solid var(--line);padding-top:22px}
+.qt .slide:first-child{border-top:0;padding-top:0}
+.qt blockquote{margin:0}
+.gh{font-size:1.8rem;line-height:1.05;max-width:460px;margin:0 auto 22px;text-align:left}
+.guests>div:last-child{justify-self:center;max-width:460px;width:100%}
+.frame{position:relative;border:6px solid var(--acc);padding:0;aspect-ratio:4/4.6;max-width:460px;justify-self:center;width:100%}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame figcaption{position:absolute;left:-6px;right:-6px;bottom:-6px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:.95rem;padding:12px 16px;line-height:1.35}
+.gnote{color:var(--mute);margin-top:22px;max-width:56ch;font-size:1rem}
+@media(max-width:860px){.guests{grid-template-columns:1fr}}
+/* ---------- pierwszy raz ---------- */
+.first{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.fr{background:var(--card);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column}
+.fr .ph{aspect-ratio:16/10;overflow:hidden}
+.fr .ph img{width:100%;height:100%;object-fit:cover}
+.fr .tx{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.fr h3{font-size:1.55rem;line-height:1.05}
+.fr p{color:var(--mute);margin-top:12px;font-size:1rem;flex:1}
+.fr .btn{margin-top:20px;align-self:flex-start;min-height:44px;padding:8px 18px;font-size:1rem}
+@media(max-width:900px){.first{grid-template-columns:1fr}}
+/* ---------- kontakt ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.contact .rows{margin-top:28px;display:grid;gap:0}
+.contact .rows a,.contact .rows p{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
+.contact .rows span{color:var(--mute)}
+.contact .rows b{font-weight:600;text-align:right}
+.contact .rows a:hover b{color:var(--acc)}
+.form{border:0;background:#f4f1ea}
+.form .btn.p{background:#0a0a0a;color:#f4f1ea}.form .btn.p:hover{background:#2a2a2a}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+.faq summary:hover{color:var(--acc)}
+.foot{background:var(--bg2);--line:rgba(244,241,234,.12)}
+.foot .legal{font-size:.94rem;opacity:.85}
+.foot .logo img{height:72px}
+.foot .soc{display:flex;gap:10px;margin-top:14px}
+.foot .soc a{width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;padding:0;opacity:1}
+.foot .soc svg{width:20px;height:20px}
+
+/* ===== efekty jak w szablonie FitForge ===== */
+html,body{overflow-x:clip}
+/* preloader: dwa przewracające się kwadraty */
+.pre{display:none}
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:#050505;transition:opacity .6s,visibility .6s}
+.pre.done{opacity:0;visibility:hidden}
+.pre .sq{position:relative;width:44px;height:22px}
+.pre .sq i{position:absolute;top:0;width:20px;height:20px;transform-origin:100% 100%}
+.pre .sq i:first-child{left:0;background:var(--acc);animation:flipA 1.1s cubic-bezier(.6,0,.3,1) infinite}
+.pre .sq i:last-child{right:0;background:#f4f1ea;transform-origin:0 100%;animation:flipB 1.1s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes flipA{0%,15%{transform:rotate(0)}50%,65%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+@keyframes flipB{0%,15%{transform:rotate(0)}50%,65%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+/* kursor: kropka + pierścień */
+.cur{display:none}
+@media(pointer:fine){
+.js .cur{display:block;position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;z-index:300;visibility:hidden}
+.cur.i{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--acc);transition:width .3s,height .3s,margin .3s,opacity .3s}
+.cur.o{width:32px;height:32px;margin:-16px 0 0 -16px;border:1px solid var(--acc);opacity:.6;transition:opacity .25s,width .25s,height .25s,margin .25s}
+.cur.i.hov{width:70px;height:70px;margin:-35px 0 0 -35px;opacity:.28}
+.cur.o.hov{opacity:0}
+.cur.on{visibility:visible}}
+/* nagłówek przyklejony z wjazdem */
+.hdr .wrap{transition:min-height .3s}
+.hdr .logo img{transition:height .3s}
+.stuck .hdr{background:rgba(10,10,10,.97);box-shadow:0 10px 30px rgba(0,0,0,.45);animation:hdrIn .55s cubic-bezier(.2,.7,.2,1)}
+.stuck .hdr .wrap{min-height:58px}
+.stuck .hdr .logo img{height:46px}
+@keyframes hdrIn{from{transform:translateY(-100%)}to{transform:none}}
+/* wejścia sekcji (animate.css jak w Elementorze szablonu) */
+.js [data-a]{opacity:0}
+.js [data-a].in{opacity:1;animation:var(--an) 1.05s cubic-bezier(.2,.75,.25,1) var(--ad,0s) backwards}
+[data-a=left]{--an:fxL}[data-a=right]{--an:fxR}[data-a=up]{--an:fxU}[data-a=fu]{--an:fxF}[data-a=zoom]{--an:fxZ}[data-a=zu]{--an:fxZU}[data-a=b]{--an:fxB}[data-a=bl]{--an:fxBL}[data-a=br]{--an:fxBR}
+@keyframes fxL{from{opacity:0;transform:translate3d(-140px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxR{from{opacity:0;transform:translate3d(140px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxU{from{opacity:0;transform:translate3d(0,120px,0)}to{opacity:1;transform:none}}
+@keyframes fxF{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+@keyframes fxZ{from{opacity:0;transform:scale3d(.72,.72,.72)}55%{opacity:1}to{opacity:1;transform:none}}
+@keyframes fxZU{from{opacity:0;transform:scale3d(.4,.4,.4) translate3d(0,300px,0)}60%{opacity:1;transform:scale3d(1.03,1.03,1.03) translate3d(0,-12px,0)}to{opacity:1;transform:none}}
+@keyframes fxB{0%{opacity:0;transform:scale3d(.3,.3,.3)}20%{transform:scale3d(1.1,1.1,1.1)}40%{transform:scale3d(.92,.92,.92)}60%{opacity:1;transform:scale3d(1.03,1.03,1.03)}80%{transform:scale3d(.98,.98,.98)}to{opacity:1;transform:none}}
+@keyframes fxBL{0%{opacity:0;transform:translate3d(-600px,0,0) scaleX(2)}60%{opacity:1;transform:translate3d(22px,0,0) scaleX(.98)}75%{transform:translate3d(-8px,0,0) scaleX(.995)}90%{transform:translate3d(4px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxBR{0%{opacity:0;transform:translate3d(600px,0,0) scaleX(2)}60%{opacity:1;transform:translate3d(-22px,0,0) scaleX(.98)}75%{transform:translate3d(8px,0,0) scaleX(.995)}90%{transform:translate3d(-4px,0,0)}to{opacity:1;transform:none}}
+[data-a=b].in,[data-a=bl].in,[data-a=br].in{animation-duration:1.2s;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+@media(max-width:760px){
+@keyframes fxL{from{opacity:0;transform:translate3d(-60px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxR{from{opacity:0;transform:translate3d(60px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxU{from{opacity:0;transform:translate3d(0,60px,0)}to{opacity:1;transform:none}}
+@keyframes fxBL{from{opacity:0;transform:translate3d(-80px,0,0)}to{opacity:1;transform:none}}
+@keyframes fxBR{from{opacity:0;transform:translate3d(80px,0,0)}to{opacity:1;transform:none}}}
+/* hero: pierwsze wejście tła po preloaderze */
+.js body:not(.ready) .hs.on img{transform:scale(1.2)}
+/* hover jak w szablonie */
+.btn.g:hover{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.ft .ic{display:inline-block;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.ft:hover .ic{transform:rotateY(360deg)}
+.ft h3{transition:color .25s}.ft:hover h3{color:var(--acc)}
+.zone .tx{transition:transform .4s}
+.zone:hover .tx h3{letter-spacing:.02em}
+.zone h3{transition:letter-spacing .4s}
+.af .ph img{filter:grayscale(.35)}.af:hover .ph img{filter:none}
+.af .tx h3{transition:transform .4s}.af:hover .tx h3{transform:translateY(-4px)}
+.fr .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.fr:hover .ph img{transform:scale(1.07)}
+.frame{transition:transform .5s}.frame img{transition:transform 1s}.frame:hover img{transform:scale(1.04)}
+.frame{overflow:hidden}
+/* opinie jako karuzela */
+.qt .slides{display:grid;gap:0}
+.qt .slide{grid-area:1/1;border:0!important;padding:0!important;opacity:0;visibility:hidden}
+.qt .slide.on{opacity:1;visibility:visible;animation:qIn .8s cubic-bezier(.2,.75,.25,1)}
+@keyframes qIn{from{opacity:0;transform:translate3d(70px,0,0)}to{opacity:1;transform:none}}
+html:not(.js) .qt .slide{opacity:1;visibility:visible;grid-area:auto;margin-bottom:26px}
+.qnav{display:flex;align-items:center;gap:14px;margin-top:30px}
+.qnav button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s}
+.qnav button:hover{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.qnav svg{width:18px;height:18px}
+.qc{font-variant-numeric:tabular-nums;color:var(--mute)}.qc b{color:var(--acc);font-weight:700}
+html:not(.js) .qnav{display:none}
+/* cennik: przełączanie z animacją */
+.plans.swap>.plan{animation:fxU .7s cubic-bezier(.2,.75,.25,1) backwards}
+.plans.swap>.plan:nth-child(2){animation-delay:.1s}.plans.swap>.plan:nth-child(3){animation-delay:.2s}
+.tog{position:relative}
+/* przycisk do góry z postępem */
+.up{position:fixed;right:24px;bottom:30px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;background:#141414;color:var(--acc);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .4s,visibility .4s,transform .4s,background .25s}
+.up.show{opacity:1;visibility:visible;transform:none}
+.up:hover{background:var(--acc);color:var(--onacc)}
+.up svg.ring{position:absolute;inset:0;width:52px;height:52px;transform:rotate(-90deg)}
+.up svg.ring circle{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:151;stroke-dashoffset:calc(151 - 151*var(--sp,0))}
+.up:hover svg.ring circle{stroke:var(--onacc)}
+.up svg.ar{width:18px;height:18px}
+@media(max-width:760px){.up{bottom:calc(84px + env(safe-area-inset-bottom));right:14px;width:46px;height:46px}.up svg.ring{width:46px;height:46px}}
+/* uwaga: efekty jak w szablonie grają także przy systemowym „ogranicz ruch” (Windows z wyłączonymi animacjami) — Daniel ich nie widział */
+
+
+
+</style>
+</head>
+<body>
+<div class="pre" aria-hidden="true"><div class="sq"><i></i><i></i></div></div>
+<div class="fixtop" id="top">
+<header class="hdr"><div class="wrap">
+<a class="logo" href="#top" aria-label="Olimpia Fitness Club, początek strony"><img src="a/logo-light.png" alt="Olimpia Fitness Club" width="103" height="54"></a>
+<nav aria-label="Menu"><a href="#klub">O klubie</a><a href="#strefy">Strefy</a><a href="#cennik">Cennik</a><a href="#kontakt">Kontakt</a><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank" rel="noopener">Grafik zajęć</a></nav>
+<a class="tel" href="tel:+48226738734">(22) 673 87 34</a>
+<a class="btn p cta" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup karnet</a>
+<details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne"><a href="#klub">O klubie</a><a href="#strefy">Strefy</a><a href="#cennik">Cennik</a><a href="#kontakt">Kontakt</a><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank" rel="noopener">Grafik zajęć</a><a href="tel:+48226738734">(22) 673 87 34</a><a class="btn p cta" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup karnet</a></nav></details>
+</div></header>
+</div>
+<div class="mbar"><a class="btn g" href="tel:+48226738734">Zadzwoń</a><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup karnet</a></div>
+<main><section class="hero" id="start" aria-roledescription="karuzela" aria-label="Olimpia Fitness Club">
+<div class="hs on" data-k="1"><div class="kb"><img src="a/hero/h1.jpg" alt="Strefa wolnych ciężarów w Olimpia Fitness Club" width="1920" height="1072" decoding="async"></div></div><div class="hs" data-k="2"><div class="kb"><img src="a/hero/h2.jpg" alt="Maszyny na sali siłowni Olimpia Fitness Club" width="1920" height="1072" loading="lazy" decoding="async"></div></div><div class="hs" data-k="3"><div class="kb"><img src="a/hero/h3.jpg" alt="Sala fitness w Olimpia Fitness Club" width="1920" height="1072" loading="lazy" decoding="async"></div></div>
+<div class="hc"><div class="wrap"><div class="ht"><div class="on" data-k="1"><h1><span class="hw" style="--wi:0"><span>Siła</span></span> <span class="hw" style="--wi:1"><span>od</span></span> <span class="hw" style="--wi:2"><span class="g">2000</span></span> <span class="hw" style="--wi:3"><span>roku</span></span></h1><p class="sub">Kameralny klub na Saskiej Kępie: siłownia, fitness, sauna i masaż w jednym miejscu, ci sami trenerzy od lat i karnet bez długiej umowy.</p><div class="acts"><a class="btn p" href="#cennik">Wejdź na próbę za 59 zł</a><a class="btn g" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup karnet</a></div></div><div data-k="2"><p class="h1"><span class="hw" style="--wi:0"><span>Twoja</span></span> <span class="hw" style="--wi:1"><span>siłownia</span></span> <span class="hw" style="--wi:2"><span class="g">na</span></span> <span class="hw" style="--wi:3"><span class="g">Saskiej</span></span> <span class="hw" style="--wi:4"><span class="g">Kępie</span></span></p><p class="sub">Wolne ciężary, maszyny Technogym i Waryński Żelechów, klimatyzowane sale. Na start dostajesz plan ćwiczeń ułożony pod siebie.</p><div class="acts"><a class="btn p" href="#strefy">Zobacz strefy</a><a class="btn g" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank" rel="noopener">Grafik zajęć</a></div></div><div data-k="3"><p class="h1"><span class="hw" style="--wi:0"><span>Fitness,</span></span> <span class="hw" style="--wi:1"><span>sauna</span></span> <span class="hw" style="--wi:2"><span class="g">i</span></span> <span class="hw" style="--wi:3"><span class="g">masaż</span></span></p><p class="sub">Zajęcia grupowe z zapisami online, osobna sauna damska i męska, gabinet masażu. Wszystko w jednym budynku przy Al. Stanów Zjednoczonych.</p><div class="acts"><a class="btn p" href="#cennik">Sprawdź cennik</a><a class="btn g" href="tel:+48226738734">Zadzwoń: (22) 673 87 34</a></div></div></div></div></div>
+<div class="hnav"><div class="wrap"><div class="hdots"><button type="button" class="on" data-go="0" aria-label="Kadr 1">01<i></i></button><button type="button" data-go="1" aria-label="Kadr 2">02<i></i></button><button type="button" data-go="2" aria-label="Kadr 3">03<i></i></button></div><button class="harr" type="button" data-step="-1" aria-label="Poprzedni kadr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="harr" type="button" data-step="1" aria-label="Następny kadr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<span class="hscroll" aria-hidden="true"></span>
+</section><section class="sec story" id="klub"><div class="wrap">
+<div class="split">
+<h2 class="h2" data-a="left">Siła, pasja i ludzie, <em>którzy zostają na lata</em></h2>
+<p class="lead" data-a="right">Działamy na Pradze Południe od 2000 roku. Kameralny klub z rodzinną atmosferą, w którym trenerzy znają klubowiczów z imienia, a każdy nowy dostaje plan ćwiczeń ułożony pod siebie. Trenują u nas osoby, które zaczynają, i takie, które dźwigają naprawdę dużo.</p>
+</div>
+<figure class="wide" data-drift data-a="zoom"><img src="a/foto/gym2.jpg" alt="Strefa wolnych ciężarów w Olimpia Fitness Club" width="1400" height="934" loading="lazy" decoding="async"></figure>
+</div></section><section class="sec" id="strefy" style="padding-top:0"><div class="wrap">
+<div class="split"><h2 class="h2" data-a="left">Trzy strefy, <em>jeden karnet</em></h2><p class="lead" data-a="right">Karnet obejmuje siłownię i salę fitness. Saunę, masaż i solarium masz piętro w piętro, bez szukania drugiego miejsca.</p></div>
+<div class="zones"><article class="zone" data-a="zoom" style="--ad:0.00s"><div class="tx"><h3>Wolne ciężary</h3><p>Klimatyzowana sala, linia Technogym i maszyny Waryński Żelechów, Sevim i Matrix. Na start indywidualny program ćwiczeń.</p></div><div class="ph"><img src="a/foto/gym4.jpg" alt="Siłownia w Olimpia Fitness Club" width="1200" height="800" loading="lazy" decoding="async"></div></article><article class="zone" data-a="zoom" style="--ad:0.15s"><div class="tx"><h3>Zajęcia grupowe</h3><p>Duża sala z lustrami: joga, taniec, Jumping Fitness i zajęcia dla kobiet w ciąży. Zapisy w grafiku online.</p></div><div class="ph"><img src="a/foto/fit1.jpg" alt="Fitness w Olimpia Fitness Club" width="1600" height="1067" loading="lazy" decoding="async"></div></article><article class="zone" data-a="zoom" style="--ad:0.30s"><div class="tx"><h3>Sauna i masaż</h3><p>Osobna sauna damska i męska, gabinet masażu i fizjoterapii, solarium. Wszystko w tym samym budynku.</p></div><div class="ph"><img src="a/foto/sauna.jpg" alt="Regeneracja w Olimpia Fitness Club" width="1500" height="1000" loading="lazy" decoding="async"></div></article></div>
+</div></section><section class="sec" style="padding-top:0"><div class="wrap"><div class="panel">
+<div class="split"><h2 class="h2" data-a="left">Mocniejsi <em>z każdym tygodniem</em></h2><p class="lead" data-a="right">Nie jesteśmy sieciówką. Jesteśmy klubem, do którego się wraca, bo ktoś pamięta, jaki ciężar podnosiłeś w zeszłym miesiącu.</p></div>
+<div class="feats"><div class="ft" data-a="bl" style="--ad:0.00s"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="12" r="6"/><path d="M12 42v-8a12 12 0 0 1 24 0v8M18 30l6 6 6-6"/></svg></span><h3>Ci sami trenerzy</h3><p>Kadra od lat ta sama. Zna klub, klubowiczów i zależy jej na Twoich realnych wynikach.</p></div><div class="ft" data-a="b" style="--ad:0.12s"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 24h32"/><rect x="10" y="14" width="6" height="20" rx="2"/><rect x="32" y="14" width="6" height="20" rx="2"/><path d="M4 20v8M44 20v8"/></svg></span><h3>Sprzęt na poziomie</h3><p>Technogym, Waryński Żelechów, Sevim i Matrix w klimatyzowanych salach.</p></div><div class="ft" data-a="b" style="--ad:0.24s"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 24h14M17 32h8"/></svg></span><h3>Plan na start</h3><p>Pierwszy trening z instruktorem i program ćwiczeń ułożony pod Twoje możliwości.</p></div><div class="ft" data-a="br" style="--ad:0.36s"><span class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="3"/><path d="M8 18h32M16 6v8M32 6v8M18 28l4 4 8-8"/></svg></span><h3>Bez długich umów</h3><p>Month na 30 dni bez umowy albo Flex z miesięcznym wypowiedzeniem.</p></div></div>
+<div class="acts" data-a="up"><a class="btn g" href="#kontakt">Napisz do nas</a><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup karnet</a></div>
+</div></div></section><section class="sec pricing paper" id="cennik"><div class="wrap">
+<h2 class="h2" data-a="left">Wybierz <em>swój karnet</em></h2>
+<div class="tog" data-a="zoom" role="group" aria-label="Rodzaj karnetu"><button type="button" aria-pressed="true" data-plans="bez" aria-controls="pl-bez pl-z">Bez zobowiązań</button><button type="button" aria-pressed="false" data-plans="z" aria-controls="pl-bez pl-z">Z umową · taniej</button></div>
+<div class="plans" id="pl-bez" data-set="bez"><article class="plan" data-a="up"><span class="tag">Na start</span><h3>Day Pass</h3><p class="pr">59<small>zł</small></p><p class="ds">Jedno wejście na siłownię i fitness.</p><ul><li>siłownia i sala fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>jedno wejście, dowolny dzień<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>dobry na pierwszą wizytę<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Day Pass</a></article><article class="plan" data-a="up"><h3>Month</h3><p class="pr">249<small>zł / 30 dni</small></p><p class="ds">Karnet na 30 dni, bez umowy.</p><ul><li>30 dni, bez umowy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>siłownia i fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>plan treningowy na start<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Month</a></article><article class="plan top" data-a="up"><span class="tag">Polecany przez klub</span><h3>Flex</h3><p class="pr">219<small>zł / mies.</small></p><p class="ds">Umowa na czas nieokreślony.</p><ul><li>bez terminu, miesiąc wypowiedzenia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>siłownia i fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>płatność co miesiąc<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Flex</a></article></div>
+<div class="plans" id="pl-z" data-set="z" hidden><article class="plan top" data-a="up"><span class="tag">Najtaniej</span><h3>Open</h3><p class="pr">179<small>zł / mies.</small></p><p class="ds">Umowa na 12 miesięcy.</p><ul><li>umowa na 12 miesięcy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>najniższa cena miesięczna<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>siłownia i fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Open</a></article><article class="plan" data-a="up"><h3>Open Student</h3><p class="pr">169<small>zł / 30 dni</small></p><p class="ds">Z legitymacją studencką.</p><ul><li>z ważną legitymacją<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>umowa na 30 dni<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>siłownia i fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Open Student</a></article><article class="plan" data-a="up"><h3>Open Senior</h3><p class="pr">149<small>zł / 30 dni</small></p><p class="ds">Dla osób powyżej 65. roku życia.</p><ul><li>dla osób 65+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>umowa na 30 dni<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li><li>siłownia i fitness<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.3 3 3 6-6.3"/></svg></li></ul><a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" target="_blank" rel="noopener">Kup Open Senior</a></article></div>
+<div class="extras"><div class="ex" data-a="left"><h3>Trening personalny</h3><ul><li><span>Trening indywidualny <small style="opacity:.7">· z instruktorem siłowni, 60–80 min, shake gratis</small></span><b>150 zł</b></li><li><span>Pakiet 5 treningów <small style="opacity:.7">· ważny 30 dni</small></span><b>700 zł</b></li><li><span>Pakiet 10 treningów <small style="opacity:.7">· ważny 60 dni</small></span><b>1350 zł</b></li><li><span>Trening dla dwóch osób <small style="opacity:.7">· pakiet ważny 60 dni</small></span><b>200 zł</b></li></ul></div><div class="ex" data-a="right"><h3>Masaż, solarium, Jumping</h3><ul><li><span>Masaż lub wizyta fizjoterapeutyczna <small style="opacity:.7">· 50 minut</small></span><b>200 zł</b></li><li><span>Solarium <small style="opacity:.7">· za minutę</small></span><b>4,50 zł</b></li><li><span>Jumping Fitness · wejście jednorazowe</span><b>40 zł</b></li><li><span>Jumping Fitness · 4 wejścia</span><b>150 zł</b></li></ul></div></div>
+<p class="note">Przy pierwszym karnecie jednorazowo 40 zł za kartę klubową. Honorujemy Multisport, Fit Profit i Medicover Sport. Ceny wg cennika klubu z 29.01.2026.</p>
+</div></section><section class="sec"><div class="wrap"><div class="panel where">
+<div>
+<h2 class="h2" data-a="left">Gdzie <em>nas znajdziesz</em></h2>
+<div class="loc" data-a="zu"><h3>Saska Kępa</h3><p>Al. Stanów Zjednoczonych 26A, 03-964 Warszawa<br>Parking wzdłuż ul. Afrykańskiej, autobus do przystanku Międzynarodowa 02.</p><a class="more" href="https://www.google.com/maps/search/Olimpia+Fitness+Club+Al.+Stan%C3%B3w+Zjednoczonych+26A+Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a></div>
+<div data-a="zu" style="--ad:.15s"><p class="live " data-live><i class="dot"></i><b>Godziny otwarcia</b><span>pon.–pt. 6–23, sob. 8–20, niedz. 9–20</span></p>
+<ul class="godz"><li data-days="1,2,3,4,5"><span>Poniedziałek – piątek</span><b>6:00 – 23:00</b></li><li data-days="6"><span>Sobota</span><b>8:00 – 20:00</b></li><li data-days="0"><span>Niedziela</span><b>9:00 – 20:00</b></li></ul></div>
+</div>
+<div data-a="zu" style="--ad:.3s"><figure class="smap"><img src="a/mapa.jpg" alt="Mapa dojazdu: Olimpia Fitness Club, Al. Stanów Zjednoczonych 26A, Warszawa" width="1200" height="900" loading="lazy" decoding="async"><figcaption class="mpin"><b>Olimpia Fitness Club</b><span>Al. Stanów Zjednoczonych 26A</span></figcaption><div class="mact"><a class="btn p" href="https://www.google.com/maps/search/Olimpia+Fitness+Club+Al.+Stan%C3%B3w+Zjednoczonych+26A+Warszawa" target="_blank" rel="noopener">Wyznacz trasę</a><button class="btn g" type="button" data-gmap>Pokaż mapę Google</button></div><small class="mattr">© OpenStreetMap</small></figure></div>
+</div></div></section><section class="sec" style="padding-top:0"><div class="wrap">
+<div class="split"><h2 class="h2" data-a="left">Po treningu <em>zostań chwilę</em></h2><p class="lead" data-a="right">Shake z barku, posiłek do podgrzania, sauna albo po prostu kanapa w strefie relaksu. Klub jest po to, żeby w nim pobyć.</p></div>
+<div class="after"><figure class="af" data-a="zoom" style="--ad:0.00s"><div class="ph"><img src="a/foto/lounge1.jpg" alt="Strefa relaksu" width="1500" height="1000" loading="lazy" decoding="async"></div><figcaption class="tx"><h3>Strefa relaksu</h3><p>kanapy i TV po treningu</p></figcaption></figure><figure class="af" data-a="zoom" style="--ad:0.12s"><div class="ph"><img src="a/foto/bar1.jpg" alt="Barek i sklep" width="1400" height="934" loading="lazy" decoding="async"></div><figcaption class="tx"><h3>Barek i sklep</h3><p>shake, odżywki, posiłek</p></figcaption></figure><figure class="af" data-a="zoom" style="--ad:0.24s"><div class="ph"><img src="a/foto/sauna.jpg" alt="Sauna" width="1500" height="1000" loading="lazy" decoding="async"></div><figcaption class="tx"><h3>Sauna</h3><p>osobna damska i męska</p></figcaption></figure><figure class="af" data-a="zoom" style="--ad:0.36s"><div class="ph"><img src="a/foto/sol.jpg" alt="Solarium" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption class="tx"><h3>Solarium</h3><p>4,50 zł za minutę</p></figcaption></figure></div>
+</div></section><section class="sec" style="padding-top:0"><div class="wrap">
+<h2 class="h2" data-a="left" style="margin:0 auto;text-align:center">Głosy <em>klubowiczów</em></h2>
+<div class="guests">
+<div class="qt" data-a="left"><svg class="q" viewBox="0 0 54 40" fill="currentColor" aria-hidden="true"><path d="M0 40V22C0 9 7 2 21 0l2 6c-7 2-11 6-11 12h10v22H0Zm31 0V22C31 9 38 2 52 0l2 6c-7 2-11 6-11 12h10v22H31Z"/></svg>
+<div class="slides" aria-live="polite"><div class="slide on"><blockquote>„Miła i profesjonalna obsługa. Instruktorzy chętnie służą pomocą i udzielają cennych uwag.”</blockquote><cite>Agnieszka<small>klubowiczka Olimpii</small></cite></div><div class="slide"><blockquote>„Zauważalna jest miła atmosfera panująca w klubie, nastawienie na konkretny trening i osiąganie celów. Instruktorzy wspierają i zależy im na sukcesie trenujących.”</blockquote><cite>Tomek<small>klubowicz Olimpii</small></cite></div><div class="slide"><blockquote>„Zajęcia dla kobiet w ciąży są wspaniałe. Polecam.”</blockquote><cite>Paulina<small>klubowiczka Olimpii</small></cite></div></div>
+<div class="qnav"><button type="button" data-q="-1" aria-label="Poprzednia opinia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><span class="qc"><b>01</b> / 03</span><button type="button" data-q="1" aria-label="Następna opinia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div data-a="right"><h3 class="gh">Trenowali u nas Mariusz Pudzianowski i Piotr Głuchowski</h3><figure class="frame"><img src="a/foto/wall1.jpg" alt="Ściana z autografami gości klubu" width="1300" height="867" loading="lazy" decoding="async"><figcaption>Ściana gości klubu: zdjęcia i autografy z 26 lat</figcaption></figure></div>
+</div>
+</div></section><section class="sec" style="padding-top:0"><div class="wrap">
+<div class="split"><h2 class="h2" data-a="left">Pierwszy raz <em>w klubie?</em></h2><p class="lead" data-a="right">Trzy rzeczy, o które pytają nas najczęściej osoby, które dopiero zaczynają.</p></div>
+<div class="first"><article class="fr" data-a="fu" style="--ad:0.00s"><div class="ph"><img src="a/foto/gym5.jpg" alt="Co zabrać na pierwszy trening" width="1200" height="800" loading="lazy" decoding="async"></div><div class="tx"><h3>Co zabrać na pierwszy trening</h3><p>Strój, mały ręcznik i czyste buty na zmianę. Resztę pokaże instruktor, łącznie z tym, od jakiego ciężaru zacząć.</p><a class="btn p" href="#kontakt">Zapytaj o Day Pass</a></div></article><article class="fr" data-a="fu" style="--ad:0.15s"><div class="ph"><img src="a/foto/gym2.jpg" alt="Plan ćwiczeń na start" width="1400" height="934" loading="lazy" decoding="async"></div><div class="tx"><h3>Plan ćwiczeń na start</h3><p>Każdy nowy klubowicz dostaje program ułożony pod siebie. Bez zgadywania, co robić na której maszynie.</p><a class="btn p" href="#kontakt">Umów pierwszy trening</a></div></article><article class="fr" data-a="fu" style="--ad:0.30s"><div class="ph"><img src="a/foto/lounge1.jpg" alt="Przyprowadź znajomego" width="1500" height="1000" loading="lazy" decoding="async"></div><div class="tx"><h3>Przyprowadź znajomego</h3><p>Dla Ciebie 25% zniżki na kolejną płatność, a dla osoby towarzyszącej 25% od regularnej ceny pierwszego karnetu.</p><a class="btn p" href="#cennik">Zobacz karnety</a></div></article></div>
+</div></section><section class="sec" id="kontakt" style="padding-top:0"><div class="wrap">
+<div class="contact">
+<div>
+<h2 class="h2" data-a="left">Wpadnij <em>na próbę</em></h2>
+<p class="lead" style="margin-top:16px">Zadzwoń, napisz albo po prostu przyjdź. Pierwsze wejście za 59 zł, z instruktorem na sali.</p>
+<div class="rows" data-a="fu">
+<a href="tel:+48226738734"><span>Recepcja</span><b>(22) 673 87 34</b></a>
+<a href="tel:+48660673686"><span>Komórka</span><b>660 673 686</b></a>
+<a href="mailto:info@olimpiafitness.pl"><span>E-mail</span><b>info@olimpiafitness.pl</b></a>
+<a href="tel:+48692375016"><span>Masaż, zapisy</span><b>692 375 016</b></a>
+<a href="https://www.google.com/maps/search/Olimpia+Fitness+Club+Al.+Stan%C3%B3w+Zjednoczonych+26A+Warszawa" target="_blank" rel="noopener"><span>Adres</span><b>Al. Stanów Zjednoczonych 26A</b></a>
+</div>
+<div data-a="fu"><div class="faq"><details><summary>Czy muszę podpisywać długą umowę?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">Nie. Karnet Month obowiązuje 30 dni bez umowy. Flex to umowa na czas nieokreślony z miesięcznym wypowiedzeniem, a Open jest tańszy przy umowie na 12 miesięcy.</div></details><details><summary>Jak kupić karnet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">Online w systemie klubu (przycisk „Kup karnet”) albo na miejscu w recepcji. Przy pierwszym karnecie jednorazowo płacisz 40 zł za wydanie karty klubowej.</div></details><details><summary>Czy honorujecie Multisport?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">Tak, akceptujemy Multisport, Fit Profit i Medicover Sport. Wyjątkiem są zajęcia Jumping Fitness, na których karty partnerskie nie obowiązują.</div></details><details><summary>Co zabrać na pierwszy trening?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">Strój sportowy, mały ręcznik i buty sportowe na zmianę. Na salę wchodzi się w czystym, zmienionym obuwiu.</div></details><details><summary>Jak do Was dojechać?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">Samochodem najłatwiej od ul. Afrykańskiej, wzdłuż której jest parking. Autobusem do przystanku Międzynarodowa 02 na Al. Stanów Zjednoczonych, można też dojść od ul. Lizbońskiej.</div></details><details><summary>Gdzie sprawdzę grafik zajęć?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">W kalendarzu zajęć w systemie klubu. Zapiszesz się tam od razu, także z telefonu.</div></details></div></div>
+</div>
+<div data-a="right"><form class="form" onsubmit="return false">
+<label>Imię<input type="text" name="imie" autocomplete="given-name" required></label>
+<label>Telefon lub e-mail<input type="text" name="kontakt" autocomplete="email" required></label>
+<label>Interesuje mnie<select name="temat"><option>Wejście na próbę (Day Pass)</option><option>Karnet</option><option>Trening personalny</option><option>Masaż</option><option>Coś innego</option></select></label>
+<label>Wiadomość<textarea name="msg" placeholder="Np. chcę wejść na próbę w sobotę"></textarea></label>
+<label class="chk"><input type="checkbox" name="rodo" required> Zgadzam się na kontakt w sprawie mojego zapytania (RODO).</label>
+<button class="btn p" type="submit">Wyślij wiadomość</button>
+<small>Formularz w wersji pokazowej nie wysyła wiadomości.</small>
+</form></div>
+</div>
+</div></section></main><footer class="foot"><div class="wrap">
+<div><a class="logo" href="#top"><img src="a/logo-light.png" alt="Olimpia Fitness Club" width="122" height="64"></a><p>Klub z tradycjami na Pradze Południe od 2000 roku.</p><p style="margin-top:10px"><a href="tel:+48226738734">(22) 673 87 34</a> · <a href="mailto:info@olimpiafitness.pl">info@olimpiafitness.pl</a></p><div class="soc"><a href="https://www.facebook.com/Olimpia-Fitness-Club-153450561337305/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.6 2.1 15.6 2 14.5 2 12 2 10.5 3.5 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.7L17 8h-3Z"/></svg></a></div></div>
+<ul><li><a href="#klub">O klubie</a></li><li><a href="#strefy">Strefy</a></li><li><a href="#cennik">Cennik</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank" rel="noopener">Grafik zajęć</a></li></ul>
+<ul><li><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" target="_blank" rel="noopener">Strefa klienta</a></li><li><a href="https://olimpiafitness.pl/regulamin/" target="_blank" rel="noopener">Regulamin klubu</a></li><li><a href="https://olimpiafitness.pl/rodo/" target="_blank" rel="noopener">RODO</a></li><li><a href="https://www.facebook.com/Olimpia-Fitness-Club-153450561337305/" target="_blank" rel="noopener">Facebook</a></li></ul>
+<div class="legal"><span>© 2026 NET TRADE Robert Lendzion</span><span>Al. Stanów Zjednoczonych 26A, 03-964 Warszawa</span><span>NIP 524 256 40 68</span><span>Projekt strony: ODNOVA Studio</span></div>
+</div></footer><button class="up" type="button" aria-label="Wróć na górę strony"><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cur o" aria-hidden="true"></div><div class="cur i" aria-hidden="true"></div>
+<script>
+(function(){
+var d=document,hdr=d.getElementById('top');
+function m(){d.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
+m();addEventListener('resize',m);addEventListener('load',m);
+d.querySelectorAll('.mnav nav a').forEach(function(a){a.addEventListener('click',function(){d.querySelector('.mnav').removeAttribute('open')})});
+var hero=d.querySelector('.hero');
+function ph(){if(!hero)return;d.body.classList.toggle('past-hero',hero.getBoundingClientRect().bottom<innerHeight*0.5)}
+addEventListener('scroll',ph,{passive:true});ph();
+/* status otwarcia wg czasu warszawskiego */
+var HRS={"1": [6, 23], "2": [6, 23], "3": [6, 23], "4": [6, 23], "5": [6, 23], "6": [8, 20], "0": [9, 20]};
+function st(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},dy=dm[p.weekday],t=(parseInt(p.hour,10)%24)+parseInt(p.minute,10)/60,c=HRS[dy];
+if(t>=c[0]&&t<c[1])return{day:dy,open:true,a:'Otwarte teraz',b:'do '+c[1]+':00'};
+if(t<c[0])return{day:dy,open:false,a:'Zamknięte',b:'otwieramy dziś o '+c[0]+':00'};
+return{day:dy,open:false,a:'Zamknięte',b:'otwieramy jutro o '+HRS[(dy+1)%7][0]+':00'}}
+try{var s=st();d.querySelectorAll('[data-live]').forEach(function(e){e.classList.add(s.open?'is-open':'is-closed');e.innerHTML='<i class="dot"></i><b>'+s.a+'</b><span>'+s.b+'</span>'});
+d.querySelectorAll('[data-days]').forEach(function(e){if(e.getAttribute('data-days').split(',').indexOf(String(s.day))>-1)e.classList.add('today')})}catch(e){}
+/* odsłanianie */
+var els=[].slice.call(d.querySelectorAll('.reveal,.stagger'));var fired=false;
+d.querySelectorAll('.stagger').forEach(function(s){[].forEach.call(s.children,function(c,i){c.style.setProperty('--i',i)})});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);fired=true}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});els.forEach(function(e){io.observe(e)});
+setTimeout(function(){if(!fired)els.forEach(function(e){e.classList.add('in')})},4000);
+var tt;function sweep(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})}
+addEventListener('scroll',function(){clearTimeout(tt);tt=setTimeout(sweep,160)},{passive:true});}else{els.forEach(function(e){e.classList.add('in')})}
+})();
+
+(function(){
+var d=document,hero=d.querySelector('.hero'),B=[].slice.call(hero.querySelectorAll('.hs')),T=[].slice.call(hero.querySelectorAll('.ht>div')),D=[].slice.call(hero.querySelectorAll('.hdots button')),hi=0,ht;
+function show(n){n=(n+B.length)%B.length;if(n===hi)return;[B,T,D].forEach(function(L){L[hi].classList.remove('on')});hi=n;
+  var im=B[hi].querySelector('img');if(im.loading==='lazy')im.loading='eager';
+  [B,T,D].forEach(function(L){void L[hi].offsetWidth;L[hi].classList.add('on')});timer()}
+function timer(){clearTimeout(ht);ht=setTimeout(function(){show(hi+1)},7000)}
+D.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
+hero.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){show(hi+ +b.dataset.step)})});
+var x0=null;hero.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});hero.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(hi+(dx<0?1:-1));x0=null});
+(function w(){if(d.body.classList.contains('ready'))timer();else setTimeout(w,120)})();
+/* paralaksa: tło wolniej, tekst odjeżdża i gaśnie */
+var hc=hero.querySelector('.hc');
+function par(){var y=Math.min(scrollY,innerHeight);B.forEach(function(b){b.firstElementChild.style.setProperty('--py',(y*.35).toFixed(1)+'px')});hc.style.setProperty('--cy',(y*.25).toFixed(1)+'px');hc.style.setProperty('--co',Math.max(0,1-y/(innerHeight*.75)).toFixed(3))}
+addEventListener('scroll',function(){requestAnimationFrame(par)},{passive:true});par();
+/* zdjęcie w historii dryfuje */
+var dr=d.querySelector('[data-drift] img');
+function drift(){if(!dr)return;var r=dr.parentNode.getBoundingClientRect();var c=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));dr.style.setProperty('--dy',(-c*6).toFixed(2)+'%')}
+addEventListener('scroll',function(){requestAnimationFrame(drift)},{passive:true});drift();
+d.addEventListener('click',function(e){var b=e.target.closest('[data-gmap]');if(!b)return;var f=b.closest('.smap');f.innerHTML='<iframe title="Mapa Google: Olimpia Fitness Club" src="https://www.google.com/maps?q=Al.+Stan%C3%B3w+Zjednoczonych+26A+Warszawa&output=embed" allowfullscreen></iframe>'});
+/* przełącznik cennika */
+var tb=[].slice.call(d.querySelectorAll('.tog button'));
+tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.querySelectorAll('.plans').forEach(function(s){s.hidden=s.dataset.set!==b.dataset.plans})})});
+})();
+
+(function(){
+var d=document,b=d.body,rm=false;
+/* rozbicie H1 na słowa */
+
+/* preloader */
+var pre=d.querySelector('.pre'),t0=Date.now(),done=false;
+function ready(){if(done)return;done=true;var w=Math.max(0,900-(Date.now()-t0));setTimeout(function(){if(pre)pre.classList.add('done');b.classList.add('ready')},rm?0:w)}
+if(d.readyState==='complete')ready();else addEventListener('load',ready);setTimeout(ready,2600);
+/* kursor */
+if(matchMedia('(pointer:fine)').matches&&!rm){var ci=d.querySelector('.cur.i'),co=d.querySelector('.cur.o'),mx=-99,my=-99,ox=-99,oy=-99,on=false;
+addEventListener('mousemove',function(e){if(!e.clientX&&!e.clientY)return;mx=e.clientX;my=e.clientY;ci.style.transform='translate('+mx+'px,'+my+'px)';if(!on){on=true;ox=mx;oy=my;ci.classList.add('on');co.classList.add('on')}},{passive:true});
+(function lp(){ox+=(mx-ox)*.2;oy+=(my-oy)*.2;co.style.transform='translate('+ox.toFixed(1)+'px,'+oy.toFixed(1)+'px)';requestAnimationFrame(lp)})();
+d.addEventListener('mouseover',function(e){var h=!!e.target.closest('a,button,summary,.zone,.af,.plan,label,select,input,textarea');ci.classList.toggle('hov',h);co.classList.toggle('hov',h)});
+d.addEventListener('mouseleave',function(){ci.classList.remove('on');co.classList.remove('on');on=false});}
+/* nagłówek + przycisk do góry */
+var top=d.getElementById('top'),up=d.querySelector('.up');
+function sc(){var y=scrollY,h=d.documentElement.scrollHeight-innerHeight;top.classList.toggle('stuck',y>120);up.classList.toggle('show',y>500);up.style.setProperty('--sp',h>0?(y/h).toFixed(3):0)}
+addEventListener('scroll',sc,{passive:true});sc();
+up.addEventListener('click',function(){scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+/* wejścia sekcji */
+var A=[].slice.call(d.querySelectorAll('[data-a]')),fired=false;
+if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);fired=true}})},{rootMargin:'0px 0px -10% 0px',threshold:.12});A.forEach(function(e){io.observe(e)});
+setTimeout(function(){if(!fired)A.forEach(function(e){e.classList.add('in')})},5000);
+var tt;addEventListener('scroll',function(){clearTimeout(tt);tt=setTimeout(function(){A.forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom<0)e.classList.add('in')})},200)},{passive:true});}
+else A.forEach(function(e){e.classList.add('in')});
+/* karuzela opinii */
+var S=[].slice.call(d.querySelectorAll('.qt .slide')),qi=0,qc=d.querySelector('.qc b'),qt,qbox=d.querySelector('.qt'),hov=false;
+function go(n){S[qi].classList.remove('on');qi=(qi+n+S.length)%S.length;void S[qi].offsetWidth;S[qi].classList.add('on');qc.textContent=('0'+(qi+1)).slice(-2);auto()}
+function auto(){clearTimeout(qt);if(!rm&&!hov)qt=setTimeout(function(){go(1)},7000)}
+d.querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('click',function(){go(+x.dataset.q)})});
+qbox.addEventListener('mouseenter',function(){hov=true;clearTimeout(qt)});qbox.addEventListener('mouseleave',function(){hov=false;auto()});auto();
+/* cennik: animacja przy przełączeniu */
+d.querySelectorAll('.tog button').forEach(function(x){x.addEventListener('click',function(){d.querySelectorAll('.plans').forEach(function(p){p.classList.remove('swap');if(!p.hidden){p.querySelectorAll('.plan').forEach(function(c){c.classList.add('in')});void p.offsetWidth;p.classList.add('swap')}})})});
+})();
+</script>
+</body>
+</html>
