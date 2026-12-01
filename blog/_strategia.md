@@ -66,7 +66,7 @@ Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (
 4. Dopisz linki wewnętrzne w 1–2 starszych wpisach.
 5. Odhacz frazę tutaj (`[x]` + adres).
 6. `python3 blog/_build.py` — musi przejść bez błędów; sprawdź wygenerowany HTML (tytuł, description, JSON-LD).
-7. Commit na gałęzi `main` z opisem „Blog: <tytuł>” i push (Daniel zatwierdził automatyczną publikację — patrz notatka niżej).
+7. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel 1.12.2026 zatwierdził automatyczną publikację 2× w tygodniu).
 8. Wyślij Danielowi krótkie podsumowanie: tytuł, fraza, link.
 
 ## Pomiar (co miesiąc)
