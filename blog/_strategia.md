@@ -84,5 +84,9 @@ Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (
 ## Pomiar źródeł zapytań
 Każde zgłoszenie z formularzy (strona główna, podstrony usług, kalkulator) ma w mailu z web3forms pola `zrodlo_strona` (skąd wysłano), `zrodlo_wejscie` (strona odsyłająca, np. wpis z bloga albo google.com) i `zrodlo_utm`. Skrypt: `/odnova.js` (bez cookies, nic nie zapisuje w przeglądarce). Kliknięcia WhatsApp/e-mail/telefon i użycie kalkulatora trafiają do analityki, jeśli na stronach zostanie dodany skrypt GA4/Plausible/GoatCounter — kod zdarzeń już jest. Linki do wpisów w postach i mailach zawsze z UTM (wyżej), żeby było widać, który kanał przyprowadził klienta.
 
+## Analityka odwiedzin
+Cloudflare Web Analytics (witryna www.odnovastudio.com, bez cookies) — beacon w `index.html`, `polityka-prywatnosci.html`, `en/` i w szablonie `_build.py` (wszystkie wpisy i podstrony usług). Nowe ręcznie pisane strony: dodać ten sam skrypt `static.cloudflareinsights.com/beacon.min.js`.
+Facebook ODNOVAstudio jest w `sameAs` danych strukturalnych i w stopkach.
+
 ## Pomiar (co miesiąc)
 Search Console → Skuteczność → filtr strony `/blog/`: wyświetlenia, kliknięcia, średnia pozycja per wpis. Wpisy z pozycją 8–20 aktualizuj w pierwszej kolejności (dopisz sekcje odpowiadające na zapytania, które już dają wyświetlenia) — to najszybsza droga do kliknięć.
