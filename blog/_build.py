@@ -79,7 +79,8 @@ def slugify(value, sep="-"):
     return re.sub(r"[^a-z0-9]+", sep, value).strip(sep)
 
 
-def head(title, desc, url, og_type="website", extra=""):
+def head(title, desc, url, og_type="website", extra="", current="blog"):
+    cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<!doctype html>
 <html lang="pl">
 <head>
@@ -105,13 +106,14 @@ def head(title, desc, url, og_type="website", extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/blog/blog.css">
+<script src="/odnova.js" defer></script>
 {extra}
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="ODNOVA studio — strona główna">{LOGO}</a>
-<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/#oferta">Oferta</a><a href="/blog/" aria-current="page">Blog</a></nav>
+<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
 <a class="btn" href="/#zamow">Zamów darmową makietę</a>
 </div></header>
 """
@@ -120,6 +122,7 @@ def head(title, desc, url, og_type="website", extra=""):
 FOOT = f"""<footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
+<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a></p>
 <p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
 </div></footer>
 </body></html>
@@ -222,15 +225,185 @@ def render_feed(posts):
 """
 
 
-def update_sitemap(posts):
+def update_sitemap(posts, extra=()):
     sm = ROOT / "sitemap.xml"
     xml = sm.read_text(encoding="utf-8")
     xml = re.sub(r"\s*<url><loc>[^<]*/blog/[^<]*</loc>.*?</url>", "", xml)
+    for slug in extra:
+        xml = re.sub(r"\s*<url><loc>[^<]*/" + re.escape(slug) + r"/</loc>.*?</url>", "", xml)
     newest = max((p["updated"] for p in posts), default=dt.date.today())
     entries = f"\n  <url><loc>{SITE}/blog/</loc><lastmod>{newest.isoformat()}</lastmod></url>"
     entries += "".join(f"\n  <url><loc>{SITE}/blog/{p['slug']}/</loc><lastmod>{p['updated'].isoformat()}</lastmod></url>" for p in posts)
+    entries += "".join(f"\n  <url><loc>{SITE}/{slug}/</loc><lastmod>{dt.date.today().isoformat()}</lastmod></url>" for slug in extra)
     xml = xml.replace("\n</urlset>", entries + "\n</urlset>")
     sm.write_text(xml, encoding="utf-8")
+
+
+# ───────────────────────── Podstrony usług (strony dla branż) i kalkulator ─────────────────────────
+USLUGI = ROOT / "_strony"
+FIRMA_ID = SITE + "/#firma"
+PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVAstudio", "url": SITE + "/"}
+KALK_SLUG = "kalkulator-strony-internetowej"
+
+
+def thumb(src):
+    """Miniatura .webp 800 px dla obrazów z repo (tworzona raz, przy budowaniu)."""
+    if not src.startswith("/"):
+        return src
+    from PIL import Image
+    path = ROOT / src.lstrip("/")
+    out = ROOT / "nowa" / "img" / "th" / (path.stem + ".webp")
+    if path.exists() and not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.open(path).convert("RGB")
+        if im.width > 800:
+            im = im.resize((800, round(im.height * 800 / im.width)))
+        im.save(out, "WEBP", quality=78, method=6)
+    return "/nowa/img/th/" + out.name if out.exists() else src
+
+
+def load_uslugi():
+    pages = []
+    for f in sorted(USLUGI.glob("*.md")):
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", f.read_text(encoding="utf-8"), re.S)
+        meta = yaml.safe_load(m.group(1))
+        meta["html"] = markdown.Markdown(extensions=["tables", "toc", "attr_list", "sane_lists"],
+                                         extension_configs={"toc": {"toc_depth": "2", "slugify": slugify}}).convert(m.group(2))
+        for k in ("seo_title", "description"):
+            lim = 60 if k == "seo_title" else 160
+            if len(meta[k]) > lim:
+                print(f"UWAGA {f.name}: {k} ma {len(meta[k])} znaków (>{lim})")
+        pages.append(meta)
+    pages.sort(key=lambda p: p.get("order", 99))
+    return pages
+
+
+def faq_block(faq):
+    if not faq:
+        return "", None
+    html_ = '<section class="faq"><h2 id="faq">Najczęstsze pytania</h2>' + "".join(
+        f"<details><summary>{esc(q['q'])}</summary><p>{esc(q['a'])}</p></details>" for q in faq) + "</section>"
+    ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faq]}
+    return html_, ld
+
+
+PRICE_BOX = """<section class="pricebox" aria-labelledby="cena">
+<h2 id="cena">Ile kosztuje {co}</h2>
+<div class="pgrid">
+<div><p class="pk">Wizytówka</p><p class="pv">od 1&nbsp;500 zł <small>netto</small></p><p>do 4 podstron, teksty dopasowane do klienta i Google</p></div>
+<div><p class="pk">Rozbudowana strona</p><p class="pv">od 2&nbsp;900 zł <small>netto</small></p><p>podstrony usług, realizacje, formularze, teksty pod klienta</p></div>
+<div><p class="pk">Wizytówka Google</p><p class="pv">w cenie</p><p>osobno 349 zł netto</p></div>
+<div><p class="pk">Pozycjonowanie lokalne</p><p class="pv">od 199 zł <small>/ mies.</small></p><p>bez umowy na rok</p></div>
+</div>
+<p class="pcalc"><a class="btn" href="/kalkulator-strony-internetowej/">Policz cenę w kalkulatorze</a> <span>Zawsze: 3 darmowe warianty makiety, płacisz za zaakceptowany.</span></p>
+</section>"""
+
+
+def svc_form(branza, label="Przygotuj 3 warianty"):
+    return f"""<form class="svc-form" data-odnova="branza" data-branza="{esc(branza)}">
+<label>Adres Twojej strony albo nazwa firmy<input class="domain" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl" required></label>
+<div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn" type="submit">{label}</button></div>
+<p class="note">Nie spodoba się żaden — nic nie płacisz.</p>
+</form>"""
+
+
+def render_usluga(p, pages, posts):
+    url = f"{SITE}/{p['slug']}/"
+    faq_html, faq_ld = faq_block(p.get("faq"))
+    offers = [
+        {"@type": "Offer", "name": "Strona-wizytówka (do 4 podstron)", "price": "1500", "priceCurrency": "PLN",
+         "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "PLN", "valueAddedTaxIncluded": False}},
+        {"@type": "Offer", "name": "Rozbudowana strona firmowa", "price": "2900", "priceCurrency": "PLN",
+         "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2900, "priceCurrency": "PLN", "valueAddedTaxIncluded": False}},
+    ]
+    graph = [
+        {"@type": "Service", "@id": url + "#usluga", "name": p["title"], "serviceType": "Projektowanie stron internetowych",
+         "description": p["description"], "url": url, "provider": PROVIDER, "inLanguage": "pl-PL",
+         "areaServed": ({"@type": "City", "name": "Warszawa"} if p.get("local") else {"@type": "Country", "name": "Polska"}),
+         "offers": offers},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Oferta", "item": SITE + "/#oferta"},
+            {"@type": "ListItem", "position": 3, "name": p["short"], "item": url}]},
+    ]
+    if faq_ld:
+        graph.append(faq_ld)
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+    ex = p.get("examples") or []
+    shot = ex[0] if ex else None
+    ex_html = "".join(
+        f'<a class="ex" href="{esc(e["href"])}"' + (' target="_blank" rel="noopener"' if e["href"].startswith("http") else "") +
+        f'><span class="exi"><img src="{thumb(e["img"])}" alt="{esc(e["t"])}" loading="lazy" width="800" height="500"></span>'
+        f'<span class="ext">{esc(e["t"])}{" ↗" if e["href"].startswith("http") else ""}</span><span class="exd">{esc(e["d"])}</span></a>' for e in ex)
+    others = [x for x in pages if x["slug"] != p["slug"]]
+    oth_html = "".join(f'<a href="/{x["slug"]}/">{esc(x["short"])}</a>' for x in others)
+    rel_posts = "".join(card(x) for x in posts[:3])
+    co = "strona" + (" w Warszawie" if p.get("local") else " dla: " + p["short"].lower())
+    hero_img = (f'<figure class="svc-shot"><span class="bar"><i></i><i></i><i></i></span>'
+                f'<img src="{thumb(shot["img"])}" alt="{esc(shot["t"])}" width="800" height="500" fetchpriority="high"></figure>') if shot else ""
+    body = f"""<main id="tresc" class="svc">
+<div class="wrap">
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">ODNOVA°studio</a> / <a href="/#oferta">Oferta</a> / <span>{esc(p['short'])}</span></nav>
+<section class="svc-hero">
+<div class="svc-txt">
+<h1>{p['h1']}</h1>
+<p class="lead">{esc(p['lead'])}</p>
+{svc_form(p['wa'])}
+<ul class="facts"><li><b>od 1&nbsp;500&nbsp;zł</b> netto</li><li><b>2–3 dni</b> do pierwszych makiet</li><li><b>0&nbsp;zł</b> zaliczki</li></ul>
+</div>
+{hero_img}
+</section>
+<section class="svc-ex" aria-labelledby="przyklady">
+<h2 id="przyklady">Przykłady</h2>
+<p class="exn">{esc(p.get('examples_note', ''))}</p>
+<div class="exgrid">{ex_html}</div>
+</section>
+<div class="narrow">
+<article class="prose">
+{p['html']}
+</article>
+{PRICE_BOX.format(co=esc(co))}
+{faq_html}
+{CTA.replace('/#zamow', '#tresc').replace('Napisz na WhatsAppie', 'Napisz na WhatsAppie').replace(WA, WA + quote_wa(p['wa']))}
+<section class="rel"><h2>Inne branże</h2><p class="oth">{oth_html}</p></section>
+{('<section class="rel"><h2>Z bloga</h2><div class="grid">' + rel_posts + '</div></section>') if rel_posts else ''}
+</div>
+</div>
+</main>
+"""
+    ttl = p["seo_title"] + " | ODNOVA°studio"
+    return head(ttl if len(ttl) <= 62 else p["seo_title"], p["description"], url, "website", ld, current="") + body + FOOT
+
+
+def quote_wa(s):
+    from urllib.parse import quote
+    return quote(s)
+
+
+def render_kalkulator(posts):
+    url = f"{SITE}/{KALK_SLUG}/"
+    faq = [
+        {"q": "Ile kosztuje strona internetowa dla firmy?", "a": "W ODNOVA°studio strona-wizytówka (do 4 podstron) kosztuje od 1 500 zł netto, a rozbudowana strona firmowa od 2 900 zł netto. Kalkulator pokazuje orientacyjne widełki dla Twojego zakresu; dokładną cenę podaję przed akceptacją."},
+        {"q": "Czy cena z kalkulatora jest wiążąca?", "a": "Nie — to wycena orientacyjna. Dokładną cenę podaję po obejrzeniu obecnej strony, razem z trzema darmowymi wariantami makiety. Płacisz tylko za zaakceptowany projekt."},
+        {"q": "Co jest zawsze w cenie strony?", "a": "Indywidualny projekt w trzech wariantach, wersja mobilna, SSL, optymalizacja szybkości, podstawowe SEO, formularz kontaktowy, mapa i wizytówka Google. Kod strony i domena są Twoje."},
+        {"q": "Ile kosztuje utrzymanie strony po starcie?", "a": "Domena i hosting to zwykle kilkaset złotych rocznie. Opieka techniczna i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne i bez umowy na rok."},
+    ]
+    faq_html, faq_ld = faq_block(faq)
+    graph = [
+        {"@type": "WebPage", "@id": url, "name": "Kalkulator ceny strony internetowej", "url": url, "inLanguage": "pl-PL",
+         "description": "Kalkulator ceny strony internetowej dla firmy: wizytówka, strona firmowa, dodatki. Orientacyjne widełki netto i brutto.",
+         "publisher": {"@id": FIRMA_ID}, "about": {"@type": "Service", "name": "Projektowanie stron internetowych", "provider": PROVIDER}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Kalkulator ceny strony", "item": url}]},
+        faq_ld,
+    ]
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+    body = (USLUGI / "kalkulator.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
+    return head("Kalkulator ceny strony internetowej | ODNOVA°studio",
+                "Policz, ile będzie kosztować Twoja strona internetowa: wizytówka, strona firmowa, teksty, rezerwacje, języki. Widełki netto i brutto od ręki.",
+                url, "website", ld, current="kalk") + body + FOOT
 
 
 def main():
@@ -243,7 +416,17 @@ def main():
         print(f"✓ /blog/{p['slug']}/  ({p['words']} słów)")
     (BLOG / "index.html").write_text(render_index(posts), encoding="utf-8")
     (BLOG / "feed.xml").write_text(render_feed(posts), encoding="utf-8")
-    update_sitemap(posts)
+    uslugi = load_uslugi()
+    for p in uslugi:
+        out = ROOT / p["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_usluga(p, uslugi, posts), encoding="utf-8")
+        print(f"✓ /{p['slug']}/  (usługa)")
+    out = ROOT / KALK_SLUG / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_kalkulator(posts), encoding="utf-8")
+    print(f"✓ /{KALK_SLUG}/  (kalkulator)")
+    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG])
     stale = [d.name for d in BLOG.iterdir() if d.is_dir() and not d.name.startswith("_") and d.name not in live]
     if stale:
         print("UWAGA: foldery bez źródła (usunąć ręcznie):", ", ".join(stale))

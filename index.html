@@ -24,6 +24,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.odnovastudio.com/#firma", "name": "ODNOVAstudio", "alternateName": "ODNOVA°studio", "url": "https://www.odnovastudio.com/", "description": "Projektowanie stron internetowych dla firm: trzy klikalne warianty nowej strony w 2–3 dni, płatność dopiero za zaakceptowany projekt. Do tego wizytówka Google, pozycjonowanie lokalne i marketing.", "logo": "https://www.odnovastudio.com/apple-touch-icon.png", "image": "https://www.odnovastudio.com/nowa/og-odnova-2026.png", "email": "kontakt@odnovastudio.com", "telephone": "+48503511148", "taxID": "8442349301", "priceRange": "od 1500 zł netto", "address": {"@type": "PostalAddress", "addressLocality": "Warszawa", "addressCountry": "PL"}, "areaServed": [{"@type": "City", "name": "Warszawa"}, {"@type": "Country", "name": "Polska"}], "founder": {"@type": "Person", "name": "Daniel Popiel", "jobTitle": "Projektant stron internetowych", "url": "https://www.odnovastudio.com/#omnie"}, "knowsAbout": ["projektowanie stron internetowych", "strony internetowe dla firm", "wizytówka Google", "pozycjonowanie lokalne", "SEO", "marketing internetowy"], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "kontakt@odnovastudio.com", "telephone": "+48503511148", "availableLanguage": ["pl", "en"]}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Oferta ODNOVAstudio", "itemListElement": [{"@type": "Offer", "name": "Nowa strona — wizytówka", "description": "Strona-wizytówka do 4 podstron; zaczynamy od trzech darmowych wariantów makiety.", "price": "1500", "priceCurrency": "PLN", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "PLN", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Nowa strona — rozbudowana", "description": "Galeria realizacji, formularze, teksty pisane pod klienta i Google.", "price": "2900", "priceCurrency": "PLN", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2900, "priceCurrency": "PLN", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Wizytówka Google", "description": "Założenie i weryfikacja profilu firmy w Mapach Google; w cenie każdej strony.", "price": "349", "priceCurrency": "PLN", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 349, "priceCurrency": "PLN", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Pozycjonowanie lokalne", "description": "Frazy lokalne, treści, raport co miesiąc, opieka techniczna; bez umowy na rok.", "price": "199", "priceCurrency": "PLN", "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 199, "priceCurrency": "PLN", "valueAddedTaxIncluded": false, "unitText": "miesiąc"}}]}, "subjectOf": [{"@type": "WebPage", "name": "Kalkulator ceny strony internetowej", "url": "https://www.odnovastudio.com/kalkulator-strony-internetowej/"}]}, {"@type": "WebSite", "@id": "https://www.odnovastudio.com/#www", "name": "ODNOVA°studio", "url": "https://www.odnovastudio.com/", "inLanguage": "pl-PL", "publisher": {"@id": "https://www.odnovastudio.com/#firma"}}, {"@type": "WebPage", "@id": "https://www.odnovastudio.com/#strona", "url": "https://www.odnovastudio.com/", "name": "ODNOVA°studio — zobacz swoją nową stronę, zanim zapłacisz", "isPartOf": {"@id": "https://www.odnovastudio.com/#www"}, "about": {"@id": "https://www.odnovastudio.com/#firma"}, "inLanguage": "pl-PL"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Co, jeśli żaden wariant mi się nie spodoba?", "acceptedAnswer": {"@type": "Answer", "text": "Nic nie płacisz i nic nie jesteś winien."}}, {"@type": "Question", "name": "Ile kosztuje gotowa strona?", "acceptedAnswer": {"@type": "Answer", "text": "Wizytówka od 1 500 zł netto, rozbudowana strona od 2 900 zł netto. Cenę znasz przed akceptacją."}}, {"@type": "Question", "name": "Czy strona będzie moja?", "acceptedAnswer": {"@type": "Answer", "text": "Tak — kod i domena są Twoje. Opieka i pozycjonowanie tylko, jeśli chcesz."}}, {"@type": "Question", "name": "Z kim rozmawiam?", "acceptedAnswer": {"@type": "Answer", "text": "Z Danielem, który projektuje i wdraża Twoją stronę — od pierwszego maila do publikacji."}}]}]}</script>
+<script src="/odnova.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
@@ -258,6 +260,7 @@ html.rc-focus .top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .steps h3{margin:0 0 8px;font:600 1.25rem var(--display);color:#0E0F14}
 .steps p:last-child{margin:0;color:var(--muted)}
 
+.calc-link{text-align:center;margin:28px 0 0;font-weight:600}.calc-link a{text-decoration:none;border-bottom:1px solid currentColor}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
 .of{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;transition:transform .5s var(--ease),box-shadow .5s}
 .of:hover{transform:translateY(-5px);box-shadow:0 30px 60px -22px rgba(14,15,20,.22)}
@@ -291,7 +294,7 @@ footer .big{margin-left:auto;margin-right:auto;max-width:980px}
 .big{margin:0 0 16px;font:700 clamp(2rem,4vw,3.5rem)/1.05 var(--display);letter-spacing:-.02em;color:#fff}
 .big .hl{color:#A99BFF}
 .mail{font-size:1.25rem;font-weight:600;color:#fff}.mail:hover{color:#D6D3FF}
-.fcols{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;text-align:left;max-width:900px;margin-left:auto;margin-right:auto}
+.fcols{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;text-align:left;max-width:1100px;margin-left:auto;margin-right:auto}
 .fh{margin:0 0 12px;font:600 .8rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8C8DA0}
 .fcols a,.fcols span{display:block;color:#D6D3FF;text-decoration:none;font-size:.95rem;padding:4px 0}
 .fcols a:hover{color:#fff}
@@ -705,6 +708,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <article class="of rv" style="--d:.16s"><p class="of-k">03</p><h3>Pozycjonowanie lokalne</h3><p class="of-p">od 199 zł <small>/ mies.</small></p><p>Żeby strona wyświetlała się na „dźwig Suwałki” czy „architekt wnętrz Warszawa”, a nie tylko na nazwę firmy. Bez umowy na rok.</p><ul><li>frazy lokalne i treści pod nie</li><li>raport wyników co miesiąc</li><li>opieka techniczna i kopie zapasowe</li></ul></article>
 <article class="of rv" style="--d:.24s"><p class="of-k">04</p><h3>Marketing</h3><p class="of-p">wycena indywidualna</p><p>Gdy strona i Google działają, czas na ruch: reklamy Google i Meta, posty, materiały do social mediów, mailingi do klientów.</p><ul><li>kampanie Google Ads i Meta</li><li>grafiki, krótkie filmy, teksty</li><li>jeden kontakt do wszystkiego</li></ul></article>
 </div>
+<p class="calc-link rv"><a href="/kalkulator-strony-internetowej/">Policz orientacyjną cenę swojej strony w kalkulatorze →</a></p>
 </div>
 </section>
 
@@ -727,7 +731,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <p class="big rv float">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <a class="mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a>
 <div class="fcols">
-<div><p class="fh">Oferta</p><a href="#oferta">Nowa strona</a><a href="#oferta">Wizytówka Google</a><a href="#oferta">Pozycjonowanie lokalne</a><a href="#oferta">Marketing</a><a href="/blog/">Blog — poradniki</a></div>
+<div><p class="fh">Oferta</p><a href="#oferta">Nowa strona</a><a href="#oferta">Wizytówka Google</a><a href="#oferta">Pozycjonowanie lokalne</a><a href="#oferta">Marketing</a><a href="/kalkulator-strony-internetowej/">Kalkulator ceny strony</a><a href="/blog/">Blog — poradniki</a></div>
+<div><p class="fh">Strony dla branż</p><a href="/strona-internetowa-dla-kancelarii/">Kancelarie</a><a href="/strona-internetowa-dla-firmy-budowlanej/">Firmy budowlane</a><a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">Gabinety stomatologiczne</a><a href="/strona-internetowa-dla-biura-rachunkowego/">Biura rachunkowe</a><a href="/strona-internetowa-dla-hotelu/">Hotele i pensjonaty</a><a href="/strona-internetowa-dla-silowni/">Siłownie</a><a href="/strony-internetowe-warszawa/">Strony internetowe Warszawa</a></div>
 <div><p class="fh">Realizacje</p><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Fundacja Drzewieckiego</a><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Dźwigi Popiel</a><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></div>
 <div><p class="fh">Kontakt</p><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><span>Warszawa · cała Polska zdalnie</span><span>Odpowiadam w 48 h</span></div>
 </div>
@@ -1486,8 +1491,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     if(em&&!em.value){em.focus();em.reportValidity&&em.reportValidity();return}
     var mail='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Makieta dla '+v)+'&body='+encodeURIComponent('Dzień dobry,\n\nproszę o trzy warianty nowej strony dla: '+v+'\n\n');
     btn.disabled=true;var bt=btn.textContent;btn.textContent='Wysyłam…';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'52e84326-d565-42aa-bfd0-5bc5b4a4d2c3',subject:'Nowa prośba o 3 warianty: '+v,from_name:'ODNOVA°studio — formularz makiety',replyto:em.value,email:em.value,website:v,message:'Prośba o trzy warianty nowej strony dla: '+v})})
-      .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'52e84326-d565-42aa-bfd0-5bc5b4a4d2c3',subject:'Nowa prośba o 3 warianty: '+v,from_name:'ODNOVA°studio — formularz makiety',replyto:em.value,email:em.value,website:v,message:'Prośba o trzy warianty nowej strony dla: '+v,formularz:'strona główna'},window.ODNOVA?ODNOVA.src():{}))})
+      .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;window.ODNOVA&&ODNOVA.track('zapytanie',{formularz:'strona główna'});
         f.classList.add('sent');note.textContent='Dziękuję! Odezwę się na '+em.value+' — pierwsze warianty w 2–3 dni.';btn.textContent='Wysłane ✓'})
       .catch(function(){btn.disabled=false;btn.textContent=bt;note.innerHTML='Nie udało się wysłać. <a href="'+mail+'">Napisz bezpośrednio</a> albo spróbuj ponownie.'});
   })});
@@ -1542,7 +1547,7 @@ function move(a){if(!a){pill.style.opacity=0;as.forEach(function(x){x.classList.
  if(first||pill.style.opacity==='0'||!pill.style.opacity){pill.style.transition='none';}
  pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+a.offsetLeft+'px)';pill.offsetWidth;pill.style.transition='';pill.style.opacity=1;first=false;
  as.forEach(function(x){x.classList.toggle('on',x===a)})}
-var secs=as.map(function(a){return document.querySelector(a.getAttribute('href'))});
+var secs=as.map(function(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#'&&h.length>1?document.querySelector(h):null});
 function spy(){var y=innerHeight*.4,cur=null;secs.forEach(function(sec,i){if(!sec)return;var r=sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=as[i]});if(cur!==act){act=cur;if(!hov)move(act)}}
 as.forEach(function(a){a.addEventListener('mouseenter',function(){hov=true;move(a)})});
 nav.addEventListener('mouseleave',function(){hov=false;move(act)});

@@ -16,6 +16,13 @@ Ruch organiczny z Google od właścicieli firm, którzy szukają strony, widoczn
 8. Język: polski, „Ty” do czytelnika, krótkie zdania, bez korpomowy i bez emoji.
 9. `description` ≤ 155 znaków, `seo_title` ≤ 60 znaków.
 
+## Strony usług (lejek zakupowy) — nie dublować wpisami
+Frazy zakupowe „strona internetowa dla <branży>” mają własne podstrony usług (źródła: `_strony/*.md`, budowane tym samym `blog/_build.py`):
+`/strony-internetowe-warszawa/`, `/strona-internetowa-dla-kancelarii/`, `/strona-internetowa-dla-firmy-budowlanej/`, `/strona-internetowa-dla-gabinetu-stomatologicznego/`, `/strona-internetowa-dla-biura-rachunkowego/`, `/strona-internetowa-dla-hotelu/`, `/strona-internetowa-dla-silowni/` oraz kalkulator `/kalkulator-strony-internetowej/`.
+- Wpis blogowy o branży z mapy fraz ma mieć **inną, informacyjną intencję** (np. „co musi mieć strona kancelarii — przepisy i lista kontrolna”, „jak gabinet może informować o usługach w internecie”) i **zawsze linkować do podstrony usługi tej branży**. Nie powtarzaj w tytule frazy podstrony usługi.
+- Każdy nowy wpis linkuje do kalkulatora albo do pasującej podstrony usługi (oprócz `/#zamow`).
+- Nową branżę dodajesz jako `_strony/<slug>.md` (wzór: istniejące pliki) i link w stopce `index.html` (kolumna „Strony dla branż”) oraz w `FOOT` w `_build.py`.
+
 ## Mapa fraz (kolejka — bierz pierwszą nieodhaczoną z najwyższym priorytetem)
 Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który buduje zaufanie, **C** = przyszłe usługi.
 
@@ -66,8 +73,16 @@ Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (
 4. Dopisz linki wewnętrzne w 1–2 starszych wpisach.
 5. Odhacz frazę tutaj (`[x]` + adres).
 6. `python3 blog/_build.py` — musi przejść bez błędów; sprawdź wygenerowany HTML (tytuł, description, JSON-LD).
-7. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel 1.12.2026 zatwierdził automatyczną publikację 2× w tygodniu).
-8. Wyślij Danielowi krótkie podsumowanie: tytuł, fraza, link.
+7. **Materiały do obiegu** — zapisz `blog/_social/RRRR-MM-DD-<slug>.md` (katalog z `_`, nie publikuje się) z trzema blokami:
+   - **Post na Facebooka ODNOVAstudio**: 3–6 krótkich zdań z jednym konkretem z wpisu (liczba, błąd, lista), bez emoji-ozdobników, bez wspominania, że Daniel jest pilotem, link do wpisu z `?utm_source=facebook&utm_medium=social&utm_campaign=blog`. Do tego propozycja grafiki (1 zdanie: co na niej napisać).
+   - **Fragment do cold maila**: 1–2 zdania „przy okazji — napisałem poradnik o …” z linkiem `?utm_source=mail&utm_medium=email&utm_campaign=blog`, dopasowany do branż, do których wpis pasuje.
+   - **Do kogo pasuje**: lista branż z kampanii, którym warto podlinkować wpis.
+   Postu **nie publikuj i nie planuj** na Facebooku — Daniel zatwierdza każdy post sam.
+8. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel 1.12.2026 zatwierdził automatyczną publikację 2× w tygodniu).
+9. Wyślij Danielowi krótkie podsumowanie: tytuł, fraza, link, a pod spodem gotowy tekst posta na FB i fragment do cold maila (do skopiowania).
+
+## Pomiar źródeł zapytań
+Każde zgłoszenie z formularzy (strona główna, podstrony usług, kalkulator) ma w mailu z web3forms pola `zrodlo_strona` (skąd wysłano), `zrodlo_wejscie` (strona odsyłająca, np. wpis z bloga albo google.com) i `zrodlo_utm`. Skrypt: `/odnova.js` (bez cookies, nic nie zapisuje w przeglądarce). Kliknięcia WhatsApp/e-mail/telefon i użycie kalkulatora trafiają do analityki, jeśli na stronach zostanie dodany skrypt GA4/Plausible/GoatCounter — kod zdarzeń już jest. Linki do wpisów w postach i mailach zawsze z UTM (wyżej), żeby było widać, który kanał przyprowadził klienta.
 
 ## Pomiar (co miesiąc)
 Search Console → Skuteczność → filtr strony `/blog/`: wyświetlenia, kliknięcia, średnia pozycja per wpis. Wpisy z pozycją 8–20 aktualizuj w pierwszej kolejności (dopisz sekcje odpowiadające na zapytania, które już dają wyświetlenia) — to najszybsza droga do kliknięć.

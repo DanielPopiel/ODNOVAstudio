@@ -114,6 +114,8 @@ Ceny:
 
 W cenie strony zawsze jest pełna wersja mobilna, SSL, optymalizacja szybkości i podstawowe SEO, a kod i domena są Twoje.
 
+Orientacyjną cenę dla swojego zakresu (liczba podstron, teksty, rezerwacje, języki) policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/). Jeśli szukasz strony dla konkretnej branży, zobacz, co musi mieć strona [kancelarii](/strona-internetowa-dla-kancelarii/), [firmy budowlanej](/strona-internetowa-dla-firmy-budowlanej/), [gabinetu stomatologicznego](/strona-internetowa-dla-gabinetu-stomatologicznego/), [biura rachunkowego](/strona-internetowa-dla-biura-rachunkowego/), [hotelu lub pensjonatu](/strona-internetowa-dla-hotelu/) albo [siłowni](/strona-internetowa-dla-silowni/).
+
 ## Na czym NIE oszczędzać, a na czym można
 
 **Nie oszczędzaj na:**
