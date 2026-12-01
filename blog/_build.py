@@ -107,6 +107,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/blog/blog.css">
 <script src="/odnova.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "413acd6c7a474e03884ec30fd05763a9"}}'></script>
 {extra}
 </head>
 <body>
@@ -121,7 +122,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 
 FOOT = f"""<footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
-<p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
+<p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
 <p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a></p>
 <p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
 </div></footer>
@@ -242,7 +243,7 @@ def update_sitemap(posts, extra=()):
 # ───────────────────────── Podstrony usług (strony dla branż) i kalkulator ─────────────────────────
 USLUGI = ROOT / "_strony"
 FIRMA_ID = SITE + "/#firma"
-PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVAstudio", "url": SITE + "/"}
+PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVAstudio", "url": SITE + "/", "sameAs": ["https://www.facebook.com/profile.php?id=61596927902555"]}
 KALK_SLUG = "kalkulator-strony-internetowej"
 
 
