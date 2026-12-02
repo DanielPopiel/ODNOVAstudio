@@ -23,6 +23,24 @@ Frazy zakupowe „strona internetowa dla <branży>” mają własne podstrony us
 - Każdy nowy wpis linkuje do kalkulatora albo do pasującej podstrony usługi (oprócz `/#zamow`).
 - Nową branżę dodajesz jako `_strony/<slug>.md` (wzór: istniejące pliki) i link w stopce `index.html` (kolumna „Strony dla branż”) oraz w `FOOT` w `_build.py`.
 
+## Dane z Ubersuggest (PL, mies., 2.12.2026)
+tworzenie stron internetowych 4400 · strony internetowe warszawa 1000 · strona internetowa cena 880 · strona internetowa dla firmy 480 · tworzenie stron internetowych warszawa 390 · tworzenie stron internetowych cennik 320 · tworzenie stron internetowych <miasto> 170–390 (poznań 320, rzeszów/wrocław/bydgoszcz 260, łódź/siedlce/szczecin 210, kraków/katowice/lublin/toruń 170) · tworzenie stron internetowych dla firm 170 · strona dla kancelarii 30.
+
+
+## Kolejka nowych podstron usług (piątkowy przebieg automatu, jedna na raz)
+Hub `/tworzenie-stron-internetowych/` (fraza 4 400/mies.) linkuje do wszystkich podstron — każdą nową dopisz w jego sekcji „Strony dla branż”.
+- [ ] tworzenie-stron-internetowych-poznan
+- [ ] tworzenie-stron-internetowych-wroclaw
+- [ ] tworzenie-stron-internetowych-krakow
+- [ ] tworzenie-stron-internetowych-lodz
+- [ ] tworzenie-stron-internetowych-katowice (Śląsk: Gliwice, Rybnik, Bytom)
+- [ ] tworzenie-stron-internetowych-bydgoszcz (+ Toruń)
+- [ ] tworzenie-stron-internetowych-lublin
+- [ ] tworzenie-stron-internetowych-rzeszow
+- [ ] tworzenie-stron-internetowych-siedlce
+- [ ] strona-internetowa-dla-firmy-transportowej
+Zasada stron miejskich: NIE kopiuj szablonu z podmienioną nazwą miasta (Google traktuje to jako doorway pages). Każda ma mieć unikalną treść: specyfikę lokalnego rynku i branż w tym mieście (sprawdź w sieci), dzielnice i okoliczne miejscowości, jak wygląda współpraca zdalna, lokalne FAQ; min. 900 słów. Nie wymieniaj z nazwy leadów, dla których robiono makiety (to nie są klienci) — w `examples` tylko 4 wdrożone realizacje.
+
 ## Mapa fraz (kolejka — bierz pierwszą nieodhaczoną z najwyższym priorytetem)
 Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który buduje zaufanie, **C** = przyszłe usługi.
 
@@ -67,6 +85,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (zapytania z wyświetleniami, ale bez dedykowanego wpisu) albo z sekcji „Podobne pytania” w Google.
 
 ## Procedura automatu (co tydzień)
+**Wtorek: wpis na blog. Piątek: jedna podstrona z „Kolejki nowych podstron usług” (gdy kolejka pusta — wpis na blog).** Po publikacji przygotuj krótki post na Facebook ODNOVAstudio (3–5 zdań, hook w 1. zdaniu, link) i dołącz go do podsumowania dla Daniela — publikuje go sam.
 1. `git pull`, przeczytaj ten plik i listę istniejących wpisów w `blog/_posty/`.
 2. Wybierz frazę (najwyższy priorytet, pierwsza nieodhaczona). Zrób 4–8 wyszukiwań: top wyniki, „podobne pytania”, aktualne ceny/dane.
 3. Napisz `blog/_posty/RRRR-MM-DD-<slug>.md` wg zasad wyżej.
