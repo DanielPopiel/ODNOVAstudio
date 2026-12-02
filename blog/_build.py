@@ -114,7 +114,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="ODNOVA studio — strona główna">{LOGO}</a>
-<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/automatyzacje/"{cur("auto")}>Automatyzacje</a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
+<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/automatyzacje/"{cur("auto")}>Automatyzacje</a><a href="/darmowy-audyt-strony/"{cur("audyt")}>Audyt<span class="nx"> strony</span></a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
 <a class="btn" href="/#zamow">Zamów darmową makietę</a>
 </div></header>
 """
@@ -124,7 +124,7 @@ FOOT = f"""<footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
 <p class="fl fx">Automatyzacje: <a href="/automatyzacje/">automatyzacje dla firm</a> · <a href="/opinie-google/">opinie Google</a> · <a href="/automatyzacje/#wizyty">przypomnienia o wizytach</a> · <a href="/automatyzacje/#recepcja">recepcja AI</a></p>
-<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a></p>
+<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a> · <a href="/darmowy-audyt-strony/">darmowy audyt strony</a></p>
 <p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
 </div></footer>
 </body></html>
@@ -246,6 +246,7 @@ USLUGI = ROOT / "_strony"
 FIRMA_ID = SITE + "/#firma"
 PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVAstudio", "url": SITE + "/", "sameAs": ["https://www.facebook.com/profile.php?id=61596927902555"]}
 KALK_SLUG = "kalkulator-strony-internetowej"
+AUDYT_SLUG = "darmowy-audyt-strony"
 
 
 def thumb(src):
@@ -409,6 +410,34 @@ def render_kalkulator(posts):
                 url, "website", ld, current="kalk") + body + FOOT
 
 
+def render_audyt():
+    url = f"{SITE}/{AUDYT_SLUG}/"
+    faq = [
+        {"q": "Czy audyt strony jest naprawdę darmowy?", "a": "Tak. Wynik i najważniejsze problemy widzisz od razu, bez zakładania konta. E-mail podajesz tylko, jeśli chcesz pełną listę poprawek i kopię raportu."},
+        {"q": "Skąd biorą się wyniki?", "a": "Szybkość, wersję mobilną i SEO mierzy Google PageSpeed Insights — to samo narzędzie, którym Google ocenia strony. Wynik wizytówki Google liczę z Twoich odpowiedzi."},
+        {"q": "Dlaczego wynik różni się przy kolejnym pomiarze?", "a": "Pomiar symuluje telefon na sieci komórkowej, więc zależy od chwilowego obciążenia serwera strony. Różnice o kilka punktów są normalne; duże problemy wychodzą za każdym razem."},
+        {"q": "Czy da się poprawić obecną stronę zamiast robić nową?", "a": "Często tak — zdjęcia, kompresję, tytuły i opisy da się poprawić na obecnej stronie. Przy niskim wyniku i wielu problemach nowa strona zwykle wychodzi taniej niż łatanie. W raporcie piszę, co ma sens w Twoim przypadku."},
+        {"q": "Co dostanę na e-mail?", "a": "Pełną listę problemów w kolejności, w jakiej warto je poprawiać, i — jeśli zaznaczysz — trzy darmowe warianty nowej strony w 2–3 dni. Bez newslettera."},
+    ]
+    faq_html, faq_ld = faq_block(faq)
+    graph = [
+        {"@type": "WebApplication", "@id": url + "#app", "name": "Darmowy audyt strony internetowej", "url": url, "inLanguage": "pl-PL",
+         "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"},
+         "description": "Darmowy audyt strony firmy: szybkość na telefonie, wersja mobilna, SEO i wizytówka Google. Wynik w 60 sekund.",
+         "publisher": {"@id": FIRMA_ID}, "provider": PROVIDER},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Darmowy audyt strony", "item": url}]},
+        faq_ld,
+    ]
+    ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+          '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js" defer></script>')
+    body = (USLUGI / "audyt.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
+    return head("Darmowy audyt strony internetowej w 60 sekund | ODNOVA°studio",
+                "Sprawdź za darmo swoją stronę: szybkość na telefonie, wersja mobilna, SEO i wizytówka Google. Wynik od razu, plan poprawek na e-mail.",
+                url, "website", ld, current="audyt") + body + FOOT
+
+
 # ───────────────────────── Automatyzacje: /automatyzacje/ i /opinie-google/ ─────────────────────────
 # Ceny klocków: _strony/automatyzacje.html, _strony/opinie-google.html, kalkulator (C.auto) i index.html (kafelek 05).
 AUTO_FORM_JS = r"""<script>
@@ -513,12 +542,16 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_kalkulator(posts), encoding="utf-8")
     print(f"✓ /{KALK_SLUG}/  (kalkulator)")
+    out = ROOT / AUDYT_SLUG / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_audyt(), encoding="utf-8")
+    print(f"✓ /{AUDYT_SLUG}/  (audyt)")
     for p in AUTO_PAGES:
         out = ROOT / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_auto(p), encoding="utf-8")
         print(f"✓ /{p['slug']}/  (automatyzacje)")
-    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG] + [p["slug"] for p in AUTO_PAGES])
+    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG, AUDYT_SLUG] + [p["slug"] for p in AUTO_PAGES])
     stale = [d.name for d in BLOG.iterdir() if d.is_dir() and not d.name.startswith("_") and d.name not in live]
     if stale:
         print("UWAGA: foldery bez źródła (usunąć ręcznie):", ", ".join(stale))

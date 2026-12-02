@@ -1,0 +1,110 @@
+<main id="tresc" class="svc audit-page">
+<div class="wrap">
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">ODNOVA°studio</a> / <a href="/#oferta">Oferta</a> / <span>Darmowy audyt strony</span></nav>
+
+<section class="au-head">
+<h1>Sprawdź swoją stronę <em>w&nbsp;60&nbsp;sekund</em></h1>
+<p class="lead">Wpisz adres, a zmierzę, jak szybko strona ładuje się na telefonie, czy Google dobrze ją czyta i czy klient znajdzie Cię na mapie. Wynik zobaczysz od razu, bez zakładania konta.</p>
+</section>
+
+<form class="au-form" id="auForm" novalidate>
+<div class="au-main">
+<label class="au-url"><span>Adres strony</span><input id="auUrl" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl" required></label>
+<button class="btn" type="submit" id="auGo">Sprawdź stronę</button>
+</div>
+<details class="au-more" open>
+<summary>Wizytówka Google <small>(opcjonalnie, 2 kliknięcia)</small></summary>
+<div class="au-gbp">
+<fieldset><legend>Czy firma ma wizytówkę w Mapach Google?</legend>
+<div class="seg" role="radiogroup">
+<label><input type="radio" name="gbp" value="tak"><span>tak</span></label>
+<label><input type="radio" name="gbp" value="nie"><span>nie</span></label>
+<label><input type="radio" name="gbp" value="?" checked><span>nie wiem</span></label>
+</div></fieldset>
+<fieldset id="auRev"><legend>Ile ma opinii?</legend>
+<div class="seg" role="radiogroup">
+<label><input type="radio" name="rev" value="0"><span>0</span></label>
+<label><input type="radio" name="rev" value="1"><span>1–9</span></label>
+<label><input type="radio" name="rev" value="10" checked><span>10–49</span></label>
+<label><input type="radio" name="rev" value="50"><span>50+</span></label>
+</div></fieldset>
+</div>
+</details>
+<p class="hint">Pomiar robi Google PageSpeed na symulowanym telefonie, tak jak ocenia Twoją stronę wyszukiwarka. Nic nie instaluję i nic nie zmieniam na stronie.</p>
+</form>
+
+<section class="au-run" id="auRun" hidden aria-live="polite">
+<p class="au-site" id="auSite"></p>
+<ol class="au-steps">
+<li data-s="0">Łączę się ze stroną</li>
+<li data-s="1">Ładuję ją jak telefon na zwykłym LTE</li>
+<li data-s="2">Sprawdzam, co widzi Google</li>
+<li data-s="3">Liczę wynik i szukam rzeczy do poprawy</li>
+</ol>
+<div class="au-bar"><i id="auProg"></i></div>
+<p class="hint">Zwykle 20–40 sekund. Wolne strony mierzą się dłużej, co już coś mówi.</p>
+</section>
+
+<section class="au-res" id="auRes" hidden>
+<div class="au-score">
+<div class="au-ring" id="auRing" style="--v:0"><b id="auTotal">0</b><small>/ 100</small></div>
+<div>
+<p class="k">Wynik dla <span id="auHost"></span></p>
+<h2 id="auVerdict">…</h2>
+<p id="auSummary" class="au-sum"></p>
+</div>
+</div>
+
+<div class="au-tiles" id="auTiles"></div>
+
+<div class="au-issues">
+<h2 id="auIssuesH">Co bym poprawił</h2>
+<ol class="au-list" id="auList"></ol>
+<div class="au-lock" id="auLock">
+<div class="au-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<form class="svc-form au-mail" id="auMail">
+<p class="au-lt" id="auLockT">Pełna lista i plan poprawek na e-mail</p>
+<p class="au-ld">Odblokujesz od razu wszystkie punkty z wyjaśnieniem, co który kosztuje Cię w Google i u klientów. Kopię raportu z kolejnością poprawek wyślę Ci na maila.</p>
+<label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+<label class="au-chk"><input type="checkbox" name="makiety" checked> Chcę też 3 darmowe warianty nowej strony (2–3 dni, płacisz tylko za zaakceptowany)</label>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<button class="btn" type="submit">Pokaż pełny raport</button>
+<p class="note">Bez newslettera i bez telefonów, jeśli ich nie chcesz. <a href="/polityka-prywatnosci.html">Polityka prywatności</a>.</p>
+</form>
+</div>
+</div>
+
+<div class="au-after" id="auAfter" hidden>
+<p class="k">Co dalej</p>
+<p class="au-at" id="auAfterT">Dziękuję! Raport jest wyżej, kopię wyślę na Twój e-mail.</p>
+<p id="auAfterD">Trzy warianty nowej strony przygotuję w 2–3 dni, na telefon i komputer. Płacisz tylko za ten, który zaakceptujesz.</p>
+<p class="b"><button class="btn" type="button" id="auPrint">Zapisz raport jako PDF</button> <a class="ghost" href="/kalkulator-strony-internetowej/">Policz cenę nowej strony</a></p>
+</div>
+<p class="b au-again"><button class="ghost" type="button" id="auAgain">Sprawdź inną stronę</button></p>
+</section>
+
+<section class="au-fail" id="auFail" hidden>
+<h2>Tej strony nie udało się teraz zmierzyć</h2>
+<p id="auFailWhy">Google PageSpeed nie odpowiedział w tej chwili.</p>
+<p>Zostaw e-mail — sprawdzę ją ręcznie i wyślę raport z planem poprawek, zwykle w ciągu 24 godzin.</p>
+<form class="svc-form" id="auManual">
+<div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn" type="submit">Wyślij mi raport</button></div>
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<p class="note"></p>
+</form>
+<p class="b"><button class="ghost" type="button" id="auRetry">Spróbuj jeszcze raz</button></p>
+</section>
+
+<section class="au-what">
+<h2>Co sprawdzam</h2>
+<div class="au-grid">
+<div><p class="pk">Szybkość</p><p>Po ilu sekundach na telefonie widać główną treść i kiedy da się w coś kliknąć. Ponad połowa osób zamyka stronę, która ładuje się dłużej niż 3 sekundy.</p></div>
+<div><p class="pk">Telefon</p><p>Czy strona dopasowuje się do ekranu, czy tekst da się przeczytać bez powiększania i czy przyciski nie są za małe.</p></div>
+<div><p class="pk">Google</p><p>Tytuł i opis w wynikach wyszukiwania, bezpieczne połączenie (https), opisy zdjęć, linki i to, czy roboty Google w ogóle mogą stronę zindeksować.</p></div>
+<div><p class="pk">Wizytówka</p><p>Czy firma jest w Mapach Google i ile ma opinii. Przy usługach lokalnych to często ważniejsze niż sama strona.</p></div>
+</div>
+</section>
+
+__FAQ__
+</div>
+</main>

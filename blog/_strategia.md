@@ -109,3 +109,11 @@ Facebook ODNOVAstudio jest w `sameAs` danych strukturalnych i w stopkach.
 
 ## Pomiar (co miesiąc)
 Search Console → Skuteczność → filtr strony `/blog/`: wyświetlenia, kliknięcia, średnia pozycja per wpis. Wpisy z pozycją 8–20 aktualizuj w pierwszej kolejności (dopisz sekcje odpowiadające na zapytania, które już dają wyświetlenia) — to najszybsza droga do kliknięć.
+
+## Darmowy audyt strony (/darmowy-audyt-strony/) — od 2.12.2026
+
+- Źródło: `_strony/audyt.html` (treść), `/audyt.js` (logika), style w `blog/blog.css` (sekcja „darmowy audyt strony”), render w `blog/_build.py` (`render_audyt`).
+- Pomiar: Google PageSpeed Insights API (telefon). **Klucz API wpisać w `audyt.js` → `PSI_KEY`** — bez klucza Google często zwraca 429 i strona przechodzi w tryb „sprawdzę ręcznie” (lead i tak przychodzi).
+- Wynik: szybkość 30%, telefon 25%, SEO 25%, wizytówka 20% (z odpowiedzi użytkownika). Lista problemów: słownik `T` w audyt.js.
+- Lead: web3forms → kontakt@, temat „Audyt: domena — XX/100 · chce 3 makiety” albo „Audyt RĘCZNY: domena”. W treści pełna lista punktów i link do PageSpeed.
+- Link w menu (podstrony i blog) i stopce. Linkuj z wpisów: „sprawdź swoją stronę w darmowym audycie”. Można podawać adres w linku: `/darmowy-audyt-strony/?url=firma.pl` (pole wypełni się samo — przydatne w cold mailach).
