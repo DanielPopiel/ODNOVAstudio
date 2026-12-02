@@ -114,7 +114,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="ODNOVA studio — strona główna">{LOGO}</a>
-<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
+<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/automatyzacje/"{cur("auto")}>Automatyzacje</a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
 <a class="btn" href="/#zamow">Zamów darmową makietę</a>
 </div></header>
 """
@@ -123,6 +123,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 FOOT = f"""<footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
+<p class="fl fx">Automatyzacje: <a href="/automatyzacje/">automatyzacje dla firm</a> · <a href="/opinie-google/">opinie Google</a> · <a href="/automatyzacje/#wizyty">przypomnienia o wizytach</a> · <a href="/automatyzacje/#recepcja">recepcja AI</a></p>
 <p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a></p>
 <p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
 </div></footer>
@@ -389,6 +390,7 @@ def render_kalkulator(posts):
         {"q": "Czy cena z kalkulatora jest wiążąca?", "a": "Nie — to wycena orientacyjna. Dokładną cenę podaję po obejrzeniu obecnej strony, razem z trzema darmowymi wariantami makiety. Płacisz tylko za zaakceptowany projekt."},
         {"q": "Co jest zawsze w cenie strony?", "a": "Indywidualny projekt w trzech wariantach, wersja mobilna, SSL, optymalizacja szybkości, podstawowe SEO, formularz kontaktowy, mapa i wizytówka Google. Kod strony i domena są Twoje."},
         {"q": "Ile kosztuje utrzymanie strony po starcie?", "a": "Domena i hosting to zwykle kilkaset złotych rocznie. Opieka techniczna i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne i bez umowy na rok."},
+        {"q": "Ile kosztują automatyzacje do strony?", "a": "Każda automatyzacja to jednorazowe wdrożenie (od 290 zł netto) i niewielki abonament (od 49 zł netto miesięcznie), bez umowy na rok. Przy dwóch lub więcej abonament jest tańszy o 15%. Można je zamówić także do obecnej strony."},
     ]
     faq_html, faq_ld = faq_block(faq)
     graph = [
@@ -405,6 +407,90 @@ def render_kalkulator(posts):
     return head("Kalkulator ceny strony internetowej | ODNOVA°studio",
                 "Policz, ile będzie kosztować Twoja strona internetowa: wizytówka, strona firmowa, teksty, rezerwacje, języki. Widełki netto i brutto od ręki.",
                 url, "website", ld, current="kalk") + body + FOOT
+
+
+# ───────────────────────── Automatyzacje: /automatyzacje/ i /opinie-google/ ─────────────────────────
+# Ceny klocków: _strony/automatyzacje.html, _strony/opinie-google.html, kalkulator (C.auto) i index.html (kafelek 05).
+AUTO_FORM_JS = r"""<script>
+(function(){
+var f=document.getElementById('autoForm');if(!f)return;
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var b=f.branza,m=f.email,btn=f.querySelector('button'),note=f.querySelector('.note');
+  if(!b.value.trim()){b.focus();b.reportValidity&&b.reportValidity();return}
+  if(!m.value||!m.checkValidity()){m.focus();m.reportValidity&&m.reportValidity();return}
+  var cele=[].map.call(f.querySelectorAll('input[name=cel]:checked'),function(i){return i.value});
+  var msg='Branża / strona: '+b.value.trim()+'\nCo usprawnić: '+(cele.join(', ')||'nie zaznaczono')+'\nStrona formularza: '+location.pathname;
+  var bt=btn.textContent;btn.disabled=true;btn.textContent='Wysyłam…';
+  var ok=function(){f.classList.add('sent');btn.textContent='Wysłane ✓';note.textContent='Dziękuję! Odpiszę na '+m.value+' w ciągu 24 h.'};
+  var fail=function(){btn.disabled=false;btn.textContent=bt;var mail='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Automatyzacje: '+b.value.trim())+'&body='+encodeURIComponent(msg);note.innerHTML='Nie udało się wysłać. <a href="'+mail+'">Napisz bezpośrednio</a> albo spróbuj ponownie.'};
+  if(!window.ODNOVA){fail();return}
+  ODNOVA.send({formularz:f.getAttribute('data-zrodlo'),subject:'Automatyzacje: '+b.value.trim()+(cele.length?' · '+cele.join(', '):''),from_name:'ODNOVA°studio: formularz automatyzacji',replyto:m.value,email:m.value,message:msg}).then(ok).catch(fail);
+});
+})();
+</script>"""
+
+AUTO_FAQ = [
+    {"q": "Czy to legalne zbieranie opinii?", "a": "Tak. Proszę o opinie prawdziwych klientów i ich nie filtruję. Niska ocena trafia do Ciebie, żebyś mógł zareagować, ale klient zawsze może ją wystawić."},
+    {"q": "Czy muszę zmieniać program do rezerwacji albo fakturowania?", "a": "Nie. Podłączam się do tego, czego już używasz, np. Booksy, ZnanyLekarz, Google Kalendarz albo program do faktur."},
+    {"q": "Co, jeśli zrezygnuję?", "a": "Abonament wypowiadasz z miesiąca na miesiąc. Wyłączam automatyzację na koniec miesiąca, a dane oddaję Ci w Excelu."},
+    {"q": "A RODO?", "a": "Dane klientów są przetwarzane na serwerach w UE, a ze mną podpisujesz umowę powierzenia przetwarzania danych."},
+    {"q": "Czy muszę mieć nową stronę?", "a": "Nie. Każdą automatyzację można zamówić osobno, do obecnej strony albo nawet bez strony."},
+]
+OPINIE_FAQ = [
+    {"q": "Ile kosztują opinie Google?", "a": "Opinii nie da się legalnie kupić. Płacisz za system, który prosi Twoich klientów o opinię: wdrożenie od 490 zł netto i abonament od 99 zł netto miesięcznie, bez rocznej umowy."},
+    {"q": "Czy kupowanie opinii Google jest legalne?", "a": "Nie. Publikowanie fałszywych opinii wprowadza konsumentów w błąd. UOKiK karze za to firmy, a kara może sięgnąć 10% rocznego obrotu. Google usuwa takie opinie."},
+    {"q": "Ile opinii mogę zebrać?", "a": "To zależy od liczby klientów i branży. Prośba wysyłana do każdego klienta po wizycie zwykle daje wyraźnie więcej opinii niż proszenie ustne przy kasie."},
+    {"q": "Czy mogę zablokować negatywne opinie?", "a": "Nie i nie powinieneś próbować. Każdy klient dostaje ten sam link. Alert o niskiej ocenie pozwala szybko odpowiedzieć i wyjaśnić sprawę z klientem."},
+    {"q": "Czy muszę mieć wizytówkę Google?", "a": "Tak, opinie trafiają do Profilu Firmy w Google. Jeśli go nie masz, zakładam go za 349 zł netto (w cenie każdej nowej strony)."},
+]
+
+def _offer(name, price, monthly=False, desc=None):
+    spec = {"@type": "UnitPriceSpecification" if monthly else "PriceSpecification", "minPrice": price, "priceCurrency": "PLN", "valueAddedTaxIncluded": False}
+    if monthly:
+        spec["unitText"] = "miesiąc"
+    o = {"@type": "Offer", "name": name, "price": str(price), "priceCurrency": "PLN", "priceSpecification": spec}
+    if desc:
+        o["description"] = desc
+    return o
+
+AUTO_PAGES = [
+    {"slug": "automatyzacje", "src": "automatyzacje.html", "short": "Automatyzacje",
+     "title": "Automatyzacja procesów w małej firmie | ODNOVA°studio",
+     "desc": "Automatyzacje dla małych firm: opinie Google, zapytania w jednym miejscu, przypomnienia o wizytach, rezerwacje i asystent AI. Bez rocznej umowy.",
+     "service": "Automatyzacja procesów biznesowych", "faq": AUTO_FAQ,
+     "offers": [_offer("Opinie Google na autopilocie — wdrożenie", 490), _offer("Opinie Google na autopilocie — abonament", 99, True),
+                _offer("Prosty CRM: żaden klient nie ucieka — wdrożenie", 690), _offer("Prosty CRM — abonament", 49, True),
+                _offer("Przypomnienia SMS o wizytach — wdrożenie", 390), _offer("Przypomnienia SMS o wizytach — abonament", 79, True),
+                _offer("Rezerwacje na stronie", 290), _offer("Asystent AI na stronie — wdrożenie", 590), _offer("Asystent AI na stronie — abonament", 59, True),
+                _offer("Recepcja AI przez telefon (pilotaż) — wdrożenie", 1990), _offer("Recepcja AI przez telefon — abonament", 690, True)]},
+    {"slug": "opinie-google", "src": "opinie-google.html", "short": "Opinie Google",
+     "title": "Jak zdobyć opinie Google? Cena i legalny sposób",
+     "desc": "Więcej opinii Google od prawdziwych klientów: automatyczne prośby SMS po wizycie, stojak QR/NFC, alert o niskiej ocenie. Od 99 zł/mies., bez umowy.",
+     "service": "Pozyskiwanie opinii Google", "faq": OPINIE_FAQ, "parent": "automatyzacje",
+     "offers": [_offer("Opinie Google na autopilocie — wdrożenie", 490), _offer("Opinie Google na autopilocie — abonament", 99, True, "do 200 SMS miesięcznie"),
+                _offer("Stojak z kodem QR i NFC", 149)]},
+]
+
+
+def render_auto(p):
+    url = f"{SITE}/{p['slug']}/"
+    faq_html, faq_ld = faq_block(p["faq"])
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"}]
+    if p.get("parent"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "Automatyzacje", "item": f"{SITE}/{p['parent']}/"})
+    else:
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "Oferta", "item": SITE + "/#oferta"})
+    crumbs.append({"@type": "ListItem", "position": 3, "name": p["short"], "item": url})
+    graph = [
+        {"@type": "Service", "@id": url + "#usluga", "name": p["short"], "serviceType": p["service"], "description": p["desc"], "url": url,
+         "provider": PROVIDER, "inLanguage": "pl-PL", "areaServed": {"@type": "Country", "name": "Polska"}, "offers": p["offers"]},
+        {"@type": "BreadcrumbList", "itemListElement": crumbs},
+        faq_ld,
+    ]
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
+    body = (USLUGI / p["src"]).read_text(encoding="utf-8").replace("__FAQ__", faq_html).replace("__FORMJS__", AUTO_FORM_JS)
+    return head(p["title"], p["desc"], url, "website", ld, current="auto" if p["slug"] == "automatyzacje" else "") + body + FOOT
 
 
 def main():
@@ -427,7 +513,12 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_kalkulator(posts), encoding="utf-8")
     print(f"✓ /{KALK_SLUG}/  (kalkulator)")
-    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG])
+    for p in AUTO_PAGES:
+        out = ROOT / p["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_auto(p), encoding="utf-8")
+        print(f"✓ /{p['slug']}/  (automatyzacje)")
+    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG] + [p["slug"] for p in AUTO_PAGES])
     stale = [d.name for d in BLOG.iterdir() if d.is_dir() and not d.name.startswith("_") and d.name not in live]
     if stale:
         print("UWAGA: foldery bez źródła (usunąć ręcznie):", ", ".join(stale))

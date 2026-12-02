@@ -3,7 +3,7 @@
 <nav class="crumbs" aria-label="Ścieżka"><a href="/">ODNOVA°studio</a> / <a href="/#oferta">Oferta</a> / <span>Kalkulator ceny strony</span></nav>
 <div class="calc-head">
 <h1>Ile będzie kosztować <em>Twoja strona?</em></h1>
-<p class="lead">Zaznacz, czego potrzebujesz — od razu zobaczysz orientacyjne widełki netto i czas realizacji. Bez podawania maila. Jeśli wynik Ci pasuje, jednym kliknięciem poprosisz o trzy darmowe warianty makiety.</p>
+<p class="lead">Zaznacz, czego potrzebujesz — od razu zobaczysz orientacyjne widełki netto i czas realizacji. Możesz też doliczyć automatyzacje, np. opinie Google na autopilocie. Bez podawania maila. Jeśli wynik Ci pasuje, jednym kliknięciem poprosisz o trzy darmowe warianty makiety.</p>
 </div>
 
 <div class="calc" id="calc">
@@ -57,22 +57,36 @@
 <label class="opt"><input type="radio" name="termin" value="exp"><b>Ekspres</b><small>gotowa strona w ok. 7 dni</small></label>
 </div>
 </fieldset>
+<fieldset id="automatyzacje" class="auto-fs">
+<legend><span>6</span>Automatyzacje <small style="font:500 .85rem var(--body);color:var(--soft)">opcjonalnie, abonament bez umowy na rok</small></legend>
+<div class="checks">
+<label class="chk"><input type="checkbox" name="a" value="opinie"><span>Opinie Google na autopilocie<small>wdrożenie od 490 zł · od 99 zł/mies.</small></span></label>
+<label class="chk"><input type="checkbox" name="a" value="crm"><span>Zapytania w jednym miejscu (CRM)<small>wdrożenie od 690 zł · od 49 zł/mies.</small></span></label>
+<label class="chk"><input type="checkbox" name="a" value="sms"><span>Przypomnienia SMS o wizytach<small>wdrożenie od 390 zł · od 79 zł/mies.</small></span></label>
+<label class="chk"><input type="checkbox" name="a" value="czat"><span>Asystent AI na stronie<small>wdrożenie od 590 zł · od 59 zł/mies.</small></span></label>
+<label class="chk"><input type="checkbox" name="a" value="tel"><span>Recepcja AI przez telefon (pilotaż)<small>wdrożenie od 1 990 zł · od 690 zł/mies.</small></span></label>
+<label class="chk"><input type="checkbox" name="a" value="stojak"><span>Stojak z kodem QR/NFC na opinie<small>149 zł jednorazowo</small></span></label>
+</div>
+<p class="hint">Dwa lub więcej klocków z abonamentem: −15% abonamentu. Rezerwacje online są w kroku 4. Szczegóły: <a href="/automatyzacje/">automatyzacje</a>.</p>
+<label class="chk only"><input type="checkbox" id="onlyAuto"><span>Mam już stronę, liczę tylko automatyzacje</span></label>
+</fieldset>
 </form>
 
 <aside class="calc-out" aria-live="polite">
 <div class="out-card" id="wynik">
-<p class="k">Orientacyjnie</p>
+<p class="k" id="pK">Orientacyjnie</p>
 <p class="price"><span id="pLo">1 500</span>–<span id="pHi">1 900</span> zł <small>netto</small></p>
 <p class="gross" id="pGross">ok. 1 845–2 337 zł brutto</p>
-<p class="mo" id="pMo" hidden>+ pozycjonowanie od 199 zł / mies.</p>
+<p class="mo" id="pMo" hidden></p>
+<p class="mo" id="pAuto" hidden></p>
 <ul class="sum" id="pSum"></ul>
 <p class="time" id="pTime">Czas: ok. 5–10 dni roboczych</p>
-<p class="incl">Zawsze w cenie: wersja mobilna, SSL, szybkość, podstawowe SEO, formularz kontaktowy, mapa, wizytówka Google. Kod i domena na własność.</p>
+<p class="incl" id="pIncl">Zawsze w cenie: wersja mobilna, SSL, szybkość, podstawowe SEO, formularz kontaktowy, mapa, wizytówka Google. Kod i domena na własność.</p>
 <form class="svc-form calc-send" id="calcSend" data-odnova="kalkulator" data-branza="kalkulator">
 <label>Adres Twojej strony albo nazwa firmy<input class="domain" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl" required></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
 <textarea name="szczegoly" hidden></textarea>
-<button class="btn" type="submit">Poproś o 3 darmowe warianty</button>
+<button class="btn" type="submit" id="calcBtn">Poproś o 3 darmowe warianty</button>
 <p class="note">Wysyłasz tę konfigurację. Cenę potwierdzam przed startem — nie spodoba się żaden wariant, nic nie płacisz.</p>
 </form>
 </div>
@@ -119,7 +133,12 @@ var C={
   jezyk:0.35,               /* każda wersja językowa: +35% ceny strony */
   ekspres:0.20,
   widelki:1.25,
-  pozycjonowanie:199
+  pozycjonowanie:199,
+  /* AUTOMATYZACJE (klocki): wdrożenie jednorazowo + abonament / mies. */
+  auto:{opinie:{w:490,m:99,name:'Opinie Google'},crm:{w:690,m:49,name:'Zapytania w jednym miejscu'},
+        sms:{w:390,m:79,name:'Przypomnienia SMS'},czat:{w:590,m:59,name:'Asystent AI na stronie'},
+        tel:{w:1990,m:690,name:'Recepcja AI (pilotaż)'},stojak:{w:149,m:0,name:'Stojak QR/NFC'}},
+  pakiet:0.15               /* 2+ klocki z abonamentem: rabat na abonament */
 };
 var form=document.getElementById('calcForm'),pages=document.getElementById('pages'),pOut=document.getElementById('pagesOut');
 function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
@@ -127,6 +146,30 @@ function r100(n){return Math.round(n/100)*100}
 function val(n){var e=form.querySelector('input[name='+n+']:checked');return e?e.value:null}
 var lastTyp='wiz';
 function calc(){
+  var only=document.getElementById('onlyAuto').checked;
+  form.querySelectorAll('fieldset:not(.auto-fs)').forEach(function(f){f.disabled=only;f.style.opacity=only?.4:1});
+  var aw=0,am=0,amN=0,al=[];
+  form.querySelectorAll('input[name=a]:checked').forEach(function(i){var A=C.auto[i.value];aw+=A.w;am+=A.m;if(A.m)amN++;al.push(A.name)});
+  var rab=amN>=2?Math.round(am*C.pakiet):0;am-=rab;
+  var autoTxt=al.length?'Automatyzacje: '+al.join(', ')+'\nWdrożenie od '+aw+' zł jednorazowo'+(am?', abonament od '+am+' zł/mies.'+(rab?' (po rabacie −15%)':''):''):'';
+  if(only){
+    var lo0=aw,hi0=r100(aw*C.widelki);
+    document.getElementById('pK').textContent='Wdrożenie automatyzacji';
+    document.getElementById('pIncl').textContent='Abonament bez umowy na rok, wypowiedzenie z miesiąca na miesiąc. Działa z Twoją obecną stroną i narzędziami. Cenę potwierdzam po krótkiej rozmowie.';
+    document.getElementById('calcBtn').textContent='Poproś o propozycję automatyzacji';
+    document.getElementById('pLo').textContent=fmt(lo0);document.getElementById('pHi').textContent=fmt(hi0);
+    document.getElementById('miniP').textContent=al.length?fmt(lo0)+'–'+fmt(hi0)+' zł netto':'zaznacz automatyzacje';
+    document.getElementById('pGross').textContent=al.length?'ok. '+fmt(lo0*1.23)+'–'+fmt(hi0*1.23)+' zł brutto, jednorazowo':'Zaznacz co najmniej jedną automatyzację.';
+    document.getElementById('pMo').hidden=true;
+    var pa=document.getElementById('pAuto');pa.hidden=!am;pa.textContent='+ abonament od '+fmt(am)+' zł / mies.'+(rab?' (−15% za pakiet)':'');
+    document.getElementById('pSum').innerHTML=form.querySelectorAll('input[name=a]:checked').length?[].map.call(form.querySelectorAll('input[name=a]:checked'),function(i){var A=C.auto[i.value];return '<li><span>'+A.name+'</span><b>'+fmt(A.w)+' zł'+(A.m?' + '+A.m+'/mies.':'')+'</b></li>'}).join(''):'';
+    document.getElementById('pTime').textContent='Czas: zwykle 3–10 dni roboczych';
+    document.querySelector('#calcSend [name=szczegoly]').value='Tylko automatyzacje (klient ma stronę).\n'+autoTxt;
+    return;
+  }
+  document.getElementById('pK').textContent='Orientacyjnie';
+  document.getElementById('pIncl').textContent='Zawsze w cenie: wersja mobilna, SSL, szybkość, podstawowe SEO, formularz kontaktowy, mapa, wizytówka Google. Kod i domena na własność.';
+  var cb=document.getElementById('calcBtn');if(cb.textContent.indexOf('automatyzacji')>-1)cb.textContent='Poproś o 3 darmowe warianty';
   var t=val('typ'),T=C.typ[t];
   if(t!==lastTyp){pages.value=Math.max(T.incl===4?3:T.incl===8?6:12,1);lastTyp=t}
   var n=+pages.value; pOut.textContent=n;
@@ -143,11 +186,12 @@ function calc(){
   var lo=r100(sum),hi=r100(sum*C.widelki);
   document.getElementById('pLo').textContent=fmt(lo);document.getElementById('pHi').textContent=fmt(hi);
   document.getElementById('miniP').textContent=fmt(lo)+'–'+fmt(hi)+' zł netto';document.getElementById('pGross').textContent='ok. '+fmt(lo*1.23)+'–'+fmt(hi*1.23)+' zł brutto';
-  var poz=!!form.querySelector('input[value=pozycj]:checked');document.getElementById('pMo').hidden=!poz;
+  var poz=!!form.querySelector('input[value=pozycj]:checked'),pm=document.getElementById('pMo');pm.hidden=!poz;pm.textContent='+ pozycjonowanie od '+C.pozycjonowanie+' zł / mies.';
+  var pa=document.getElementById('pAuto');pa.hidden=!al.length;pa.textContent='+ automatyzacje: wdrożenie od '+fmt(aw)+' zł'+(am?', potem od '+fmt(am)+' zł / mies.'+(rab?' (−15% za pakiet)':''):'');
   document.getElementById('pTime').textContent='Czas: '+(exp?'ok. 7 dni':T.time);
   document.getElementById('pSum').innerHTML=lines.map(function(l){return '<li><span>'+l[0]+'</span><b>'+(typeof l[1]==='number'?fmt(l[1])+' zł':l[1])+'</b></li>'}).join('');
   var txt='Konfiguracja z kalkulatora:\n'+lines.map(function(l){return '- '+l[0]+': '+(typeof l[1]==='number'?Math.round(l[1])+' zł':l[1])}).join('\n')+
-    '\nWidełki: '+lo+'–'+hi+' zł netto'+(poz?'\n+ pozycjonowanie lokalne od '+C.pozycjonowanie+' zł/mies.':'')+'\nTermin: '+(exp?'ekspres':'standard');
+    '\nWidełki: '+lo+'–'+hi+' zł netto'+(poz?'\n+ pozycjonowanie lokalne od '+C.pozycjonowanie+' zł/mies.':'')+'\nTermin: '+(exp?'ekspres':'standard')+(autoTxt?'\n'+autoTxt:'');
   document.querySelector('#calcSend [name=szczegoly]').value=txt;
   if(!calc.used){calc.used=1}else if(window.ODNOVA&&!calc.tracked){calc.tracked=1;ODNOVA.track('kalkulator_uzyty')}
 }
