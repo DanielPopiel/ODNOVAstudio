@@ -532,6 +532,41 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (max-width:760px){.wa{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.85rem;padding:5px 14px 5px 5px}.wa-c{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
 #stage .browser,#stage .phone{cursor:pointer}
+
+/* realizacje: zakładki */
+.rtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 auto 40px;padding:5px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.rtabs button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 .92rem var(--body);cursor:pointer;transition:background .25s,color .25s}
+.rtabs button:hover{color:var(--text)}
+.rtabs button[aria-selected="true"]{background:#0E0F14;color:#fff}
+.rtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rpanel[hidden]{display:none}
+.rpanel .clead{max-width:640px;margin:0 0 8px;color:var(--muted);line-height:1.6}
+.rt-h{margin:0 0 14px;font:600 clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--display);color:#0E0F14}
+@media (max-width:560px){.rtabs{width:100%;flex-wrap:nowrap;gap:2px;padding:4px}.rtabs button{flex:1 1 0;min-width:0;padding:0 6px;font-size:.8rem;line-height:1.15}}
+/* jedno CTA: środek i koniec */
+.cta-mid{text-align:center;margin:28px 0 0}
+.cta-end{margin:26px 0 30px}
+.btn-light{background:#fff;color:#0E0F14;min-height:52px;padding:0 26px;font-size:1rem}.btn-light:hover{background:var(--grad);color:#fff;transform:translateY(-1px)}
+.btn-light:focus-visible,.cta-mid .btn:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+/* 3 pytania po formularzu */
+.after{display:grid;gap:14px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 24px 50px -30px rgba(14,15,20,.3)}
+.after[hidden],form.order[hidden]{display:none}
+.af-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.af-h{margin:0;font:600 1.2rem var(--display);color:#0E0F14;outline:none}
+.af-skip{min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--text);font:600 .9rem var(--body);cursor:pointer}
+.af-skip:hover{border-color:#0E0F14}
+.af-s{margin:-6px 0 0;color:var(--muted);font-size:.95rem}
+.af-n{margin-left:6px;font-weight:600;color:var(--accent)}
+.af-q{margin:0;padding:0;border:0;min-width:0}
+.af-q[hidden],.af-done[hidden]{display:none}
+.af-q legend{padding:0;margin-bottom:10px;font-weight:600;color:var(--text)}
+.af-why{margin:-4px 0 10px;font-size:.85rem;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg);color:var(--text);font:500 .95rem var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chips button:hover{border-color:#0E0F14}
+.chips button[aria-pressed="true"]{background:#0E0F14;border-color:#0E0F14;color:#fff}
+.chips button:focus-visible,.af-skip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.af-done{margin:0;font-weight:600;color:#0A7556}
 </style>
 </head>
 <body>
@@ -542,12 +577,12 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <header class="top" id="top">
 <div class="wrap">
 <a class="logo" href="#top" aria-label="ODNOVA studio — strona główna"><svg width="26" height="28" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="navLogoG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="#D9D9D2" stroke-width="6" stroke-linejoin="round"/><path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#navLogoG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="42" r="7" fill="url(#navLogoG)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span></a>
-<nav class="nav" aria-label="Główne menu"><span class="npill" aria-hidden="true"></span><a href="#warianty">3 warianty</a><a href="#realizacje">Realizacje</a><a href="#jak">Jak to działa</a><a href="#oferta">Oferta</a><a href="#omnie">O mnie</a><a href="/blog/">Blog</a></nav>
+<nav class="nav" aria-label="Główne menu"><span class="npill" aria-hidden="true"></span><a href="#realizacje">Realizacje</a><a href="#jak">Jak to działa</a><a href="#oferta">Oferta</a><a href="#omnie">O mnie</a><a href="/blog/">Blog</a></nav>
 <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></a>
 <a class="btn btn-acc" href="#zamow">Zamów darmową makietę</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="#0E0F14" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
-<nav class="mobile-nav" id="mnav" aria-label="Menu mobilne"><a href="#warianty" style="--i:0"><span class="mn-n">01</span><span class="mn-t">3 warianty</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#realizacje" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Realizacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#jak" style="--i:2"><span class="mn-n">03</span><span class="mn-t">Jak to działa</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#oferta" style="--i:3"><span class="mn-n">04</span><span class="mn-t">Oferta</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:4"><span class="mn-n">05</span><span class="mn-t">O mnie</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#pytania" style="--i:5"><span class="mn-n">06</span><span class="mn-t">Pytania</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/blog/" style="--i:6"><span class="mn-n">07</span><span class="mn-t">Blog</span></a><div class="mn-foot" style="--i:7"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Zamów darmową makietę<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg> English version →</a></div></nav>
+<nav class="mobile-nav" id="mnav" aria-label="Menu mobilne"><a href="#realizacje" style="--i:0"><span class="mn-n">01</span><span class="mn-t">Realizacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#jak" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Jak to działa</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#oferta" style="--i:2"><span class="mn-n">03</span><span class="mn-t">Oferta</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:3"><span class="mn-n">04</span><span class="mn-t">O mnie</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#pytania" style="--i:4"><span class="mn-n">05</span><span class="mn-t">Pytania</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/blog/" style="--i:5"><span class="mn-n">06</span><span class="mn-t">Blog</span></a><div class="mn-foot" style="--i:6"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Zamów darmową makietę<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukc"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg> English version →</a></div></nav>
 </header>
 
 <main id="tresc">
@@ -562,6 +597,14 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Przygotuj 3 warianty</button></div>
 <p class="note">Nie spodoba się żaden — nic nie płacisz.</p>
 </form>
+<div class="after" id="po" hidden>
+<div class="af-top"><p class="af-h" tabindex="-1">Dzięki! Zgłoszenie dotarło.</p><button type="button" class="af-skip">Pomiń</button></div>
+<p class="af-s">3 szybkie pytania, żeby warianty trafiły w punkt. <span class="af-n" aria-live="polite">1/3</span></p>
+<fieldset class="af-q" data-k="branza"><legend>Czym zajmuje się Twoja firma?</legend><div class="chips"><button type="button">Kancelaria / prawo</button><button type="button">Budowlanka / remonty</button><button type="button">Medycyna / gabinet</button><button type="button">Beauty / fitness</button><button type="button">Gastronomia / noclegi</button><button type="button">Usługi lokalne</button><button type="button">Firma B2B</button><button type="button">Inna</button></div></fieldset>
+<fieldset class="af-q" data-k="klienci" hidden><legend>Skąd dziś masz najwięcej klientów?</legend><div class="chips"><button type="button">Z poleceń</button><button type="button">Z Google</button><button type="button">Z social mediów</button><button type="button">Z reklam</button><button type="button">Dopiero startuję</button></div></fieldset>
+<fieldset class="af-q" data-k="budzet" hidden><legend>Budżet na stronę (netto)</legend><p class="af-why">Pytam, żebym proponował tylko to, co jest w Twoim zasięgu.</p><div class="chips"><button type="button">do 1 500 zł</button><button type="button">1 500–3 000 zł</button><button type="button">3 000–6 000 zł</button><button type="button">powyżej 6 000 zł</button><button type="button">Nie wiem</button></div></fieldset>
+<p class="af-done" hidden>Gotowe ✓ Odezwę się na <b class="af-mail"></b>. Pierwsze warianty w 2–3 dni.</p>
+</div>
 <ul class="trust rv" style="--d:.5s" aria-label="W skrócie"><li><b>4</b> wdrożone strony w ostatnim miesiącu</li><li><b>2–3 dni</b> do pierwszych makiet</li><li><b>0 zł</b> zaliczki</li></ul>
 </div>
 
@@ -626,11 +669,29 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </section>
 
-<section class="block band" id="warianty">
-<div class="wrap split">
+<section class="block" id="realizacje">
+<div class="wrap">
+<p class="eyebrow rv ctr">Realizacje</p>
+<div class="head rv"><h2 class="wave">Strony, które już pracują dla firm</h2><p>Wdrożone realizacje, przykład trzech wariantów, jakie dostaniesz, i koncepty pokazujące, co jeszcze potrafi strona.</p></div>
+<div class="rtabs rv" role="tablist" aria-label="Realizacje">
+<button type="button" role="tab" id="rt-1" aria-controls="rp-1" aria-selected="true">Wdrożone strony</button><button type="button" role="tab" id="rt-2" aria-controls="warianty" aria-selected="false" tabindex="-1">3 warianty</button><button type="button" role="tab" id="rt-3" aria-controls="rp-3" aria-selected="false" tabindex="-1">Koncepty</button>
+</div>
+<div class="rpanel" role="tabpanel" id="rp-1" aria-labelledby="rt-1">
+<div class="rc" id="rc" role="region" aria-roledescription="karuzela" aria-label="Realizacje na telefonie">
+<div class="rc-stage" id="rcStage"><div class="rc-scale"><div class="rc-ring" id="rcRing"></div></div>
+<button class="rc-arrow prev" type="button" aria-label="Poprzednia realizacja"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="rc-arrow next" type="button" aria-label="Następna realizacja"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="rc-caps" aria-live="polite"><a class="rc-cap on" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener" data-i="0" tabindex="0"><span class="pname"><img class="plogo round" src="/nowa/img/logo-fundacja.png" alt=""><b>Fundacja Drzewieckiego ↗</b></span><small>Fundacja · strona PL / EN</small></a><a class="rc-cap" href="https://dreamsolution.pl" target="_blank" rel="noopener" data-i="1" tabindex="-1"><span class="pname"><img class="plogo" src="/nowa/img/logo-dream.svg" alt=""><b>Dream Solution ↗</b></span><small>Logistyka premium · B2B</small></a><a class="rc-cap" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener" data-i="2" tabindex="-1"><span class="pname"><img class="plogo sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><b>Dźwigi Popiel ↗</b></span><small>Usługi lokalne · strona + SEO</small></a><a class="rc-cap" href="https://dobrostanstudio.com" target="_blank" rel="noopener" data-i="3" tabindex="-1"><span class="pname"><b><span class="dbs lg"><i>dobrostan</i>STUDIO*</span> ↗</b></span><small>Architektura wnętrz</small></a></div>
+<div class="rc-dots"><button type="button" aria-label="Pokaż realizację 1" aria-current="true"></button><button type="button" aria-label="Pokaż realizację 2"></button><button type="button" aria-label="Pokaż realizację 3"></button><button type="button" aria-label="Pokaż realizację 4"></button></div>
+<p class="rc-hint">Strzałki lub przeciągnięcie obracają telefony · kółkiem myszy przewijasz stronę na głównym ekranie</p>
+</div>
+<script>window.RC_DATA=[{"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
+</div>
+<div class="rpanel" role="tabpanel" id="warianty" aria-labelledby="rt-2" hidden>
+<div class="split">
 <div class="rv">
-<p class="eyebrow">Twój podgląd</p>
-<h2 class="wave">Trzy kierunki. Jeden adres. Twój wybór.</h2>
+<h3 class="rt-h">Trzy kierunki. Jeden adres. Twój wybór.</h3>
 <p>Nie dostajesz PDF-a. Dostajesz link do swojej strony z trzema wariantami, które możesz klikać na telefonie i pokazać wspólnikowi.</p>
 <p style="font-size:1rem;color:var(--soft)">Każdy wariant ma inny charakter, kroje i kolory — dopasowane do Twojej firmy. Obok: trzy warianty dla przykładowej kancelarii adwokackiej — kliknij i przejrzyj każdy.</p>
 </div>
@@ -647,27 +708,15 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </div>
 </div>
-</section>
-
-<section class="block" id="realizacje">
-<div class="wrap">
-<p class="eyebrow rv ctr">Realizacje</p>
-<div class="head rv"><h2 class="wave">Tak wyglądają na telefonie</h2><p>Większość Twoich klientów wejdzie z telefonu. Obróć telefony strzałkami albo przesuń palcem — strona na pierwszym planie przewija się sama, tak jak zobaczy ją klient.</p></div>
-<div class="rc rv" id="rc" role="region" aria-roledescription="karuzela" aria-label="Realizacje na telefonie">
-<div class="rc-stage" id="rcStage"><div class="rc-scale"><div class="rc-ring" id="rcRing"></div></div>
-<button class="rc-arrow prev" type="button" aria-label="Poprzednia realizacja"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button class="rc-arrow next" type="button" aria-label="Następna realizacja"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<div class="rc-caps" aria-live="polite"><a class="rc-cap on" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener" data-i="0" tabindex="0"><span class="pname"><img class="plogo round" src="/nowa/img/logo-fundacja.png" alt=""><b>Fundacja Drzewieckiego ↗</b></span><small>Fundacja · strona PL / EN</small></a><a class="rc-cap" href="https://dreamsolution.pl" target="_blank" rel="noopener" data-i="1" tabindex="-1"><span class="pname"><img class="plogo" src="/nowa/img/logo-dream.svg" alt=""><b>Dream Solution ↗</b></span><small>Logistyka premium · B2B</small></a><a class="rc-cap" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener" data-i="2" tabindex="-1"><span class="pname"><img class="plogo sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><b>Dźwigi Popiel ↗</b></span><small>Usługi lokalne · strona + SEO</small></a><a class="rc-cap" href="https://dobrostanstudio.com" target="_blank" rel="noopener" data-i="3" tabindex="-1"><span class="pname"><b><span class="dbs lg"><i>dobrostan</i>STUDIO*</span> ↗</b></span><small>Architektura wnętrz</small></a></div>
-<div class="rc-dots"><button type="button" aria-label="Pokaż realizację 1" aria-current="true"></button><button type="button" aria-label="Pokaż realizację 2"></button><button type="button" aria-label="Pokaż realizację 3"></button><button type="button" aria-label="Pokaż realizację 4"></button></div>
-<p class="rc-hint">Strzałki lub przeciągnięcie obracają telefony · kółkiem myszy przewijasz stronę na głównym ekranie</p>
-</div>
-<script>window.RC_DATA=[{"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
-<div class="concepts rv"><div><h3>Koncepty: co jeszcze potrafi strona</h3><p class="clead">Projekty pokazowe dla fikcyjnych firm. Zobacz, jak może wyglądać strona z animacją, przewijaniem sterowanym scrollem, efektami 3D i wideo. Kliknij, żeby otworzyć.</p></div></div>
+<div class="rpanel" role="tabpanel" id="rp-3" aria-labelledby="rt-3" hidden>
+<p class="clead ctr">Projekty pokazowe dla fikcyjnych firm: animacja, przewijanie sterowane scrollem, 3D i wideo. Kliknij, żeby otworzyć.</p>
 <div class="cgrid">
 <a class="rv" href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/warsztat-f0.jpg" alt="Koncept: warsztat samochodowy" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-warsztat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Warsztat samochodowy<small>animowany silnik 3D · cennik i wycena online</small></span><span>Otwórz ↗</span></p></a>
 <a class="rv" style="--d:.1s" href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/budowa-f0.jpg" alt="Koncept: firma budowlana" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-budowa.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Firma budowlana<small>filmowe hero · galeria realizacji sterowana przewijaniem</small></span><span>Otwórz ↗</span></p></a>
 <a class="rv" style="--d:.2s" href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/pensjonat-f0.jpg" alt="Koncept: pensjonat górski" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-pensjonat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Pensjonat górski<small>zdjęcie odsłaniane kursorem · nastrojowe tło</small></span><span>Otwórz ↗</span></p></a>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -687,6 +736,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </ol>
 </div>
 <p class="flow-note rv">Na każdym etapie możesz powiedzieć „nie, dziękuję” — za warianty nic nie płacisz.</p>
+<p class="cta-mid rv"><a class="btn btn-acc" href="#zamow">Zamów darmową makietę</a></p>
 </div>
 </section>
 
@@ -739,9 +789,10 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <canvas class="neuro" id="kontaktNeuro" aria-hidden="true" style="-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)"></canvas>
 <div class="wrap">
 <p class="big rv float">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
+<p class="cta-end rv"><a class="btn btn-light" href="#zamow">Zamów darmową makietę</a></p>
 <a class="mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a>
 <div class="fcols">
-<div><p class="fh">Oferta</p><a href="#oferta">Nowa strona</a><a href="#oferta">Wizytówka Google</a><a href="#oferta">Pozycjonowanie lokalne</a><a href="#oferta">Marketing</a><a href="/automatyzacje/">Automatyzacje</a><a href="/opinie-google/">Opinie Google</a><a href="/kalkulator-strony-internetowej/">Kalkulator ceny strony</a><a href="/blog/">Blog — poradniki</a></div>
+<div><p class="fh">Oferta</p><a href="#oferta">Nowa strona</a><a href="#oferta">Wizytówka Google</a><a href="#oferta">Pozycjonowanie lokalne</a><a href="#oferta">Marketing</a><a href="/automatyzacje/">Automatyzacje</a><a href="/opinie-google/">Opinie Google</a><a href="/blog/">Blog — poradniki</a></div>
 <div><p class="fh">Strony dla branż</p><a href="/tworzenie-stron-internetowych/">Tworzenie stron dla firm</a><a href="/strona-internetowa-dla-kancelarii/">Kancelarie</a><a href="/strona-internetowa-dla-firmy-budowlanej/">Firmy budowlane</a><a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">Gabinety stomatologiczne</a><a href="/strona-internetowa-dla-biura-rachunkowego/">Biura rachunkowe</a><a href="/strona-internetowa-dla-hotelu/">Hotele i pensjonaty</a><a href="/strona-internetowa-dla-silowni/">Siłownie</a><a href="/strony-internetowe-warszawa/">Strony internetowe Warszawa</a><a href="/tworzenie-stron-internetowych-poznan/">Strony internetowe Poznań</a></div>
 <div><p class="fh">Realizacje</p><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Fundacja Drzewieckiego</a><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Dźwigi Popiel</a><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></div>
 <div><p class="fh">Kontakt</p><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a><span>Warszawa · cała Polska zdalnie</span><span>Odpowiadam w 48 h</span></div>
@@ -749,7 +800,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="fbar"><p>© 2026 ODNOVA°studio · Daniel Popiel · <span style="white-space:nowrap">NIP 844-234-93-01</span></p><p><a href="/polityka-prywatnosci.html">Polityka prywatności</a></p></div>
 </div>
 </footer>
-<a class="wa" id="waBtn" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener" aria-label="Napisz do mnie na WhatsAppie"><span class="wa-c"><svg class="wa-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.3 20.7l4.3-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff"/></svg></span><span class="wa-t">Napisz do mnie</span></a>
 <div class="glow" id="glow" aria-hidden="true"></div>
 
 <script>
@@ -1377,7 +1427,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
         var top=absTop(stage), dots=d.querySelector('.rc-dots'), bot=absTop(dots)+dots.offsetHeight, h=bot-top;
         return Math.round(h>innerHeight-24?top-12:top+h/2-innerHeight/2);
       }
-      function atIdeal(){return Math.abs(scrollY-idealY())<3}
+      function atIdeal(){return !!stage.offsetParent&&Math.abs(scrollY-idealY())<3}
       function upd(){html.classList.toggle('rc-focus',overSt||atIdeal()||!!anim)}
       function go2(y,dur){ // własne płynne przewinięcie (ease-out)
         cancelAnimationFrame(anim);var y0=scrollY,t0=performance.now();
@@ -1405,7 +1455,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
       }
       function run(){if(!drive){lastT=0;drive=requestAnimationFrame(step)}}
       addEventListener('wheel',function(e){
-        if(e.defaultPrevented||e.ctrlKey||html.classList.contains('intro-on'))return;
+        if(e.defaultPrevented||e.ctrlKey||html.classList.contains('intro-on')||!stage.offsetParent)return;
         var now=performance.now(), dy=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1), Y=idealY();
         var cur=active?tgt:scrollY;
         if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -1503,7 +1553,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     btn.disabled=true;var bt=btn.textContent;btn.textContent='Wysyłam…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'52e84326-d565-42aa-bfd0-5bc5b4a4d2c3',subject:'Nowa prośba o 3 warianty: '+v,from_name:'ODNOVA°studio — formularz makiety',replyto:em.value,email:em.value,website:v,message:'Prośba o trzy warianty nowej strony dla: '+v,formularz:'strona główna'},window.ODNOVA?ODNOVA.src():{}))})
       .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;window.ODNOVA&&ODNOVA.track('zapytanie',{formularz:'strona główna'});
-        f.classList.add('sent');note.textContent='Dziękuję! Odezwę się na '+em.value+' — pierwsze warianty w 2–3 dni.';btn.textContent='Wysłane ✓'})
+        f.classList.add('sent');note.textContent='Dziękuję! Odezwę się na '+em.value+' — pierwsze warianty w 2–3 dni.';btn.textContent='Wysłane ✓';
+        if(window.ODNOVA_PO)ODNOVA_PO(f,v,em.value)})
       .catch(function(){btn.disabled=false;btn.textContent=bt;note.innerHTML='Nie udało się wysłać. <a href="'+mail+'">Napisz bezpośrednio</a> albo spróbuj ponownie.'});
   })});
 })();
@@ -1611,6 +1662,47 @@ function tick(now){var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;var
 if('IntersectionObserver' in window&&ft)new IntersectionObserver(function(e){footIn=e[0].isIntersecting;f()},{threshold:0}).observe(ft);
 function f(){var past=scrollY>(hero?hero.offsetHeight*.55:400);var on=past&&!footIn&&!(mn&&mn.classList.contains('open'))&&!h.classList.contains('intro-on');b.classList.toggle('on',on)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(mn)new MutationObserver(f).observe(mn,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']});f()})();
+</script>
+<script>
+/* realizacje: zakładki */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.rtabs [role=tab]'));if(!tabs.length)return;
+  function sel(t,focus){tabs.forEach(function(b){var on=b===t,pn=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;pn.hidden=!on;
+    if(on)pn.querySelectorAll('.rv').forEach(function(r){r.classList.add('in')})});if(focus)t.focus()}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});
+    b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();sel(tabs[(i+k+tabs.length)%tabs.length],true)}})});
+  function fromHash(){if(location.hash==='#warianty'){sel(tabs[1]);var r=document.getElementById('realizacje');r&&r.scrollIntoView()}}
+  fromHash();addEventListener('hashchange',fromHash);
+})();
+/* 3 pytania po wysłaniu formularza — odpowiedzi idą jako brief w tym samym wątku (ten sam temat maila) */
+window.ODNOVA_PO=function(f,site,mail){
+  var po=document.getElementById('po');if(!po)return;
+  var qs=[].slice.call(po.querySelectorAll('.af-q')),n=po.querySelector('.af-n'),A={},i=0,done=false;
+  po.querySelector('.af-mail').textContent=mail;
+  f.hidden=true;f.removeAttribute('id');po.id='zamow';po.hidden=false;po.querySelector('.af-h').focus({preventScroll:true});
+  var HINT={
+    branza:null,
+    klienci:{'Z poleceń':'opinie, realizacje i dowody zaufania wysoko; łatwy kontakt dla poleconych','Z Google':'SEO lokalne: frazy w H1 i nagłówkach, wizytówka Google, szybkość','Z social mediów':'spójność z profilem (kolory, zdjęcia), rolki/posty na stronie, link w bio','Z reklam':'landing z jednym CTA, krótki formularz, szybkie ładowanie','Dopiero startuję':'prosty start: wizytówka + profil Google, łatwa rozbudowa'},
+    budzet:{'do 1 500 zł':'wizytówka do 4 podstron, bez ciężkich animacji i wideo','1 500–3 000 zł':'wizytówka lub mała rozbudowana; jeden mocny efekt w hero','3 000–6 000 zł':'rozbudowana: galeria realizacji, formularze, ruch w hero','powyżej 6 000 zł':'premium: hero sterowane przewijaniem, film, 3D','Nie wiem':'pokaż 3 warianty w różnych zakresach cenowych'}
+  };
+  function show(){qs.forEach(function(q,j){q.hidden=j!==i});n.textContent=(i+1)+'/3';var b=qs[i]&&qs[i].querySelector('button');b&&b.focus({preventScroll:true})}
+  function finish(){if(done)return;done=true;qs.forEach(function(q){q.hidden=true});po.querySelector('.af-s').hidden=true;po.querySelector('.af-skip').hidden=true;po.querySelector('.af-done').hidden=false;
+    if(!Object.keys(A).length)return; // pominięte w całości: zgłoszenie i tak już zapisane
+    var g=function(k){return A[k]||'— (pominięto)'},w=[];
+    if(HINT.klienci[A.klienci])w.push('- Klienci: '+HINT.klienci[A.klienci]);
+    if(HINT.budzet[A.budzet])w.push('- Zakres: '+HINT.budzet[A.budzet]);
+    var brief='BRIEF dla makieta-dla-klienta\n\nStrona: https://'+site+'\nE-mail: '+mail+'\nBranża: '+g('branza')+'\nSkąd klienci dziś: '+g('klienci')+'\nBudżet na stronę (netto): '+g('budzet')+(w.length?'\n\nWskazówki do wariantów:\n'+w.join('\n'):'')+'\n\nKolejny krok: analiza obecnej strony '+site+' i brief 3 wariantów.';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'52e84326-d565-42aa-bfd0-5bc5b4a4d2c3',subject:'Nowa prośba o 3 warianty: '+site,from_name:'ODNOVA°studio — formularz makiety',replyto:mail,email:mail,website:site,branza:g('branza'),klienci:g('klienci'),budzet:g('budzet'),message:brief,formularz:'strona główna — 3 pytania'})}).catch(function(){});
+    window.ODNOVA&&ODNOVA.track&&ODNOVA.track('ankieta',{odpowiedzi:Object.keys(A).length});
+  }
+  qs.forEach(function(q,j){[].slice.call(q.querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){
+    if(done||j!==i)return;q.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});A[q.dataset.k]=b.textContent;
+    setTimeout(function(){i++;if(i<qs.length)show();else finish()},220)})})});
+  po.querySelector('.af-skip').addEventListener('click',finish);
+  show();
+};
+/* CTA → formularz: fokus w polu adresu (tylko komputer) */
+document.querySelectorAll('a[href="#zamow"]').forEach(function(a){a.addEventListener('click',function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var f=document.getElementById('zamow'),inp=f&&!f.hidden&&f.querySelector('input.domain');inp&&setTimeout(function(){inp.focus({preventScroll:true})},700)})});
 </script>
 </body>
 </html>
