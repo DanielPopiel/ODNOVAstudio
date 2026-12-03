@@ -46,7 +46,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 
 ### Klaster: strony (`cluster: strony`)
 - [x] A ile kosztuje strona internetowa → `/blog/ile-kosztuje-strona-internetowa/` (filar)
-- [ ] A strona internetowa dla małej firmy — co musi mieć (lista kontrolna)
+- [x] A strona internetowa dla małej firmy — co musi mieć (lista kontrolna) → `/blog/strona-internetowa-dla-malej-firmy/`
 - [ ] A strona internetowa dla kancelarii adwokackiej / radcy prawnego
 - [ ] A strona internetowa dla firmy budowlanej
 - [ ] A strona dla gabinetu stomatologicznego
