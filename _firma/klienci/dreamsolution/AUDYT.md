@@ -13,8 +13,8 @@ Strona: https://www.odnovastudio.com/p/dreamsolution-audyt/ (noindex). Źródła
 2. Opinie: odpowiedzi na wszystkie, prośba po montażu (QR/SMS, bez zachęt), opinia B2B od salonów.
 3. Strona: NAP w stopce, LocalBusiness JSON-LD, 2 podstrony („Montaż mebli premium Warszawa”, „Magazynowanie mebli Piaseczno”), Search Console.
 
-## Wycena na stronie (do potwierdzenia przez Daniela)
-- Porządek w Google (1+3): 790 zł netto – cena ROBOCZA, nie ma jej w cenniku.
+## Wycena na stronie
+- Porządek w Google (1+3): 790 zł netto jednorazowo – zatwierdzone przez Daniela 4.12.2026 (stała cena dla kolejnych audytów).
 - Opinie Google na autopilocie: 490 zł + 99 zł/mies. (cennik /opinie-google/).
 - Posty z realizacji: „wycena po rozmowie” – brak stałej ceny social media.
 
