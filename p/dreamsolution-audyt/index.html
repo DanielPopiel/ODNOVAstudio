@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dream Solution · mini-audyt widoczności w Google i social media</title>
+<meta name="description" content="Mini-audyt wizytówki Google, strony i Instagrama Dream Solution: co działa, 3 poprawki i próbka posta.">
+<meta property="og:title" content="Dream Solution · mini-audyt widoczności">
+<meta property="og:image" content="https://www.odnovastudio.com/p/dreamsolution-audyt/img/post.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F1EA;--fg:#1E2424;--mut:#5E6562;--line:rgba(30,36,36,.13);--acc:#0A6F8F;--d-bg:#1B2A29;--d-fg:#F2EDE5;--d-mut:#AEB6B2;--d-acc:#5CCBEB;--warn:#A4471F;--ok:#2F6B4F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.6 Karla,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+/* hero */
+.hero{background:var(--d-bg);color:var(--d-fg);padding:28px 0 72px}
+.bar{display:flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.28em;font-weight:600}
+.bar svg{width:40px;height:36px;color:var(--d-acc)}
+.bar span{margin-left:auto;letter-spacing:.08em;font-weight:500;color:var(--d-mut);font-size:14px}
+.hero .eyebrow{color:var(--d-acc);margin:76px 0 18px}
+.hero h1{font-size:clamp(42px,7vw,84px);max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--d-acc)}
+.lead{margin-top:26px;max-width:58ch;font-size:20px;color:#C9CFCB}
+.score{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(242,237,229,.16)}
+.score div{padding:24px 20px 0 0}
+.score b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1}
+.score small{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--d-mut);max-width:22ch}
+.score .w8 b{color:#F0B48F}
+/* sections */
+section{padding:88px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,4.6vw,54px);margin:14px 0 22px;max-width:20ch}
+.intro{max-width:62ch;color:var(--mut)}
+.good{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.good li{list-style:none;padding:18px 0 18px 34px;border-top:1px solid var(--line);position:relative}
+.good li::before{content:"";position:absolute;left:4px;top:27px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.good b{font-weight:700}
+/* fixes */
+.fix{display:grid;grid-template-columns:110px 1fr;gap:0 36px;padding:44px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{margin-top:28px}
+.num{font-family:Gloock,serif;font-size:76px;line-height:.9;color:var(--acc)}
+.fix h3{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:10px;color:var(--mut)}
+.cols .now h4{color:var(--warn)}
+.cols .todo h4{color:var(--ok)}
+.cols ul{padding-left:18px}.cols li{margin:6px 0}
+.cols p+p{margin-top:8px}
+.quote{margin-top:22px;padding:16px 20px;background:#EAE4D9;font-size:16px;color:#3A403E;border-left:3px solid var(--acc)}
+.quote code{font-family:inherit;font-weight:700;color:var(--fg)}
+/* social */
+.social{background:var(--d-bg);color:var(--d-fg)}
+.social .eyebrow{color:var(--d-acc)}
+.social .intro{color:var(--d-mut)}
+.sgrid{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.post{box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.cap{font-size:17px;color:#D5DAD7}
+.cap h3{font-size:30px;color:var(--d-fg);margin-bottom:16px}
+.capbox{margin-top:18px;padding:20px 22px;border:1px solid rgba(242,237,229,.18);white-space:pre-line;font-size:16px;line-height:1.55}
+.ideas{margin-top:28px}
+.ideas li{list-style:none;padding:12px 0;border-top:1px solid rgba(242,237,229,.14);font-size:16px}
+.ideas li b{color:var(--d-acc);font-weight:600}
+.strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strip img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.strip+p{margin-top:12px;font-size:14px;color:var(--d-mut)}
+/* offer */
+.offer{margin-top:36px;border-top:2px solid var(--fg)}
+.row{display:grid;grid-template-columns:1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-size:20px}
+.row p{color:var(--mut);font-size:16px;margin-top:4px;max-width:60ch}
+.price{font-family:Gloock,serif;font-size:28px;white-space:nowrap;text-align:right}
+.price small{display:block;font-family:Karla,sans-serif;font-size:14px;color:var(--mut)}
+.next{margin-top:48px;padding:36px;background:var(--d-bg);color:var(--d-fg);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.next p{color:#C9CFCB;max-width:52ch}
+.next h3{font-size:30px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--d-acc);color:#10201F;text-decoration:none;font-weight:700;padding:16px 26px;letter-spacing:.02em;white-space:nowrap}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--d-acc);outline-offset:3px}
+.note{margin-top:22px;font-size:14px;color:var(--mut)}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:860px){
+ .score{grid-template-columns:1fr 1fr}.score div{padding-bottom:20px}
+ .good,.cols,.sgrid{grid-template-columns:1fr}
+ .fix{grid-template-columns:1fr}.num{font-size:56px;margin-bottom:10px}
+ .next{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media (max-width:520px){
+ body{font-size:17px}.w{padding:0 20px}
+ .bar span{display:none}
+ .hero .eyebrow{margin-top:52px}
+ .row{grid-template-columns:1fr}.price{text-align:left}
+ .strip{grid-template-columns:1fr 1fr}.strip img:last-child{display:none}
+ .next{padding:26px 22px}.btn{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="w">
+  <div class="bar"><svg viewBox="0 0 68 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M31.4436 59.2867L0.366498 40.3668L0 40.1438V39.7172V20.5898V20.1675L0.363473 19.9431L31.5145 0.716546L32.6754 0L32.6737 1.36328L32.6462 20.7026L32.6456 21.1344L32.2797 21.3552L17.2336 30.4347C17.2355 30.8637 17.2407 31.5988 17.2475 32.5448C17.274 36.2577 17.3242 43.2243 17.2866 47.8147L31.3738 38.7103L31.3798 38.7073C31.5182 38.6204 31.6678 38.5795 31.814 38.5795C31.9485 38.5795 32.0797 38.6147 32.1943 38.6753L32.2092 38.6844C32.3281 38.7503 32.4302 38.8465 32.5026 38.9618L32.5018 38.9624C32.5833 39.0913 32.6302 39.237 32.6302 39.396H32.6272L32.5997 58.6372L32.5978 59.9892L31.4436 59.2867ZM1.52565 39.2909L15.7655 47.96C15.8055 43.3809 15.7547 36.3029 15.7278 32.5509C15.7188 31.2871 15.7125 30.3993 15.7132 30.1099H15.7101C15.7101 29.9445 15.7555 29.7835 15.8362 29.642C15.9155 29.5026 16.0306 29.3843 16.172 29.2987V29.2957L31.1273 20.2708L31.1521 2.72653L1.52565 21.012V39.2909ZM17.8773 49.2459L31.0821 57.2849L31.1056 40.6965L17.8773 49.2459Z" fill="currentColor"/><path d="M31.4756 39.9371L16.0332 30.8226L16.8081 29.5115L32.2505 38.626L31.4756 39.9371Z" fill="currentColor"/><path d="M35.6666 0.71331L66.7437 19.6332L67.1102 19.8564V20.2828V39.4102V39.8327L66.7467 40.0569L35.5957 59.2835L34.4346 60L34.4365 58.6367L34.464 39.2973L34.4644 38.8658L34.8305 38.6448L49.8766 29.5653C49.8746 29.1363 49.8695 28.4012 49.8627 27.4552C49.8361 23.7423 49.786 16.7757 49.8236 12.1855L35.7364 21.2897L35.7304 21.2927C35.5935 21.3785 35.4443 21.4205 35.2962 21.4205C35.1637 21.4205 35.0318 21.3859 34.9159 21.3247L34.901 21.3156C34.7825 21.2499 34.6796 21.1528 34.6075 21.0382L34.6084 21.0376C34.5256 20.9074 34.48 20.7612 34.48 20.6041H34.483L34.5105 1.36284L34.5122 0.0108089L35.6666 0.71331ZM65.5845 20.7091L51.3447 12.04C51.3047 16.6191 51.3555 23.6971 51.3823 27.4491C51.3914 28.7129 51.3977 29.6007 51.397 29.8901H51.4001C51.4001 30.0548 51.3549 30.2163 51.274 30.358C51.1949 30.497 51.0798 30.6155 50.9382 30.7013V30.7043L35.9829 39.7292L35.9581 57.2735L65.5845 38.988V20.7091ZM49.2331 10.7544L36.0281 2.71507L36.0045 19.3035L49.2331 10.7544Z" fill="currentColor"/><path d="M35.6346 20.0631L51.077 29.1774L50.3021 30.4886L34.8596 21.3742L35.6346 20.0631Z" fill="currentColor"/></svg> DREAM SOLUTION <span>Mini-audyt · 4 grudnia 2026</span></div>
+  <p class="eyebrow">Wizytówka Google · strona · social media</p>
+  <h1>Nowa strona już pracuje. <em>Teraz to, co klient widzi w Google.</em></h1>
+  <p class="lead">Panie Janie, sprawdziłem, jak Dream Solution wygląda dla kogoś, kto szuka firmy w Google, na Mapach i na Instagramie. Poniżej to, co działa, trzy rzeczy do poprawy i próbka posta zrobiona z Państwa zdjęć.</p>
+  <div class="score">
+   <div><b>4,6 ★</b><small>42 opinie w Google: mocna baza</small></div>
+   <div class="w8"><b>30 z 42</b><small>opinii ma 2–3 lata; w tym roku przybyło niewiele</small></div>
+   <div class="w8"><b>2 z 42</b><small>opinii ma odpowiedź firmy</small></div>
+   <div class="w8"><b>11 mies.</b><small>od ostatniego posta na Instagramie</small></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="w">
+  <p class="eyebrow">Co już działa</p>
+  <h2>Dobra pozycja startowa</h2>
+  <ul class="good">
+   <li><b>1. miejsce w Google</b> na zapytanie „logistyka mebli premium dla salonów”. Nowa strona trafia dokładnie w klientów B2B.</li>
+   <li><b>Stare adresy przekierowane.</b> Linki do dawnych podstron prowadzą na nową stronę, nic nie przepadło.</li>
+   <li><b>Opinie od salonów.</b> Na wizytówce piszą o Państwu salony meblowe, nie tylko klienci prywatni. To najlepszy argument dla kolejnych marek.</li>
+   <li><b>Świetne zdjęcia z realizacji.</b> Wnętrza, montaże, magazyn: materiał na wiele miesięcy postów bez sesji zdjęciowej.</li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Trzy poprawki</p>
+  <h2>Co poprawiłbym w pierwszej kolejności</h2>
+  <p class="intro">Każda z nich to praca na kilka dni, bez zmian w wyglądzie strony. Nie obiecuję konkretnego miejsca w Google, bo nikt uczciwie nie może tego obiecać. Te poprawki usuwają przeszkody, które dziś utrudniają klientom znalezienie Państwa.</p>
+
+  <article class="fix">
+   <div class="num">01</div>
+   <div>
+    <h3>Wizytówka Google: nazwa, kategoria, opis</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Nazwa na Mapach: „DREAM SOLUTION TRANSPORT/MONTAŻ MEBLI PREMIUM | USŁUGI MAGAZYNOWE”. Zasady Google wymagają samej nazwy firmy; dopisane hasła mogą skończyć się zawieszeniem wizytówki.</li>
+       <li>Kategoria główna to „Kurier”, a Google na jej podstawie dobiera, komu pokazać firmę.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Nazwa: „Dream Solution”. Hasła przenieść do opisu i usług, gdzie są dozwolone.</li>
+       <li>Kategoria główna zgodna z tym, czym firma się dziś zajmuje (montaż mebli, magazyn, przeprowadzki), reszta jako dodatkowe.</li>
+       <li>Opis z Piasecznem i Warszawą, lista usług, 10–15 zdjęć z realizacji zamiast przypadkowych.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">02</div>
+   <div>
+    <h3>Opinie: odpowiedzi i świeże recenzje</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Na 42 opinie odpowiedziano na 2. Dwie krytyczne wiszą bez słowa wyjaśnienia, a czyta je każdy nowy klient.</li>
+       <li>Większość opinii ma 2–3 lata. Google i klienci patrzą na to, co się dzieje teraz.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Krótkie, spokojne odpowiedzi na wszystkie opinie (napiszę je, Pan tylko zatwierdza).</li>
+       <li>Po każdym montażu SMS lub karteczka z kodem QR z prośbą o opinię. Bez rabatów i gratisów, bo Google tego zabrania.</li>
+       <li>Salony partnerskie poprosić raz o opinię B2B. Zwykle wystarczy jedna wiadomość.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">03</div>
+   <div>
+    <h3>Strona: adres, miasto i dwie podstrony lokalne</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Na stronie nie ma adresu ani nazwy miasta. Google nie łączy strony z wizytówką w Piasecznie.</li>
+       <li>Na zapytanie „montaż mebli premium Warszawa” Dream Solution nie ma w pierwszej dziesiątce. Wyżej są firmy z podstronami pod to hasło.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Adres magazynu (Kineskopowa 1, Piaseczno), telefon i dane firmy w stopce, takie same jak na wizytówce.</li>
+       <li>Dane dla Google (tzw. dane strukturalne) z adresem, godzinami i obszarem działania.</li>
+       <li>Dwie podstrony w obecnym stylu: „Montaż mebli premium Warszawa” i „Magazynowanie mebli Piaseczno”, plus podpięcie Google Search Console.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="social">
+ <div class="w">
+  <p class="eyebrow">Social media</p>
+  <h2>Instagram i LinkedIn jako katalog realizacji</h2>
+  <p class="intro">Profil @dreamsolutiontransport ma 17 postów i 102 obserwujących, ostatni post jest ze stycznia. LinkedIna firmowego nie znalazłem, a tam są architekci, showroomy i marki, z którymi Państwo pracują. Wystarczą 1–2 posty tygodniowo z tego, co i tak Państwo fotografują.</p>
+  <div class="sgrid">
+   <img class="post" src="img/post.webp" width="1080" height="1350" alt="Próbka posta: drewniany stół przed i po odświeżeniu blatu, przed magazynem Dream Solution" loading="lazy">
+   <div class="cap">
+    <h3>Próbka posta</h3>
+    <p>Zrobiona wyłącznie z Państwa zdjęć, bez grafik z generatora. Format 4:5 pasuje do Instagrama i LinkedIna.</p>
+    <div class="capbox">Przed i po.
+Ten stół przeszedł przez nasz magazyn w Piasecznie: odświeżony blat i gotowy do drogi do klienta.
+
+Meble premium traktujemy tak, jakby były nasze.
+
+#meblepremium #montażmebli #logistykamebli #Piaseczno #Warszawa</div>
+    <ul class="ideas">
+     <li><b>Seria „Przed i po”</b>: renowacje i montaże z jednego ujęcia.</li>
+     <li><b>„Jeden dzień z montażu”</b>: 5 zdjęć od rozpakowania do gotowego wnętrza.</li>
+     <li><b>Marki, które obsługujemy</b>: krótki post o każdej marce z logo na stronie.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="strip">
+   <img src="img/r-2861.webp" width="800" height="1000" alt="Jadalnia ze stołem i krzesłami ustawiona przez Dream Solution" loading="lazy">
+   <img src="img/r-0744.webp" width="800" height="1000" alt="Wyspa kuchenna z hokerami po montażu" loading="lazy">
+   <img src="img/r-6701.webp" width="800" height="1000" alt="Stół z kamiennym blatem i fotelami w gotowym wnętrzu" loading="lazy">
+  </div>
+  <p>Kolejne posty gotowe do zrobienia z Państwa zdjęć.</p>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Ile to kosztuje</p>
+  <h2>Proponowany zakres</h2>
+  <div class="offer">
+   <div class="row"><div><b>Porządek w Google</b><p>Poprawki 01 i 03: wizytówka (nazwa, kategorie, opis, zdjęcia), adres i dane na stronie, dane strukturalne, dwie podstrony lokalne, Search Console.</p></div><div class="price">790 zł<small>netto, jednorazowo</small></div></div>
+   <div class="row"><div><b>Opinie Google na autopilocie</b><p>Poprawka 02: odpowiedzi na obecne opinie, automatyczna prośba o opinię po montażu, alert przy słabszej ocenie, krótki raport co miesiąc.</p></div><div class="price">490 zł<small>+ 99 zł/mies., bez umowy na rok</small></div></div>
+   <div class="row"><div><b>Posty z realizacji (dodatek)</b><p>Instagram i LinkedIn z Państwa zdjęć, każdy post do akceptacji przed publikacją.</p></div><div class="price">wycena<small>po krótkiej rozmowie</small></div></div>
+  </div>
+  <div class="next">
+   <div>
+    <h3>Jeden krok</h3>
+    <p>Wystarczy odpisać „tak” na mojego maila albo zadzwonić. Przy odpowiedzi do 11 grudnia wizytówkę i stronę poprawię jeszcze przed świętami.</p>
+   </div>
+   <a class="btn" href="tel:+48503511148">Zadzwoń: 503 511 148</a>
+  </div>
+  <p class="note">Dane z 4 grudnia 2026: Mapy Google, wyszukiwarka Google, Instagram. Pozycje w Google zmieniają się z dnia na dzień i zależą od miejsca, z którego ktoś szuka.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>Przygotował Daniel Popiel · ODNOVA°studio · <a href="https://www.odnovastudio.com">odnovastudio.com</a></span><span>kontakt@odnovastudio.com</span></div></footer>
+</body>
+</html>
