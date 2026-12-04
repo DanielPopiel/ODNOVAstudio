@@ -96,7 +96,7 @@ Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (
    - **Post na Facebooka ODNOVAstudio**: 3–6 krótkich zdań z jednym konkretem z wpisu (liczba, błąd, lista), bez emoji-ozdobników, bez wspominania, że Daniel jest pilotem, link do wpisu z `?utm_source=facebook&utm_medium=social&utm_campaign=blog`. Do tego propozycja grafiki (1 zdanie: co na niej napisać).
    - **Fragment do cold maila**: 1–2 zdania „przy okazji — napisałem poradnik o …” z linkiem `?utm_source=mail&utm_medium=email&utm_campaign=blog`, dopasowany do branż, do których wpis pasuje.
    - **Do kogo pasuje**: lista branż z kampanii, którym warto podlinkować wpis.
-   Od 4.12.2026 post planuje osobne zadanie „ODNOVA – post FB z bloga” (Chrome na laptopie Daniela, Meta Business Suite, ok. 18:00 tego samego dnia) — automat SEO **zawsze** zapisuje ten plik, sam niczego na Facebooku nie publikuje.
+   Od 4.12.2026 post planuje osobne zadanie „ODNOVA – post FB z bloga” (Chrome na laptopie Daniela, Meta Business Suite, zaplanowany na 12:30 tego samego dnia) — automat SEO **zawsze** zapisuje ten plik, sam niczego na Facebooku nie publikuje.
 8. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel 1.12.2026 zatwierdził automatyczną publikację 2× w tygodniu).
 9. Wyślij Danielowi krótkie podsumowanie: tytuł, fraza, link, a pod spodem gotowy tekst posta na FB i fragment do cold maila (do skopiowania).
 
