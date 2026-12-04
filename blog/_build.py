@@ -124,7 +124,7 @@ FOOT = f"""<footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
 <p class="fl fx">Automatyzacje: <a href="/automatyzacje/">automatyzacje dla firm</a> · <a href="/opinie-google/">opinie Google</a> · <a href="/automatyzacje/#wizyty">przypomnienia o wizytach</a> · <a href="/automatyzacje/#recepcja">recepcja AI</a></p>
-<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/tworzenie-stron-internetowych-poznan/">Poznań</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a> · <a href="/darmowy-audyt-strony/">darmowy audyt strony</a></p>
+<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/tworzenie-stron-internetowych-poznan/">Poznań</a> · <a href="/tworzenie-stron-internetowych-wroclaw/">Wrocław</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a> · <a href="/darmowy-audyt-strony/">darmowy audyt strony</a></p>
 <p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
 </div></footer>
 </body></html>
@@ -323,7 +323,7 @@ def render_usluga(p, pages, posts):
     graph = [
         {"@type": "Service", "@id": url + "#usluga", "name": p["title"], "serviceType": "Projektowanie stron internetowych",
          "description": p["description"], "url": url, "provider": PROVIDER, "inLanguage": "pl-PL",
-         "areaServed": ({"@type": "City", "name": "Warszawa"} if p.get("local") else {"@type": "Country", "name": "Polska"}),
+         "areaServed": ({"@type": "City", "name": p.get("city", "Warszawa")} if p.get("local") else {"@type": "Country", "name": "Polska"}),
          "offers": offers},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"},
@@ -342,7 +342,7 @@ def render_usluga(p, pages, posts):
     others = [x for x in pages if x["slug"] != p["slug"]]
     oth_html = "".join(f'<a href="/{x["slug"]}/">{esc(x["short"])}</a>' for x in others)
     rel_posts = "".join(card(x) for x in posts[:3])
-    co = "strona" + (" w Warszawie" if p.get("local") else " dla: " + p["short"].lower())
+    co = "strona" + ((" " + p.get("city_loc", "w Warszawie")) if p.get("local") else " dla: " + p["short"].lower())
     hero_img = (f'<figure class="svc-shot"><span class="bar"><i></i><i></i><i></i></span>'
                 f'<img src="{thumb(shot["img"])}" alt="{esc(shot["t"])}" width="800" height="500" fetchpriority="high"></figure>') if shot else ""
     body = f"""<main id="tresc" class="svc">

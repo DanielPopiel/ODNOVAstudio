@@ -10,6 +10,8 @@ h1: "Tworzenie stron internetowych dla firm z Poznania. <em>Najpierw projekt, po
 lead: "Robię strony dla firm z Poznania i okolic: usług lokalnych, gabinetów, kancelarii, firm budowlanych, wykonawców pracujących dla magazynów i targów. W 2–3 dni dostajesz trzy klikalne warianty nowej strony na swoich treściach. Płacisz tylko za ten, który zaakceptujesz."
 wa: "mojej firmy (Poznań)"
 local: true
+city: "Poznań"
+city_loc: "w Poznaniu"
 keywords: [tworzenie stron internetowych poznań, strony internetowe poznań, projektowanie stron www poznań, strona internetowa dla firmy poznań, strony www swarzędz, strony www luboń]
 examples:
   - img: /nowa/img/fundacja.jpg
