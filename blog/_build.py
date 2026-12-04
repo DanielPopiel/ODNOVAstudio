@@ -522,6 +522,18 @@ def render_auto(p):
     return head(p["title"], p["desc"], url, "website", ld, current="auto" if p["slug"] == "automatyzacje" else "") + body + FOOT
 
 
+def check_miasto(p, html):
+    """Strony miejskie: wymagaj city/city_loc i nie dopuść, by została inna nazwa miasta (np. Warszawa z szablonu)."""
+    if not p.get("local") or p["slug"] == "strony-internetowe-warszawa":
+        return
+    brak = [k for k in ("city", "city_loc") if not p.get(k)]
+    if brak:
+        raise SystemExit(f"BŁĄD /{p['slug']}/: strona miejska bez pól {', '.join(brak)} we front matter")
+    zle = [w for w in ("w Warszawie", '"name": "Warszawa"') if w in html]
+    if zle:
+        raise SystemExit(f"BŁĄD /{p['slug']}/: na stronie miasta {p['city']} zostało: {', '.join(zle)}")
+
+
 def main():
     posts = load_posts()
     live = {p["slug"] for p in posts}
@@ -536,7 +548,9 @@ def main():
     for p in uslugi:
         out = ROOT / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_usluga(p, uslugi, posts), encoding="utf-8")
+        html = render_usluga(p, uslugi, posts)
+        check_miasto(p, html)
+        out.write_text(html, encoding="utf-8")
         print(f"✓ /{p['slug']}/  (usługa)")
     out = ROOT / KALK_SLUG / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
