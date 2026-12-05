@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Meble Świerkosz · mini-audyt widoczności w Google i social media</title>
+<meta name="description" content="Mini-audyt wizytówki Google, strony meblenawymiargliwice.pl i Facebooka Meble Świerkosz z Gliwic: co działa, 3 poprawki i próbka posta.">
+<meta property="og:title" content="Meble Świerkosz · mini-audyt widoczności">
+<meta property="og:image" content="https://www.odnovastudio.com/p/meble-swierkosz-audyt/img/post.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F2;--fg:#1D1E1B;--mut:#55564F;--line:rgba(29,30,27,.16);--acc:#C8191F;--tape:#C8191F;--d-bg:#1D1E1B;--d-fg:#F6F6F2;--d-mut:#B9BAB2;--d-acc:#FF6B6E;--ok:#2F6B4F;--warn:#A3141A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.62 "Familjen Grotesk",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.big,.score b,.num,.price{font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:Raleway,system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.eyebrow{font:600 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.hero{background:var(--d-bg);color:var(--d-fg);padding:26px 0 72px;border-bottom:8px solid var(--tape)}
+.bar{display:flex;align-items:center;gap:16px}
+.bar img{height:34px;width:auto}
+.bar span{margin-left:auto;font:500 13px/1.3 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--d-mut)}
+.hero .eyebrow{margin:72px 0 18px;color:var(--d-acc)}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--d-acc)}
+.lead{margin-top:26px;max-width:62ch;font-size:20px;color:#DEDED7}
+.score{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(246,246,242,.18)}
+.score div{padding:24px 20px 0 0}
+.score b{display:block;font-family:Raleway,sans-serif;font-weight:900;font-size:clamp(38px,4.6vw,58px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+.score small{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--d-mut);max-width:24ch}
+.score .bad b{color:var(--d-acc)}
+section{padding:88px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(38px,5.2vw,64px);margin:14px 0 22px;max-width:18ch}
+.intro{max-width:64ch;color:var(--mut)}
+.good{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.good li{list-style:none;padding:18px 0 18px 34px;border-top:1px solid var(--line);position:relative}
+.good li::before{content:"";position:absolute;left:4px;top:27px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.fix{display:grid;grid-template-columns:110px 1fr;gap:0 36px;padding:44px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{margin-top:28px}
+.num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:64px;line-height:.9;color:var(--acc)}
+.fix h3{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h4{font:600 12px/1.3 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.now h4{color:var(--warn)}.todo h4{color:var(--ok)}
+.cols ul{padding-left:18px}.cols li{margin:6px 0}
+.tip{margin-top:20px;padding:16px 20px;border-left:3px solid var(--tape);background:rgba(200,25,31,.06);font-size:16px}
+.social{background:var(--d-bg);color:var(--d-fg)}
+.social .eyebrow{color:var(--d-acc)}
+.social .intro{color:var(--d-mut)}
+.sgrid{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.post{box-shadow:0 30px 60px -20px rgba(0,0,0,.65)}
+.cap{font-size:17px;color:#DEDED7}
+.cap h3{font-size:40px;color:var(--d-fg);margin-bottom:16px}
+.capbox{margin-top:18px;padding:20px 22px;border:1px solid rgba(246,246,242,.2);white-space:pre-line;font-size:16px;line-height:1.55}
+.ideas{margin-top:28px}
+.ideas li{list-style:none;padding:12px 0;border-top:1px solid rgba(246,246,242,.15);font-size:16px}
+.ideas b{color:var(--d-acc);font-weight:600}
+.strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strip img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.strip+p{margin-top:12px;font-size:14px;color:var(--d-mut)}
+.offer{margin-top:36px;border-top:2px solid var(--fg)}
+.row{display:grid;grid-template-columns:1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-size:20px}
+.row p{color:var(--mut);font-size:16px;margin-top:4px;max-width:60ch}
+.price{font-family:Raleway,sans-serif;font-weight:900;font-size:38px;line-height:1;white-space:nowrap;text-align:right;letter-spacing:-.02em}
+.price small{display:block;font-family:"Familjen Grotesk",sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mut);margin-top:6px}
+.next{margin-top:48px;padding:36px;background:var(--d-bg);color:var(--d-fg);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border-left:8px solid var(--tape)}
+.next h3{font-size:40px;margin-bottom:10px}
+.next p{color:#DEDED7;max-width:54ch}
+.btn{display:inline-block;background:var(--tape);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;white-space:nowrap}
+.btn:hover{background:#A3141A}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--d-acc);outline-offset:3px}
+.note{margin-top:22px;font-size:14px;color:var(--mut)}
+footer{padding:36px 0 48px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:860px){
+ .score{grid-template-columns:1fr 1fr}.score div{padding-bottom:20px}
+ .good,.cols,.sgrid{grid-template-columns:1fr}
+ .fix{grid-template-columns:1fr}.num{font-size:48px;margin-bottom:12px}
+ .next{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media (max-width:520px){
+ body{font-size:17px}.w{padding:0 20px}
+ .bar img{height:28px}.bar span{display:none}
+ .hero .eyebrow{margin-top:52px}
+ .score b{font-size:36px}
+ .row{grid-template-columns:1fr}.price{text-align:left}
+ .strip{grid-template-columns:1fr 1fr}.strip img:last-child{display:none}
+ .next{padding:26px 22px}.btn{text-align:center}
+}
+@page{size:900px 30000px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="w">
+  <div class="bar"><img src="img/logo.png" width="822" height="150" alt="Meble Świerkosz"><span>Mini-audyt · 5 grudnia 2026</span></div>
+  <p class="eyebrow">Wizytówka Google · strona · Facebook</p>
+  <h1>Strona już pracuje. <em>Teraz domknijmy Google i opinie.</em></h1>
+  <p class="lead">Panie Piotrze, meblenawymiargliwice.pl jest dziś pierwsza w Google na najważniejsze hasła w Gliwicach. Sprawdziłem też to, co klient widzi obok strony: wizytówkę w Mapach, opinie i Facebooka. Poniżej to, co działa, trzy rzeczy do domknięcia i próbka posta z Pana realizacji.</p>
+  <div class="score">
+   <div><b>Nr 1</b><small>na „meble na wymiar Gliwice”, „kuchnie” i „garderoby na wymiar Gliwice”</small></div>
+   <div><b>4,9 ★</b><small>140 opinii w Google</small></div>
+   <div class="bad"><b>1 z 31</b><small>opinii z ostatniego roku ma odpowiedź firmy</small></div>
+   <div class="bad"><b>2 adresy</b><small>Staromiejska 15 w Google, Tarnogórska 12 na Facebooku</small></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="w">
+  <p class="eyebrow">Co już działa</p>
+  <h2>Na tym warto budować</h2>
+  <ul class="good">
+   <li><b>Pierwsze miejsce w Google.</b> Nr 1 na „meble na wymiar Gliwice”, „garderoby na wymiar Gliwice”, „kuchnie na wymiar Gliwice” i na nazwę firmy. Na „szafy na wymiar Gliwice” nr 2.</li>
+   <li><b>Świetne opinie.</b> 4,9 ★ przy 140 opiniach. Jedyna niższa ocena (3 ★) ma dwa lata i odpowiedź firmy.</li>
+   <li><b>Wizytówka żyje.</b> Pan dodaje wpisy, ostatni zapowiada nową, większą halę. Google lubi wizytówki, które ktoś prowadzi.</li>
+   <li><b>Stary adres strony działa dalej.</b> Linki do mebleswierkosz.pl prowadzą na nową stronę, więc nic nie przepadło po zmianie domeny.</li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Trzy poprawki</p>
+  <h2>Co poprawiłbym najpierw</h2>
+  <p class="intro">Żadna z nich nie zmienia wyglądu strony. Skupiają się na tym, na co realnie mamy wpływ: żeby Google, Mapy i Facebook mówiły o firmie to samo, żeby opinie pracowały na kolejne zlecenia i żeby było widać, skąd przychodzą klienci.</p>
+
+  <article class="fix">
+   <div class="num">01</div>
+   <div>
+    <h3>Jeden adres wszędzie, także po przeprowadzce</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>W Google i na stronie adres to Staromiejska 15, a na Facebooku Tarnogórska 12. Klient, który porówna oba, nie wie, dokąd jechać.</li>
+       <li>Link na Facebooku prowadzi do starej domeny mebleswierkosz.pl. Działa dzięki przekierowaniu, ale lepiej wpisać nowy adres.</li>
+       <li>Nazwa wizytówki ma dopisane hasła: „PRODUCENT SZAF &amp; MEBLI NA WYMIAR”. Google zaleca samą nazwę firmy, a hasła w nazwie mogą ktoś zgłosić i wtedy wizytówka bywa zawieszana. Dziś działa, ale to niepotrzebne ryzyko.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Jeden adres i telefon w Google, na Facebooku i na stronie, zapisane dokładnie tak samo.</li>
+       <li>Przy przenosinach do nowej hali: zmiana w tych trzech miejscach jednego dnia, według gotowej listy.</li>
+       <li>Nazwa „Meble Świerkosz”, a szafy, kuchnie i garderoby w opisie, usługach i kategoriach dodatkowych, gdzie Google na to pozwala.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="tip">Po co: Google łączy wizytówkę ze stroną wtedy, gdy dane się zgadzają. A po przeprowadzce nikt nie przyjedzie pod stary adres.</p>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">02</div>
+   <div>
+    <h3>Opinie: odpowiedzi i prośba po montażu</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Z 70 opinii, które sprawdziłem, odpowiedź ma 27. Z ostatniego roku (31 opinii) tylko jedna.</li>
+       <li>Najnowsza opinia, sprzed tygodnia, wciąż czeka na odpowiedź.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Krótkie odpowiedzi na zaległe opinie z ostatniego roku. Napiszę je, Pan tylko zatwierdza.</li>
+       <li>Prosty szablon kilku zdań do kolejnych opinii, żeby odpowiedź zajmowała minutę.</li>
+       <li>Po montażu karteczka z kodem QR prosto do opinii. Bez rabatów i upominków za opinię, bo Google tego zabrania.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="tip">Po co: kto wybiera stolarza, czyta też odpowiedzi firmy. To najtańszy sposób, żeby 140 dobrych opinii pracowało na kolejne zlecenia.</p>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">03</div>
+   <div>
+    <h3>Statystyki, Search Console i podstrona Zabrze</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Na stronie nie widzę statystyk odwiedzin. Nie wiadomo, ile osób wchodzi, z jakich haseł i ilu z nich dzwoni.</li>
+       <li>Strona wspomina Zabrze, ale nie ma podstrony poświęconej klientom z Zabrza.</li>
+       <li>Na „szafy na wymiar Gliwice” strona jest druga. Wyżej jest serwis nastawiony tylko na szafy.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Podpięcie Google Search Console i prostych statystyk odwiedzin (z kliknięciami w telefon).</li>
+       <li>Dwie podstrony w obecnym stylu strony: „Meble na wymiar Zabrze” i „Szafy na wymiar Gliwice”, z Pana realizacjami.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="tip">Po co: żeby widzieć, z jakich haseł przychodzą klienci, i decydować na podstawie danych, a nie przeczucia.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="social">
+ <div class="w">
+  <p class="eyebrow">Facebook</p>
+  <h2>Każdy montaż to gotowy post</h2>
+  <p class="intro">Profil „Meble na Wymiar Gliwice Zabrze” ma 581 obserwujących i 3 opinie. Zdjęcia, które Pan i tak robi po montażu, wystarczą na regularne posty. A przeprowadzka do nowej hali to dobry temat na kilka z nich.</p>
+  <div class="sgrid">
+   <img class="post" src="img/post.webp" width="1080" height="1350" alt="Próbka posta: biała szafa przesuwna w czarnych profilach, napis Wnęka? Zrobimy z niej szafę." loading="lazy">
+   <div class="cap">
+    <h3>Próbka posta</h3>
+    <p>Zrobiona z Pana zdjęcia z realizacji, bez generatora. Format 4:5 na Facebook i Instagram.</p>
+    <div class="capbox">Wnęka? Zrobimy z niej szafę.
+
+Szafa przesuwna od podłogi do sufitu, zaprojektowana pod konkretne mieszkanie: półki, szuflady i drążki tam, gdzie są potrzebne.
+
+📞 796 796 770
+🌐 meblenawymiargliwice.pl
+
+#meblenawymiar #szafynawymiar #Gliwice #Zabrze</div>
+    <ul class="ideas">
+     <li><b>Przed i po</b>: pusta wnęka i gotowa szafa z jednego ujęcia.</li>
+     <li><b>Co jest w środku</b>: zdjęcie otwartej szafy i krótko, jak rozplanowano półki.</li>
+     <li><b>Nowa hala</b>: kilka postów z przeprowadzki produkcji.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="strip">
+   <img src="img/01.webp" width="1000" height="667" alt="Kuchnia z wyspą w kamieniu i dębową zabudową pod sufit" loading="lazy">
+   <img src="img/02.webp" width="1000" height="667" alt="Białe szafy przesuwne z czarnymi pasami i wnęką na telewizor" loading="lazy">
+   <img src="img/03.webp" width="1000" height="667" alt="Biała szafa z długimi uchwytami i otwartym regałem w sypialni" loading="lazy">
+  </div>
+  <p>Kolejne posty do zrobienia z Pana zdjęć.</p>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Ile to kosztuje</p>
+  <h2>Proponowany zakres</h2>
+  <div class="offer">
+   <div class="row"><div><b>Porządek w Google</b><p>Poprawki 01 i 03: nazwa, kategorie i adres w wizytówce, jeden adres w Google, na Facebooku i na stronie, lista na dzień przeprowadzki, dwie podstrony lokalne, Search Console i statystyki odwiedzin.</p></div><div class="price">790 zł<small>netto, jednorazowo</small></div></div>
+   <div class="row"><div><b>Opinie Google na autopilocie</b><p>Poprawka 02: odpowiedzi na zaległe opinie, szablon odpowiedzi, karteczka z kodem QR, alert przy słabszej ocenie i krótki raport co miesiąc.</p></div><div class="price">490 zł<small>+ 99 zł/mies., bez umowy na rok</small></div></div>
+   <div class="row"><div><b>Posty z realizacji (dodatek)</b><p>Facebook i Instagram z Pana zdjęć, każdy post do akceptacji przed publikacją.</p></div><div class="price">wycena<small>po krótkiej rozmowie</small></div></div>
+  </div>
+  <div class="next">
+   <div>
+    <h3>Jeden krok</h3>
+    <p>Wystarczy odpisać „tak” albo zadzwonić. Przy odpowiedzi do 18 grudnia zrobię to jeszcze przed świętami.</p>
+   </div>
+   <a class="btn" href="tel:+48503511148">Zadzwoń: 503 511 148</a>
+  </div>
+  <p class="note">Dane z 5 grudnia 2026: Mapy Google, wyszukiwarka Google, Facebook, meblenawymiargliwice.pl. Pozycje w Google zmieniają się z dnia na dzień i zależą od miejsca, z którego ktoś szuka.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>Przygotował Daniel Popiel · ODNOVA°studio · <a href="https://www.odnovastudio.com">odnovastudio.com</a></span><span>kontakt@odnovastudio.com</span></div></footer>
+</body>
+</html>
