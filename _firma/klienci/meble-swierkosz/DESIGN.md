@@ -86,3 +86,9 @@
   - `--hdr-bg2: #F6F6F2`
 - Kolejność sekcji: start → oferta → wspolpraca → realizacje → opinie → o-nas → faq → kontakt
 
+
+## Runda r11 (6.12.2026) – płatne poprawki 450 zł netto
+- Favicon: wersja C (białe Ś na #C8191F), Ś z Familjen Grotesk Bold jako ścieżka SVG, wyśrodkowane co do piksela – klient chciał „bardziej wyrównaną”.
+- Szafa w hero: odboje 8 px przy ścianach stoją, każde skrzydło ma profil 7 px z obu stron (klient: odboje nie mogą jechać z drzwiami, profile równej grubości).
+- Telefon: pionowa miarka przy 6 krokach (10–60), „Krok N” zamiast kółek; opisy galerii w siatce, żeby długi tekst nie wchodził na licznik.
+- Podgląd: p/meble-swierkosz-r11/ (baza = strona klienta z 5.12, jego teksty).
