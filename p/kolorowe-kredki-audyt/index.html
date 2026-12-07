@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kolorowe Kredki · mini-audyt widoczności w Google i social media</title>
+<meta name="description" content="Mini-audyt wizytówki Google, opinii i social mediów Niepublicznego Przedszkola Kolorowe Kredki w Będzinie: co działa, 3 poprawki i próbka posta.">
+<meta property="og:title" content="Kolorowe Kredki · mini-audyt widoczności">
+<meta property="og:image" content="https://www.odnovastudio.com/p/kolorowe-kredki-audyt/img/post.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EE;--fg:#23163F;--mut:#5A4E72;--line:rgba(35,22,63,.13);--acc:#7A0FD9;--red:#EE4929;--yel:#FCB803;--pink:#FB6F92;--blue:#2EA3F2;--green:#3FA535;--d-bg:#2A1652;--d-fg:#fff;--d-mut:#D3C8EA;--ok:#2C7A24;--warn:#C2341A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 18px/1.65 "Nunito",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.big,.score b,.num,.price{font-variant-numeric:lining-nums}
+h1,h2,h3,.big{font-family:"Quicksand",system-ui,sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.025em}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.hero{background:var(--d-bg);color:var(--d-fg);padding:26px 0 72px;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--red) 0 20%,var(--yel) 20% 40%,var(--green) 40% 60%,var(--blue) 60% 80%,var(--pink) 80% 100%)}
+.bar{display:flex;align-items:center;gap:16px}
+.bar .lg{background:#fff;border-radius:16px;padding:6px 12px}
+.bar img{height:74px;width:auto}
+.bar .dt{margin-left:auto;font-size:14px;color:var(--d-mut)}
+.hero .eyebrow{margin:64px 0 18px;color:var(--yel)}
+.hero h1{font-size:clamp(44px,7vw,90px);max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.lead{margin-top:26px;max-width:62ch;font-size:20px;color:#EDE7F8}
+.score{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.18)}
+.score div{padding:24px 20px 0 0}
+.score b{display:block;font-family:"Quicksand",sans-serif;font-weight:700;font-size:clamp(40px,4.8vw,58px);line-height:.95;white-space:nowrap;letter-spacing:-.03em}
+.score small{display:block;margin-top:10px;font-size:15px;line-height:1.4;color:var(--d-mut);max-width:22ch}
+.score .bad b{color:#FF9C8A}
+section{padding:88px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(38px,5.4vw,64px);margin:14px 0 22px;max-width:17ch}
+.intro{max-width:64ch;color:var(--mut)}
+.good{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.good li{list-style:none;padding:18px 0 18px 34px;border-top:1px solid var(--line);position:relative}
+.good li::before{content:"";position:absolute;left:4px;top:27px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.fix{display:grid;grid-template-columns:110px 1fr;gap:0 36px;padding:44px 0;border-top:1px solid var(--line)}
+.fix:first-of-type{margin-top:28px}
+.num{font-family:"Quicksand",sans-serif;font-weight:700;font-size:92px;line-height:.8;letter-spacing:-.04em;color:var(--red)}
+.fix:nth-of-type(2) .num{color:var(--green)}
+.fix:nth-of-type(3) .num{color:var(--blue)}
+.fix h3{font-size:clamp(28px,3.3vw,40px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin-bottom:10px}
+.now h4{color:var(--warn)}.todo h4{color:var(--ok)}
+.cols ul{padding-left:18px}.cols li{margin:6px 0}
+.why{margin-top:20px;padding:16px 20px;border-left:3px solid var(--acc);background:#F1E8FC;font-size:16px;border-radius:0 12px 12px 0}
+.why b{color:var(--acc)}
+.social{background:var(--d-bg);color:var(--d-fg)}
+.social .eyebrow{color:var(--yel)}
+.social .intro{color:var(--d-mut)}
+.sgrid{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.post{box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border-radius:6px}
+.cap{font-size:17px;color:#EDE7F8}
+.cap h3{font-size:42px;color:var(--d-fg);margin-bottom:16px}
+.capbox{margin-top:18px;padding:20px 22px;border:1px solid rgba(255,255,255,.22);border-radius:14px;white-space:pre-line;font-size:16px;line-height:1.55}
+.ideas{margin-top:28px}
+.ideas li{list-style:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.15);font-size:16px}
+.ideas b{color:var(--yel);font-weight:700}
+.strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strip img{aspect-ratio:3/2;object-fit:cover;width:100%;border-radius:6px}
+.strip+p{margin-top:12px;font-size:14px;color:var(--d-mut)}
+.offer{margin-top:36px;border-top:2px solid var(--fg)}
+.row{display:grid;grid-template-columns:1fr auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row b{font-size:20px}
+.row p{color:var(--mut);font-size:16px;margin-top:4px;max-width:60ch}
+.price{font-family:"Quicksand",sans-serif;font-weight:700;font-size:40px;line-height:1;white-space:nowrap;text-align:right;letter-spacing:-.03em}
+.price small{display:block;font-family:"Nunito",sans-serif;font-weight:400;font-size:14px;letter-spacing:0;color:var(--mut);margin-top:6px}
+.next{margin-top:48px;padding:36px;background:var(--d-bg);color:var(--d-fg);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border-left:6px solid var(--yel);border-radius:0 18px 18px 0}
+.next h3{font-size:42px;margin-bottom:10px}
+.next p{color:#EDE7F8;max-width:54ch}
+.btn{display:inline-block;background:var(--yel);color:var(--fg);text-decoration:none;font-weight:800;padding:16px 26px;white-space:nowrap;border-radius:40px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.note{margin-top:22px;font-size:14px;color:var(--mut)}
+footer{padding:36px 0 47.2px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:860px){
+ .score{grid-template-columns:1fr 1fr}.score div{padding-bottom:20px}
+ .good,.cols,.sgrid{grid-template-columns:1fr}
+ .fix{grid-template-columns:1fr}.num{font-size:64px;margin-bottom:10px}
+ .next{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media (max-width:520px){
+ body{font-size:17px}.w{padding:0 20px}
+ .bar img{height:56px}.bar .dt{display:none}
+ .hero .eyebrow{margin-top:44px}
+ .score b{font-size:38px}
+ .row{grid-template-columns:1fr}.price{text-align:left}
+ .strip{grid-template-columns:1fr 1fr}.strip img:last-child{display:none}
+ .next{padding:26px 22px}.btn{text-align:center;white-space:normal}
+}
+@page{size:900px 30000px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="w">
+  <div class="bar"><span class="lg"><img src="img/logo.png" width="500" height="330" alt="Kolorowe Kredki"></span><span class="dt">Mini-audyt · 6 grudnia 2026</span></div>
+  <p class="eyebrow">Wizytówka Google · strona · social media</p>
+  <h1>Same piątki od rodziców. <em>Czas, żeby Mapy Google to pokazały.</em></h1>
+  <p class="lead">Kolorowe Kredki mają w Google 39 opinii i każda to 5 gwiazdek. Na „przedszkole niepubliczne Będzin” są Państwo pierwsi. Ale rodzic, który wpisze po prostu „przedszkole Będzin”, widzi Państwa w Mapach dopiero na 16. miejscu. Zanim rodzice zaczną szukać przedszkola na rok 2027/2028, warto to zmienić. Poniżej to, co już działa, i trzy rzeczy, które zrobiłbym najpierw.</p>
+  <div class="score">
+   <div><b>5,0 ★</b><small>39 opinii w Google, wszystkie na 5 gwiazdek</small></div>
+   <div><b>Nr 1</b><small>na „przedszkole niepubliczne Będzin”</small></div>
+   <div class="bad"><b>16. z 22</b><small>w Mapach Google na „przedszkole Będzin”</small></div>
+   <div class="bad"><b>0 z ok. 10</b><small>opinii z ostatniego roku ma odpowiedź przedszkola</small></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section>
+ <div class="w">
+  <p class="eyebrow">Co już działa</p>
+  <h2>Na tym warto budować</h2>
+  <ul class="good">
+   <li><b>Same piątki.</b> 5,0 ★ przy 39 opiniach, bez ani jednej słabszej oceny. Rodzice piszą o empatii kadry, domowej atmosferze i ciekawych zajęciach dodatkowych.</li>
+   <li><b>Pierwsze miejsce w Google</b> na „przedszkole niepubliczne Będzin”. Kto szuka właśnie przedszkola niepublicznego, trafia na Państwa.</li>
+   <li><b>Zadbana strona.</b> Formularz rekrutacyjny online, dokumenty do pobrania, klikany telefon, kalendarz dni wolnych 2026/2027 i opinie z Google na stronie głównej. Jest też podpięty pomiar Google (Site Kit).</li>
+   <li><b>Wyróżniająca oferta.</b> Bezpłatne wczesne wspomaganie rozwoju z zespołem specjalistów, logopeda i fizjoterapeuta w kadrze, angielski, tańce, Krav Maga i sensoplastyka, otwarte od 6:30 do 17:00.</li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Trzy poprawki</p>
+  <h2>Co zrobiłbym najpierw</h2>
+  <p class="intro">Wszystkie dotyczą tego, co rodzic widzi w Google, zanim zadzwoni do przedszkola: wizytówki w Mapach, opinii i wyników wyszukiwania. Żadna nie wymaga nowej strony – Państwa strona jest w dobrych rękach.</p>
+
+  <article class="fix">
+   <div class="num">01</div>
+   <div>
+    <h3>Podziękowania pod opiniami</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Na 39 opinii przedszkole odpowiedziało pod 4, wszystkie sprzed ok. 2 lat.</li>
+       <li>Z ok. 10 opinii z ostatnich 12 miesięcy żadna nie ma odpowiedzi.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Krótko podziękować pod każdą opinią z ostatniego roku: ciepło, bez imion dzieci i szczegółów z przedszkola.</li>
+       <li>Od teraz odpowiadać na nowe opinie w ciągu kilku dni.</li>
+       <li>Kod QR w szatni i prośba o opinię w dwóch naturalnych momentach: po adaptacji i na koniec roku przedszkolnego.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="why"><b>Po co:</b> rodzic, który wybiera przedszkole, czyta nie tylko opinie, ale też odpowiedzi. Ciepłe słowo od dyrekcji pokazuje, kto będzie po drugiej stronie. To najtańsza poprawka z trzech, a widać ją od razu.</p>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">02</div>
+   <div>
+    <h3>Wizytówka, która żyje przed zapisami</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>Ostatni wpis na wizytówce to „Dzień otwarty” sprzed 3 lat.</li>
+       <li>Rodzic, który ją otworzy, nie zobaczy tego, co dzieje się dziś: zajęć dodatkowych, bezpłatnego wczesnego wspomagania, kalendarza na ten rok.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Wpis co dwa tygodnie: zaproszenie na wizytę w przedszkolu (tak jak w Państwa opisie rekrutacji), bezpłatne wczesne wspomaganie rozwoju, zajęcia dodatkowe. Jeśli zaplanują Państwo dzień otwarty, wpis z datą jako wydarzenie.</li>
+       <li>Aktualne zdjęcia: budynek z kredkami na elewacji, sale, plac – bez twarzy dzieci.</li>
+       <li>Usługi w wizytówce (wczesne wspomaganie, logopeda, fizjoterapia, angielski, tańce, Krav Maga, sensoplastyka) i link do formularza rekrutacyjnego.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="why"><b>Po co:</b> wizytówka, na której coś się dzieje, wygląda jak przedszkole, które żyje – i Google chętniej ją pokazuje. Te same wpisy mogą trafić do Aktualności na stronie, gdzie dziś są tylko dwa wpisy testowe z maja 2025.</p>
+   </div>
+  </article>
+
+  <article class="fix">
+   <div class="num">03</div>
+   <div>
+    <h3>Wyżej w Mapach na „przedszkole Będzin”</h3>
+    <div class="cols">
+     <div class="now"><h4>Jak jest</h4>
+      <ul>
+       <li>W Mapach 16. miejsce z 22. Wyżej są głównie przedszkola miejskie (m.in. nr 4, 13, 15, 2 i 8), choć często mają słabsze oceny.</li>
+       <li>W wyszukiwarce ok. 5. miejsce, za m.in. bedzin.pl i przedszkolowo.pl.</li>
+       <li>Tytuł strony głównej w Google to „Strona główna – Niepubliczne Przedszkole Kolorowe Kredki”: bez słowa „Będzin”. Strona nie ma opisu do wyników, a w danych dla Google brakuje adresu i godzin.</li>
+      </ul>
+     </div>
+     <div class="todo"><h4>Co zrobić</h4>
+      <ul>
+       <li>Opis wizytówki z naturalnym „przedszkole w Będzinie, ul. Siemońska 15” i dodatkowe kategorie pasujące do oferty.</li>
+       <li>Te same dane (nazwa, adres, telefon, godziny 6:30–17:00) w wizytówce, na stronie i w katalogach przedszkoli.</li>
+       <li>Tytuł np. „Przedszkole niepubliczne Będzin – Kolorowe Kredki”, opis ok. 150 znaków, podstrona WWR jako „Wczesne wspomaganie rozwoju Będzin – bezpłatne zajęcia” oraz dane strukturalne z adresem i godzinami. Przygotuję to gotowe do wklejenia dla Państwa osoby od strony.</li>
+      </ul>
+     </div>
+    </div>
+    <p class="why"><b>Po co:</b> rodzic szuka przedszkola w telefonie i rzadko przewija Mapy dalej niż kilka pierwszych miejsc. Przy takich opiniach Kolorowe Kredki powinny być w tej pierwszej grupie.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="social">
+ <div class="w">
+  <p class="eyebrow">Facebook i wizytówka Google</p>
+  <h2>Budynek z kredkami to gotowy post</h2>
+  <p class="intro">Na Państwa stronie są prawdziwe zdjęcia: biały budynek z wielkimi kredkami na elewacji, zespół przed wejściem, plan zajęć dodatkowych. To lepszy materiał niż grafiki z banku zdjęć, bo rodzic widzi miejsce, do którego przyprowadzi dziecko. I nie ma na nich dzieci, więc nie trzeba zbierać zgód.</p>
+  <div class="sgrid">
+   <img class="post" src="img/post.webp" width="1080" height="1350" alt="Próbka posta: budynek przedszkola z kredkami na elewacji, logo Kolorowe Kredki i napis Przedszkole, które inspiruje">
+   <div class="cap">
+    <h3>Próbka posta</h3>
+    <p>Zrobiona ze zdjęcia budynku i hasła z Państwa strony, bez generatora. Format 4:5 na Facebook i Instagram.</p>
+    <div class="capbox">Przedszkole, które inspiruje. 🖍️
+
+Małe grupy, logopeda i fizjoterapeuta w kadrze, a do tego angielski, tańce, Krav Maga i sensoplastyka. Dla dzieci, które potrzebują wsparcia – bezpłatne zajęcia wczesnego wspomagania rozwoju.
+
+Zadzwoń do Dyrektora i umów wizytę – zobacz, jak Twoje dziecko czuje się u nas.
+
+📞 531 505 954
+📍 ul. Siemońska 15, Będzin · pon.–pt. 6:30–17:00
+
+#przedszkolebędzin #będzin #przedszkoleniepubliczne</div>
+    <ul class="ideas">
+     <li><b>Poznajcie nas</b>: karuzela z kadrą – zdjęcia i role są już na stronie.</li>
+     <li><b>Tydzień w Kredkach</b>: plan zajęć dodatkowych jako jedna kolorowa grafika.</li>
+     <li><b>Bezpłatne WWR</b>: dla kogo, jakie dokumenty, jak się zgłosić – w 5 prostych slajdach.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="strip">
+   <img src="img/01.webp" width="1000" height="666" alt="Budynek przedszkola przy ul. Siemońskiej z kredkami na elewacji i trawnikiem">
+   <img src="img/02.webp" width="1000" height="666" alt="Dwie osoby z zespołu przedszkola przed wejściem do budynku">
+   <img src="img/03.webp" width="1000" height="666" alt="Plan zajęć rozwijających zainteresowania: angielski, Krav Maga i inne">
+  </div>
+  <p>Kolejne posty do zrobienia z Państwa zdjęć i materiałów.</p>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <p class="eyebrow">Ile to kosztuje</p>
+  <h2>Proponowany zakres</h2>
+  <div class="offer">
+   <div class="row"><div><b>Porządek w Google</b><p>Poprawki 02 i 03: uzupełniona wizytówka (opis, kategorie, usługi, zdjęcia, link do zapisów), pierwsze wpisy przed zapisami, te same dane w wizytówce, na stronie i w katalogach, gotowe tytuły, opisy i dane strukturalne dla Państwa osoby od strony oraz Google Search Console do mierzenia efektów.</p></div><div class="price">790 zł<small>netto, jednorazowo</small></div></div>
+   <div class="row"><div><b>Opinie Google na autopilocie</b><p>Poprawka 01: odpowiedzi na zaległe i nowe opinie, kod QR do szatni, prośba o opinię po adaptacji i na koniec roku, alert przy słabszej ocenie i krótki raport co miesiąc.</p></div><div class="price">490 zł<small>+ 99 zł/mies., bez umowy na rok</small></div></div>
+   <div class="row"><div><b>Posty z przedszkola (dodatek)</b><p>Facebook i wizytówka Google z Państwa zdjęć; zdjęcia dzieci tylko za zgodą rodziców. Każdy post do akceptacji przed publikacją.</p></div><div class="price">wycena<small>po krótkiej rozmowie</small></div></div>
+  </div>
+  <div class="next">
+   <div>
+    <h3>Jeden krok</h3>
+    <p>Wystarczy odpisać „tak” albo zadzwonić. Przy odpowiedzi do 18 grudnia zrobię to jeszcze przed świętami.</p>
+   </div>
+   <a class="btn" href="tel:+48503511148">Zadzwoń: 503 511 148</a>
+  </div>
+  <p class="note">Dane z 6 grudnia 2026: Mapy Google, wyszukiwarka Google, kolorowe-kredki-bedzin.pl. Pozycje w Google zmieniają się z dnia na dzień i zależą od miejsca, z którego ktoś szuka.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="w"><span>Przygotował Daniel Popiel · ODNOVA°studio · <a href="https://www.odnovastudio.com">odnovastudio.com</a></span><span>kontakt@odnovastudio.com</span></div></footer>
+</body>
+</html>
