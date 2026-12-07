@@ -35,3 +35,7 @@
 - Hero: SVG arkusza → (scroll, sticky) zdjęcie tego samego arkusza → odjazd kamery do maszyny offsetowej (klatki WebP na canvasie, p/knapdruk/klatki/{l,s}). Canvas dopasowany w JS do arkusza SVG (arkusz w kadrze filmu: x 4,9–93%, y 4,6%).
 - Sekcje: H2 z niespasowanym CMYK (keyframes `reg`), ikony oferty wycierane clip-path, pasek kontrolny segmentami, trasy na mapie przez maskę z pathLength=1, pulsujący punkt Agatówki. Reduced motion wyłącza wszystko.
 - Maszyna jest z AI – przy wdrożeniu film z prawdziwej drukarni.
+
+## Runda 3 – 2D (8.12)
+- Film zdjęty na prośbę Daniela („coś w 2D”). Hero: przewijanie zmienia prace na arkuszu, potem cięcie na gotowe druki (grupy .pz ul/wz1–4/kal/et w każdej płycie, .sh-only gaśnie).
+- Pas słów pod hero, ikony rysowane kreską, kroki po kolei, mapa jako arkusz próbny (raster 15°, okręgi 10/20 km, płynące trasy).
