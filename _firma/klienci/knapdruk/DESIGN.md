@@ -39,3 +39,6 @@
 ## Runda 3 – 2D (8.12)
 - Film zdjęty na prośbę Daniela („coś w 2D”). Hero: przewijanie zmienia prace na arkuszu, potem cięcie na gotowe druki (grupy .pz ul/wz1–4/kal/et w każdej płycie, .sh-only gaśnie).
 - Pas słów pod hero, ikony rysowane kreską, kroki po kolei, mapa jako arkusz próbny (raster 15°, okręgi 10/20 km, płynące trasy).
+
+## Runda 5 (8.12) — kursor
+- Kursor „kropka z logo”: czerwona kropka + opóźniony pierścień; na linkach rośnie, na przyciskach i telefonach wypełnia się. Tylko mysz (hover+pointer:fine), nad polami formularza zwykły kursor tekstowy. Odrzucony: nóż introligatorski (wariant 5).
