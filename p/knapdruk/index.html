@@ -271,9 +271,10 @@ html:not(.js) .map .rt{stroke-dashoffset:0}
 @media (max-width:420px){.hdr .wrap>.btn{display:none}}
 .kc-d,.kc-r{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .2s}
 .kc-d{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
-.kc-r{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--red);transition:opacity .2s,width .25s,height .25s,margin .25s,background-color .25s,border-color .25s}
-.kc-r.big{width:56px;height:56px;margin:-28px 0 0 -28px}
-.kc-r.fill{width:68px;height:68px;margin:-34px 0 0 -34px;background:rgba(221,62,69,.16);border-color:transparent}
+.kc-r{width:0;height:0}
+.kc-r::after{content:"";position:absolute;left:-34px;top:-34px;width:68px;height:68px;box-sizing:border-box;border-radius:50%;border:3px solid var(--red);transform:scale(.5);transition:transform .25s,background-color .25s,border-color .25s}
+.kc-r.big::after{transform:scale(.82)}
+.kc-r.fill::after{transform:scale(1);background:rgba(221,62,69,.16);border-color:transparent}
 html.kc.kc-on .kc-d,html.kc.kc-on .kc-r{opacity:1}
 html.kc.kc-tx .kc-d,html.kc.kc-tx .kc-r{opacity:0}
 html.kc,html.kc *{cursor:none}
