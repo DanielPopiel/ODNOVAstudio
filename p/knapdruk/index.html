@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drukarnia Knap-Druk – Stalowa Wola, Agatówka | ulotki, katalogi, kalendarze, wizytówki</title>
+<meta name="description" content="Drukarnia offsetowa i cyfrowa, introligatornia i studio graficzne w Agatówce pod Stalową Wolą. Od 1988 roku. Ulotki, plakaty, katalogi, foldery, notesy, wizytówki, etykiety, kalendarze. Tel. 15 844 34 12.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3F2EE'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23DD3E45'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F3F2EE">
+<meta property="og:type" content="website"><meta property="og:title" content="Drukarnia Knap-Druk — propozycja nowej strony"><meta property="og:description" content="Podgląd nowej strony drukarni Knap-Druk (ODNOVA Studio)."><meta property="og:url" content="https://www.odnovastudio.com/p/knapdruk/"><meta property="og:image" content="https://www.odnovastudio.com/p/knapdruk/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F2EE;--paper2:#E9E7E1;--sheet:#FFFFFF;--ink:#1E1D1E;--ink2:#58565A;--line:#D5D2CB;
+  --night:#1C1B1D;--night2:#262528;--on:#F1EFEA;--on2:#ABA8AE;--nline:#3A383D;
+  --red:#DD3E45;--red-d:#B3262E;--c:#13A0DA;--m:#E3267E;--y:#F6D21E;
+  --head:'Rubik',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
+  --wrap:1240px;--hdr-h:76px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.62 var(--body);caret-color:var(--red);accent-color:var(--red-d)}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.04;letter-spacing:-.022em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+section[id]{scroll-margin-top:calc(var(--hdr-h) + 8px)}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:50px;padding:.8em 1.35em;border-radius:4px;font:600 1rem/1 var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:var(--red-d);color:#fff}
+.btn-red:hover{background:#951C23}
+.btn-line{border-color:currentColor}
+.btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ── nagłówek ── */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(243,242,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.hdr.sc{box-shadow:0 6px 24px -18px rgba(0,0,0,.5)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:block;width:172px;flex:none}
+.logo svg{width:100%}
+.logo .ink{fill:var(--ink)}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;color:var(--ink2);padding:6px 0;border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--red)}
+.tel{font-weight:600;text-decoration:none;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tel:hover{color:var(--red-d)}
+.hdr .btn{min-height:44px;padding:.65em 1.15em}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:flex;align-items:center;gap:8px;font-weight:600;padding:0 4px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary i{display:block;width:20px;height:2px;background:currentColor;position:relative}
+.mnav summary i::before,.mnav summary i::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor}
+.mnav summary i::before{top:-6px}.mnav summary i::after{top:6px}
+.mnav[open] summary i{background:transparent}.mnav[open] summary i::before{top:0;transform:rotate(45deg)}.mnav[open] summary i::after{top:0;transform:rotate(-45deg)}
+.mnav nav{position:absolute;right:0;top:calc(100% + 14px);background:var(--sheet);border-radius:14px;padding:10px;min-width:240px;box-shadow:0 14px 28px -18px rgba(0,0,0,.4)}
+.mnav nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;text-decoration:none;font-weight:500;border-radius:8px}
+.mnav nav a:hover{background:var(--paper)}
+.mnav nav a.btn:hover{background:#951C23;color:#fff}
+.mnav nav .btn{margin-top:6px;justify-content:center;width:100%}
+
+/* ── hero ── */
+.hero{padding:calc(var(--hdr-h) + clamp(36px,6vw,84px)) 0 clamp(48px,6vw,80px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(3rem,5.5vw,5.1rem);font-weight:600;letter-spacing:-.035em;line-height:.98}
+.hero h1 .dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--red);vertical-align:.08em;margin-left:.04em}
+.lead{margin-top:26px;font-size:clamp(1.08rem,1.35vw,1.22rem);color:var(--ink2);max-width:33em}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hours{margin-top:22px;font-size:.98rem;color:var(--ink2);display:flex;align-items:center;gap:10px}
+.hours::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
+
+.sheetbox{position:relative}
+.sheet{width:100%;filter:drop-shadow(0 30px 40px rgba(40,30,20,.16)) drop-shadow(0 2px 3px rgba(40,30,20,.12))}
+.sheet text{font-family:var(--head)}
+.plate{mix-blend-mode:multiply}
+@keyframes land{from{opacity:0;transform:translate(var(--dx),var(--dy))}to{opacity:1;transform:none}}
+.sheet .plate{animation:land 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+.pc{--dx:-16px;--dy:-9px;--d:.15s}.pm{--dx:14px;--dy:7px;--d:.55s}.py{--dx:-7px;--dy:14px;--d:.95s}.pk{--dx:9px;--dy:-12px;--d:1.35s}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:.92rem;color:var(--ink2)}
+.cap .seq{display:flex;gap:6px;align-items:center}
+.cap .seq i{width:12px;height:12px;display:block;animation:land .6s both;--dx:0;--dy:0}
+.cap .seq i:nth-child(1){background:var(--c);animation-delay:.15s}.cap .seq i:nth-child(2){background:var(--m);animation-delay:.55s}.cap .seq i:nth-child(3){background:var(--y);animation-delay:.95s}.cap .seq i:nth-child(4){background:var(--ink);animation-delay:1.35s}
+
+/* pasek kontrolny */
+.bar{display:grid;grid-template-columns:repeat(24,1fr);height:14px}
+.bar i{display:block}
+
+/* ── sekcje ── */
+.sec{padding:clamp(72px,9vw,128px) 0}
+.dark{background:var(--night);color:var(--on)}
+.dark ::selection{background:var(--y);color:var(--ink)}
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(40px,5vw,68px)}
+.sh h2,.deliv h2,.contact h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
+.sh p{font-size:1.1rem;color:var(--ink2);max-width:30em}
+.dark .sh p{color:var(--on2)}
+
+/* produkty – lista */
+.prod{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,80px);border-top:1px solid var(--nline)}
+.prod li{display:grid;grid-template-columns:clamp(54px,6vw,72px) 1fr;gap:20px;padding:30px 0;border-bottom:1px solid var(--nline);align-items:start}
+.prod svg{width:100%;color:var(--on)}
+.prod h3{font-size:clamp(1.55rem,2.2vw,2rem);font-weight:600;transition:text-shadow .35s}
+.prod li:hover h3{text-shadow:-3px -1px 0 rgba(19,160,218,.8),3px 1px 0 rgba(227,38,126,.75),1px 3px 0 rgba(246,210,30,.8)}
+.prod p{margin-top:8px;color:var(--on2);font-size:1.03rem;max-width:30em}
+.more{margin-top:34px;font-size:1.08rem;color:var(--on2);max-width:52em}
+.more b{color:var(--on);font-family:var(--head);font-weight:600}
+
+/* proces */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.steps li{padding-top:22px;border-top:2px solid var(--line);position:relative;transition:border-color .6s}
+.steps li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--ink);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.js .steps li.in::before{width:100%}
+html:not(.js) .steps li::before,.steps li.in::before{width:100%}
+.steps .n{font:600 clamp(2.2rem,2.8vw,2.75rem)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:lining-nums;display:block;margin-bottom:18px;color:var(--ink)}
+.steps .n{display:flex;align-items:flex-start;gap:12px}.steps .n::after{content:"";width:14px;height:14px;margin-top:.12em;background:var(--sw)}.steps li:nth-child(1){--sw:var(--c)}.steps li:nth-child(2){--sw:var(--m)}.steps li:nth-child(3){--sw:var(--y)}.steps li:nth-child(4){--sw:var(--ink)}
+.steps h3{font-size:1.45rem}
+.steps p{margin-top:10px;color:var(--ink2);font-size:1.03rem}
+.since{margin-top:clamp(56px,7vw,92px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start;padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.since p{font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.36;letter-spacing:-.01em;font-family:var(--head);font-weight:500}
+.since p b{font-weight:600;color:var(--red-d)}
+.since .side{font:400 1.05rem/1.62 var(--body);color:var(--ink2);letter-spacing:0}
+
+/* papier i wykończenie */
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+.spec h3{font-size:1.5rem;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.sec2{background:var(--paper2)}.sec2 .sh p{color:var(--ink2)}
+.spec ul{list-style:none;margin:0;padding:0}
+.spec li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid #CFCBC3;font-size:1.08rem}
+.spec li span{color:var(--ink2);text-align:right;font-size:.98rem}
+
+/* dowóz */
+.deliv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.deliv .txt p{margin-top:20px;font-size:1.1rem;color:var(--ink2);max-width:28em}
+.towns{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;padding:0;list-style:none}
+.towns li{position:relative;padding-left:16px;font-weight:600;font-size:1.05rem}
+.towns li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.map{background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:clamp(10px,1.5vw,18px)}
+.map svg text{font-family:var(--body);font-weight:600}
+
+/* kontakt */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:start}
+.contact .intro{margin-top:18px;color:var(--on2);font-size:1.1rem;max-width:26em}
+.dl{margin-top:36px;border-top:1px solid var(--nline)}
+.dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--nline)}
+.dl dt{color:var(--on2);font-size:.98rem}
+.dl dd{margin:0;font-weight:500}
+.dl a{text-decoration:none;border-bottom:1px solid var(--nline)}
+.dl a:hover{border-color:var(--y)}
+.big{font:600 1.5rem/1.25 var(--head);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.form{background:var(--sheet);color:var(--ink);border-radius:2px;padding:clamp(24px,3.4vw,44px)}
+.form h3{font-size:1.7rem}
+.form .sub{margin-top:8px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:28px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label,.f legend{font-weight:600;font-size:.98rem}
+.f input,.f select,.f textarea{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:50px;width:100%}
+.f textarea{min-height:110px;resize:vertical}
+fieldset.f{border:0;padding:0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:4px;cursor:pointer;background:var(--paper)}
+.chips input{width:auto;min-height:0;margin:0}
+.chips label:has(input:checked){border-color:var(--ink);background:#fff}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px}
+.send small{color:var(--ink2);font-size:.92rem}
+.ok{display:none;margin-top:16px;padding:14px 16px;border-left:3px solid #2E9B57;background:var(--paper)}
+.ok.on{display:block}
+
+/* stopka */
+.foot{padding:48px 0 calc(48px + env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.foot .logo{width:150px}
+.foot nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot nav a{text-decoration:none;color:var(--ink2);padding:10px 0}
+.foot nav a:hover{color:var(--ink)}
+.foot p{color:var(--ink2);font-size:.95rem;width:100%;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* pasek mobilny */
+.mbar{display:none}
+
+/* odsłanianie */
+.js .rv{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .nav,.hdr .tel{display:none}
+  .mnav{display:block;margin-left:auto}
+}
+@media (max-width:900px){
+  .hero .wrap,.sh,.deliv,.contact .wrap,.since{grid-template-columns:1fr}
+  .sheetbox{max-width:640px}
+  .prod{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .spec{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:1.03rem}
+  .hdr .wrap{gap:14px;min-height:64px}
+  .logo{width:138px}
+  .hero h1{font-size:clamp(2.9rem,13.5vw,3.9rem)}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .steps{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .dl div{grid-template-columns:1fr;gap:2px}
+  .prod li{grid-template-columns:48px 1fr;gap:16px;padding:24px 0}
+  .cap{flex-direction:column;gap:8px}
+  .bar{grid-template-columns:repeat(12,1fr)}
+  .bar i:nth-child(n+13){display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(28,27,29,.96);transform:translateY(110%);transition:transform .35s}
+  .mbar a{min-height:48px;justify-content:center}
+  .mbar .btn-line{color:var(--on)}
+  body.past-hero .mbar{transform:none}
+  html:not(.js) .mbar{transform:none}
+  .foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .js .rv{transform:translateY(6px)}
+}
+@media (max-width:420px){.hdr .wrap>.btn{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sheet .plate,.cap .seq i{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .steps li::before{transition:none;width:100%}
+}
+
+@media (max-width:620px){
+  .sheetbox{margin-inline:calc(-1*clamp(20px,4vw,40px))}
+  .cap{padding-inline:20px}
+  .sheet .slug{display:none}.sheet text.lg{font-size:30px}.sheet text.lbl{font-size:25px}
+  .spec li{flex-direction:column;gap:2px;padding:13px 0}.spec li span{text-align:left}
+  .map svg text{font-size:26px}
+}
+.f input:not([type=checkbox]):not([type=radio]):focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.chips label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.err{display:none;margin-top:8px;color:var(--red-d);font-weight:500}.err.on{display:block}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kd-logo" viewBox="0 0 235 55"><path class="ink" fill-rule="evenodd" d="M81.58 51.88C80.82 51.68 80.88 52.52 80.89 41.88C80.89 32.73 80.90 32.34 81.08 32.10C81.42 31.65 81.84 31.59 84.27 31.62C86.81 31.65 86.70 31.62 87.19 32.62C87.54 33.34 87.69 33.34 88.65 32.60C89.18 32.19 89.61 31.95 89.99 31.84C90.30 31.75 90.84 31.59 91.20 31.48C92.66 31.02 98.29 31.06 100.35 31.54C102.22 31.98 102.52 32.09 103.36 32.65C105.05 33.79 105.58 35.10 105.81 38.75C106.10 43.16 105.50 46.32 104.11 47.69C103.19 48.60 102.66 48.88 100.99 49.32C99.46 49.72 99.43 49.72 97.10 49.79C93.35 49.89 92.28 49.81 90.93 49.36C90.03 49.06 89.68 48.89 89.18 48.48C88.30 47.77 87.95 47.66 87.65 47.97C87.50 48.12 87.49 48.30 87.55 49.59C87.62 51.02 87.61 51.06 87.38 51.40C87.24 51.60 87.00 51.80 86.80 51.87C86.37 52.02 82.13 52.03 81.58 51.88ZM139.30 49.80C137.53 49.72 136.36 49.54 135.00 49.13C133.91 48.81 133.75 48.72 132.92 48.00C131.58 46.85 131.06 45.40 130.89 42.43C130.67 38.36 130.96 36.03 131.93 34.17C132.29 33.46 132.42 33.31 133.18 32.74C134.66 31.63 136.42 31.24 140.30 31.17C144.86 31.09 146.24 31.36 147.65 32.59C148.13 33.01 148.30 33.10 148.54 33.08C149.02 33.03 149.11 32.74 149.04 31.39C148.98 30.41 149.00 30.18 149.15 29.87C149.46 29.21 149.63 29.17 152.35 29.17C154.97 29.17 155.15 29.20 155.54 29.73C155.74 30.00 155.74 30.07 155.72 39.27C155.70 49.50 155.74 48.87 155.07 49.15C154.85 49.24 154.08 49.29 152.55 49.32C149.98 49.36 149.97 49.35 149.52 48.42C149.26 47.87 149.24 47.85 148.88 47.86C148.60 47.87 148.39 47.97 148.05 48.26C147.32 48.88 146.93 49.07 145.75 49.39C144.33 49.79 142.20 49.92 139.30 49.80ZM189.10 49.79C186.73 49.68 184.96 49.18 183.66 48.25C182.50 47.43 181.90 46.62 181.34 45.14C180.96 44.12 180.90 43.22 180.89 37.68C180.87 31.98 180.86 32.09 181.40 31.80C181.53 31.73 182.55 31.68 184.13 31.67C186.40 31.65 186.69 31.67 186.93 31.83C187.53 32.22 187.52 32.14 187.51 36.32C187.49 41.84 187.66 42.99 188.57 43.80C189.46 44.58 190.95 44.87 193.45 44.74C195.46 44.65 196.73 44.14 197.38 43.17C198.04 42.19 198.10 41.68 198.10 36.67C198.10 32.23 198.12 32.06 198.58 31.81C198.90 31.64 204.02 31.62 204.33 31.79C204.92 32.10 204.90 31.85 204.90 40.50C204.90 49.27 204.93 48.87 204.25 49.16C204.00 49.26 203.35 49.30 201.67 49.30C198.87 49.31 198.86 49.31 198.47 48.15C198.35 47.81 198.29 47.75 198.01 47.72C197.67 47.69 196.90 48.09 196.90 48.30C196.90 48.50 195.93 49.01 195.01 49.30C193.50 49.78 191.86 49.91 189.10 49.79ZM58.65 49.66C56.88 49.26 56.32 49.00 55.54 48.22C54.63 47.32 54.27 46.37 54.22 44.66C54.17 43.19 54.28 42.48 54.71 41.44C55.08 40.54 55.35 40.19 56.02 39.69C56.77 39.12 56.91 39.06 58.51 38.58L59.95 38.15L64.45 38.15L68.95 38.15L69.70 38.52C70.60 38.97 70.91 39.00 71.19 38.64C71.44 38.32 71.45 37.92 71.24 37.20C71.01 36.41 70.53 35.98 69.60 35.69C68.89 35.48 68.77 35.47 66.11 35.53C62.88 35.60 62.73 35.63 61.90 36.45C61.60 36.75 61.22 37.04 61.07 37.09C60.90 37.16 59.76 37.20 58.16 37.20C55.66 37.20 55.53 37.19 55.32 37.00C54.75 36.46 54.98 35.47 56.05 33.86C56.49 33.19 57.85 32.21 58.66 31.97C60.33 31.46 61.86 31.28 65.44 31.17C73.73 30.92 76.03 31.48 77.35 34.10C78.04 35.47 78.03 35.37 78.07 42.24C78.10 46.89 78.08 48.50 77.99 48.72C77.78 49.24 77.56 49.28 74.94 49.31C72.15 49.35 72.17 49.36 71.72 48.42C71.32 47.59 71.16 47.61 69.95 48.64C69.60 48.94 69.23 49.11 68.37 49.39L67.25 49.74L63.25 49.77C60.18 49.79 59.11 49.76 58.65 49.66ZM21.95 49.30C19.09 49.26 18.71 49.23 18.40 49.06C18.21 48.96 16.81 47.66 15.30 46.16C11.17 42.09 11.22 42.13 10.54 42.31C9.92 42.48 9.86 42.79 9.89 45.77C9.92 49.52 10.13 49.30 6.43 49.30C3.69 49.30 3.56 49.27 3.27 48.70C3.11 48.37 3.10 47.76 3.12 39.15C3.15 31.25 3.17 29.92 3.30 29.73C3.59 29.29 3.89 29.25 6.58 29.26C10.15 29.27 9.90 28.95 9.88 33.53C9.86 36.58 9.87 36.71 10.07 36.98C10.28 37.26 10.64 37.36 11.06 37.26C11.28 37.20 12.69 35.97 13.99 34.71C15.98 32.78 17.01 31.91 17.42 31.79C17.71 31.71 19.00 31.66 21.33 31.65C24.65 31.62 24.81 31.63 25.05 31.82C25.53 32.20 25.41 32.50 24.43 33.32C23.94 33.72 22.85 34.68 21.99 35.45C21.14 36.22 19.84 37.39 19.11 38.04C17.60 39.40 17.50 39.52 17.50 39.98C17.50 40.37 17.54 40.41 19.49 42.15C20.17 42.76 21.10 43.59 21.54 44.00C22.86 45.21 24.90 47.04 25.58 47.60C26.26 48.17 26.40 48.36 26.40 48.73C26.40 49.35 26.17 49.38 21.95 49.30ZM29.18 49.29C28.61 49.20 28.35 49.06 28.14 48.74C27.88 48.36 27.90 32.52 28.15 32.14C28.51 31.59 29.27 31.53 33.47 31.70C33.78 31.71 34.19 32.22 34.26 32.68C34.29 32.94 34.37 33.23 34.42 33.33C34.61 33.70 35.28 33.42 36.15 32.60C36.67 32.11 36.92 31.99 38.25 31.60C41.12 30.76 46.18 31.06 48.38 32.19C49.93 32.99 51.06 34.32 51.63 36.02C51.93 36.89 51.99 38.14 52.02 43.31C52.04 49.00 52.07 48.81 51.42 49.14C50.96 49.38 46.47 49.40 46.03 49.17C45.36 48.82 45.38 48.93 45.39 44.48C45.41 38.12 45.26 37.47 43.61 36.71C42.72 36.30 41.48 36.16 39.60 36.24C36.41 36.38 35.13 37.27 34.80 39.61C34.73 40.06 34.70 41.97 34.71 44.42C34.73 48.94 34.74 48.87 34.07 49.15C33.72 49.29 29.97 49.40 29.18 49.29ZM159.60 49.29C159.27 49.22 158.95 48.97 158.79 48.67C158.73 48.56 158.69 45.42 158.69 40.50C158.70 31.59 158.66 32.06 159.38 31.77C159.70 31.64 160.17 31.62 162.04 31.65C164.67 31.69 164.68 31.69 164.91 32.64C165.17 33.76 165.38 33.78 166.49 32.76C167.26 32.06 167.34 32.01 168.42 31.66C170.66 30.93 173.39 30.93 175.50 31.65C177.99 32.50 178.86 33.77 179.12 36.96C179.23 38.25 179.22 38.41 179.06 38.84C178.77 39.59 178.68 39.61 175.89 39.58L173.48 39.55L173.15 39.18C172.94 38.96 172.79 38.67 172.75 38.43C172.58 37.37 172.23 36.93 171.22 36.47C170.52 36.15 168.37 36.15 167.67 36.47C166.51 37.01 166.13 37.45 165.62 38.82L165.36 39.55L165.33 44.04C165.30 48.98 165.32 48.83 164.68 49.16C164.41 49.30 164.00 49.33 162.13 49.34C160.91 49.35 159.77 49.32 159.60 49.29ZM208.52 49.28C208.37 49.24 208.13 49.09 207.99 48.94L207.75 48.68L207.72 39.37C207.70 32.67 207.73 29.97 207.81 29.78C208.05 29.20 208.19 29.18 211.02 29.17C214.66 29.16 214.41 28.85 214.39 33.35C214.37 37.05 214.34 36.71 214.65 37.04C214.95 37.37 215.41 37.38 215.92 37.07C216.13 36.95 217.44 35.75 218.85 34.42C220.37 32.97 221.55 31.93 221.77 31.83C222.09 31.69 222.69 31.66 225.78 31.64L229.42 31.61L229.66 31.85C230.08 32.28 229.95 32.54 228.85 33.43C228.41 33.78 227.26 34.79 226.29 35.66C225.33 36.53 224.14 37.61 223.65 38.05C222.11 39.44 222.00 39.56 222.00 39.83C222.00 40.23 222.20 40.58 222.60 40.88C222.80 41.03 224.33 42.39 226.00 43.90C227.66 45.41 229.45 47.01 229.97 47.44C230.48 47.88 230.93 48.34 230.96 48.47C231.05 48.82 230.92 49.18 230.67 49.26C230.55 49.30 228.88 49.33 226.95 49.31C223.67 49.28 223.43 49.27 223.05 49.08C222.82 48.96 221.41 47.64 219.65 45.91C218.00 44.27 216.45 42.79 216.21 42.62C215.44 42.06 214.62 42.27 214.41 43.08C214.36 43.28 214.33 44.55 214.35 45.90C214.39 49.53 214.57 49.33 211.19 49.34C209.88 49.35 208.67 49.32 208.52 49.28ZM69.54 45.22C70.69 44.89 71.14 44.42 71.14 43.55C71.14 42.13 70.07 41.82 65.55 41.93C63.07 42.00 62.38 42.09 61.74 42.46C60.84 42.97 60.74 44.31 61.55 44.84C62.39 45.39 63.20 45.50 66.30 45.45C68.46 45.42 68.96 45.38 69.54 45.22ZM95.10 44.70C96.71 44.60 97.19 44.48 97.97 43.94C98.36 43.67 98.57 43.44 98.77 43.01C99.04 42.47 99.05 42.37 99.09 40.69C99.14 38.08 98.89 37.46 97.49 36.78C96.64 36.37 96.22 36.30 94.10 36.23C91.41 36.15 89.63 36.42 88.68 37.04C87.63 37.73 87.17 41.22 87.91 42.89C88.61 44.47 90.63 44.98 95.10 44.70ZM144.93 44.70C147.46 44.49 148.55 43.88 148.92 42.47C149.09 41.80 149.09 38.91 148.92 38.34C148.64 37.40 147.85 36.79 146.46 36.43C145.53 36.19 141.09 36.16 140.20 36.39C138.89 36.72 138.05 37.38 137.79 38.29C137.57 39.03 137.60 42.20 137.83 42.87C138.37 44.42 140.79 45.04 144.93 44.70ZM11.05 23.84C9.99 23.75 7.80 23.40 7.34 23.24C6.34 22.90 5.56 22.43 4.94 21.78C4.20 21.01 4.01 20.66 3.60 19.25C2.98 17.09 2.94 12.39 3.53 10.10C3.97 8.42 4.15 8.05 4.96 7.20C6.54 5.55 8.44 5.07 13.30 5.06C17.53 5.06 18.52 5.25 19.94 6.32C21.01 7.13 21.26 7.22 21.52 6.90C21.68 6.71 21.70 6.48 21.70 5.18L21.70 3.68L21.99 3.39L22.28 3.10L24.90 3.10C27.07 3.10 27.56 3.13 27.81 3.26C28.42 3.57 28.40 3.22 28.40 13.30C28.40 23.46 28.43 22.92 27.78 23.26C27.35 23.48 22.87 23.50 22.50 23.28C22.38 23.21 22.15 22.87 21.99 22.52C21.63 21.72 21.40 21.69 20.60 22.36C19.25 23.48 17.85 23.80 14.10 23.85C12.70 23.86 11.32 23.86 11.05 23.84ZM65.55 23.80C64.17 23.66 62.91 23.31 61.84 22.80C60.54 22.17 59.72 21.33 59.05 19.95C58.26 18.31 58.27 18.38 58.23 12.00C58.19 5.80 58.18 5.99 58.80 5.67C59.11 5.51 59.42 5.50 61.72 5.52L64.30 5.55L64.62 5.88L64.95 6.20L65.00 11.33C65.05 16.44 65.05 16.45 65.28 16.92C65.67 17.71 66.24 18.13 67.37 18.45C68.75 18.84 70.32 18.90 71.98 18.61C73.51 18.35 74.06 18.12 74.65 17.49C75.55 16.53 75.61 16.12 75.69 10.57L75.75 6.18L76.12 5.84L76.50 5.50L79.00 5.50C81.05 5.50 81.56 5.53 81.80 5.65C82.43 5.97 82.40 5.60 82.40 14.47C82.40 22.40 82.40 22.56 82.20 22.88C81.86 23.44 81.62 23.48 79.03 23.42C76.36 23.37 76.42 23.39 76.14 22.42C75.84 21.39 75.60 21.34 74.75 22.16C73.53 23.34 71.91 23.78 68.55 23.85C67.34 23.87 65.99 23.85 65.55 23.80ZM118.53 23.70C116.39 23.40 115.24 22.68 114.50 21.16C114.11 20.37 114.00 19.73 114.00 18.31C114.01 15.66 114.84 13.97 116.55 13.15C118.27 12.32 119.54 12.13 123.80 12.04C127.58 11.96 128.85 12.06 129.75 12.50C131.08 13.15 131.66 12.66 131.25 11.24C130.80 9.68 129.55 9.30 125.40 9.48C122.88 9.59 122.61 9.66 121.44 10.56L120.69 11.14L119.05 11.11C118.15 11.10 117.06 11.14 116.62 11.20C114.84 11.44 114.32 10.47 115.26 8.62C115.95 7.26 116.99 6.36 118.48 5.84C120.11 5.28 124.49 4.94 129.05 5.03C133.85 5.13 135.31 5.48 136.55 6.82C138.02 8.41 138.21 9.66 138.20 17.67C138.18 22.92 138.19 22.91 137.65 23.26C137.45 23.39 137.01 23.42 135.03 23.44C132.20 23.47 132.23 23.48 131.78 22.55C131.37 21.69 131.10 21.66 130.26 22.40C128.85 23.64 127.44 23.90 122.50 23.89C120.52 23.88 119.51 23.83 118.53 23.70ZM212.45 23.71C210.47 23.38 209.95 23.17 209.12 22.36C208.14 21.42 207.80 20.38 207.80 18.29C207.80 16.15 208.20 14.93 209.22 13.87C209.68 13.41 209.90 13.28 210.82 12.92C212.63 12.22 213.37 12.12 217.20 12.05C221.54 11.96 222.62 12.05 223.62 12.54C224.49 12.97 224.63 12.98 224.95 12.65C225.24 12.36 225.28 11.85 225.05 11.21C224.81 10.51 224.51 10.20 223.81 9.87C223.18 9.57 223.09 9.56 221.23 9.48C219.75 9.41 218.99 9.43 217.92 9.54C216.36 9.70 216.07 9.81 215.21 10.55C214.91 10.81 214.57 11.05 214.46 11.09C214.34 11.12 213.09 11.15 211.68 11.15L209.10 11.15L208.83 10.87C208.44 10.49 208.46 9.98 208.90 8.90C209.48 7.50 210.69 6.36 212.10 5.91C215.09 4.93 224.53 4.67 227.80 5.47C229.13 5.79 229.39 5.93 230.26 6.78C230.90 7.41 231.01 7.57 231.29 8.35C231.46 8.83 231.65 9.54 231.71 9.94C231.89 11.06 231.92 22.36 231.75 22.77C231.50 23.36 231.39 23.38 228.70 23.42C225.92 23.45 225.94 23.46 225.55 22.69C225.05 21.71 224.75 21.67 223.91 22.44C222.62 23.63 221.82 23.79 217.05 23.85C213.98 23.89 213.42 23.87 212.45 23.71ZM88.39 23.39C87.88 23.31 87.60 23.12 87.44 22.75C87.24 22.27 87.26 4.22 87.46 3.72C87.69 3.15 87.96 3.10 90.88 3.10C94.50 3.10 94.25 2.79 94.16 7.29C94.09 10.69 94.12 10.89 94.73 11.18C95.31 11.46 95.68 11.20 98.40 8.57C100.28 6.75 101.06 6.07 101.53 5.82L102.15 5.48L105.00 5.51C106.57 5.52 108.14 5.50 108.50 5.46C109.28 5.37 109.67 5.49 109.76 5.85C109.88 6.31 109.71 6.56 108.76 7.36C107.80 8.17 102.67 12.73 102.17 13.21C101.73 13.65 101.78 14.23 102.31 14.69C102.54 14.89 103.05 15.34 103.44 15.70C103.83 16.06 105.05 17.16 106.15 18.15C107.25 19.14 108.44 20.22 108.80 20.55C109.16 20.88 109.76 21.40 110.14 21.69C110.90 22.30 111.16 22.73 111.00 23.15C110.88 23.46 111.34 23.43 107.03 23.41C103.63 23.40 103.38 23.38 102.93 23.19C102.55 23.03 101.85 22.39 99.50 20.01C95.88 16.36 95.36 15.98 94.64 16.45C94.15 16.77 94.11 17.03 94.16 19.82C94.23 23.61 94.40 23.41 91.07 23.43C89.78 23.44 88.57 23.42 88.39 23.39ZM143.42 23.38C143.09 23.29 142.61 22.79 142.59 22.52C142.58 22.36 142.59 6.74 142.60 6.36C142.60 6.26 142.75 6.03 142.94 5.84L143.28 5.50L145.75 5.50L148.22 5.50L148.50 5.78C148.67 5.95 148.82 6.23 148.86 6.46C149.06 7.60 149.44 7.68 150.34 6.79C151.07 6.07 151.44 5.86 152.70 5.48C155.26 4.71 158.90 4.96 160.86 6.04C161.88 6.60 162.76 7.90 163.05 9.25C163.31 10.47 163.36 12.39 163.15 12.83C162.85 13.47 162.70 13.50 160.10 13.50C157.18 13.50 157.08 13.46 156.79 12.09C156.34 9.98 152.43 9.46 150.48 11.24C150.00 11.68 149.77 12.16 149.51 13.29C149.30 14.18 149.29 14.40 149.32 18.39C149.35 22.99 149.36 22.91 148.72 23.24C148.41 23.40 143.95 23.51 143.42 23.38ZM168.27 23.35C168.10 23.30 167.85 23.10 167.73 22.91L167.50 22.57L167.50 14.48C167.50 5.51 167.47 5.93 168.15 5.64C168.65 5.43 172.89 5.44 173.29 5.65C173.57 5.79 173.90 6.41 173.90 6.78C173.90 7.05 174.19 7.40 174.42 7.40C174.53 7.40 174.90 7.14 175.24 6.83C176.06 6.06 176.68 5.77 178.30 5.39C179.58 5.08 179.76 5.07 181.65 5.06C186.36 5.05 188.62 5.77 190.23 7.79C191.05 8.83 191.28 9.41 191.70 11.61C191.75 11.87 191.80 14.45 191.81 17.35C191.82 22.43 191.82 22.63 191.63 22.89C191.24 23.41 191.07 23.43 188.36 23.41C185.64 23.39 185.42 23.35 185.21 22.83C185.14 22.64 185.09 21.03 185.06 17.80C185.02 13.26 185.01 13.02 184.80 12.35C184.29 10.74 183.08 10.21 179.88 10.20C178.26 10.20 177.25 10.35 176.35 10.73C175.45 11.11 175.13 11.42 174.66 12.39L174.25 13.25L174.23 17.90C174.20 22.80 174.18 22.96 173.73 23.25C173.43 23.45 168.82 23.53 168.27 23.35ZM199.32 23.40L197.18 23.35L196.89 23.02L196.60 22.70L196.60 15.66C196.60 8.82 196.61 8.62 196.80 8.38C197.16 7.92 197.38 7.89 200.14 7.92L202.72 7.95L203.01 8.28L203.30 8.60L203.30 15.59L203.30 22.57L203.07 22.91C202.82 23.29 202.34 23.50 201.80 23.47C201.61 23.46 200.49 23.43 199.32 23.40ZM33.93 23.26C33.26 22.96 33.29 23.48 33.29 14.52C33.29 5.53 33.25 5.99 33.95 5.66C34.25 5.51 34.62 5.49 36.69 5.52C39.04 5.55 39.09 5.55 39.33 5.78C39.47 5.91 39.61 6.14 39.65 6.28C39.85 7.14 39.92 7.29 40.10 7.35C40.38 7.44 40.78 7.19 41.37 6.56C42.35 5.54 44.18 5.04 46.90 5.07C50.40 5.10 52.42 6.00 53.35 7.96C53.85 9.03 53.97 9.58 54.06 11.17C54.12 12.35 54.10 12.61 53.96 12.87C53.65 13.49 53.59 13.50 50.97 13.50C47.98 13.50 47.97 13.50 47.51 12.11C47.23 11.26 46.98 10.94 46.29 10.60C45.12 10.00 43.69 10.01 42.25 10.61C41.37 10.97 40.95 11.36 40.59 12.16C40.15 13.13 40.10 13.72 40.10 18.37L40.10 22.70L39.81 23.02L39.52 23.35L36.88 23.37C34.80 23.39 34.18 23.37 33.93 23.26ZM129.09 19.26C130.21 19.02 130.70 18.75 130.99 18.17C131.30 17.55 131.22 17.12 130.71 16.61C130.20 16.10 129.81 16.02 127.50 15.95C123.52 15.84 121.90 16.07 121.20 16.86C120.38 17.80 120.89 18.92 122.28 19.21C123.83 19.53 127.65 19.56 129.09 19.26ZM221.90 19.36C223.46 19.20 223.77 19.12 224.28 18.73C225.27 17.98 225.20 16.96 224.12 16.33C223.68 16.07 223.58 16.06 221.56 15.97C218.94 15.86 216.43 15.99 215.78 16.28C215.26 16.51 214.65 17.16 214.55 17.58C214.46 17.99 214.70 18.52 215.13 18.84C215.47 19.10 215.60 19.14 217.40 19.43C217.99 19.53 220.56 19.48 221.90 19.36ZM18.61 18.57C20.29 18.22 20.86 17.84 21.37 16.75C21.64 16.17 21.65 16.09 21.65 14.50C21.65 13.00 21.62 12.79 21.41 12.25C21.06 11.36 20.51 10.88 19.48 10.54C18.69 10.28 18.53 10.26 16.25 10.22C12.08 10.15 10.73 10.61 10.18 12.30C9.91 13.11 9.89 15.92 10.15 16.70C10.67 18.26 12.29 18.82 16.10 18.75C17.17 18.73 18.15 18.66 18.61 18.57ZM199.44 5.61C197.07 5.55 197.03 5.54 196.74 4.99C196.55 4.62 196.56 3.90 196.76 3.62C197.10 3.13 197.31 3.10 200.10 3.10L202.72 3.10L203.01 3.39C203.51 3.90 203.35 5.15 202.73 5.48C202.43 5.64 201.76 5.67 199.44 5.61Z"/><circle fill="#DD3E45" cx="117.90" cy="40.26" r="6.60"/></symbol>
+  <symbol id="kd-ink" viewBox="0 0 235 55"><path fill-rule="evenodd" d="M81.58 51.88C80.82 51.68 80.88 52.52 80.89 41.88C80.89 32.73 80.90 32.34 81.08 32.10C81.42 31.65 81.84 31.59 84.27 31.62C86.81 31.65 86.70 31.62 87.19 32.62C87.54 33.34 87.69 33.34 88.65 32.60C89.18 32.19 89.61 31.95 89.99 31.84C90.30 31.75 90.84 31.59 91.20 31.48C92.66 31.02 98.29 31.06 100.35 31.54C102.22 31.98 102.52 32.09 103.36 32.65C105.05 33.79 105.58 35.10 105.81 38.75C106.10 43.16 105.50 46.32 104.11 47.69C103.19 48.60 102.66 48.88 100.99 49.32C99.46 49.72 99.43 49.72 97.10 49.79C93.35 49.89 92.28 49.81 90.93 49.36C90.03 49.06 89.68 48.89 89.18 48.48C88.30 47.77 87.95 47.66 87.65 47.97C87.50 48.12 87.49 48.30 87.55 49.59C87.62 51.02 87.61 51.06 87.38 51.40C87.24 51.60 87.00 51.80 86.80 51.87C86.37 52.02 82.13 52.03 81.58 51.88ZM139.30 49.80C137.53 49.72 136.36 49.54 135.00 49.13C133.91 48.81 133.75 48.72 132.92 48.00C131.58 46.85 131.06 45.40 130.89 42.43C130.67 38.36 130.96 36.03 131.93 34.17C132.29 33.46 132.42 33.31 133.18 32.74C134.66 31.63 136.42 31.24 140.30 31.17C144.86 31.09 146.24 31.36 147.65 32.59C148.13 33.01 148.30 33.10 148.54 33.08C149.02 33.03 149.11 32.74 149.04 31.39C148.98 30.41 149.00 30.18 149.15 29.87C149.46 29.21 149.63 29.17 152.35 29.17C154.97 29.17 155.15 29.20 155.54 29.73C155.74 30.00 155.74 30.07 155.72 39.27C155.70 49.50 155.74 48.87 155.07 49.15C154.85 49.24 154.08 49.29 152.55 49.32C149.98 49.36 149.97 49.35 149.52 48.42C149.26 47.87 149.24 47.85 148.88 47.86C148.60 47.87 148.39 47.97 148.05 48.26C147.32 48.88 146.93 49.07 145.75 49.39C144.33 49.79 142.20 49.92 139.30 49.80ZM189.10 49.79C186.73 49.68 184.96 49.18 183.66 48.25C182.50 47.43 181.90 46.62 181.34 45.14C180.96 44.12 180.90 43.22 180.89 37.68C180.87 31.98 180.86 32.09 181.40 31.80C181.53 31.73 182.55 31.68 184.13 31.67C186.40 31.65 186.69 31.67 186.93 31.83C187.53 32.22 187.52 32.14 187.51 36.32C187.49 41.84 187.66 42.99 188.57 43.80C189.46 44.58 190.95 44.87 193.45 44.74C195.46 44.65 196.73 44.14 197.38 43.17C198.04 42.19 198.10 41.68 198.10 36.67C198.10 32.23 198.12 32.06 198.58 31.81C198.90 31.64 204.02 31.62 204.33 31.79C204.92 32.10 204.90 31.85 204.90 40.50C204.90 49.27 204.93 48.87 204.25 49.16C204.00 49.26 203.35 49.30 201.67 49.30C198.87 49.31 198.86 49.31 198.47 48.15C198.35 47.81 198.29 47.75 198.01 47.72C197.67 47.69 196.90 48.09 196.90 48.30C196.90 48.50 195.93 49.01 195.01 49.30C193.50 49.78 191.86 49.91 189.10 49.79ZM58.65 49.66C56.88 49.26 56.32 49.00 55.54 48.22C54.63 47.32 54.27 46.37 54.22 44.66C54.17 43.19 54.28 42.48 54.71 41.44C55.08 40.54 55.35 40.19 56.02 39.69C56.77 39.12 56.91 39.06 58.51 38.58L59.95 38.15L64.45 38.15L68.95 38.15L69.70 38.52C70.60 38.97 70.91 39.00 71.19 38.64C71.44 38.32 71.45 37.92 71.24 37.20C71.01 36.41 70.53 35.98 69.60 35.69C68.89 35.48 68.77 35.47 66.11 35.53C62.88 35.60 62.73 35.63 61.90 36.45C61.60 36.75 61.22 37.04 61.07 37.09C60.90 37.16 59.76 37.20 58.16 37.20C55.66 37.20 55.53 37.19 55.32 37.00C54.75 36.46 54.98 35.47 56.05 33.86C56.49 33.19 57.85 32.21 58.66 31.97C60.33 31.46 61.86 31.28 65.44 31.17C73.73 30.92 76.03 31.48 77.35 34.10C78.04 35.47 78.03 35.37 78.07 42.24C78.10 46.89 78.08 48.50 77.99 48.72C77.78 49.24 77.56 49.28 74.94 49.31C72.15 49.35 72.17 49.36 71.72 48.42C71.32 47.59 71.16 47.61 69.95 48.64C69.60 48.94 69.23 49.11 68.37 49.39L67.25 49.74L63.25 49.77C60.18 49.79 59.11 49.76 58.65 49.66ZM21.95 49.30C19.09 49.26 18.71 49.23 18.40 49.06C18.21 48.96 16.81 47.66 15.30 46.16C11.17 42.09 11.22 42.13 10.54 42.31C9.92 42.48 9.86 42.79 9.89 45.77C9.92 49.52 10.13 49.30 6.43 49.30C3.69 49.30 3.56 49.27 3.27 48.70C3.11 48.37 3.10 47.76 3.12 39.15C3.15 31.25 3.17 29.92 3.30 29.73C3.59 29.29 3.89 29.25 6.58 29.26C10.15 29.27 9.90 28.95 9.88 33.53C9.86 36.58 9.87 36.71 10.07 36.98C10.28 37.26 10.64 37.36 11.06 37.26C11.28 37.20 12.69 35.97 13.99 34.71C15.98 32.78 17.01 31.91 17.42 31.79C17.71 31.71 19.00 31.66 21.33 31.65C24.65 31.62 24.81 31.63 25.05 31.82C25.53 32.20 25.41 32.50 24.43 33.32C23.94 33.72 22.85 34.68 21.99 35.45C21.14 36.22 19.84 37.39 19.11 38.04C17.60 39.40 17.50 39.52 17.50 39.98C17.50 40.37 17.54 40.41 19.49 42.15C20.17 42.76 21.10 43.59 21.54 44.00C22.86 45.21 24.90 47.04 25.58 47.60C26.26 48.17 26.40 48.36 26.40 48.73C26.40 49.35 26.17 49.38 21.95 49.30ZM29.18 49.29C28.61 49.20 28.35 49.06 28.14 48.74C27.88 48.36 27.90 32.52 28.15 32.14C28.51 31.59 29.27 31.53 33.47 31.70C33.78 31.71 34.19 32.22 34.26 32.68C34.29 32.94 34.37 33.23 34.42 33.33C34.61 33.70 35.28 33.42 36.15 32.60C36.67 32.11 36.92 31.99 38.25 31.60C41.12 30.76 46.18 31.06 48.38 32.19C49.93 32.99 51.06 34.32 51.63 36.02C51.93 36.89 51.99 38.14 52.02 43.31C52.04 49.00 52.07 48.81 51.42 49.14C50.96 49.38 46.47 49.40 46.03 49.17C45.36 48.82 45.38 48.93 45.39 44.48C45.41 38.12 45.26 37.47 43.61 36.71C42.72 36.30 41.48 36.16 39.60 36.24C36.41 36.38 35.13 37.27 34.80 39.61C34.73 40.06 34.70 41.97 34.71 44.42C34.73 48.94 34.74 48.87 34.07 49.15C33.72 49.29 29.97 49.40 29.18 49.29ZM159.60 49.29C159.27 49.22 158.95 48.97 158.79 48.67C158.73 48.56 158.69 45.42 158.69 40.50C158.70 31.59 158.66 32.06 159.38 31.77C159.70 31.64 160.17 31.62 162.04 31.65C164.67 31.69 164.68 31.69 164.91 32.64C165.17 33.76 165.38 33.78 166.49 32.76C167.26 32.06 167.34 32.01 168.42 31.66C170.66 30.93 173.39 30.93 175.50 31.65C177.99 32.50 178.86 33.77 179.12 36.96C179.23 38.25 179.22 38.41 179.06 38.84C178.77 39.59 178.68 39.61 175.89 39.58L173.48 39.55L173.15 39.18C172.94 38.96 172.79 38.67 172.75 38.43C172.58 37.37 172.23 36.93 171.22 36.47C170.52 36.15 168.37 36.15 167.67 36.47C166.51 37.01 166.13 37.45 165.62 38.82L165.36 39.55L165.33 44.04C165.30 48.98 165.32 48.83 164.68 49.16C164.41 49.30 164.00 49.33 162.13 49.34C160.91 49.35 159.77 49.32 159.60 49.29ZM208.52 49.28C208.37 49.24 208.13 49.09 207.99 48.94L207.75 48.68L207.72 39.37C207.70 32.67 207.73 29.97 207.81 29.78C208.05 29.20 208.19 29.18 211.02 29.17C214.66 29.16 214.41 28.85 214.39 33.35C214.37 37.05 214.34 36.71 214.65 37.04C214.95 37.37 215.41 37.38 215.92 37.07C216.13 36.95 217.44 35.75 218.85 34.42C220.37 32.97 221.55 31.93 221.77 31.83C222.09 31.69 222.69 31.66 225.78 31.64L229.42 31.61L229.66 31.85C230.08 32.28 229.95 32.54 228.85 33.43C228.41 33.78 227.26 34.79 226.29 35.66C225.33 36.53 224.14 37.61 223.65 38.05C222.11 39.44 222.00 39.56 222.00 39.83C222.00 40.23 222.20 40.58 222.60 40.88C222.80 41.03 224.33 42.39 226.00 43.90C227.66 45.41 229.45 47.01 229.97 47.44C230.48 47.88 230.93 48.34 230.96 48.47C231.05 48.82 230.92 49.18 230.67 49.26C230.55 49.30 228.88 49.33 226.95 49.31C223.67 49.28 223.43 49.27 223.05 49.08C222.82 48.96 221.41 47.64 219.65 45.91C218.00 44.27 216.45 42.79 216.21 42.62C215.44 42.06 214.62 42.27 214.41 43.08C214.36 43.28 214.33 44.55 214.35 45.90C214.39 49.53 214.57 49.33 211.19 49.34C209.88 49.35 208.67 49.32 208.52 49.28ZM69.54 45.22C70.69 44.89 71.14 44.42 71.14 43.55C71.14 42.13 70.07 41.82 65.55 41.93C63.07 42.00 62.38 42.09 61.74 42.46C60.84 42.97 60.74 44.31 61.55 44.84C62.39 45.39 63.20 45.50 66.30 45.45C68.46 45.42 68.96 45.38 69.54 45.22ZM95.10 44.70C96.71 44.60 97.19 44.48 97.97 43.94C98.36 43.67 98.57 43.44 98.77 43.01C99.04 42.47 99.05 42.37 99.09 40.69C99.14 38.08 98.89 37.46 97.49 36.78C96.64 36.37 96.22 36.30 94.10 36.23C91.41 36.15 89.63 36.42 88.68 37.04C87.63 37.73 87.17 41.22 87.91 42.89C88.61 44.47 90.63 44.98 95.10 44.70ZM144.93 44.70C147.46 44.49 148.55 43.88 148.92 42.47C149.09 41.80 149.09 38.91 148.92 38.34C148.64 37.40 147.85 36.79 146.46 36.43C145.53 36.19 141.09 36.16 140.20 36.39C138.89 36.72 138.05 37.38 137.79 38.29C137.57 39.03 137.60 42.20 137.83 42.87C138.37 44.42 140.79 45.04 144.93 44.70ZM11.05 23.84C9.99 23.75 7.80 23.40 7.34 23.24C6.34 22.90 5.56 22.43 4.94 21.78C4.20 21.01 4.01 20.66 3.60 19.25C2.98 17.09 2.94 12.39 3.53 10.10C3.97 8.42 4.15 8.05 4.96 7.20C6.54 5.55 8.44 5.07 13.30 5.06C17.53 5.06 18.52 5.25 19.94 6.32C21.01 7.13 21.26 7.22 21.52 6.90C21.68 6.71 21.70 6.48 21.70 5.18L21.70 3.68L21.99 3.39L22.28 3.10L24.90 3.10C27.07 3.10 27.56 3.13 27.81 3.26C28.42 3.57 28.40 3.22 28.40 13.30C28.40 23.46 28.43 22.92 27.78 23.26C27.35 23.48 22.87 23.50 22.50 23.28C22.38 23.21 22.15 22.87 21.99 22.52C21.63 21.72 21.40 21.69 20.60 22.36C19.25 23.48 17.85 23.80 14.10 23.85C12.70 23.86 11.32 23.86 11.05 23.84ZM65.55 23.80C64.17 23.66 62.91 23.31 61.84 22.80C60.54 22.17 59.72 21.33 59.05 19.95C58.26 18.31 58.27 18.38 58.23 12.00C58.19 5.80 58.18 5.99 58.80 5.67C59.11 5.51 59.42 5.50 61.72 5.52L64.30 5.55L64.62 5.88L64.95 6.20L65.00 11.33C65.05 16.44 65.05 16.45 65.28 16.92C65.67 17.71 66.24 18.13 67.37 18.45C68.75 18.84 70.32 18.90 71.98 18.61C73.51 18.35 74.06 18.12 74.65 17.49C75.55 16.53 75.61 16.12 75.69 10.57L75.75 6.18L76.12 5.84L76.50 5.50L79.00 5.50C81.05 5.50 81.56 5.53 81.80 5.65C82.43 5.97 82.40 5.60 82.40 14.47C82.40 22.40 82.40 22.56 82.20 22.88C81.86 23.44 81.62 23.48 79.03 23.42C76.36 23.37 76.42 23.39 76.14 22.42C75.84 21.39 75.60 21.34 74.75 22.16C73.53 23.34 71.91 23.78 68.55 23.85C67.34 23.87 65.99 23.85 65.55 23.80ZM118.53 23.70C116.39 23.40 115.24 22.68 114.50 21.16C114.11 20.37 114.00 19.73 114.00 18.31C114.01 15.66 114.84 13.97 116.55 13.15C118.27 12.32 119.54 12.13 123.80 12.04C127.58 11.96 128.85 12.06 129.75 12.50C131.08 13.15 131.66 12.66 131.25 11.24C130.80 9.68 129.55 9.30 125.40 9.48C122.88 9.59 122.61 9.66 121.44 10.56L120.69 11.14L119.05 11.11C118.15 11.10 117.06 11.14 116.62 11.20C114.84 11.44 114.32 10.47 115.26 8.62C115.95 7.26 116.99 6.36 118.48 5.84C120.11 5.28 124.49 4.94 129.05 5.03C133.85 5.13 135.31 5.48 136.55 6.82C138.02 8.41 138.21 9.66 138.20 17.67C138.18 22.92 138.19 22.91 137.65 23.26C137.45 23.39 137.01 23.42 135.03 23.44C132.20 23.47 132.23 23.48 131.78 22.55C131.37 21.69 131.10 21.66 130.26 22.40C128.85 23.64 127.44 23.90 122.50 23.89C120.52 23.88 119.51 23.83 118.53 23.70ZM212.45 23.71C210.47 23.38 209.95 23.17 209.12 22.36C208.14 21.42 207.80 20.38 207.80 18.29C207.80 16.15 208.20 14.93 209.22 13.87C209.68 13.41 209.90 13.28 210.82 12.92C212.63 12.22 213.37 12.12 217.20 12.05C221.54 11.96 222.62 12.05 223.62 12.54C224.49 12.97 224.63 12.98 224.95 12.65C225.24 12.36 225.28 11.85 225.05 11.21C224.81 10.51 224.51 10.20 223.81 9.87C223.18 9.57 223.09 9.56 221.23 9.48C219.75 9.41 218.99 9.43 217.92 9.54C216.36 9.70 216.07 9.81 215.21 10.55C214.91 10.81 214.57 11.05 214.46 11.09C214.34 11.12 213.09 11.15 211.68 11.15L209.10 11.15L208.83 10.87C208.44 10.49 208.46 9.98 208.90 8.90C209.48 7.50 210.69 6.36 212.10 5.91C215.09 4.93 224.53 4.67 227.80 5.47C229.13 5.79 229.39 5.93 230.26 6.78C230.90 7.41 231.01 7.57 231.29 8.35C231.46 8.83 231.65 9.54 231.71 9.94C231.89 11.06 231.92 22.36 231.75 22.77C231.50 23.36 231.39 23.38 228.70 23.42C225.92 23.45 225.94 23.46 225.55 22.69C225.05 21.71 224.75 21.67 223.91 22.44C222.62 23.63 221.82 23.79 217.05 23.85C213.98 23.89 213.42 23.87 212.45 23.71ZM88.39 23.39C87.88 23.31 87.60 23.12 87.44 22.75C87.24 22.27 87.26 4.22 87.46 3.72C87.69 3.15 87.96 3.10 90.88 3.10C94.50 3.10 94.25 2.79 94.16 7.29C94.09 10.69 94.12 10.89 94.73 11.18C95.31 11.46 95.68 11.20 98.40 8.57C100.28 6.75 101.06 6.07 101.53 5.82L102.15 5.48L105.00 5.51C106.57 5.52 108.14 5.50 108.50 5.46C109.28 5.37 109.67 5.49 109.76 5.85C109.88 6.31 109.71 6.56 108.76 7.36C107.80 8.17 102.67 12.73 102.17 13.21C101.73 13.65 101.78 14.23 102.31 14.69C102.54 14.89 103.05 15.34 103.44 15.70C103.83 16.06 105.05 17.16 106.15 18.15C107.25 19.14 108.44 20.22 108.80 20.55C109.16 20.88 109.76 21.40 110.14 21.69C110.90 22.30 111.16 22.73 111.00 23.15C110.88 23.46 111.34 23.43 107.03 23.41C103.63 23.40 103.38 23.38 102.93 23.19C102.55 23.03 101.85 22.39 99.50 20.01C95.88 16.36 95.36 15.98 94.64 16.45C94.15 16.77 94.11 17.03 94.16 19.82C94.23 23.61 94.40 23.41 91.07 23.43C89.78 23.44 88.57 23.42 88.39 23.39ZM143.42 23.38C143.09 23.29 142.61 22.79 142.59 22.52C142.58 22.36 142.59 6.74 142.60 6.36C142.60 6.26 142.75 6.03 142.94 5.84L143.28 5.50L145.75 5.50L148.22 5.50L148.50 5.78C148.67 5.95 148.82 6.23 148.86 6.46C149.06 7.60 149.44 7.68 150.34 6.79C151.07 6.07 151.44 5.86 152.70 5.48C155.26 4.71 158.90 4.96 160.86 6.04C161.88 6.60 162.76 7.90 163.05 9.25C163.31 10.47 163.36 12.39 163.15 12.83C162.85 13.47 162.70 13.50 160.10 13.50C157.18 13.50 157.08 13.46 156.79 12.09C156.34 9.98 152.43 9.46 150.48 11.24C150.00 11.68 149.77 12.16 149.51 13.29C149.30 14.18 149.29 14.40 149.32 18.39C149.35 22.99 149.36 22.91 148.72 23.24C148.41 23.40 143.95 23.51 143.42 23.38ZM168.27 23.35C168.10 23.30 167.85 23.10 167.73 22.91L167.50 22.57L167.50 14.48C167.50 5.51 167.47 5.93 168.15 5.64C168.65 5.43 172.89 5.44 173.29 5.65C173.57 5.79 173.90 6.41 173.90 6.78C173.90 7.05 174.19 7.40 174.42 7.40C174.53 7.40 174.90 7.14 175.24 6.83C176.06 6.06 176.68 5.77 178.30 5.39C179.58 5.08 179.76 5.07 181.65 5.06C186.36 5.05 188.62 5.77 190.23 7.79C191.05 8.83 191.28 9.41 191.70 11.61C191.75 11.87 191.80 14.45 191.81 17.35C191.82 22.43 191.82 22.63 191.63 22.89C191.24 23.41 191.07 23.43 188.36 23.41C185.64 23.39 185.42 23.35 185.21 22.83C185.14 22.64 185.09 21.03 185.06 17.80C185.02 13.26 185.01 13.02 184.80 12.35C184.29 10.74 183.08 10.21 179.88 10.20C178.26 10.20 177.25 10.35 176.35 10.73C175.45 11.11 175.13 11.42 174.66 12.39L174.25 13.25L174.23 17.90C174.20 22.80 174.18 22.96 173.73 23.25C173.43 23.45 168.82 23.53 168.27 23.35ZM199.32 23.40L197.18 23.35L196.89 23.02L196.60 22.70L196.60 15.66C196.60 8.82 196.61 8.62 196.80 8.38C197.16 7.92 197.38 7.89 200.14 7.92L202.72 7.95L203.01 8.28L203.30 8.60L203.30 15.59L203.30 22.57L203.07 22.91C202.82 23.29 202.34 23.50 201.80 23.47C201.61 23.46 200.49 23.43 199.32 23.40ZM33.93 23.26C33.26 22.96 33.29 23.48 33.29 14.52C33.29 5.53 33.25 5.99 33.95 5.66C34.25 5.51 34.62 5.49 36.69 5.52C39.04 5.55 39.09 5.55 39.33 5.78C39.47 5.91 39.61 6.14 39.65 6.28C39.85 7.14 39.92 7.29 40.10 7.35C40.38 7.44 40.78 7.19 41.37 6.56C42.35 5.54 44.18 5.04 46.90 5.07C50.40 5.10 52.42 6.00 53.35 7.96C53.85 9.03 53.97 9.58 54.06 11.17C54.12 12.35 54.10 12.61 53.96 12.87C53.65 13.49 53.59 13.50 50.97 13.50C47.98 13.50 47.97 13.50 47.51 12.11C47.23 11.26 46.98 10.94 46.29 10.60C45.12 10.00 43.69 10.01 42.25 10.61C41.37 10.97 40.95 11.36 40.59 12.16C40.15 13.13 40.10 13.72 40.10 18.37L40.10 22.70L39.81 23.02L39.52 23.35L36.88 23.37C34.80 23.39 34.18 23.37 33.93 23.26ZM129.09 19.26C130.21 19.02 130.70 18.75 130.99 18.17C131.30 17.55 131.22 17.12 130.71 16.61C130.20 16.10 129.81 16.02 127.50 15.95C123.52 15.84 121.90 16.07 121.20 16.86C120.38 17.80 120.89 18.92 122.28 19.21C123.83 19.53 127.65 19.56 129.09 19.26ZM221.90 19.36C223.46 19.20 223.77 19.12 224.28 18.73C225.27 17.98 225.20 16.96 224.12 16.33C223.68 16.07 223.58 16.06 221.56 15.97C218.94 15.86 216.43 15.99 215.78 16.28C215.26 16.51 214.65 17.16 214.55 17.58C214.46 17.99 214.70 18.52 215.13 18.84C215.47 19.10 215.60 19.14 217.40 19.43C217.99 19.53 220.56 19.48 221.90 19.36ZM18.61 18.57C20.29 18.22 20.86 17.84 21.37 16.75C21.64 16.17 21.65 16.09 21.65 14.50C21.65 13.00 21.62 12.79 21.41 12.25C21.06 11.36 20.51 10.88 19.48 10.54C18.69 10.28 18.53 10.26 16.25 10.22C12.08 10.15 10.73 10.61 10.18 12.30C9.91 13.11 9.89 15.92 10.15 16.70C10.67 18.26 12.29 18.82 16.10 18.75C17.17 18.73 18.15 18.66 18.61 18.57ZM199.44 5.61C197.07 5.55 197.03 5.54 196.74 4.99C196.55 4.62 196.56 3.90 196.76 3.62C197.10 3.13 197.31 3.10 200.10 3.10L202.72 3.10L203.01 3.39C203.51 3.90 203.35 5.15 202.73 5.48C202.43 5.64 201.76 5.67 199.44 5.61Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <pattern id="htC" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="3" cy="3" r="2" fill="#13A0DA"/></pattern>
+  <pattern id="htM" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(75)"><circle cx="3" cy="3" r="2.2" fill="#E3267E"/></pattern>
+  <pattern id="htY" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.3" fill="#F6D21E"/></pattern>
+  <pattern id="ht3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.3"/></pattern>
+</svg>
+
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Drukarnia Knap-Druk – strona główna"><svg viewBox="0 0 235 55" role="img" aria-label="drukarnia knap-druk"><use href="#kd-logo"/></svg></a>
+  <nav class="nav" aria-label="Główna"><a href="#oferta">Co drukujemy</a><a href="#jak">Jak pracujemy</a><a href="#papier">Papier</a><a href="#dowoz">Dowóz</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="tel" href="tel:+48158443412">15 844 34 12</a>
+  <details class="mnav"><summary aria-label="Menu"><i></i>Menu</summary><nav aria-label="Menu mobilne">
+    <a href="#oferta">Co drukujemy</a><a href="#jak">Jak pracujemy</a><a href="#papier">Papier i&nbsp;wykończenie</a><a href="#dowoz">Dowóz</a><a href="#kontakt">Kontakt</a>
+    <a href="tel:+48602643504">Zadzwoń: 602 643 504</a>
+    <a class="btn btn-red" href="#wycena">Zapytaj o&nbsp;wycenę</a></nav></details>
+  <a class="btn btn-red" href="#wycena">Wycena</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <h1 id="h1">Drukujemy <span style="white-space:nowrap">od 1988 roku<span class="dot" aria-hidden="true"></span></span></h1>
+    <p class="lead"><b>Ulotki, katalogi, kalendarze, wizytówki</b> – zaprojektujemy, wydrukujemy offsetowo albo cyfrowo, oprawimy i&nbsp;dowieziemy. Drukarnia, introligatornia i&nbsp;studio graficzne w&nbsp;jednym miejscu – w&nbsp;Agatówce pod Stalową Wolą.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="#wycena">Zapytaj o&nbsp;wycenę<svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+      <a class="btn btn-line" href="tel:+48158443412"><svg aria-hidden="true"><use href="#i-tel"/></svg>15 844 34 12</a>
+    </div>
+    <p class="hours">Poniedziałek – piątek, 7:00–15:00</p>
+  </div>
+  <div class="sheetbox">
+    <svg class="sheet" viewBox="0 0 720 520" role="img" aria-label="Arkusz drukarski z ulotką, wizytówkami Knap-Druk, etykietą i kartą kalendarza, drukowany kolejno farbami C, M, Y i K">
+      <rect x="0" y="0" width="720" height="520" fill="#fff"/>
+      <!-- C -->
+      <g class="plate pc" fill="#13A0DA">
+        <path fill-rule="evenodd" d="M58 74h214v150H58ZM214 88a30 30 0 1 0 0.01 0Z" opacity=".28"/>
+        <path d="M58 186 C110 160 150 176 190 168 S250 150 272 160 V224 H58Z" opacity=".75"/>
+        <path fill-rule="evenodd" d="M58 74h214v90H58ZM214 88a30 30 0 1 0 0.01 0Z" fill="url(#htC)" opacity=".7"/>
+        <rect x="430" y="470" width="20" height="16"/><rect x="510" y="470" width="20" height="16"/><rect x="550" y="470" width="20" height="16"/>
+        <g fill="none" stroke="#13A0DA" stroke-width="1.2"><circle cx="30" cy="260" r="9"/><path d="M16 260h28M30 246v28"/><circle cx="690" cy="260" r="9"/><path d="M676 260h28M690 246v28"/></g>
+      </g>
+      <!-- M -->
+      <g class="plate pm" fill="#E3267E">
+        <circle cx="214" cy="118" r="30"/>
+        <circle cx="596" cy="388" r="70"/>
+        <rect x="58" y="256" width="96" height="10"/>
+        <rect x="320" y="334" width="170" height="8"/><rect x="395" y="350" width="20" height="14"/>
+        <rect x="450" y="470" width="20" height="16"/><rect x="490" y="470" width="20" height="16"/><rect x="510" y="470" width="20" height="16"/>
+        <g><circle cx="382.13" cy="83.85" r="2.3"/><circle cx="382.13" cy="173.85" r="2.3"/><circle cx="554.13" cy="83.85" r="2.3"/><circle cx="554.13" cy="173.85" r="2.3"/></g>
+        <g fill="none" stroke="#E3267E" stroke-width="1.2"><circle cx="30" cy="260" r="9"/><path d="M16 260h28M30 246v28"/><circle cx="690" cy="260" r="9"/><path d="M676 260h28M690 246v28"/></g>
+      </g>
+      <!-- Y -->
+      <g class="plate py" fill="#F6D21E">
+        <circle cx="214" cy="118" r="30"/>
+        <path d="M58 186 C110 160 150 176 190 168 S250 150 272 160 V224 H58Z"/>
+        <circle cx="596" cy="388" r="70" fill="url(#htY)"/>
+        <rect x="320" y="334" width="170" height="8"/><rect x="395" y="350" width="20" height="14"/>
+        <rect x="470" y="470" width="20" height="16"/><rect x="490" y="470" width="20" height="16"/><rect x="550" y="470" width="20" height="16"/>
+        <g><circle cx="382.13" cy="83.85" r="2.3"/><circle cx="382.13" cy="173.85" r="2.3"/><circle cx="554.13" cy="83.85" r="2.3"/><circle cx="554.13" cy="173.85" r="2.3"/></g>
+        <g fill="none" stroke="#F6D21E" stroke-width="1.2"><circle cx="30" cy="260" r="9"/><path d="M16 260h28M30 246v28"/><circle cx="690" cy="260" r="9"/><path d="M676 260h28M690 246v28"/></g>
+      </g>
+      <!-- K -->
+      <g class="plate pk" fill="#1E1D1E">
+        <!-- ulotka -->
+        <text class="lg" x="58" y="250" font-size="22" font-weight="600" letter-spacing="-.5">Twoja ulotka</text>
+        <rect x="58" y="276" width="214" height="5" opacity=".75"/><rect x="58" y="288" width="196" height="5" opacity=".75"/><rect x="58" y="300" width="206" height="5" opacity=".75"/><rect x="58" y="312" width="150" height="5" opacity=".75"/>
+        <rect x="58" y="334" width="100" height="58" fill="url(#ht3)"/><rect x="172" y="334" width="100" height="58" fill="url(#ht3)" opacity=".5"/>
+        <rect x="58" y="404" width="214" height="5" opacity=".75"/><rect x="58" y="416" width="180" height="5" opacity=".75"/>
+        <!-- wizytówki 2×2 -->
+        <g>
+          <use href="#kd-ink" x="342" y="70" width="80" height="19"/><use href="#kd-ink" x="514" y="70" width="80" height="19"/>
+          <use href="#kd-ink" x="342" y="160" width="80" height="19"/><use href="#kd-ink" x="514" y="160" width="80" height="19"/>
+          <g opacity=".7"><rect x="342" y="108" width="70" height="3.5"/><rect x="342" y="116" width="54" height="3.5"/><rect x="514" y="108" width="70" height="3.5"/><rect x="514" y="116" width="54" height="3.5"/><rect x="342" y="198" width="70" height="3.5"/><rect x="342" y="206" width="54" height="3.5"/><rect x="514" y="198" width="70" height="3.5"/><rect x="514" y="206" width="54" height="3.5"/></g>
+        </g>
+        <!-- kalendarz -->
+        <text class="lg" x="320" y="322" font-size="17" font-weight="600">Styczeń</text>
+        <g opacity=".22"><rect x="320" y="350" width="20" height="14"/><rect x="345" y="350" width="20" height="14"/><rect x="370" y="350" width="20" height="14"/><rect x="420" y="350" width="20" height="14"/><rect x="445" y="350" width="20" height="14"/><rect x="470" y="350" width="20" height="14"/><rect x="320" y="370" width="20" height="14"/><rect x="345" y="370" width="20" height="14"/><rect x="370" y="370" width="20" height="14"/><rect x="395" y="370" width="20" height="14"/><rect x="420" y="370" width="20" height="14"/><rect x="445" y="370" width="20" height="14"/><rect x="470" y="370" width="20" height="14"/><rect x="320" y="390" width="20" height="14"/><rect x="345" y="390" width="20" height="14"/><rect x="370" y="390" width="20" height="14"/><rect x="395" y="390" width="20" height="14"/><rect x="420" y="390" width="20" height="14"/><rect x="445" y="390" width="20" height="14"/><rect x="470" y="390" width="20" height="14"/><rect x="320" y="410" width="20" height="14"/><rect x="345" y="410" width="20" height="14"/><rect x="370" y="410" width="20" height="14"/><rect x="395" y="410" width="20" height="14"/><rect x="420" y="410" width="20" height="14"/><rect x="445" y="410" width="20" height="14"/><rect x="470" y="410" width="20" height="14"/></g>
+        <!-- etykieta -->
+        <circle cx="596" cy="388" r="58" fill="none" stroke="#1E1D1E" stroke-width="1" stroke-dasharray="3 4"/><text x="596" y="395" font-size="21" font-weight="700" text-anchor="middle" fill="#1E1D1E" class="lbl">etykiety</text>
+        <!-- pasek kontrolny -->
+        <rect x="530" y="470" width="20" height="16"/><rect x="570" y="470" width="20" height="16" opacity=".75"/><rect x="590" y="470" width="20" height="16" opacity=".5"/><rect x="610" y="470" width="20" height="16" opacity=".25"/>
+        <text class="slug" x="58" y="482" font-size="11" font-weight="500" fill="#58565A" style="font-family:var(--body)">KNAP-DRUK · ARKUSZ 1/1 · CMYK</text>
+        <!-- linie cięcia -->
+        <g fill="none" stroke="#1E1D1E" stroke-width="1">
+          <path d="M58 60v-22M44 74h-22M272 60v-22M286 74h22M58 444v22M44 430h-22M272 444v22M286 430h22"/>
+          <path d="M342 60v-22M328 70h-14M594 60v-22M608 70h14M342 236v14M328 226h-14M594 236v14M608 226h14"/>
+          <path d="M320 290v-14M306 300h-14M494 290v-14M508 300h-14M320 446v14M306 436h-14M494 446v14M508 436h14"/>
+        </g>
+        <g fill="none" stroke="#1E1D1E" stroke-width="1.2"><circle cx="30" cy="260" r="9"/><path d="M16 260h28M30 246v28"/><circle cx="690" cy="260" r="9"/><path d="M676 260h28M690 246v28"/></g>
+        <!-- obrysy wizytówek -->
+        <g fill="none" stroke="#D5D2CB" stroke-width="1"><rect x="330.5" y="60.5" width="160" height="78"/><rect x="502.5" y="60.5" width="160" height="78" /><rect x="330.5" y="150.5" width="160" height="78"/><rect x="502.5" y="150.5" width="160" height="78"/></g>
+      </g>
+    </svg>
+    <div class="cap"><span>Wizytówki, ulotka, kalendarz i&nbsp;etykieta na jednym arkuszu – kolejno farbami C, M, Y i&nbsp;K.</span><span class="seq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  </div>
+</div></section>
+
+<div class="bar" aria-hidden="true"><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i></div>
+
+<section class="sec dark" id="oferta" aria-labelledby="h-oferta"><div class="wrap">
+  <div class="sh"><h2 id="h-oferta" class="rv">Co drukujemy</h2><p>Od prostych druków, takich jak ulotki czy wizytówki, po najbardziej wymagające katalogi i&nbsp;albumy.</p></div>
+  <ul class="prod">
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="16" y="6" width="34" height="48"/><rect x="21" y="12" width="24" height="16" fill="url(#htC)" stroke="none"/><path d="M21 34h24M21 40h18M21 46h22"/></svg><div><h3>Ulotki</h3><p>Jedno- i&nbsp;dwustronne, płaskie albo składane – falcujemy na miejscu.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="4" width="40" height="56"/><path d="M18 12h28M18 18h20"/><circle cx="32" cy="38" r="12" fill="url(#htM)" stroke="none"/></svg><div><h3>Plakaty</h3><p>Jedno- i&nbsp;wielobarwne. Projekt może przygotować nasze studio graficzne.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h22v42H8zM34 12h22v42H34z"/><path d="M30 12c1 0 3 1 4 0M30 54c1 0 3 1 4 0"/><path d="M13 20h12M13 26h12M39 20h12M39 26h8"/></svg><div><h3>Katalogi i&nbsp;albumy</h3><p>Wielostronicowe publikacje w&nbsp;oprawie klejonej albo szytej zeszytowo.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14l18-4v44l-18 4zM24 10l18 4v44l-18-4zM42 14l16-4v44l-16 4z"/></svg><div><h3>Foldery i&nbsp;broszury</h3><p>Bigowane i&nbsp;składane, z&nbsp;lakierem albo folią na okładce.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="8" width="36" height="50"/><path d="M14 16h36" stroke-width="4"/><path d="M20 26h24M20 33h24M20 40h24M20 47h24" opacity=".6"/></svg><div><h3>Notesy</h3><p>Firmowe notesy z&nbsp;Państwa logo – zaprojektowane, wydrukowane i&nbsp;oprawione u&nbsp;nas.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="20" width="40" height="24"/><rect x="18" y="28" width="40" height="24" fill="var(--night)"/><circle cx="26" cy="36" r="2.5" fill="#DD3E45" stroke="none"/><path d="M32 36h18M24 44h20"/></svg><div><h3>Wizytówki</h3><p>Na kartonie, z&nbsp;folią albo lakierem.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="30" r="16"/><path d="M38 40h18v16H38z"/><path d="M42 46h10"/><path d="M17 30h14"/></svg><div><h3>Etykiety i&nbsp;metki</h3><p>Na papierze samoprzylepnym, wycinane sztancą na dowolny kształt.</p></div></li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="12" width="44" height="44"/><path d="M10 24h44M22 6v10M42 6v10"/><path d="M18 32h6M30 32h6M42 32h4M18 40h6M30 40h6M42 40h4M18 48h6M30 48h6"/></svg><div><h3>Kalendarze</h3><p>Firmowe kalendarze na nowy rok – projekt, druk i&nbsp;oprawa w&nbsp;jednym miejscu.</p></div></li>
+  </ul>
+  <p class="more"><b>A&nbsp;także:</b> gazetki reklamowe, teczki ofertowe, druki firmowe, druki na papierze samokopiującym i&nbsp;książki. Nie ma tu tego, czego Państwo szukają? Wystarczy zapytać.</p>
+</div></section>
+
+<section class="sec" id="jak" aria-labelledby="h-jak"><div class="wrap">
+  <div class="sh"><h2 id="h-jak" class="rv">Od pomysłu do gotowej paczki – pod jednym dachem</h2><p>Nie trzeba szukać grafika w&nbsp;jednym miejscu, drukarni w&nbsp;drugim i&nbsp;introligatora w&nbsp;trzecim. Dlatego jest szybciej i&nbsp;taniej.</p></div>
+  <ol class="steps">
+    <li><span class="n">01</span><h3>Projekt</h3><p>Nasze studio graficzne zaprojektuje ulotkę, plakat czy katalog i&nbsp;przygotuje plik do druku. Można też przynieść gotowy projekt.</p></li>
+    <li><span class="n">02</span><h3>Druk</h3><p>Offset przy większych nakładach, druk cyfrowy przy krótkich seriach. Wielobarwnie, na papierze dobranym do produktu.</p></li>
+    <li><span class="n">03</span><h3>Wykończenie</h3><p>Własna introligatornia: oprawa, szycie, falcowanie, bigowanie, sztancowanie, foliowanie i&nbsp;lakierowanie.</p></li>
+    <li><span class="n">04</span><h3>Dowóz</h3><p>W&nbsp;okolicach Stalowej Woli, Niska, Tarnobrzega i&nbsp;Sandomierza dowozimy gratis.</p></li>
+  </ol>
+  <div class="since">
+    <p><b>38 lat</b> na rynku poligraficznym w&nbsp;Stalowej Woli. Doświadczona, zaangażowana ekipa, nowoczesne maszyny offsetowe i&nbsp;cyfrowe, a&nbsp;do tego introligatornia na miejscu.</p>
+    <p class="side">Drukarnia mieści się w&nbsp;Agatówce, przy ul. Słonecznej 9, tuż obok Stalowej Woli. Można przyjść z&nbsp;gotowym plikiem albo tylko z&nbsp;pomysłem – studio graficzne pomoże go dopracować.</p>
+  </div>
+</div></section>
+
+<section class="sec sec2" id="papier" aria-labelledby="h-papier"><div class="wrap">
+  <div class="sh"><h2 id="h-papier" class="rv">Papier i&nbsp;wykończenie</h2><p>Doradzimy, co sprawdzi się przy Państwa nakładzie i&nbsp;budżecie.</p></div>
+  <div class="spec">
+    <div><h3>Na czym drukujemy</h3><ul>
+      <li>Papier powlekany<span>ulotki, katalogi, foldery</span></li>
+      <li>Papier offsetowy<span>druki firmowe, notesy, książki</span></li>
+      <li>Papier samokopiujący<span>druki z&nbsp;kopiami</span></li>
+      <li>Papier samoprzylepny<span>etykiety, naklejki, metki</span></li>
+      <li>Papiery ozdobne<span>zaproszenia, dyplomy</span></li>
+      <li>Kartony<span>wizytówki, teczki, okładki</span></li>
+    </ul></div>
+    <div><h3>Jak wykańczamy</h3><ul>
+      <li>Oprawa klejona<span>katalogi, książki</span></li>
+      <li>Szycie zeszytowe<span>broszury, gazetki</span></li>
+      <li>Falcowanie i&nbsp;bigowanie<span>ulotki składane, foldery</span></li>
+      <li>Sztancowanie i&nbsp;nacinanie<span>etykiety, teczki</span></li>
+      <li>Foliowanie i&nbsp;lakierowanie<span>okładki, wizytówki</span></li>
+      <li>Numerowanie i&nbsp;zbieranie<span>druki firmowe, bloczki</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="dowoz" aria-labelledby="h-dowoz"><div class="wrap deliv">
+  <div class="txt">
+    <h2 id="h-dowoz" class="rv">Dowóz gratis w&nbsp;okolicy</h2>
+    <p>Gotowe druki przywozimy do Państwa firmy bez dodatkowej opłaty – w&nbsp;okolicach Stalowej Woli, Niska, Tarnobrzega i&nbsp;Sandomierza.</p>
+    <ul class="towns"><li>Stalowa Wola</li><li>Nisko</li><li>Tarnobrzeg</li><li>Sandomierz</li></ul>
+  </div>
+  <div class="map"><svg viewBox="0 0 640 380" role="img" aria-label="Mapa: Agatówka, Stalowa Wola, Nisko, Tarnobrzeg i Sandomierz"><rect width="640" height="380" fill="#fff"/><circle cx="419.9" cy="186.2" r="230" fill="url(#ht3)" style="fill:url(#ht3)" opacity=".08"/><path d="M419.9 186.2L468.2 224.0" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L556.8 318.3" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L82.0 238.6" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L153.8 72.5" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="419.9" cy="186.2" r="22" fill="#DD3E45" opacity=".15"/><circle cx="419.9" cy="186.2" r="9" fill="#DD3E45"/><text x="439.9" y="164.2" font-size="22" fill="#1E1D1E" style="font-weight:700">Knap-Druk<tspan x="439.9" dy="24" style="font-weight:500">Agatówka</tspan></text><circle cx="468.2" cy="224.0" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="482.2" y="250.0" font-size="20" text-anchor="start" fill="#1E1D1E">Stalowa Wola</text><circle cx="556.8" cy="318.3" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="542.8" y="324.3" font-size="20" text-anchor="end" fill="#1E1D1E">Nisko</text><circle cx="82.0" cy="238.6" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="82.0" y="268.6" font-size="20" text-anchor="middle" fill="#1E1D1E">Tarnobrzeg</text><circle cx="153.8" cy="72.5" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="153.8" y="54.5" font-size="20" text-anchor="middle" fill="#1E1D1E">Sandomierz</text><g transform="translate(24 354)"><path d="M0 0h146.1" stroke="#58565A" stroke-width="2"/><path d="M0 -5v10M146.1 -5v10" stroke="#58565A" stroke-width="2"/><text x="156.1" y="5" font-size="16" fill="#58565A" style="font-weight:500">10 km</text></g></svg></div>
+</div></section>
+
+<div class="bar" aria-hidden="true"><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i></div>
+<section class="sec dark contact" id="kontakt" aria-labelledby="h-kontakt"><div class="wrap">
+  <div>
+    <h2 id="h-kontakt" class="rv">Zapytaj o&nbsp;wycenę</h2>
+    <p class="intro">Wystarczy napisać, co i&nbsp;w&nbsp;ilu sztukach wydrukować – odpowiemy z&nbsp;ceną i&nbsp;terminem. Szybciej będzie telefonicznie.</p>
+    <dl class="dl">
+      <div><dt>Telefon</dt><dd><a class="big" href="tel:+48158443412">15 844 34 12</a></dd></div>
+      <div><dt>Komórka</dt><dd><a class="big" href="tel:+48602643504">602 643 504</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:biuro@knapdruk.pl">biuro@knapdruk.pl</a></dd></div>
+      <div><dt>Adres</dt><dd>Agatówka, ul. Słoneczna 9<br>37-464 Stalowa Wola<br><a href="https://www.google.com/maps/search/?api=1&amp;query=50.607537%2C22.006804" target="_blank" rel="noopener">Wyznacz dojazd w&nbsp;Mapach Google</a></dd></div>
+      <div><dt>Godziny</dt><dd>Poniedziałek – piątek, 7:00–15:00</dd></div>
+    </dl>
+  </div>
+  <form class="form" id="wycena" novalidate>
+    <h3>Formularz wyceny</h3>
+    <p class="sub">Wystarczą podstawy – szczegóły ustalimy telefonicznie.</p>
+    <div class="grid2">
+      <fieldset class="f full"><legend>Co drukujemy?</legend><div class="chips">
+        <label><input type="checkbox" name="p" value="ulotki">Ulotki</label><label><input type="checkbox" name="p" value="plakaty">Plakaty</label><label><input type="checkbox" name="p" value="katalogi">Katalogi</label><label><input type="checkbox" name="p" value="foldery">Foldery</label><label><input type="checkbox" name="p" value="wizytowki">Wizytówki</label><label><input type="checkbox" name="p" value="kalendarze">Kalendarze</label><label><input type="checkbox" name="p" value="inne">Inne</label>
+      </div></fieldset>
+      <div class="f"><label for="f-n">Nakład (szt.)</label><input id="f-n" name="naklad" inputmode="numeric"></div>
+      <div class="f"><label for="f-t">Na kiedy?</label><input id="f-t" name="termin"></div>
+      <fieldset class="f full"><legend>Projekt</legend><div class="chips">
+        <label><input type="radio" name="proj" value="mam" checked>Mam gotowy plik</label><label><input type="radio" name="proj" value="potrzebuje">Potrzebuję projektu</label>
+      </div></fieldset>
+      <div class="f"><label for="f-i">Imię i&nbsp;nazwisko lub firma</label><input id="f-i" name="kto" autocomplete="name"></div>
+      <div class="f"><label for="f-k">Telefon lub e-mail</label><input id="f-k" name="kontakt" autocomplete="tel" required aria-describedby="f-k-err"><p class="err" id="f-k-err">Proszę podać telefon albo e-mail – oddzwonimy.</p></div>
+      <div class="f full"><label for="f-w">Szczegóły (format, papier, uwagi)</label><textarea id="f-w" name="wiad"></textarea></div>
+    </div>
+    <div class="send"><button class="btn btn-red" type="submit">Wyślij zapytanie<svg aria-hidden="true"><use href="#i-arr"/></svg></button><small>Odpowiadamy w&nbsp;godzinach pracy drukarni.</small></div>
+    <p class="ok" id="ok" role="status">To podgląd strony – w&nbsp;gotowej wersji zapytanie trafi prosto na biuro@knapdruk.pl.</p>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Do góry"><svg viewBox="0 0 235 55" role="img" aria-label="drukarnia knap-druk"><use href="#kd-logo"/></svg></a>
+  <nav aria-label="Stopka"><a href="#oferta">Co drukujemy</a><a href="#jak">Jak pracujemy</a><a href="#papier">Papier</a><a href="#dowoz">Dowóz</a><a href="#kontakt">Kontakt</a></nav>
+  <p><span>© Drukarnia Knap-Druk · Agatówka, ul. Słoneczna 9, 37-464 Stalowa Wola · <a href="tel:+48158443412">tel./fax 15 844 34 12</a> · <a href="mailto:biuro@knapdruk.pl">biuro@knapdruk.pl</a></span><span>Projekt strony: ODNOVA Studio</span></p>
+</div></footer>
+
+<div class="mbar"><a class="btn btn-line" href="tel:+48158443412"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zadzwoń</a><a class="btn btn-red" href="#wycena">Wycena</a></div>
+
+<script>
+(function(){
+  var d=document,root=d.documentElement,hdr=d.getElementById('hdr');
+  function m(){root.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
+  m();addEventListener('resize',m);addEventListener('load',m);
+  var hero=d.querySelector('.hero');
+  function sc(){hdr.classList.toggle('sc',scrollY>8);d.body.classList.toggle('past-hero',hero.getBoundingClientRect().bottom<innerHeight*.5)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  var mn=d.querySelector('.mnav');mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.open=false})});
+  d.addEventListener('click',function(e){if(mn.open&&!mn.contains(e.target))mn.open=false});
+  var els=d.querySelectorAll('.rv,.steps li'),fired=false;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+    var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},140)},{passive:true});
+    setTimeout(function(){if(!fired)els.forEach(function(el){el.classList.add('in')})},4000);
+  } else els.forEach(function(el){el.classList.add('in')});
+  d.getElementById('wycena').addEventListener('submit',function(e){e.preventDefault();var k=d.getElementById('f-k'),er=d.getElementById('f-k-err');if(!k.value.trim()){er.classList.add('on');k.setAttribute('aria-invalid','true');k.focus();return}er.classList.remove('on');k.removeAttribute('aria-invalid');d.getElementById('ok').classList.add('on')});
+})();
+</script>
+</body></html>
