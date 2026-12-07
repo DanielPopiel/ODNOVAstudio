@@ -93,3 +93,12 @@
   - `--line: rgba(11,11,11,.12)`
 - Kolejność sekcji: start → strefy → klub → galeria → wp-block-group → opinie → cennik → zajecia → aktualnosci → faq → kontakt
 
+
+## Decyzje – 7–8.12.2026: klient wybrał W3 „Ciężar”, wdrożenie jako motyw WordPress
+
+- W3 zostaje bez zmian wizualnych: czarny #0a0a0a + żółty #f2c230, kroje Anton i Hanken Grotesk (teraz z lokalnych woff2), te same wjazdy i ruch. Powód: klient wybrał ten wygląd.
+- Treści pochodzą z briefu Julii Kosakowskiej (Google Doc), poprawione pod SEO. H1 to „25 lat tradycji” z ukrytym dopiskiem „siłownia Saska Kępa, Warszawa”. Tytuł karty zaczyna się od „Siłownia Saska Kępa”. Dodane JSON-LD ExerciseGym.
+- Nowe sekcje: usługi (4), historia „kiedyś/dziś”, mozaika „Nasz klub”, opinie, cennik (karnety / senior·student·day pass), zespół (12 osób, monogramy zamiast zdjęć), aktualności (wpisy WP), partnerzy, dojazd, FAQ, kontakt.
+- Zdjęcia: tylko prawdziwe kadry klubu z sesji Sony (z01–z42), bez ludzi. Zdjęcia ćwiczących, zespołu, sauny i fizjo oraz stare zdjęcie sali dośle klient. Do tego czasu „kiedyś” = ściana pamiątek (z39).
+- Technika jak W4: motyw blokowy (theme.json, bloki core), filtr PHP spłaszcza przyciski do `a.btn`, a adapter JS układa DOM jak w statycznej W3. Źródło jest w folderze klienta `wp/buduj_w3.py`, `wp/src3/` i `wp/eksport_w3.py`. Publikacja to eksport z Playground plus zip motywu i blueprint („Wypróbuj edycję w WordPressie”).
+- Audyt impeccable: kontrast listy partnerów podniesiony do #8f8a7e, „Poznaj…” w zespole ma min. 44 px, w eksporcie jest jeden opis meta.
