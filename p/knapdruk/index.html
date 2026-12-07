@@ -83,6 +83,13 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 8px)}
 .cap .seq i{width:12px;height:12px;display:block;animation:land .6s both;--dx:0;--dy:0}
 .cap .seq i:nth-child(1){background:var(--c);animation-delay:.15s}.cap .seq i:nth-child(2){background:var(--m);animation-delay:.55s}.cap .seq i:nth-child(3){background:var(--y);animation-delay:.95s}.cap .seq i:nth-child(4){background:var(--ink);animation-delay:1.35s}
 
+
+/* hero: arkusz -> zdjęcie -> maszyna (przewijanie) */
+.press{position:absolute;z-index:2;left:-5.4%;top:-5.6%;width:111.8%;aspect-ratio:4/3;opacity:0;pointer-events:none;border-radius:3px;box-shadow:0 30px 60px -30px rgba(40,30,20,.45);transform-origin:50% 45%;will-change:opacity,transform}
+.hero.scrub{padding:0;overflow:visible;overflow-x:clip}
+.hero.scrub .pin{position:sticky;top:0;padding:calc(var(--hdr-h) + clamp(36px,6vw,84px)) 0 clamp(48px,6vw,80px)}
+@media (min-width:901px){.hero.scrub .pin{min-height:100vh;display:flex;align-items:center}.hero.scrub .pin>.wrap{flex:1}}
+
 /* pasek kontrolny */
 .bar{display:grid;grid-template-columns:repeat(24,1fr);height:14px}
 .bar i{display:block}
@@ -179,6 +186,29 @@ fieldset.f{border:0;padding:0;margin:0}
 /* pasek mobilny */
 .mbar{display:none}
 
+
+/* ── ruch sekcji: druk ── */
+@keyframes reg{0%{opacity:0;color:transparent;text-shadow:-16px -7px 0 rgba(19,160,218,.9),15px 6px 0 rgba(227,38,126,.85),5px 15px 0 rgba(246,210,30,.9)}
+ 35%{opacity:1;color:transparent}
+ 70%{text-shadow:-2px -1px 0 rgba(19,160,218,.6),2px 1px 0 rgba(227,38,126,.55),1px 2px 0 rgba(246,210,30,.6)}
+ 100%{opacity:1;text-shadow:0 0 0 rgba(19,160,218,0),0 0 0 rgba(227,38,126,0),0 0 0 rgba(246,210,30,0)}}
+.js h2.rv{opacity:0;transform:none;transition:none}
+.js h2.rv.in{animation:reg 1.15s cubic-bezier(.2,.7,.2,1) both}
+.js .prod li{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0)*70ms)}
+.js .prod li svg{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i,0)*70ms + 150ms)}
+.js .prod.in li{opacity:1;transform:none}
+.js .prod.in li svg{clip-path:inset(0 0 0 0)}
+.js .bar i{transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*28ms)}
+.js .bar.in i{transform:none}
+.map .rt{stroke-dasharray:1 1;stroke-dashoffset:1}
+.js .map.in .rt{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.2,1);transition-delay:calc(var(--i,0)*180ms + 200ms)}
+html:not(.js) .map .rt{stroke-dashoffset:0}
+.map .town{transform-box:fill-box;transform-origin:center}
+.js .map .town{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i,0)*180ms + 1.1s)}
+.js .map.in .town{transform:none}
+@keyframes ping{from{transform:scale(.4);opacity:.55}to{transform:scale(2.6);opacity:0}}
+.map .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+
 /* odsłanianie */
 .js .rv{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -221,6 +251,9 @@ fieldset.f{border:0;padding:0;margin:0}
   .sheet .plate,.cap .seq i{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .steps li::before{transition:none;width:100%}
+  .js h2.rv,.js h2.rv.in,.js .prod li,.js .bar i,.js .map .town{opacity:1;animation:none;transform:none;transition:none}
+  .js .prod li svg{clip-path:none;transition:none}
+  .map .rt{stroke-dashoffset:0!important;transition:none!important}.map .ping{animation:none;opacity:0}
 }
 
 @media (max-width:620px){
@@ -258,7 +291,7 @@ fieldset.f{border:0;padding:0;margin:0}
 </div></header>
 
 <main id="top">
-<section class="hero" aria-labelledby="h1"><div class="wrap">
+<section class="hero" aria-labelledby="h1"><div class="pin"><div class="wrap">
   <div>
     <h1 id="h1">Drukujemy <span style="white-space:nowrap">od 1988 roku<span class="dot" aria-hidden="true"></span></span></h1>
     <p class="lead"><b>Ulotki, katalogi, kalendarze, wizytówki</b> – zaprojektujemy, wydrukujemy offsetowo albo cyfrowo, oprawimy i&nbsp;dowieziemy. Drukarnia, introligatornia i&nbsp;studio graficzne w&nbsp;jednym miejscu – w&nbsp;Agatówce pod Stalową Wolą.</p>
@@ -269,6 +302,7 @@ fieldset.f{border:0;padding:0;margin:0}
     <p class="hours">Poniedziałek – piątek, 7:00–15:00</p>
   </div>
   <div class="sheetbox">
+    <canvas class="press" aria-hidden="true"></canvas>
     <svg class="sheet" viewBox="0 0 720 520" role="img" aria-label="Arkusz drukarski z ulotką, wizytówkami Knap-Druk, etykietą i kartą kalendarza, drukowany kolejno farbami C, M, Y i K">
       <rect x="0" y="0" width="720" height="520" fill="#fff"/>
       <!-- C -->
@@ -333,7 +367,7 @@ fieldset.f{border:0;padding:0;margin:0}
     </svg>
     <div class="cap"><span>Wizytówki, ulotka, kalendarz i&nbsp;etykieta na jednym arkuszu – kolejno farbami C, M, Y i&nbsp;K.</span><span class="seq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
   </div>
-</div></section>
+</div></div></section>
 
 <div class="bar" aria-hidden="true"><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i></div>
 
@@ -394,7 +428,7 @@ fieldset.f{border:0;padding:0;margin:0}
     <p>Gotowe druki przywozimy do Państwa firmy bez dodatkowej opłaty – w&nbsp;okolicach Stalowej Woli, Niska, Tarnobrzega i&nbsp;Sandomierza.</p>
     <ul class="towns"><li>Stalowa Wola</li><li>Nisko</li><li>Tarnobrzeg</li><li>Sandomierz</li></ul>
   </div>
-  <div class="map"><svg viewBox="0 0 640 380" role="img" aria-label="Mapa: Agatówka, Stalowa Wola, Nisko, Tarnobrzeg i Sandomierz"><rect width="640" height="380" fill="#fff"/><circle cx="419.9" cy="186.2" r="230" fill="url(#ht3)" style="fill:url(#ht3)" opacity=".08"/><path d="M419.9 186.2L468.2 224.0" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L556.8 318.3" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L82.0 238.6" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><path d="M419.9 186.2L153.8 72.5" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle cx="419.9" cy="186.2" r="22" fill="#DD3E45" opacity=".15"/><circle cx="419.9" cy="186.2" r="9" fill="#DD3E45"/><text x="439.9" y="164.2" font-size="22" fill="#1E1D1E" style="font-weight:700">Knap-Druk<tspan x="439.9" dy="24" style="font-weight:500">Agatówka</tspan></text><circle cx="468.2" cy="224.0" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="482.2" y="250.0" font-size="20" text-anchor="start" fill="#1E1D1E">Stalowa Wola</text><circle cx="556.8" cy="318.3" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="542.8" y="324.3" font-size="20" text-anchor="end" fill="#1E1D1E">Nisko</text><circle cx="82.0" cy="238.6" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="82.0" y="268.6" font-size="20" text-anchor="middle" fill="#1E1D1E">Tarnobrzeg</text><circle cx="153.8" cy="72.5" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="153.8" y="54.5" font-size="20" text-anchor="middle" fill="#1E1D1E">Sandomierz</text><g transform="translate(24 354)"><path d="M0 0h146.1" stroke="#58565A" stroke-width="2"/><path d="M0 -5v10M146.1 -5v10" stroke="#58565A" stroke-width="2"/><text x="156.1" y="5" font-size="16" fill="#58565A" style="font-weight:500">10 km</text></g></svg></div>
+  <div class="map"><svg viewBox="0 0 640 380" role="img" aria-label="Mapa: Agatówka, Stalowa Wola, Nisko, Tarnobrzeg i Sandomierz"><rect width="640" height="380" fill="#fff"/><circle cx="419.9" cy="186.2" r="230" fill="url(#ht3)" style="fill:url(#ht3)" opacity=".08"/><mask id="rm0" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="380"><path class="rt" style="--i:0" d="M419.9 186.2L468.2 224.0" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/></mask><path d="M419.9 186.2L468.2 224.0" mask="url(#rm0)" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><mask id="rm1" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="380"><path class="rt" style="--i:1" d="M419.9 186.2L556.8 318.3" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/></mask><path d="M419.9 186.2L556.8 318.3" mask="url(#rm1)" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><mask id="rm2" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="380"><path class="rt" style="--i:2" d="M419.9 186.2L82.0 238.6" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/></mask><path d="M419.9 186.2L82.0 238.6" mask="url(#rm2)" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><mask id="rm3" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="380"><path class="rt" style="--i:3" d="M419.9 186.2L153.8 72.5" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/></mask><path d="M419.9 186.2L153.8 72.5" mask="url(#rm3)" stroke="#1E1D1E" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/><circle class="ping" cx="419.9" cy="186.2" r="14" fill="none" stroke="#DD3E45" stroke-width="2"/><circle cx="419.9" cy="186.2" r="22" fill="#DD3E45" opacity=".15"/><circle cx="419.9" cy="186.2" r="9" fill="#DD3E45"/><text x="439.9" y="164.2" font-size="22" fill="#1E1D1E" style="font-weight:700">Knap-Druk<tspan x="439.9" dy="24" style="font-weight:500">Agatówka</tspan></text><circle class="town" style="--i:0" cx="468.2" cy="224.0" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="482.2" y="250.0" font-size="20" text-anchor="start" fill="#1E1D1E">Stalowa Wola</text><circle class="town" style="--i:1" cx="556.8" cy="318.3" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="542.8" y="324.3" font-size="20" text-anchor="end" fill="#1E1D1E">Nisko</text><circle class="town" style="--i:2" cx="82.0" cy="238.6" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="82.0" y="268.6" font-size="20" text-anchor="middle" fill="#1E1D1E">Tarnobrzeg</text><circle class="town" style="--i:3" cx="153.8" cy="72.5" r="6" fill="#fff" stroke="#1E1D1E" stroke-width="2.5"/><text x="153.8" y="54.5" font-size="20" text-anchor="middle" fill="#1E1D1E">Sandomierz</text><g transform="translate(24 354)"><path d="M0 0h146.1" stroke="#58565A" stroke-width="2"/><path d="M0 -5v10M146.1 -5v10" stroke="#58565A" stroke-width="2"/><text x="156.1" y="5" font-size="16" fill="#58565A" style="font-weight:500">10 km</text></g></svg></div>
 </div></section>
 
 <div class="bar" aria-hidden="true"><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i><i style="background:#3B5BA8"></i><i style="background:#E2393F"></i><i style="background:#2E9B57"></i><i style="background:#B5B3B7"></i><i style="background:#6E6C70"></i><i style="background:#1E1D1E"></i><i style="background:#13A0DA"></i><i style="background:#E3267E"></i><i style="background:#F6D21E"></i><i style="background:#1E1D1E"></i></div>
@@ -450,13 +484,33 @@ fieldset.f{border:0;padding:0;margin:0}
   addEventListener('scroll',sc,{passive:true});sc();
   var mn=d.querySelector('.mnav');mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.open=false})});
   d.addEventListener('click',function(e){if(mn.open&&!mn.contains(e.target))mn.open=false});
-  var els=d.querySelectorAll('.rv,.steps li'),fired=false;
+  d.querySelectorAll('.prod li,.bar i').forEach(function(el){el.style.setProperty('--i',Array.prototype.indexOf.call(el.parentNode.children,el))});
+  var els=d.querySelectorAll('.rv,.steps li,.prod,.bar,.map'),fired=false;
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){io.observe(el)});
     var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},140)},{passive:true});
     setTimeout(function(){if(!fired)els.forEach(function(el){el.classList.add('in')})},4000);
   } else els.forEach(function(el){el.classList.add('in')});
+
+  // hero: przewijanie odsłania zdjęcie arkusza i maszynę (klatki z filmu)
+  (function(){
+    var cv=d.querySelector('.press');if(!cv||!cv.getContext||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var N=97,small=innerWidth<700,dir=small?'klatki/s/':'klatki/l/',imgs=new Array(N),ok=new Array(N),cx=cv.getContext('2d'),pin=hero.querySelector('.pin'),cap=hero.querySelector('.cap'),last=-1,cur=0,ready=false;
+    hero.classList.add('scrub');
+    function size(){var sv=d.querySelector('.sheet').getBoundingClientRect(),bx=cv.parentNode.getBoundingClientRect(),W=sv.width/.881;cv.style.width=W+'px';cv.style.left=(sv.left-bx.left-.049*W)+'px';cv.style.top=(sv.top-bx.top-.046*W*.75)+'px';
+      var k=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*k);cv.height=Math.round(W*.75*k);last=-1;
+      pin.style.top=Math.min(0,innerHeight-pin.offsetHeight)+'px';hero.style.height=(pin.offsetHeight+innerHeight*(small?.7:.95))+'px';}
+    function draw(i){for(var a=i;a>=0;a--)if(ok[a]){if(a!==last){cx.drawImage(imgs[a],0,0,cv.width,cv.height);last=a}return}}
+    function prog(){var r=hero.getBoundingClientRect(),st=parseFloat(pin.style.top)||0,len=hero.offsetHeight-pin.offsetHeight;return len>0?Math.max(0,Math.min(1,(st-r.top)/len)):0}
+    function tick(){var p=prog(),f=Math.max(0,Math.min(1,(p-.14)/.86));
+      var o=ready?Math.min(1,p/.12):0;cv.style.opacity=o;cap.style.opacity=1-o;cv.style.transform='scale('+(1+f*.06)+')';
+      cur=Math.round(f*(N-1));if(ready)draw(cur)}
+    var order=[];for(var st=8;st>=1;st=st/2|0){for(var i=0;i<N;i+=st)if(order.indexOf(i)<0)order.push(i);if(st===1)break}
+    function load(){order.forEach(function(i){var im=new Image();im.decoding='async';im.onload=function(){ok[i]=true;if(i===0)ready=true;tick()};if(i===0)im.onerror=function(){hero.classList.remove('scrub');hero.style.height='';pin.style.top='';cv.remove()};im.src=dir+String(i).padStart(3,'0')+'.webp';imgs[i]=im})}
+    size();addEventListener('resize',function(){size();tick()});addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});
+    if(document.readyState==='complete')load();else addEventListener('load',load);
+  })();
   d.getElementById('wycena').addEventListener('submit',function(e){e.preventDefault();var k=d.getElementById('f-k'),er=d.getElementById('f-k-err');if(!k.value.trim()){er.classList.add('on');k.setAttribute('aria-invalid','true');k.focus();return}er.classList.remove('on');k.removeAttribute('aria-invalid');d.getElementById('ok').classList.add('on')});
 })();
 </script>

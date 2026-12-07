@@ -30,3 +30,8 @@
 - Po audycie UX: kanciaste przyciski (4 px) zamiast pigułek, „Papier” jako jasna sekcja paper2 (ciemne tylko Oferta i Kontakt), drugi pasek kontrolny przed kontaktem, ikony produktów w rastrze CMYK, kalendarz w arkuszu jako siatka 7 kolumn, usunięte zdania bez pokrycia w starej stronie.
 - Numer 602 643 504 pochodzi ze stopki maila klienta (na stronie go nie ma) – zostaje.
 - Detektor impeccable: zostały tylko „cramped-padding” na sekcjach pełnej szerokości i mapie – fałszywe alarmy.
+
+## Runda 2 – animacje (7.12)
+- Hero: SVG arkusza → (scroll, sticky) zdjęcie tego samego arkusza → odjazd kamery do maszyny offsetowej (klatki WebP na canvasie, p/knapdruk/klatki/{l,s}). Canvas dopasowany w JS do arkusza SVG (arkusz w kadrze filmu: x 4,9–93%, y 4,6%).
+- Sekcje: H2 z niespasowanym CMYK (keyframes `reg`), ikony oferty wycierane clip-path, pasek kontrolny segmentami, trasy na mapie przez maskę z pathLength=1, pulsujący punkt Agatówki. Reduced motion wyłącza wszystko.
+- Maszyna jest z AI – przy wdrożeniu film z prawdziwej drukarni.
