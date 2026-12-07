@@ -77,3 +77,5 @@ Każdy z tych punktów naprawiam w makiecie, zanim zapłacisz złotówkę — zo
 Podajesz adres obecnej strony (albo nazwę kancelarii, jeśli strony nie masz). Biorę Twoje specjalizacje, dane i zdjęcia i w 2–3 dni przygotowuję trzy klikalne warianty — różne charakterem, od klasycznego po nowoczesny. Wybierasz jeden, nanoszę poprawki, a płacisz dopiero za zaakceptowaną stronę. Po starcie mogę od razu ustawić wizytówkę Google i [pozycjonowanie lokalne](/#oferta).
 
 Jeśli chcesz najpierw sprawdzić widełki, policz to w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/) albo przeczytaj, [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/) i z czego wynika ta cena.
+
+Co wolno, a czego nie wolno w tekstach i reklamach kancelarii po zmianach w Kodeksie Etyki Adwokackiej, opisałem z listą kontrolną w poradniku [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/).
