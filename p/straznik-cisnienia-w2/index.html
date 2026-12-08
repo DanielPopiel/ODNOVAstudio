@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strażnik Ciśnienia – patrzysz i jedziesz spokojnie · makieta W2</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Nakrętka na wentyl, która kolorem pokazuje ciśnienie w oponie. Do auta, motocykla i roweru.">
+<meta property="og:title" content="Strażnik Ciśnienia – makieta W2 „Przegląd”">
+<meta property="og:description" content="Koło 3D sterowane przewijaniem. Propozycja nowej strony od ODNOVA Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/straznik-cisnienia-w2/img/og.jpg">
+<meta name="theme-color" content="#060b11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23060b11' stroke='%231eacc7' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2336d17f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --bg:#060b11; --bg2:#0b141d; --ink:#e9f0f4; --mute:#8fa1ae; --line:rgba(233,240,244,.14);
+  --teal:#1eacc7; --teal2:#5fd3e8; --ok:#36d17f; --warn:#f2b632; --bad:#ff5a47;
+  --light:#eef2f3; --lightink:#0b141d;
+  --st:var(--ok); --hdr-h:70px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--teal);color:#04090d}
+:focus-visible{outline:2px solid var(--teal2);outline-offset:3px}
+input,select,textarea{caret-color:var(--teal);accent-color:var(--teal)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:1.02;letter-spacing:-.015em}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+section[id]{scroll-margin-top:var(--hdr-h)}
+
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(6,11,17,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.hdr .logo img{width:150px;height:auto}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-size:.98rem;color:var(--mute)}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--ink)}
+.tel{font-family:"Chakra Petch",sans-serif;font-weight:600;text-decoration:none;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;background:var(--teal);color:#04090d;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:background .2s,transform .2s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(233,240,244,.4)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mnav{display:none;margin-left:auto}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:10px;box-shadow:inset 0 0 0 1.5px rgba(233,240,244,.4);font-weight:600}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;left:0;right:0;top:100%;background:#0b141d;border-bottom:1px solid var(--line);display:flex;flex-direction:column;padding:10px 32px 22px;color:var(--ink)}
+.mnav nav a{padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:1.1rem}
+
+/* ===== 3D stage ===== */
+.stage{position:relative}
+.js .stage{height:520vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin::after{content:"";position:absolute;inset:auto 0 0;height:22vh;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.fallback{position:absolute;inset:0;display:none;background:radial-gradient(ellipse at 68% 55%,#14324a 0,transparent 55%),var(--bg)}
+.nogl .fallback{display:block}
+.fallback svg{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:min(520px,44vw)}
+.copy{position:absolute;left:0;right:0;top:calc(var(--hdr-h) + 6vh);bottom:0;pointer-events:none;z-index:2}
+.copy .wrap{position:relative;height:100%}
+.scn{position:absolute;left:32px;top:0;max-width:540px;opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s;pointer-events:none}
+.scn.on{opacity:1;transform:none;pointer-events:auto}
+.scn h1,.scn h2{font-size:clamp(2.6rem,5.6vw,5.2rem);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.scn p{margin-top:20px;font-size:1.2rem;color:#c3d0d8;max-width:30rem;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.scn .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.no-js .scn{position:relative;opacity:1;transform:none}
+/* HUD */
+.hud{position:absolute;left:32px;bottom:9vh;z-index:3;display:flex;align-items:center;gap:22px}
+.hud .st{display:flex;align-items:center;gap:12px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:1.15rem}
+.hud .st i{width:14px;height:14px;border-radius:50%;background:var(--st);box-shadow:0 0 18px var(--st);transition:background .3s,box-shadow .3s}
+.hud .bar{width:200px;height:2px;background:var(--line);position:relative}
+.hud .bar b{position:absolute;inset:0 auto 0 0;width:0;background:var(--teal)}
+.hud .n{font-family:"Chakra Petch",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;font-size:.95rem}
+.loading{position:absolute;right:32px;bottom:9vh;z-index:3;color:var(--mute);font-size:.9rem}
+
+/* ===== big statements over road ===== */
+.road{position:relative;padding:150px 0 140px;background:var(--bg)}
+.road::before{content:"";position:absolute;inset:0;background:url(img/noc.webp) center 60%/cover;opacity:.35;mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.road .wrap{position:relative}
+.stm{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.08;max-width:22ch}
+.stm + .stm{margin-top:56px}
+.stm span{color:var(--mute)}
+.stm .k{color:var(--st);transition:color .4s}
+
+/* ===== uses — light section ===== */
+.uses{background:var(--light);color:var(--lightink);padding:130px 0}
+.uses .head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.uses h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.uses .head p{color:#3d4b58;font-size:1.12rem}
+.rows{border-top:1.5px solid var(--lightink)}
+.rw{display:grid;grid-template-columns:120px 1fr 1.2fr 40px;gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid #c9d3d9;text-decoration:none;transition:padding .3s}
+.rw:hover{padding-left:12px}
+.rw svg.ic{width:84px;height:48px}
+.rw h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.rw p{color:#3d4b58}
+.rw .ar{width:28px;height:28px;justify-self:end}
+
+/* ===== price + photo — dark ===== */
+.price{padding:130px 0;background:var(--bg2)}
+.price .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.price h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.price .intro{margin-top:18px;color:var(--mute);font-size:1.12rem;max-width:32rem}
+.pl{margin-top:44px;display:grid;gap:0;border-top:1px solid var(--line)}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pl span{color:var(--mute)}
+.pl span b{display:block;color:var(--ink);font-family:"Chakra Petch",sans-serif;font-size:1.35rem;font-weight:600}
+.pl strong{font-family:"Chakra Petch",sans-serif;font-size:clamp(2rem,3.6vw,3.2rem);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.pl strong small{font-size:1rem;color:var(--mute);font-weight:500;margin-left:4px}
+.price figure{position:relative}
+.price figure img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%;width:100%}
+.price figcaption{position:absolute;left:22px;right:22px;bottom:20px;font-family:"Chakra Petch",sans-serif;font-size:1.4rem;font-weight:600;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+
+/* ===== order ===== */
+.order{padding:130px 0 120px;background:var(--light);color:var(--lightink)}
+.order .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.order h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.order .intro{margin-top:18px;color:#3d4b58;font-size:1.12rem;max-width:30rem}
+.order .direct{margin-top:34px;display:grid;gap:8px;font-size:1.1rem}
+.order .direct .tel{font-size:2.2rem}
+.faq{margin-top:46px}
+.faq details{border-top:1px solid #c9d3d9}
+.faq details:last-child{border-bottom:1px solid #c9d3d9}
+.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:600;font-size:1.08rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.6rem;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;color:#3d4b58}
+form{background:var(--bg);color:var(--ink);border-radius:14px;padding:36px}
+form h3{font-size:1.7rem;margin-bottom:22px}
+form label{display:block;font-weight:500;margin-bottom:6px;color:#c3d0d8}
+form .f{margin-bottom:18px}
+form input,form select,form textarea{width:100%;font:inherit;padding:13px 15px;border:1.5px solid rgba(233,240,244,.22);border-radius:10px;background:#0f1a24;color:var(--ink)}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--teal);outline:none}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%;margin-top:6px}
+form .ok{display:none;margin-top:14px;color:var(--teal2);font-weight:600}
+form.sent .ok{display:block}
+
+footer{background:var(--bg);color:var(--mute);padding:56px 0 40px;font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+footer img{width:170px;margin-bottom:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{color:#dfe7ec}
+.mbar{display:none}
+
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hdr nav.d,.hdr .tel,.hdr .btn{display:none}
+  .mnav{display:block}
+  .uses .head,.price .wrap,.order .wrap{grid-template-columns:1fr}
+  .rw{grid-template-columns:70px 1fr 28px}
+  .rw svg.ic{width:60px;height:36px}
+  .rw p{grid-column:2/3;grid-row:2}
+  .rw .ar{grid-row:1/3;grid-column:3}
+}
+@media(max-width:700px){
+  .wrap{padding:0 20px}
+  .scn{left:20px;right:20px;top:auto;bottom:calc(9vh + 48px);max-width:none}
+  .scn.first{top:0;bottom:auto}
+  .scn h1,.scn h2{font-size:clamp(2.1rem,9vw,3rem)}
+  .scn p{font-size:1.05rem}
+  .hud{left:20px;right:20px;bottom:5vh}
+  .hud .bar{flex:1;width:auto}
+  .loading{display:none}
+  .road{padding:100px 0}
+  .stm{font-size:1.55rem}
+  .stm + .stm{margin-top:34px}
+  .uses,.price,.order{padding:90px 0}
+  .order{padding-bottom:110px}
+  form{padding:24px 20px}
+  form .two{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;transform:translateY(130%);transition:transform .35s}
+  body.past-hero .mbar{transform:none}
+  .mbar .btn{flex:1;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .mbar .btn.line{background:#0b141d}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Strażnik Ciśnienia – początek strony"><img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia"></a>
+    <nav class="d" aria-label="Menu"><a href="#do-czego">Do czego</a><a href="#cennik">Cennik</a><a href="#zamow">Pytania</a></nav>
+    <a class="tel" href="tel:+48509234413">509 234 413</a>
+    <a class="btn" href="#zamow">Zamów</a>
+    <details class="mnav"><summary>Menu</summary>
+      <nav aria-label="Menu mobilne"><a href="#do-czego">Do czego</a><a href="#cennik">Cennik</a><a href="#zamow">Zamów i pytania</a><a href="tel:+48509234413">Zadzwoń: 509 234 413</a></nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="stage" id="stage" aria-label="Jak działa Strażnik Ciśnienia">
+  <div class="pin" id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fallback" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="#111" stroke="#222" stroke-width="40"/><circle cx="200" cy="200" r="118" fill="#2a3440"/><circle cx="200" cy="200" r="30" fill="#55626e"/><rect x="186" y="64" width="28" height="40" rx="6" fill="#0d1823"/><rect x="190" y="68" width="20" height="16" rx="4" fill="#36d17f"/></svg>
+    </div>
+    <div class="copy"><div class="wrap">
+      <div class="scn first on" data-a="0" data-b=".17">
+        <h1>Patrzysz i jedziesz spokojnie.</h1>
+        <p>Strażnik Ciśnienia to nakrętka na wentyl, która kolorem pokazuje, czy w oponie jest właściwe ciśnienie.</p>
+        <div class="cta"><a class="btn" href="#zamow">Zamów zestaw – od 43 zł</a><a class="btn line" href="tel:+48509234413">Zadzwoń</a></div>
+      </div>
+      <div class="scn" data-a=".2" data-b=".42">
+        <h2>Zamiast zwykłej nakrętki.</h2>
+        <p>Odkręcasz czarną zaślepkę z wentyla i nakręcasz Strażnika. Ręcznie, bez narzędzi, na każde koło jeden.</p>
+      </div>
+      <div class="scn" data-a=".45" data-b=".72">
+        <h2>Opona traci powietrze po cichu.</h2>
+        <p>Nie widać tego z fotela kierowcy. Widać to w okienku Strażnika – kolor zmienia się, zanim zrobi się niebezpiecznie.</p>
+      </div>
+      <div class="scn" data-a=".76" data-b="1.01">
+        <h2>Jedno spojrzenie. Cztery koła.</h2>
+        <p>Sprawdzasz ciśnienie w czasie, w którym otwierasz drzwi. Bez manometru i bez stacji.</p>
+        <div class="cta"><a class="btn" href="#cennik">Zobacz ceny</a></div>
+      </div>
+    </div></div>
+    <div class="hud" aria-hidden="true">
+      <div class="st"><i></i><span id="hudt">W normie</span></div>
+      <div class="bar"><b id="hudb"></b></div>
+    </div>
+    <div class="loading" id="loading">Wczytywanie koła 3D…</div>
+  </div>
+</section>
+
+<section class="road" aria-label="Dlaczego warto">
+  <div class="wrap">
+    <p class="stm reveal">Bezpieczniejsza jazda. <span>Właściwe ciśnienie to pewne hamowanie i prowadzenie w zakręcie.</span></p>
+    <p class="stm reveal">Mniej paliwa. <span>Niedopompowana opona stawia opór – różnicę czuć przy każdym tankowaniu.</span></p>
+    <p class="stm reveal">Czas i pieniądze. <span>Opony zużywają się równo, a sprawdzenie trwa sekundę.</span></p>
+  </div>
+</section>
+
+<section class="uses" id="do-czego">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Do wszystkiego, co jeździ na powietrzu.</h2>
+      <p>Jedyny producent i dystrybutor w Polsce. Ten sam Strażnik pilnuje opon w aucie, w motocyklu i w rowerze.</p>
+    </div>
+    <div class="rows">
+      <a class="rw" href="#zamow">
+        <svg class="ic" viewBox="0 0 84 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h4m14 0h34m14 0h6V24l-10-4-12-10H28L16 20 6 22v10"/><circle cx="17" cy="33" r="7"/><circle cx="65" cy="33" r="7"/></svg>
+        <h3>Samochód</h3><p>Cztery koła, cztery okienka. Przed trasą wystarczy obejść auto.</p>
+        <svg class="ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a>
+      <a class="rw" href="#zamow">
+        <svg class="ic" viewBox="0 0 84 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="32" r="10"/><circle cx="68" cy="32" r="10"/><path d="M16 32l14-14h16l8 14h14M46 18l6-8h8M30 18l-4-6"/></svg>
+        <h3>Motocykl</h3><p>Na dwóch kołach ciśnienie decyduje o przyczepności w każdym zakręcie.</p>
+        <svg class="ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a>
+      <a class="rw" href="#zamow">
+        <svg class="ic" viewBox="0 0 84 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="32" r="11"/><circle cx="68" cy="32" r="11"/><path d="M16 32l14-18h24l14 18M30 14l12 18 12-18M38 8h8"/></svg>
+        <h3>Rower</h3><p>Miękka opona to cięższa jazda i ryzyko przebicia na krawężniku.</p>
+        <svg class="ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a>
+      <a class="rw" href="#zamow">
+        <svg class="ic" viewBox="0 0 84 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34V12h46v22M50 18h16l12 10v6H50"/><circle cx="18" cy="36" r="6"/><circle cx="64" cy="36" r="6"/></svg>
+        <h3>Floty i warsztaty</h3><p>Hurt, floty firmowe, serwisy i stacje. Warunki współpracy ustalamy indywidualnie.</p>
+        <svg class="ar" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14h16M15 7l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="cennik">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Komfort już od 43 zł.</h2>
+      <p class="intro">Kupujesz bezpośrednio od producenta. Im więcej zestawów, tym taniej.</p>
+      <div class="pl">
+        <div><span><b>Jeden zestaw</b>z przesyłką</span><strong>67,45 zł</strong></div>
+        <div><span><b>Od 10 zestawów</b>cena za zestaw</span><strong>43 zł</strong></div>
+        <div><span><b>Współpraca</b>hurt, floty, warsztaty</span><a class="btn line" href="#zamow">Zapytaj</a></div>
+      </div>
+    </div>
+    <figure>
+      <img src="img/pomiar.webp" width="1300" height="755" alt="Pomiar ciśnienia w oponie manometrem" loading="lazy">
+      <figcaption>Koniec z manometrem na stacji.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="order" id="zamow">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Prosty sposób na bezpieczną podróż.</h2>
+      <p class="intro">Zostaw numer i liczbę zestawów – oddzwonimy i potwierdzimy zamówienie.</p>
+      <div class="direct"><a class="tel" href="tel:+48509234413">509 234 413</a><a href="mailto:sklep@straznikcisnienia.pl">sklep@straznikcisnienia.pl</a></div>
+      <div class="faq">
+        <details><summary>Jak założyć Strażnika?</summary><p>Odkręcasz zwykłą nakrętkę z wentyla i w jej miejsce nakręcasz Strażnika. Bez narzędzi.</p></details>
+        <details><summary>Ile czeka się na przesyłkę?</summary><p>Kompletujemy zamówienie w 3 dni robocze, kurier dowozi je zwykle w kolejne 3 dni robocze.</p></details>
+        <details><summary>Czy mogę zwrócić zestaw?</summary><p>Tak, zgodnie z regulaminem sklepu możesz odstąpić od umowy i odesłać produkt.</p></details>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Zamówienie</h3>
+      <div class="f"><label for="n">Imię i nazwisko</label><input id="n" autocomplete="name"></div>
+      <div class="two">
+        <div class="f"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="q">Liczba zestawów</label><input id="q" type="number" min="1" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label for="p">Pojazd</label><select id="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Flota / firma</option></select></div>
+      <div class="f"><label for="m">Wiadomość (opcjonalnie)</label><textarea id="m" rows="3"></textarea></div>
+      <button class="btn" type="submit">Wyślij zamówienie</button>
+      <p class="ok" role="status">Dziękujemy! W wersji docelowej zamówienie trafi prosto na skrzynkę sklepu.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia">
+      <p>P.P.H.U. NAMI Jan Nagadowski · NIP 657 007 93 49 · REGON 290118314</p>
+      <p>Polski · English · Deutsch · Čeština</p>
+    </div>
+    <nav aria-label="Stopka"><a href="#cennik">Cennik</a><a href="https://straznikcisnienia.pl/regulamin.html">Regulamin</a><a href="https://straznikcisnienia.pl/polityka.html">Polityka prywatności</a></nav>
+  </div>
+</footer>
+<div class="mbar"><a class="btn line" href="tel:+48509234413">Zadzwoń</a><a class="btn" href="#zamow">Zamów</a></div>
+
+<script>
+(function(){
+  const root=document.documentElement,hdr=document.getElementById('hdr');
+  const m=()=>root.style.setProperty('--hdr-h',hdr.offsetHeight+'px');m();addEventListener('resize',m);addEventListener('load',m);
+  document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+  const stage=document.getElementById('stage'),pin=document.getElementById('pin');
+  const scns=[...document.querySelectorAll('.scn')],hudt=document.getElementById('hudt'),hudb=document.getElementById('hudb');
+  window.__p=0;
+  function prog(){const s=stage.getBoundingClientRect(),p=pin.getBoundingClientRect();const r=(s.height-p.height)*.9;return r>0?Math.min(1,Math.max(0,(p.top-s.top)/r)):0}
+  function upd(){
+    const p=prog();window.__p=p;
+    scns.forEach(s=>s.classList.toggle('on',p>=+s.dataset.a&&p<+s.dataset.b));
+    hudb.style.width=(p*100)+'%';
+    document.body.classList.toggle('past-hero',stage.getBoundingClientRect().bottom<innerHeight*.5);
+  }
+  addEventListener('scroll',upd,{passive:true});upd();
+  const hudi=document.querySelector('.hud .st i');window.__setStatus=(s)=>{root.style.setProperty('--st','var(--'+s+')');const c=getComputedStyle(root).getPropertyValue('--'+s).trim();hudi.style.background=c;hudi.style.boxShadow='0 0 18px '+c;hudt.textContent=s==='ok'?'W normie':s==='warn'?'Dopompuj':'Za niskie'};
+
+  const els=[...document.querySelectorAll('.reveal')];let fired=false;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));setTimeout(()=>{if(!fired)els.forEach(e=>e.classList.add('in'))},4000);
+  let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),140)},{passive:true});
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+  // gdy WebGL nie wystartuje w 6 s – zapasowy obrazek
+  setTimeout(()=>{if(!window.__glok){root.classList.add('nogl');document.getElementById('loading').remove()}},6000);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas=document.getElementById('gl');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('nogl');throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x060b11);
+scene.fog=new THREE.Fog(0x060b11,7,16);
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.55;
+const cam=new THREE.PerspectiveCamera(34,1,0.05,50);
+
+// lights
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.PointLight(0x1eacc7,40,12);rim.position.set(-3,1.5,-1.5);scene.add(rim);
+const rim2=new THREE.PointLight(0x1eacc7,18,10);rim2.position.set(3.2,-1.4,-1);scene.add(rim2);
+
+// ground glow
+const gTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(30,172,199,.35)');g.addColorStop(1,'rgba(30,172,199,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)})();
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:gTex,transparent:true,depthWrite:false}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-1.16;scene.add(ground);
+
+// ===== wheel =====
+const wheel=new THREE.Group();scene.add(wheel);
+const spin=new THREE.Group();wheel.add(spin);
+const R_OUT=1.12,R_IN=0.74,HW=0.36;
+// tire profile (lathe around Y, then rotate to face camera)
+const prof=[];
+const steps=28;
+for(let i=0;i<=steps;i++){ // rounded box profile from inner-back to inner-front via outside
+  const t=i/steps*Math.PI;
+  const x=R_IN+ (R_OUT-R_IN)*Math.pow(Math.sin(t),0.38);
+  const y=-HW*Math.cos(t)*1.0;
+  prof.push(new THREE.Vector2(x,y));
+}
+const tireGeo=new THREE.LatheGeometry(prof,160);tireGeo.rotateX(Math.PI/2);
+const rubber=new THREE.MeshStandardMaterial({color:0x121518,roughness:.86,metalness:0});
+const tire=new THREE.Mesh(tireGeo,rubber);spin.add(tire);
+// tread blocks
+const blockGeo=new THREE.BoxGeometry(0.07,0.06,0.2);
+const blocks=new THREE.InstancedMesh(blockGeo,rubber,2*90);
+const d=new THREE.Object3D();let k=0;
+for(let i=0;i<90;i++){for(const z of [-0.14,0.14]){const a=i/90*Math.PI*2+(z>0?0.035:0);d.position.set(Math.cos(a)*(R_OUT+0.005),Math.sin(a)*(R_OUT+0.005),z);d.rotation.set(0,0,a);d.updateMatrix();blocks.setMatrixAt(k++,d.matrix)}}
+spin.add(blocks);
+// sidewall lettering ring (subtle)
+const swTex=(()=>{const c=document.createElement('canvas');c.width=2048;c.height=128;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,2048,128);x.fillStyle='#3a434b';x.font='600 64px "Chakra Petch", sans-serif';x.textBaseline='middle';const s='STRAŻNIK CIŚNIENIA  ·  225/45 R17  ·  ';let px=0;while(px<2048){x.fillText(s,px,66);px+=x.measureText(s).width}return new THREE.CanvasTexture(c)})();
+swTex.wrapS=THREE.RepeatWrapping;
+const swGeo=new THREE.RingGeometry(0.86,1.0,160,1);
+// remap uv: angle -> u, radius -> v
+{const p=swGeo.attributes.position,uv=swGeo.attributes.uv;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i);const a=Math.atan2(Y,X);const r=Math.hypot(X,Y);uv.setXY(i,1-((a/(Math.PI*2))+1)%1,(r-0.86)/0.14)}}
+const sw=new THREE.Mesh(swGeo,new THREE.MeshStandardMaterial({color:0xffffff,map:swTex,roughness:.9,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+sw.position.z=HW*0.86+0.002;spin.add(sw);
+// rim
+const metal=new THREE.MeshStandardMaterial({color:0xb9c3cb,metalness:1,roughness:.28});
+const dark=new THREE.MeshStandardMaterial({color:0x1a2026,metalness:.7,roughness:.45});
+const barrel=new THREE.Mesh(new THREE.CylinderGeometry(R_IN,R_IN,HW*1.7,96,1,true),dark);barrel.rotation.x=Math.PI/2;spin.add(barrel);
+const lip=new THREE.Mesh(new THREE.TorusGeometry(R_IN-0.01,0.03,12,128),metal);lip.position.z=HW*0.8;spin.add(lip);
+const face=new THREE.Mesh(new THREE.CircleGeometry(R_IN-0.02,96),new THREE.MeshStandardMaterial({color:0x07090b,roughness:1}));face.position.z=HW*0.1;spin.add(face);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.22,48),metal);hub.rotation.x=Math.PI/2;hub.position.z=HW*0.62;spin.add(hub);
+const cap0=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.04,48),new THREE.MeshStandardMaterial({color:0x1eacc7,metalness:.6,roughness:.3}));cap0.rotation.x=Math.PI/2;cap0.position.z=HW*0.62+0.12;spin.add(cap0);
+for(let i=0;i<5;i++){ // twin spokes
+  const a=i/5*Math.PI*2;
+  for(const off of [-0.075,0.075]){
+    const sp=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.56,0.09),metal);
+    const aa=a+off;sp.position.set(Math.cos(aa+Math.PI/2)*0.44,Math.sin(aa+Math.PI/2)*0.44,HW*0.5);sp.rotation.z=aa;spin.add(sp);
+  }
+}
+for(let i=0;i<5;i++){const a=i/5*Math.PI*2+Math.PI/5;const n=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.06,16),dark);n.rotation.x=Math.PI/2;n.position.set(Math.cos(a)*0.12,Math.sin(a)*0.12,HW*0.62+0.11);spin.add(n)}
+// brake disc behind
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.46,0.04,64),new THREE.MeshStandardMaterial({color:0x2c3238,metalness:.9,roughness:.55}));disc.rotation.x=Math.PI/2;disc.position.z=HW*0.15;wheel.add(disc);
+const caliper=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.36,0.14),new THREE.MeshStandardMaterial({color:0x1eacc7,metalness:.3,roughness:.4}));caliper.position.set(0.4,0.1,HW*0.18);caliper.rotation.z=-0.3;wheel.add(caliper);
+
+// valve stem (on spin, at top when spin=0)
+const VZ=HW*0.66,VY=R_IN-0.07;
+const stem=new THREE.Group();stem.position.set(0,VY,VZ);stem.rotation.x=-0.42;spin.add(stem);
+const stemMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.034,0.13,24),new THREE.MeshStandardMaterial({color:0x111,roughness:.7}));stemMesh.rotation.x=Math.PI/2;stemMesh.position.z=0.02;stem.add(stemMesh);
+const thread=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.06,24),metal);thread.rotation.x=Math.PI/2;thread.position.z=0.11;stem.add(thread);
+// the Strażnik cap
+const capG=new THREE.Group();stem.add(capG);
+const capBodyMat=new THREE.MeshStandardMaterial({color:0x1b2733,metalness:.85,roughness:.32});
+const capBody=new THREE.Mesh(new THREE.CylinderGeometry(0.046,0.046,0.075,36),capBodyMat);capBody.rotation.x=Math.PI/2;capG.add(capBody);
+for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const r=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.008,0.07),capBodyMat);r.position.set(Math.cos(a)*0.047,Math.sin(a)*0.047,0);r.rotation.z=a;capG.add(r)}
+const indMat=new THREE.MeshStandardMaterial({color:0x36d17f,emissive:0x36d17f,emissiveIntensity:.75,roughness:.35});
+const ind=new THREE.Mesh(new THREE.CylinderGeometry(0.036,0.036,0.03,36),indMat);ind.rotation.x=Math.PI/2;ind.position.z=0.05;capG.add(ind);
+const glass=new THREE.Mesh(new THREE.SphereGeometry(0.04,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.9,roughness:.05,thickness:.02,transparent:true,opacity:.35}));glass.rotation.x=Math.PI/2;glass.position.z=0.064;glass.scale.z=.5;capG.add(glass);
+const indLight=new THREE.PointLight(0x36d17f,0,0.9);indLight.position.z=0.12;capG.add(indLight);
+
+// ===== scroll choreography =====
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const v3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const cOK=new THREE.Color(0x36d17f),cW=new THREE.Color(0xf2b632),cB=new THREE.Color(0xff5a47),tmpC=new THREE.Color();
+
+let W=0,H=0,mobile=false;
+function resize(){
+  W=canvas.clientWidth;H=canvas.clientHeight;mobile=W<700;
+  renderer.setSize(W,H,false);cam.aspect=W/H;cam.fov=mobile?46:34;cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+
+const valveWorld=new THREE.Vector3();
+let lastStatus='';
+let t0=performance.now();
+function frame(now){
+  const time=(now-t0)/1000;
+  const p=reduce?0.86:(window.__p||0);
+  // wheel placement: right on desktop, upper-center on mobile
+  const baseX=mobile?0:1.15, baseY=0;
+  wheel.position.set(baseX,baseY,0);
+  ground.position.set(baseX,baseY-1.16,0);
+  // spin: rolls in stage 0, settles valve to the top by p=.2
+  const s0=seg(p,0,.2);
+  const idle=reduce?0:time*0.25*(1-s0);
+  spin.rotation.z=(1-ease(s0))*(Math.PI*2*1.25)+idle*(1-s0);
+  // cap screwing on: .2 -> .42
+  const sc=ease(seg(p,.22,.4));
+  capG.position.z=lerp(0.32,0.155,sc);
+  capG.rotation.z=(1-sc)*Math.PI*6;
+  capG.visible=p>.2||sc>0;
+  // pressure: .45 -> .72 ok->warn->bad, .76 -> .9 back to ok
+  const dp=seg(p,.47,.7), rp=ease(seg(p,.78,.9));
+  let pr=dp*(1-rp); // 0 = ok, 1 = bad
+  if(pr<.45){tmpC.copy(cOK).lerp(cW,pr/.45)}else{tmpC.copy(cW).lerp(cB,(pr-.45)/.55)}
+  indMat.color.copy(tmpC);indMat.emissive.copy(tmpC);indLight.color.copy(tmpC);
+  indLight.intensity=capG.visible?lerp(0,1.2,sc)*(1+0.3*Math.sin(time*4)*(pr>.6?1:0)):0;
+  const status=pr<.3?'ok':pr<.7?'warn':'bad';
+  if(status!==lastStatus){lastStatus=status;window.__setStatus&&window.__setStatus(status)}
+  // squash tire slightly when deflated
+  tire.scale.set(1+pr*0.035,1,1);
+  wheel.scale.y=1-pr*0.03;
+  // camera path
+  spin.updateMatrixWorld(true);
+  stem.getWorldPosition(valveWorld);
+  const far=mobile?v3(0,0.9,7.8):v3(baseX-0.9,0.35,6.0);
+  const farLook=mobile?v3(0,1.25,0):v3(baseX-1.0,0,0);
+  const near=mobile?v3(valveWorld.x+0.45,valveWorld.y+0.5,valveWorld.z+1.55):v3(valveWorld.x+0.75,valveWorld.y+0.42,valveWorld.z+1.35);
+  const nearLook=mobile?v3(valveWorld.x,valveWorld.y-0.22,valveWorld.z):v3(valveWorld.x-0.42,valveWorld.y-0.04,valveWorld.z);
+  const mid=v3(valveWorld.x+1.4,valveWorld.y+0.8,valveWorld.z+2.2);
+  const inT=ease(seg(p,.15,.36)), outT=ease(seg(p,.76,.96));
+  const pos=new THREE.Vector3().lerpVectors(far,near,inT);
+  pos.lerp(mid,outT);
+  const look=new THREE.Vector3().lerpVectors(farLook,nearLook,inT);
+  look.lerp(new THREE.Vector3(baseX-(mobile?0:0.2),baseY+0.2,0),outT);
+  // gentle parallax drift
+  pos.x+=Math.sin(time*.3)*0.05*(reduce?0:1);pos.y+=Math.cos(time*.25)*0.03*(reduce?0:1);
+  cam.position.copy(pos);cam.lookAt(look);
+  rim.intensity=40+pr*10;
+  renderer.render(scene,cam);
+  if(!window.__glok){window.__glok=true;const l=document.getElementById('loading');l&&l.remove()}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

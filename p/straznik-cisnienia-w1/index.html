@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strażnik Ciśnienia – ciśnienie w oponach widać gołym okiem · makieta W1</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Nakrętka na wentyl, która kolorem pokazuje, czy w oponie jest właściwe ciśnienie. Do auta, motocykla i roweru.">
+<meta property="og:title" content="Strażnik Ciśnienia – makieta W1 „Spojrzenie”">
+<meta property="og:description" content="Ciśnienie w oponach widać gołym okiem. Propozycja nowej strony od ODNOVA Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/straznik-cisnienia-w1/img/og.jpg">
+<meta name="theme-color" content="#0f1c2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='4' width='18' height='24' rx='4' fill='%230f1c2a'/%3E%3Crect x='11' y='8' width='10' height='9' rx='2' fill='%231fa463'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#f1f4f5; --paper:#fbfcfc; --ink:#0f1c2a; --ink2:#3d4b58; --line:#d5dde2;
+  --teal:#1eacc7; --teal-d:#0a7186; --navy:#0f1c2a; --navy2:#162839;
+  --ok:#1fa463; --warn:#e8a317; --bad:#e0453a;
+  --st: var(--ok);
+  --hdr-h:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--teal);color:#fff}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+input,select,textarea{caret-color:var(--teal-d);accent-color:var(--teal-d)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Saira,sans-serif;font-stretch:112%;line-height:1.02;letter-spacing:-.01em;font-weight:700}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+section[id]{scroll-margin-top:var(--hdr-h)}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(241,244,245,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .3s}
+.hdr.sc{background:rgba(251,252,252,.97)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.hdr .logo img{width:190px;height:auto}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:.98rem}
+.hdr nav a{text-decoration:none;color:var(--ink2)}
+.hdr nav a:hover{color:var(--ink)}
+.tel{font-family:Saira,sans-serif;font-stretch:108%;font-weight:600;text-decoration:none;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#000;transform:translateY(-1px)}
+.btn.teal{background:var(--teal);color:var(--navy)}
+.btn.teal:hover{background:#3cc3dc}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px}
+.mnav{display:none;margin-left:auto}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);display:flex;flex-direction:column;padding:10px 28px 22px}
+.mnav nav a{padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:1.1rem}
+
+/* hero */
+.hero{padding:calc(var(--hdr-h) + 56px) 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5vw,4.7rem);font-stretch:116%}
+.hero h1 .gl{display:inline-block;position:relative;white-space:nowrap}
+.hero h1 .gl::after{content:"";position:absolute;left:2%;right:2%;bottom:.04em;height:.12em;border-radius:9px;background:var(--st);transition:background .5s}
+.hero .lead{margin-top:26px;font-size:1.22rem;max-width:34rem;color:var(--ink2)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .note{margin-top:22px;font-size:.98rem;color:var(--ink2)}
+.hero .note b{color:var(--ink)}
+
+/* gauge */
+.gauge{position:relative;display:grid;place-items:center}
+.gauge .disc{position:absolute;width:min(520px,92%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#e9eef0 55%,transparent 71%)}
+.gauge .ring{position:absolute;width:min(520px,92%);aspect-ratio:1}
+.gauge .ring circle{fill:none;stroke-width:1.2}
+.cap{position:relative;width:min(300px,58vw);filter:drop-shadow(0 40px 40px rgba(15,28,42,.22))}
+.cap .win{transition:fill .5s}
+.cap .glow{transition:fill .5s;opacity:.55}
+.ctrl{position:relative;margin-top:26px;width:min(400px,100%);background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px}
+.ctrl .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ctrl .lab{font-size:.98rem;color:var(--ink2)}
+.ctrl .val{font-family:Saira,sans-serif;font-stretch:110%;font-weight:700;font-size:1.5rem;font-variant-numeric:lining-nums tabular-nums}
+.ctrl .stt{font-weight:600;display:flex;align-items:center;gap:8px;margin-top:2px}
+.ctrl .stt i{width:10px;height:10px;border-radius:50%;background:var(--st);transition:background .5s}
+input[type=range]{width:100%;margin-top:12px;height:28px;-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--warn) 30% 58%,var(--ok) 58% 100%)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--warn) 30% 58%,var(--ok) 58% 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.18);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab}
+.ctrl small{display:block;margin-top:6px;color:var(--ink2);font-size:.86rem}
+
+/* how — dark */
+.how{background:var(--navy);color:#e8eef2;padding:120px 0}
+.how .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.how h2{font-size:clamp(2.4rem,4.4vw,3.8rem);color:#fff}
+.how .intro{margin-top:20px;color:#a9b8c4;max-width:30rem;font-size:1.12rem}
+.steps{list-style:none;margin-top:44px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:26px 0;border-top:1px solid rgba(255,255,255,.14);opacity:.35;transition:opacity .6s}
+.steps li.on{opacity:1}
+.steps li::before{counter-increment:s;content:counter(s);font-family:Saira,sans-serif;font-stretch:120%;font-weight:700;font-size:3.2rem;line-height:.9;color:var(--teal)}
+.steps h3{font-size:1.5rem;color:#fff;font-stretch:108%}
+.steps p{color:#a9b8c4;margin-top:6px}
+.how figure{position:sticky;top:calc(var(--hdr-h) + 40px)}
+.how figure img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%;width:100%}
+.how figcaption{margin-top:14px;color:#a9b8c4;font-size:.98rem}
+.how figcaption b{color:#fff}
+
+/* car — light */
+.car{padding:120px 0 110px}
+.car .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.car h2{font-size:clamp(2.4rem,4.4vw,3.8rem)}
+.car .intro{margin-top:18px;color:var(--ink2);font-size:1.12rem;max-width:30rem}
+.top{width:100%;max-width:560px;margin:0 auto}
+.top .tire{transition:fill .6s}
+.top .dot{transition:fill .6s}
+.top .lbl{font-family:Figtree,sans-serif;font-size:13px;font-weight:600;fill:var(--ink)}
+.ben{list-style:none;margin-top:36px}
+.ben li{padding:22px 0;border-top:1px solid var(--line)}
+.ben li:last-child{border-bottom:1px solid var(--line)}
+.ben b{font-family:Saira,sans-serif;font-stretch:110%;font-size:1.3rem;font-weight:700;display:block;margin-bottom:4px}
+.ben span{color:var(--ink2)}
+
+/* price — dark */
+.price{background:var(--navy2);color:#e8eef2;padding:120px 0;position:relative;overflow:hidden}
+.price::before{content:"";position:absolute;inset:0;background:url(img/noc.webp) center/cover;opacity:.22}
+.price .wrap{position:relative}
+.price h2{font-size:clamp(2.4rem,4.4vw,3.8rem);color:#fff;max-width:16ch}
+.price .intro{margin-top:18px;color:#b4c2cc;max-width:36rem;font-size:1.12rem}
+.tbl{margin-top:48px;border-top:1px solid rgba(255,255,255,.2)}
+.tbl .r{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.tbl .r h3{font-size:1.55rem;color:#fff;font-stretch:108%}
+.tbl .r p{color:#b4c2cc}
+.tbl .amt{font-family:Saira,sans-serif;font-stretch:115%;font-weight:700;font-size:clamp(2rem,3.4vw,3rem);color:#fff;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tbl .amt small{font-size:1rem;font-weight:500;color:#b4c2cc;margin-left:6px}
+.price .only{margin-top:40px;font-size:1.15rem;color:#fff;max-width:40rem}
+.price .only b{font-family:Saira,sans-serif;font-stretch:110%}
+
+/* faq — light */
+.faq{padding:120px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq h2{font-size:clamp(2.4rem,4.4vw,3.8rem)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-family:Saira,sans-serif;font-stretch:108%;font-weight:600;font-size:1.3rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 24px;color:var(--ink2);max-width:40rem}
+
+/* order — teal */
+.order{background:var(--teal);color:var(--navy);padding:110px 0}
+.order .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.order h2{font-size:clamp(2.4rem,4.4vw,3.8rem)}
+.order .intro{margin-top:18px;font-size:1.12rem;max-width:30rem}
+.order .direct{margin-top:34px;display:grid;gap:10px;font-size:1.1rem}
+.order .direct a{font-weight:600}
+.order .direct .tel{font-size:2rem}
+form{background:var(--paper);border-radius:22px;padding:34px;box-shadow:0 30px 60px rgba(10,60,72,.25)}
+form label{display:block;font-weight:500;margin-bottom:6px;color:var(--ink)}
+form .f{margin-bottom:18px}
+form input,form select,form textarea{width:100%;font:inherit;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--teal-d);outline:none}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+form .ok{display:none;margin-top:14px;font-weight:600;color:var(--teal-d)}
+form.sent .ok{display:block}
+
+footer{background:var(--navy);color:#a9b8c4;padding:56px 0 40px;font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+footer img{width:170px;margin-bottom:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{color:#dfe7ec}
+footer .lang{margin-top:12px}
+
+.mbar{display:none}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hdr nav.d,.hdr .tel,.hdr .btn{display:none}
+  .mnav{display:block}
+  .hero .wrap,.how .wrap,.car .wrap,.faq .wrap,.order .wrap{grid-template-columns:1fr}
+  .hero{padding-top:calc(var(--hdr-h) + 34px)}
+  .gauge{margin-top:10px}
+  .how figure{position:relative;top:0}
+  .how figure img{aspect-ratio:4/3}
+  .tbl .r{grid-template-columns:1fr auto}
+  .tbl .r p{grid-column:1/-1;grid-row:2}
+  .car .top{order:-1}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  body{font-size:1.03rem}
+  .how,.car,.price,.faq{padding:84px 0}
+  .order{padding:84px 0 110px}
+  .hero .cta .btn{flex:1 1 100%;justify-content:center}
+  form{padding:24px 20px}
+  form .two{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;transform:translateY(130%);transition:transform .35s}
+  body.past-hero .mbar{transform:none}
+  .no-js .mbar{transform:none}
+  .mbar .btn{flex:1;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .steps li{grid-template-columns:54px 1fr}
+  .steps li::before{font-size:2.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .steps li{opacity:1}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Strażnik Ciśnienia – strona główna"><img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia"></a>
+    <nav class="d" aria-label="Menu">
+      <a href="#jak">Jak działa</a><a href="#korzysci">Korzyści</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a>
+    </nav>
+    <a class="tel" href="tel:+48509234413">509 234 413</a>
+    <a class="btn" href="#zamow">Zamów zestaw</a>
+    <details class="mnav"><summary>Menu</summary>
+      <nav aria-label="Menu mobilne"><a href="#jak">Jak działa</a><a href="#korzysci">Korzyści</a><a href="#cennik">Cennik</a><a href="#faq">Pytania</a><a href="#zamow">Zamów zestaw</a><a href="tel:+48509234413">Zadzwoń: 509 234 413</a></nav>
+    </details>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ciśnienie w oponach widać <span class="gl">gołym okiem.</span></h1>
+      <p class="lead">Strażnik Ciśnienia to nakrętka na wentyl, która kolorem pokazuje, czy w kole jest właściwe ciśnienie. Do auta, motocykla i roweru.</p>
+      <div class="cta">
+        <a class="btn teal" href="#zamow">Zamów zestaw – od 43 zł
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        <a class="btn ghost" href="tel:+48509234413">Zadzwoń 509 234 413</a>
+      </div>
+      <p class="note"><b>Jedyny producent i dystrybutor w Polsce.</b> Wysyłka w ciągu 3 dni roboczych.</p>
+    </div>
+    <div class="gauge">
+      <div class="disc" aria-hidden="true"></div>
+      <svg class="ring" viewBox="0 0 520 520" aria-hidden="true"><circle cx="260" cy="260" r="214" stroke="#c9d3d9" stroke-dasharray="2 9"/><circle cx="260" cy="260" r="250" stroke="#dde4e8"/></svg>
+      <svg class="cap" id="cap" viewBox="0 0 300 380" role="img" aria-label="Nakrętka Strażnik Ciśnienia z okienkiem pokazującym kolor">
+        <defs>
+          <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#0b1520"/><stop offset=".28" stop-color="#3a4b5a"/><stop offset=".5" stop-color="#1b2a38"/><stop offset=".78" stop-color="#0d1823"/><stop offset="1" stop-color="#26394a"/></linearGradient>
+          <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8b98a3"/><stop offset=".35" stop-color="#eef3f6"/><stop offset=".6" stop-color="#a8b4bd"/><stop offset="1" stop-color="#5d6a75"/></linearGradient>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".42" stop-color="#fff" stop-opacity=".0"/></linearGradient>
+          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+          <clipPath id="knurl"><rect x="62" y="150" width="176" height="150" rx="10"/></clipPath>
+        </defs>
+        <!-- stem -->
+        <rect x="112" y="300" width="76" height="70" rx="6" fill="url(#metal)"/>
+        <g stroke="#6b7883" stroke-width="2" opacity=".6"><path d="M112 316h76M112 330h76M112 344h76M112 358h76"/></g>
+        <!-- body -->
+        <rect x="62" y="150" width="176" height="150" rx="10" fill="url(#body)"/>
+        <g clip-path="url(#knurl)" stroke="#000" stroke-opacity=".45" stroke-width="3">
+          <path d="M74 150v150M88 150v150M102 150v150M116 150v150M130 150v150M144 150v150M158 150v150M172 150v150M186 150v150M200 150v150M214 150v150M228 150v150"/>
+        </g>
+        <g clip-path="url(#knurl)" stroke="#fff" stroke-opacity=".08" stroke-width="2">
+          <path d="M77 150v150M91 150v150M105 150v150M119 150v150M133 150v150M147 150v150M161 150v150M175 150v150M189 150v150M203 150v150M217 150v150"/>
+        </g>
+        <rect x="62" y="150" width="176" height="14" rx="6" fill="#ffffff" opacity=".07"/>
+        <!-- window -->
+        <ellipse class="glow" cx="150" cy="100" rx="104" ry="62" fill="var(--st)" filter="url(#blur)"/>
+        <rect x="70" y="40" width="160" height="120" rx="20" fill="#0d1823"/>
+        <rect class="win" id="win" x="80" y="58" width="140" height="92" rx="14" fill="var(--st)"/>
+        <rect x="80" y="58" width="140" height="92" rx="14" fill="url(#glass)"/>
+        <rect x="80" y="58" width="140" height="18" rx="9" fill="#fff" opacity=".18"/>
+        <rect x="70" y="30" width="160" height="22" rx="11" fill="#1b2a38"/>
+        <rect x="76" y="32" width="70" height="6" rx="3" fill="#fff" opacity=".18"/>
+      </svg>
+      <div class="ctrl">
+        <div class="row"><span class="lab">Ciśnienie w oponie</span><span class="val" id="val">2,4 bar</span></div>
+        <div class="stt"><i></i><span id="stt">W normie – jedź spokojnie</span></div>
+        <input type="range" id="rng" min="1.2" max="2.6" step="0.05" value="2.4" aria-label="Ciśnienie w oponie – zmień, żeby zobaczyć kolor wskaźnika">
+        <small>Przesuń suwak i zobacz, co pokaże Strażnik. Wartości poglądowe.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="jak">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Trzy ruchy dłonią. Potem już tylko patrzysz.</h2>
+      <p class="intro">Bez manometru, bez stacji, bez aplikacji. Strażnik siedzi na wentylu przez cały czas i pokazuje stan opony każdemu, kto na nią spojrzy.</p>
+      <ol class="steps" id="steps">
+        <li><div><h3>Odkręć zwykłą nakrętkę</h3><p>Tę czarną zaślepkę z wentyla, która nic nie mówi.</p></div></li>
+        <li><div><h3>Nakręć Strażnika</h3><p>Ręcznie, bez narzędzi. Na każde koło jeden.</p></div></li>
+        <li><div><h3>Spójrz przed jazdą</h3><p>Kolor w okienku powie, czy możesz ruszać, czy czas zajrzeć na stację.</p></div></li>
+      </ol>
+    </div>
+    <figure>
+      <img src="img/pomiar.webp" width="1600" height="755" alt="Pomiar ciśnienia w oponie manometrem" loading="lazy">
+      <figcaption><b>Koniec z manometrem na stacji.</b> Sprawdzasz cztery koła w czasie, w którym otwierasz drzwi.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="car" id="korzysci">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Usiądź wygodnie, poczuj się bezpiecznie.</h2>
+      <p class="intro">Wystarczy jedno spojrzenie na każdą oponę, żeby wiedzieć, w której brakuje powietrza. Patrzysz i jedziesz spokojnie.</p>
+      <ul class="ben">
+        <li><b>Bezpieczniejsza jazda.</b><span>Właściwe ciśnienie to krótsza droga hamowania i pewne prowadzenie w zakręcie.</span></li>
+        <li><b>Mniej paliwa.</b><span>Niedopompowana opona stawia większy opór. Różnicę czuć przy każdym tankowaniu.</span></li>
+        <li><b>Oszczędność czasu i pieniędzy.</b><span>Opony zużywają się równo i wolniej, a sprawdzenie ciśnienia trwa sekundę.</span></li>
+      </ul>
+    </div>
+    <svg class="top" id="topcar" viewBox="0 0 560 520" role="img" aria-label="Auto z góry – przy każdym kole wskaźnik ciśnienia, tylne lewe koło sygnalizuje za niskie ciśnienie">
+      <defs><linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#162839"/><stop offset=".5" stop-color="#25405a"/><stop offset="1" stop-color="#162839"/></linearGradient></defs>
+      <g transform="translate(280 260)">
+        <rect class="tire" x="-150" y="-170" width="44" height="92" rx="14" fill="#0f1c2a"/>
+        <rect class="tire" x="106" y="-170" width="44" height="92" rx="14" fill="#0f1c2a"/>
+        <rect class="tire" id="tRL" x="-150" y="80" width="44" height="92" rx="14" fill="#0f1c2a"/>
+        <rect class="tire" x="106" y="80" width="44" height="92" rx="14" fill="#0f1c2a"/>
+        <path d="M-118 -200 Q-120 -238 -60 -244 L60 -244 Q120 -238 118 -200 L124 190 Q120 236 60 240 L-60 240 Q-120 236 -124 190 Z" fill="url(#cb)"/>
+        <path d="M-92 -120 Q0 -150 92 -120 L82 -40 Q0 -56 -82 -40 Z" fill="#0b1520" opacity=".85"/>
+        <path d="M-84 110 Q0 96 84 110 L90 160 Q0 176 -90 160 Z" fill="#0b1520" opacity=".85"/>
+        <rect x="-82" y="-36" width="164" height="142" rx="16" fill="#1d3449"/>
+        <path d="M-60 -236 L60 -236" stroke="#1eacc7" stroke-width="4" stroke-linecap="round"/>
+        <!-- indicators -->
+        <g font-family="Figtree">
+          <circle class="dot" cx="-190" cy="-124" r="14" fill="var(--ok)"/><text class="lbl" x="-212" y="-152" text-anchor="middle">Przód L</text>
+          <circle class="dot" cx="190" cy="-124" r="14" fill="var(--ok)"/><text class="lbl" x="212" y="-152" text-anchor="middle">Przód P</text>
+          <circle class="dot" id="dRL" cx="-190" cy="126" r="14" fill="var(--ok)"/><text class="lbl" x="-212" y="168" text-anchor="middle">Tył L</text>
+          <circle class="dot" cx="190" cy="126" r="14" fill="var(--ok)"/><text class="lbl" x="212" y="168" text-anchor="middle">Tył P</text>
+          <path d="M-176 -124 H-150 M176 -124 H150 M-176 126 H-150 M176 126 H150" stroke="#9fb0bb" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="price" id="cennik">
+  <div class="wrap">
+    <h2 class="reveal">Komfort już od 43 zł za zestaw.</h2>
+    <p class="intro">Im więcej zestawów, tym taniej. Floty, warsztaty i sklepy motoryzacyjne – zapraszamy do współpracy.</p>
+    <div class="tbl">
+      <div class="r"><h3>Jeden zestaw</h3><p>Dla jednego auta, motocykla albo roweru. Cena z przesyłką.</p><div class="amt">67,45 zł</div></div>
+      <div class="r"><h3>Od 10 zestawów</h3><p>Dla rodziny, firmy albo na prezent. Cena za jeden zestaw.</p><div class="amt">43 zł<small>/ zestaw</small></div></div>
+      <div class="r"><h3>Współpraca</h3><p>Hurt, floty, warsztaty, stacje. Warunki ustalamy indywidualnie.</p><div class="amt"><a class="btn teal" href="#zamow">Zapytaj</a></div></div>
+    </div>
+    <p class="only"><b>Jedyny producent i dystrybutor w Polsce.</b> Kupujesz bezpośrednio u źródła, bez pośredników.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="reveal">Pytania przed zamówieniem</h2>
+    <div>
+      <details open><summary>Jak założyć Strażnika?</summary><p>Odkręcasz zwykłą nakrętkę z wentyla i w jej miejsce nakręcasz Strażnika. Bez narzędzi, w kilka sekund na koło.</p></details>
+      <details><summary>Do jakich pojazdów pasuje?</summary><p>Do samochodów, motocykli i rowerów. Jeśli nie masz pewności, jaki wentyl jest w Twoim pojeździe – zadzwoń, podpowiemy.</p></details>
+      <details><summary>Ile czeka się na przesyłkę?</summary><p>Zamówienie kompletujemy w 3 dni robocze, a kurier dowozi je zwykle w kolejne 3 dni robocze.</p></details>
+      <details><summary>Czy mogę zwrócić zestaw?</summary><p>Tak, zgodnie z regulaminem sklepu możesz odstąpić od umowy i odesłać produkt.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="zamow">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Prosty sposób na bezpieczną podróż.</h2>
+      <p class="intro">Zostaw numer i liczbę zestawów – oddzwonimy i potwierdzimy zamówienie. Wolisz od razu? Zadzwoń.</p>
+      <div class="direct">
+        <a class="tel" href="tel:+48509234413">509 234 413</a>
+        <a href="mailto:sklep@straznikcisnienia.pl">sklep@straznikcisnienia.pl</a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="n">Imię i nazwisko</label><input id="n" name="n" autocomplete="name"></div>
+      <div class="two">
+        <div class="f"><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="q">Liczba zestawów</label><input id="q" name="q" type="number" min="1" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label for="p">Pojazd</label><select id="p" name="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Flota / firma</option></select></div>
+      <div class="f"><label for="m">Wiadomość (opcjonalnie)</label><textarea id="m" name="m" rows="3"></textarea></div>
+      <button class="btn" type="submit">Wyślij zamówienie</button>
+      <p class="ok" role="status">Dziękujemy! W wersji docelowej zamówienie trafi prosto na skrzynkę sklepu.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo-jasne.png" width="640" height="185" alt="Strażnik Ciśnienia">
+      <p>P.P.H.U. NAMI Jan Nagadowski · NIP 657 007 93 49 · REGON 290118314</p>
+      <p class="lang">Polski · English · Deutsch · Čeština</p>
+    </div>
+    <nav aria-label="Stopka"><a href="#jak">Jak działa</a><a href="#cennik">Cennik</a><a href="https://straznikcisnienia.pl/regulamin.html">Regulamin</a><a href="https://straznikcisnienia.pl/polityka.html">Polityka prywatności</a></nav>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn ghost" style="background:#fff" href="tel:+48509234413">Zadzwoń</a><a class="btn teal" href="#zamow">Zamów</a></div>
+
+<script>
+(function(){
+  const root=document.documentElement, hdr=document.getElementById('hdr');
+  const m=()=>root.style.setProperty('--hdr-h',hdr.offsetHeight+'px'); m(); addEventListener('resize',m); addEventListener('load',m);
+  const hero=document.getElementById('hero');
+  addEventListener('scroll',()=>{hdr.classList.toggle('sc',scrollY>10);document.body.classList.toggle('past-hero',hero.getBoundingClientRect().bottom<innerHeight*.5)},{passive:true});
+  document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+
+  // gauge
+  const rng=document.getElementById('rng'),val=document.getElementById('val'),stt=document.getElementById('stt');
+  const C={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
+  function set(v){
+    const s=v>=2.0?'ok':v>=1.6?'warn':'bad';
+    root.style.setProperty('--st',C[s]);
+    val.textContent=v.toFixed(1).replace('.',',')+' bar';
+    stt.textContent=s==='ok'?'W normie – jedź spokojnie':s==='warn'?'Za mało – dopompuj przy okazji':'Za niskie – zatrzymaj się na stacji';
+  }
+  let touched=false; rng.addEventListener('input',()=>{touched=true;set(+rng.value)});
+  set(+rng.value);
+  // demo: powolne „uchodzenie powietrza”, dopóki ktoś nie dotknie suwaka
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    let t=0; const seq=[2.4,2.4,2.2,1.9,1.7,1.5,1.35,1.35,1.8,2.4];
+    const iv=setInterval(()=>{ if(touched){clearInterval(iv);return} t=(t+1)%seq.length; rng.value=seq[t]; set(seq[t]); },1100);
+  }
+
+  // reveal
+  const els=[...document.querySelectorAll('.reveal')]; let fired=false;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));
+  setTimeout(()=>{if(!fired)els.forEach(e=>e.classList.add('in'))},4000);
+  let st; addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),140)},{passive:true});
+
+  // steps light up one by one
+  document.querySelectorAll('#steps li').forEach(li=>{
+    const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){li.classList.add('on');o.disconnect()}}),{rootMargin:'0px 0px -35% 0px'}); o.observe(li);
+  });
+
+  // car: tył lewy traci powietrze, gdy auto wjedzie w kadr
+  const dRL=document.getElementById('dRL');
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; co.disconnect();
+    setTimeout(()=>dRL.setAttribute('fill','var(--warn)'),900);
+    setTimeout(()=>dRL.setAttribute('fill','var(--bad)'),1900);
+  }),{threshold:.5});
+  co.observe(document.getElementById('topcar'));
+
+  // form (makieta)
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();e.target.classList.add('sent')});
+})();
+</script>
+</body>
+</html>
