@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PicTic – przed i po odświeżeniu strony</title>
+<meta property="og:title" content="PicTic – przed i po odświeżeniu strony">
+<meta property="og:image" content="https://www.odnovastudio.com/p/pictic/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d42634'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23fff'%3Ep%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1918;--mut:#67635e;--line:#dcd9d4;--red:#d42634;--bg:#161514}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 1.05rem/1.6 "Figtree",system-ui,sans-serif;background:var(--bg);color:#efece8}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{padding:clamp(40px,7vw,90px) 0 clamp(26px,4vw,44px)}
+h1{font:600 clamp(2.3rem,5vw,4.2rem)/1.05 "Brygada 1918",Georgia,serif;letter-spacing:-.015em;color:#fff;max-width:14em}
+header p{margin-top:18px;color:#b4afa8;max-width:38em;font-size:1.12rem}
+.tabs{display:flex;gap:8px;margin:28px 0 18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #4a4743;background:none;color:#fff;font:600 .95rem inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.cmp{position:relative;overflow:hidden;border-radius:10px;background:#000;user-select:none;-webkit-user-select:none;touch-action:pan-y;--x:50%;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .po{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp .po img{width:100%;height:100%;object-fit:cover}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .hd{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35);pointer-events:none}
+.cmp .hd svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2}
+.tag{position:absolute;bottom:14px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:.85rem;background:rgba(22,21,20,.78);color:#fff;pointer-events:none}
+.tag.l{left:14px}.tag.r{right:14px;background:var(--red)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp.m{max-width:390px;margin:0 auto}
+[hidden]{display:none!important}
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);padding:clamp(50px,7vw,90px) 0;border-bottom:1px solid #2e2c2a}
+.pts h2{font:600 1.45rem/1.2 "Brygada 1918",Georgia,serif;color:#fff;margin-bottom:8px}
+.pts p{color:#b4afa8}
+.go{display:flex;gap:12px;flex-wrap:wrap;padding:40px 0 70px;align-items:center;justify-content:space-between}
+.go p{color:#b4afa8}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:50px;padding:0 1.5em;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#b01d2a}
+@media (max-width:760px){.pts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>PicTic przed i po odświeżeniu.</h1>
+  <p>Przeciągnij suwak. Logo, kolory i WordPress zostają, zmienia się pierwsze wrażenie: obraz od razu wisi na ścianie, w skali.</p>
+  <div class="tabs" role="group" aria-label="Widok">
+    <button type="button" aria-pressed="true" data-v="d">Komputer</button>
+    <button type="button" aria-pressed="false" data-v="m">Telefon</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="cmp" id="cd">
+    <img src="stary-desktop.webp" alt="Obecna strona pictic.pl, pierwszy ekran na komputerze" width="1440" height="900">
+    <div class="po"><img src="nowy-desktop.webp" alt="Odświeżona strona PicTic, pierwszy ekran na komputerze" width="1440" height="900"></div>
+    <span class="tag l">Obecnie</span><span class="tag r">Po odświeżeniu</span>
+    <i class="ln"></i><i class="hd"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Porównanie: przesuń, by odsłonić nową wersję">
+  </div>
+  <div class="cmp m" id="cm" hidden>
+    <img src="stary-mobile.webp" alt="Obecna strona pictic.pl na telefonie" width="585" height="1266">
+    <div class="po"><img src="nowy-mobile.webp" alt="Odświeżona strona PicTic na telefonie" width="585" height="1266"></div>
+    <span class="tag l">Obecnie</span><span class="tag r">Po</span>
+    <i class="ln"></i><i class="hd"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+    <input type="range" min="0" max="100" value="50" aria-label="Porównanie na telefonie">
+  </div>
+  <section class="pts">
+    <div><h2>Przymierzalnia na ścianie</h2><p>Klient wybiera obraz i rozmiar, widzi go nad sofą w skali albo na zdjęciu własnego pokoju. Mniej wątpliwości „czy 70 czy 90 cm”.</p></div>
+    <div><h2>Karta produktu, która sprzedaje</h2><p>Zdjęcie „w skali”, aranżacja i detal faktury, cena przy każdym rozmiarze, przycisk koszyka zawsze pod kciukiem na telefonie.</p></div>
+    <div><h2>Ten sam sklep pod spodem</h2><p>WordPress, WooCommerce, blog i zamówienia zostają. To odświeżenie motywu, nie przeprowadzka na nową platformę.</p></div>
+  </section>
+  <div class="go"><p>Cała makieta jest klikalna, także na telefonie.</p><a class="btn" href="../">Otwórz makietę →</a></div>
+</main>
+<script>
+document.querySelectorAll('.cmp').forEach(c=>{const r=c.querySelector('input');const f=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',f);f();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let v=50,t0=null;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!t0){t0=1;let k=0;const an=()=>{k++;v=50+28*Math.sin(k/22)*Math.exp(-k/90);r.value=v;f();if(k<150)requestAnimationFrame(an);else{r.value=50;f()}};setTimeout(an,500);io.disconnect()}},{threshold:.4});io.observe(c)}});
+const bs=document.querySelectorAll('.tabs button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('cd').hidden=b.dataset.v!=='d';document.getElementById('cm').hidden=b.dataset.v!=='m'});
+if(innerWidth<700)bs[1].click();
+</script>
+</body>
+</html>

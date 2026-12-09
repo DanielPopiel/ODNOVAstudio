@@ -11,11 +11,17 @@ Facelift, nie nowa platforma: logo, kolory, WordPress, WooCommerce i blog zostaj
 
 ## System
 - Logo: oryginalny PNG 148 px, powiększony ×4 z alfą (`img/logo.png`, `img/logo-jasne.png` na ciemne tło). Poprosić o wektor.
-- Kolory: tusz #1a1918, czerwień z logo #eb2f3e → przyciski #d42634, ciemne sekcje #161514/#23211f, papier #f4f3f0. Ściany hero: #cfc4b6, #c6d0d8, #e6e0d6, #c2cbc3.
-- Kroje: Red Hat Display (800/900, geometryczny jak logo) + Instrument Sans.
+- Kolory: tusz #1a1918, czerwień z logo #eb2f3e → przyciski #d42634, ciemne sekcje #161514/#23211f, papier #f4f3f0. Tło hero = kolor ściany ze zdjęcia: beż #9c9186, terakota #84513d, szałwia #4c514a, grafit #2e2e2c.
+- Kroje: **Brygada 1918** (600, nagłówki) + **Figtree** (tekst). Red Hat Display odrzucony przez Daniela 9.12 („nie podoba mi się ta czcionka”), wybrał D · Brygada 1918 z 4 propozycji.
+- Wnętrze: prawdziwe zdjęcie salonu z Gemini (ta sama sofa bouclé 220 cm w 4 kolorach ścian: `Documents\Claude\Pictic\gemini\salon-1..4.jpg`). Rysowana sofa SVG odrzucona 9.12 („tandetnie, taka animowana”). Pliki: `img/salon-N.webp` (przymierzalnia), `-m` (telefon), `-w` (hero desktop: boki dobudowane rozciągnięciem krawędzi, `narzedzia/wnetrza_szerokie.py`). Geometria: sofa środek 0,508 / szer. 0,683 szer. kadru / oparcie 0,60 wys. (wersja -w: 0,5145 / 0,4137). Obraz wisi 24 cm nad oparciem, w hero 70×70 cm.
 - Rytm: hero ściana → biała (pokoje) → ciemna (przymierzalnia) → papier (bestsellery) → ciemna (tematy) → biała (zamówienie) → ciemna (opinie) → biała (blog) → czerwony newsletter → ciemna stopka.
 - Zdjęcia: pliki v0 przycięte do 7–83,5% (bez plakietki PIC TIC w rogu); znaki wodne „pictic” zostają (przy wdrożeniu pliki bez znaków).
 - Budowa obrazków: `Documents\Claude\Pictic\narzedzia\assets.py`.
 
 ## Wdrożenie (do wyceny)
 Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta produktu z „Przymierz”, strona „Na zamówienie” z formularzem. Moduł przymierzalni jako osobny dodatek (shortcode/wtyczka czytająca warianty WooCommerce).
+
+## Runda 2 (9.12) – po uwagach Daniela
+- Krój i sofa jak wyżej. Hero: tekst biały na zdjęciu z przyciemnieniem od lewej, pasek zaufania przeniesiony pod hero (osobny biały pas).
+- Karta produktu jako `<dialog>` (klik w nazwę bestsellera, link `#obraz-PTxxxxxx`): galeria W skali / Obraz / Aranżacja / Detal, rozmiary z cenami, „Przymierz” przenosi do przymierzalni, przyklejony koszyk na telefonie.
+- Strona dla klienta `p/pictic/przed-po/`: suwak obecna strona vs nowa (komputer i telefon). Zrzuty: `narzedzia/zrzut_stary.py` (Chrome z oknem – bez okna obrazki WoodMart się nie ładują), potem `narzedzia/przed_po.py`.
