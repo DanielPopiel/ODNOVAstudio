@@ -15,6 +15,7 @@ a = argparse.ArgumentParser()
 a.add_argument('--slug', required=True); a.add_argument('--logo', required=True)
 a.add_argument('--tytul', required=True); a.add_argument('--pod', default='Na komputerze i na telefonie.')
 a.add_argument('--tlo', default='#F3F2EE'); a.add_argument('--tekst', default='#1E1D1E'); a.add_argument('--akcent', default='#B4232E')
+a.add_argument('--pasek', default='repeating-linear-gradient(90deg,#11A0DB 0 60px,#E5288A 60px 120px,#F7D417 120px 180px,#1E1D1E 180px 240px)', help='tło paska u góry (CSS)')
 a.add_argument('--font-head', default='Rubik'); a.add_argument('--font-body', default='Hanken Grotesk')
 a.add_argument('--repo', default=str(pathlib.Path(__file__).resolve().parents[2]))
 o = a.parse_args()
@@ -30,7 +31,7 @@ with sync_playwright() as p:
     doc = f'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family={o.font_head.replace(' ','+')}:wght@600&family={o.font_body.replace(' ','+')}:wght@400&display=swap" rel="stylesheet">
 <style>*{{box-sizing:border-box;margin:0}}body{{width:1200px;height:720px;background:{o.tlo};font-family:'{o.font_body}';color:{o.tekst};position:relative;overflow:hidden}}
-.strip{{position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#11A0DB 0 60px,#E5288A 60px 120px,#F7D417 120px 180px,{o.tekst} 180px 240px)}}
+.strip{{position:absolute;left:0;right:0;top:0;height:10px;background:{o.pasek}}}
 .l{{position:absolute;left:56px;top:62px;width:340px}}.logo{{max-width:230px;max-height:100px;display:block}}
 h1{{font-family:'{o.font_head}';font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.02em;margin-top:38px}}
 .bar{{width:64px;height:4px;background:{o.akcent};margin:18px 0 14px}}.sub{{font-size:17px;opacity:.75;line-height:1.4}}
