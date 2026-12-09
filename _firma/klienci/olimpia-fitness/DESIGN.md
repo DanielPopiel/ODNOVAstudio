@@ -103,3 +103,5 @@
 - Technika jak W4: motyw blokowy (theme.json, bloki core), filtr PHP spłaszcza przyciski do `a.btn`, a adapter JS układa DOM jak w statycznej W3. Źródło jest w folderze klienta `wp/buduj_w3.py`, `wp/src3/` i `wp/eksport_w3.py`. Publikacja to eksport z Playground plus zip motywu i blueprint („Wypróbuj edycję w WordPressie”).
 - Audyt impeccable: kontrast listy partnerów podniesiony do #8f8a7e, „Poznaj…” w zespole ma min. 44 px, w eksporcie jest jeden opis meta.
 - 9.12: wjazdy kafelków znikały, bo zabezpieczenie w skrypcie po 5 s bez przewijania pokazywało wszystko naraz (pierwszy ekran to samo hero). Teraz pokazuje tylko to, co już jest na ekranie; reszta wjeżdża przy przewijaniu.
+
+- 9.12: Partnerzy z logotypami: MultiSport, Medicover Sport, Technogym jako białe SVG (oficjalne pliki ze stron marek), domyślnie szare (opacity .6), na hover żółte (filtr pod --acc). Fit Profit, Waryński Żelechów i Sevim zostają napisem Anton: brak pewnego logo (fitprofit.pl nie działa; znalezione „Sevim” i „Waryński” to inne firmy).
