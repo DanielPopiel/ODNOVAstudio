@@ -24,7 +24,7 @@ faq:
 
 Strona internetowa dla małej firmy nie musi być duża ani droga. Musi za to zrobić trzy rzeczy: spełnić kilka wymogów prawnych, przekonać klienta w kilkanaście sekund i dać mu łatwy sposób na kontakt. Większość stron, które oglądam przy projektowaniu nowych, nie odpada przez brzydki wygląd. Odpada przez brak ceny, brak telefonu na górze ekranu albo przez to, że na telefonie wszystko się rozjeżdża.
 
-Ten poradnik to lista kontrolna. Możesz przejść przez nią z obecną stroną otwartą w drugiej karcie i odhaczać punkty. Piszę z perspektywy kogoś, kto projektuje strony dla kancelarii, firm budowlanych, gabinetów, hoteli i siłowni.
+Ten poradnik to lista kontrolna. Możesz przejść przez nią z obecną stroną otwartą w drugiej karcie i odhaczać punkty. Piszę z perspektywy kogoś, kto projektuje strony dla kancelarii, firm budowlanych, gabinetów, hoteli i siłowni. Jeśli prowadzisz firmę budowlaną, po tej liście przejdź do planu [marketingu firmy budowlanej](/blog/marketing-firmy-budowlanej/).
 
 > Ten tekst nie jest poradą prawną. Przepisy opisuję w uproszczeniu. Jeśli masz nietypową działalność (np. regulowany zawód, sprzedaż online), sprawdź szczegóły u prawnika lub w swoim samorządzie zawodowym.
 

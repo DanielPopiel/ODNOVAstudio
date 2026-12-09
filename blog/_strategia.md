@@ -48,7 +48,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [x] A ile kosztuje strona internetowa → `/blog/ile-kosztuje-strona-internetowa/` (filar)
 - [x] A strona internetowa dla małej firmy — co musi mieć (lista kontrolna) → `/blog/strona-internetowa-dla-malej-firmy/`
 - [x] A strona internetowa dla kancelarii adwokackiej / radcy prawnego (wpis informacyjny: reklama kancelarii prawnej, 70/mies.) → `/blog/reklama-kancelarii-prawnej/`
-- [ ] A strona internetowa dla firmy budowlanej
+- [x] A strona internetowa dla firmy budowlanej (wpis informacyjny: marketing firmy budowlanej, 70/mies.; podstrona usługi już istnieje) → `/blog/marketing-firmy-budowlanej/`
 - [ ] A strona dla gabinetu stomatologicznego
 - [ ] A strona dla biura rachunkowego
 - [ ] A strona dla hotelu / pensjonatu (rezerwacje bez prowizji Booking)
