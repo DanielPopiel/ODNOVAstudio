@@ -30,3 +30,8 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Daniel: krój Brygada „nie wygląda profesjonalnie”, czerwień to za duża zmiana – wracamy do systemu obecnej pictic.pl: **Montserrat** (nagłówki, jak w WoodMart) + **Lato** (tekst), akcent **złoto #b59f75** (przyciski przyciemnione do #84704b dla kontrastu białego napisu, najechanie #635a42 – z oryginału). Czerwień zostaje tylko w logo.
 - Hero: obraz sam dobiera rozmiar 90/80/70/50 cm, żeby zawsze był odstęp ≥40 px od menu i od kolumny tekstu (wcześniej na niższych ekranach wchodził pod menu); podpis pokazuje rozmiar i cenę.
 - Przymierzalnia: miniatury 240 px (`-p-t.webp`, ok. 10 KB), duże pliki 720 px q74 (ok. 80 KB) wczytywane w tle; do czasu wczytania widać miniaturę.
+
+## Runda 4 (9.12) — kroje
+- Daniel: Montserrat + Lato „nadal nie wygląda profesjonalnie”. Pokazane 15 par (plansze w Documents\Claude\Pictic\zrzuty\kroje-plansza*.jpg, skrypty narzedzia/kroje.py, kroje2.py).
+- Sprawdzone u liderów: Sotheby's Mercury + Benton Sans, Christie's Arizona Serif/Sans, Gagosian Minion + GT America, The Poster Club Epicene + Visuelt, Postera Didot + Barlow — szeryf w nagłówkach + grotesk w tekście.
+- Wybrane: **G — Source Serif 4 (nagłówki, waga 500) + Schibsted Grotesk (tekst)**, odpowiednik Sotheby's. Kolorystyka złota bez zmian. Nagłówki z text-wrap:balance (bez sierot „miesiącu.”).
