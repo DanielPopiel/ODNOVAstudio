@@ -35,3 +35,7 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Daniel: Montserrat + Lato „nadal nie wygląda profesjonalnie”. Pokazane 15 par (plansze w Documents\Claude\Pictic\zrzuty\kroje-plansza*.jpg, skrypty narzedzia/kroje.py, kroje2.py).
 - Sprawdzone u liderów: Sotheby's Mercury + Benton Sans, Christie's Arizona Serif/Sans, Gagosian Minion + GT America, The Poster Club Epicene + Visuelt, Postera Didot + Barlow — szeryf w nagłówkach + grotesk w tekście.
 - Wybrane: **G — Source Serif 4 (nagłówki, waga 500) + Schibsted Grotesk (tekst)**, odpowiednik Sotheby's. Kolorystyka złota bez zmian. Nagłówki z text-wrap:balance (bez sierot „miesiącu.”).
+
+## Runda 5 (9.12) — opinie i ruch
+- Opinie krojem pisanym **Caveat** (Daniel: „fajną czcionką, trochę pisaną”); podgląd 6 krojów pisanych: Documents\Claude\Pictic\zrzuty\opinie-kroje.jpg (Kalam, Marck Script, Dancing Script, Shadows Into Light Two, Patrick Hand jako alternatywy).
+- Lekkie odsłanianie przy przewijaniu (Daniel: „żeby coś się więcej działo”): nagłówki sekcji, karty bestsellerów, tematy, kroki, opinie, blog, newsletter wjeżdżają 24 px z opóźnieniem po kolei; zdjęcia pokoi odsłaniają się kurtyną od dołu z lekkim oddaleniem; gwiazdki w opiniach wypełniają się od lewej. Bez JS i przy reduced-motion wszystko widoczne. Test: narzedzia/animacje_test.py.
