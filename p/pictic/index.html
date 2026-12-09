@@ -134,7 +134,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .stage.photo .floor,.stage.photo .scene,.stage.photo .wallshade{display:none}
 .stage .ph{position:absolute;inset:0;background-size:cover;background-position:center;display:none}
 .stage.photo .ph{display:block;transform:scale(var(--z,1))}
-.drag{position:absolute;left:50%;top:30%;width:calc(var(--sw) * var(--cm) / 220 * var(--k,1));aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;background-size:cover;background-position:center;box-shadow:6px 10px 0 -3px rgba(0,0,0,.08),12px 22px 36px rgba(0,0,0,.35);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.drag{position:absolute;left:50%;top:30%;width:calc(var(--sw) * var(--cm) / 220 * var(--k,1));aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;background-size:cover;background-position:center;box-shadow:6px 10px 0 -3px rgba(0,0,0,.08),12px 22px 36px rgba(0,0,0,.35);transition:box-shadow .3s}
 .drag.grab{cursor:grabbing;transition:none}
 .drag::before{content:"";position:absolute;inset:-6px;border:1.5px dashed rgba(255,255,255,.0);border-radius:2px;transition:border-color .3s}
 .stage:hover .drag::before{border-color:rgba(255,255,255,.7)}
@@ -185,8 +185,8 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .themes{background:var(--dark2);color:#efece8;padding:clamp(80px,11vw,150px) 0;overflow:hidden}
 .themes h2{color:#fff}
 .tl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,80px);position:relative}
-.tl a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #3b3835;text-decoration:none;font:800 clamp(1.6rem,3vw,2.6rem) var(--hd);letter-spacing:-.02em;color:#f4f1ec;transition:color .25s,padding .35s}
-.tl a:hover{color:var(--red-l);padding-left:10px}
+.tl a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #3b3835;text-decoration:none;font:800 clamp(1.6rem,3vw,2.6rem) var(--hd);letter-spacing:-.02em;color:#f4f1ec;transition:color .25s}
+.tl a:hover{color:var(--red-l)}
 .tl a small{font:400 .95rem var(--bd);color:#99948d;letter-spacing:0}
 .tl a img{width:64px;height:64px;object-fit:cover;border-radius:3px;flex:0 0 64px;opacity:.95}
 
