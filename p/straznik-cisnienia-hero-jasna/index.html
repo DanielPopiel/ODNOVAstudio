@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strażnik Ciśnienia – hero „Dzień” · makieta</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Nakrętka na wentyl, która kolorem pokazuje ciśnienie w oponie.">
+<meta property="og:title" content="Strażnik Ciśnienia – jasne hero „Dzień”">
+<meta property="og:description" content="Przewijane hero w dziennym świetle. Propozycja od ODNOVA Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/straznik-cisnienia-hero-jasna/img/og.jpg">
+<meta name="theme-color" content="#f5f6f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='6' width='16' height='22' rx='4' fill='%23131a1f'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%2321a35b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f5f6f4;--paper:#fff;--ink:#131a1f;--ink2:#4a555c;--line:#dfe3e1;--teal:#0f7f95;--st:#21a35b;--hdr:76px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#1eacc7;color:#fff}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+.hdr{position:fixed;inset:0 0 auto;z-index:20;height:var(--hdr);display:flex;align-items:center;gap:30px;padding:0 max(4vw,20px);background:rgba(245,246,244,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr .logo img{width:180px}
+.hdr nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--ink2)}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--ink)}
+.tel{font-weight:600;text-decoration:none;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-1px);background:#000}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* ===== scroll hero: tekst po lewej, kadr w ramce po prawej ===== */
+.stage{position:relative}
+.js .stage{height:620vh}
+.pin{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,80px);align-items:center;padding:calc(var(--hdr) + 28px) max(5vw,22px) 40px;max-width:1440px;margin:0 auto}
+.js .pin{position:sticky;top:0;height:100vh;height:100svh}
+.cap{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.txw{position:relative;min-height:340px}
+.tx{position:absolute;left:0;right:0;top:50%;opacity:0;transform:translateY(calc(-50% + 16px));transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.tx.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.no-js .tx:first-child{position:relative;top:0;opacity:1;transform:none}
+.tx h1,.tx h2{font-size:clamp(38px,4.4vw,66px);line-height:1.02;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.tx p{margin-top:20px;font-size:clamp(17px,1.3vw,20px);color:var(--ink2);max-width:28rem}
+.tx .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stt{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 18px 10px 14px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:600}
+.stt i{width:11px;height:11px;border-radius:50%;background:var(--st);transition:background .3s}
+.chap{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+.chap span{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.chap span b{position:absolute;inset:0;width:0;background:var(--ink)}
+.chap-l{font-size:14px;color:var(--ink2);margin-top:10px;font-variant-numeric:tabular-nums}
+.frame{position:relative;height:min(calc(100svh - var(--hdr) - 80px),820px);aspect-ratio:4/5;max-width:100%;justify-self:end;border-radius:28px;overflow:hidden;background:#e7e9e6;box-shadow:0 40px 80px -40px rgba(19,26,31,.35)}
+.sl{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.sl.first{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover}
+.badge{transition:opacity .4s;opacity:0;position:absolute;z-index:2;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:600}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--st);transition:background .3s}
+
+/* ===== po hero ===== */
+.after{background:var(--ink);color:#eef2f1}
+.after .in{max-width:1440px;margin:0 auto;padding:110px max(5vw,22px) 90px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end}
+.after h2{font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800}
+.after p{color:#a8b4b8;margin-top:16px;max-width:32rem}
+.after .btn{background:#fff;color:var(--ink)}
+.after .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.pr{border-top:1px solid rgba(255,255,255,.18)}
+.pr div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.pr span{color:#a8b4b8}
+.pr strong{font-size:28px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+footer{background:var(--ink);color:#8c999e;font-size:14px;padding:0 max(5vw,22px) 40px}
+footer div{max-width:1440px;margin:0 auto;border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+
+@media(max-width:900px){.hdr nav{display:none}}
+@media(max-width:760px){
+  :root{--hdr:64px}
+  .hdr{gap:12px}.hdr .logo img{width:146px}.hdr .tel{display:none}.hdr .btn{margin-left:auto;min-height:42px;padding:0 18px;font-size:15px}
+  .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:18px;padding:calc(var(--hdr) + 12px) 18px 18px;align-items:start}
+  .frame{order:-1;justify-self:stretch;width:100%;height:auto;aspect-ratio:auto;height:min(52svh,440px);border-radius:22px}
+  .txw{min-height:0;height:100%}
+  .tx{top:0;transform:translateY(14px)}.tx.on{transform:none}
+  .tx h1,.tx h2{font-size:clamp(28px,8vw,38px)}
+  .tx p{font-size:16px;margin-top:10px}
+  .tx .cta{margin-top:18px}.tx .cta .btn{flex:1 1 auto;min-height:46px}
+  .stt{margin-top:14px}
+  .chap{padding-top:10px}.chap-l{display:none}
+  .after .in{grid-template-columns:1fr;padding:72px 20px 60px;gap:34px}
+}
+@media(max-width:760px) and (max-height:700px){.frame{height:42svh}.tx p{display:none}}
+@media(prefers-reduced-motion:reduce){.tx{transition:none}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="#top" aria-label="Strażnik Ciśnienia"><img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia"></a>
+  <nav aria-label="Menu"><a href="#cennik">Cennik</a><a href="#cennik">Współpraca</a><a href="#cennik">Kontakt</a></nav>
+  <a class="tel" href="tel:+48509234413">509 234 413</a>
+  <a class="btn" href="#cennik">Zamów</a>
+</header>
+
+<main id="top">
+<section class="stage" id="stage" aria-label="Strażnik Ciśnienia – jak działa">
+  <div class="pin" id="pin">
+    <div class="cap">
+      <div class="txw">
+        <div class="tx on" data-a="0" data-b=".8">
+          <h1>Ciśnienie w oponach widać gołym okiem.</h1>
+          <p>Strażnik to nakrętka na wentyl, która kolorem mówi, czy możesz ruszać. Do auta, motocykla i roweru.</p>
+          <div class="cta"><a class="btn" href="#cennik">Zamów zestaw – od 43 zł <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn o" href="tel:+48509234413">Zadzwoń</a></div>
+        </div>
+        <div class="tx" data-a=".8" data-b="1.8">
+          <h2>Wielkości zwykłej nakrętki.</h2>
+          <p>Odkręcasz czarną zaślepkę z wentyla i w jej miejsce nakręcasz Strażnika. Ręcznie, bez narzędzi, w kilka sekund.</p>
+        </div>
+        <div class="tx" data-a="1.8" data-b="4.8">
+          <h2>Opona traci powietrze po cichu. Okienko – nie.</h2>
+          <p>Z fotela kierowcy tego nie widać. W okienku Strażnika – od razu.</p>
+          <div class="stt" aria-live="polite"><i></i><span id="stt">W normie – jedź spokojnie</span></div>
+        </div>
+        <div class="tx" data-a="4.8" data-b="5.8">
+          <h2>Jedno spojrzenie w drodze do auta.</h2>
+          <p>Sprawdzasz cztery koła, zanim otworzysz drzwi. Bez manometru, bez stacji, bez aplikacji.</p>
+        </div>
+        <div class="tx" data-a="5.8" data-b="6.8">
+          <h2>Auto, motocykl, rower.</h2>
+          <p>Ten sam Strażnik pilnuje każdej opony w rodzinie. Floty i warsztaty – zapraszamy do współpracy.</p>
+        </div>
+        <div class="tx" data-a="6.8" data-b="99">
+          <h2>Komplet od 43 zł.</h2>
+          <p>Jedyny producent i dystrybutor w Polsce. Wysyłka w 3 dni robocze.</p>
+          <div class="cta"><a class="btn" href="#cennik">Zobacz ceny</a></div>
+        </div>
+      </div>
+      <div class="chap" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+      <div class="chap-l" id="chl">Przewiń, żeby zobaczyć, jak działa</div>
+    </div>
+
+    <div class="frame">
+      <div class="sl first"><picture><source media="(max-width:760px)" srcset="img/l1-m.webp"><img src="img/l1.webp" width="1440" height="1800" alt="Nakrętka Strażnik Ciśnienia z zielonym wskaźnikiem na srebrnej felze"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l2-m.webp"><img src="img/l2.webp" width="1440" height="1800" alt="Nakrętka trzymana w palcach – wielkości zwykłej zaślepki"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l1-m.webp"><img src="img/l1.webp" width="1440" height="1800" alt=""></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l1a-m.webp"><img src="img/l1a.webp" width="1440" height="1800" alt="Ten sam wentyl, wskaźnik żółty"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l1r-m.webp"><img src="img/l1r.webp" width="1440" height="1800" alt="Ten sam wentyl, wskaźnik czerwony"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l3-m.webp"><img src="img/l3.webp" width="1440" height="1800" alt="Koło białego SUV-a na słonecznej ulicy z nakrętką na wentylu"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l4-m.webp"><img src="img/l4.webp" width="1440" height="1800" alt="Rower i motocykl z nakrętkami na wentylach"></picture></div>
+      <div class="sl"><picture><source media="(max-width:760px)" srcset="img/l5-m.webp"><img src="img/l5.webp" width="1440" height="1800" alt="Komplet czterech nakrętek, pudełko i kluczyk"></picture></div>
+      <div class="badge" aria-hidden="true"><i></i><span id="bdg">W normie</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="after" id="cennik"><div class="in">
+  <div>
+    <h2>Prosty sposób na bezpieczną podróż.</h2>
+    <p>Dalsza część strony (cennik, zastosowania, zamówienie, pytania) w tym samym stylu – po akceptacji hero.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="tel:+48509234413">Zadzwoń 509 234 413</a><a class="btn o" href="mailto:sklep@straznikcisnienia.pl">sklep@straznikcisnienia.pl</a></div>
+  </div>
+  <div class="pr">
+    <div><span>Jeden zestaw, z przesyłką</span><strong>67,45 zł</strong></div>
+    <div><span>Od 10 zestawów, za zestaw</span><strong>43 zł</strong></div>
+    <div><span>Hurt, floty, warsztaty</span><strong>Zapytaj</strong></div>
+  </div>
+</div></section>
+<footer><div>P.P.H.U. NAMI Jan Nagadowski · NIP 657 007 93 49 · REGON 290118314 · Makieta ODNOVA Studio, zdjęcia poglądowe.</div></footer>
+</main>
+
+<script>
+{
+  const stage=document.getElementById('stage'),pin=document.getElementById('pin');
+  const sl=[...document.querySelectorAll('.sl')],tx=[...document.querySelectorAll('.tx')],bars=[...document.querySelectorAll('.chap b')];
+  const stt=document.getElementById('stt'),bdg=document.getElementById('bdg'),chl=document.getElementById('chl'),root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const N=sl.length-1;
+  const CH=[0,.8,1.8,4.8,5.8,6.8,N]; // granice rozdziałów
+  const NAMES=['Montaż i działanie','Rozmiar','Zmiana koloru','Codzienność','Zastosowania','Cena'];
+  const ST=[['#21a35b','W normie – jedź spokojnie','W normie'],['#e3a21a','Za mało – dopompuj przy okazji','Dopompuj'],['#d9372c','Za niskie – zatrzymaj się na stacji','Za niskie']];
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  let lastS=-1,lastC=-1;
+  function frame(){
+    const s=stage.getBoundingClientRect(),p=pin.getBoundingClientRect();
+    const r=(s.height-p.height)*.94;
+    const prog=r>0?Math.min(1,Math.max(0,(p.top-s.top)/r)):0;
+    const v=prog*N;
+    sl.forEach((el,i)=>{
+      const o=i===0?1:ease(Math.min(1,Math.max(0,(v-(i-1)-.55)/.45)));
+      el.style.opacity=o;
+      const local=Math.min(1,Math.max(0,v-i+1));
+      el.style.transform='scale('+((i>=2&&i<=4)?1.04:1+0.05*(reduce?0:local))+')';
+    });
+    let c=0;while(c<5&&v>=CH[c+1])c++;
+    bars.forEach((b,i)=>{const a=CH[i],z=CH[i+1];b.style.width=(Math.min(1,Math.max(0,(v-a)/(z-a)))*100)+'%'});
+    if(c!==lastC){lastC=c;document.querySelector('.badge').style.opacity=c===2?1:0;tx.forEach(t=>t.classList.toggle('on',v>=+t.dataset.a&&v<+t.dataset.b));if(v>.05)chl.textContent=(c+1)+' z 6 · '+NAMES[c]}
+    const si=v<2.8?0:v<3.8?1:2;
+    if(si!==lastS){lastS=si;root.style.setProperty('--st',ST[si][0]);stt.textContent=ST[si][1];bdg.textContent=ST[si][2]}
+  }
+  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+}
+</script>
+</body>
+</html>
