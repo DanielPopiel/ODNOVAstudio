@@ -14,15 +14,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1918'/%3E%3Cpath d='M9 8h14v14' fill='none' stroke='%23cacaca' stroke-width='3'/%3E%3Ccircle cx='13' cy='18' r='5' fill='none' stroke='%23eb2f3e' stroke-width='3.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --ink:#1a1918;--ink2:#3b3936;--mut:#67635e;--line:#dcd9d4;
   --paper:#f4f3f0;--white:#fbfbfa;--dark:#161514;--dark2:#23211f;
-  --red:#d42634;--red-l:#ff5562;--gray:#cacaca;
+  --red:#84704b;--red-l:#cbb68c;--gold:#b59f75;   /* złoto z pictic.pl (#b59f75), na przyciskach przyciemnione dla kontrastu */
+  --gray:#cacaca;
   --wall:#d9d4cd;
-  --hd:"Brygada 1918",Georgia,serif;--bd:"Figtree",system-ui,sans-serif;
+  --hd:"Montserrat",Arial,sans-serif;--bd:"Lato",Arial,sans-serif;
   --hdr:68px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,13 +36,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 input,textarea{caret-color:var(--red)}
 input[type=range]{accent-color:var(--red)}
-h1,h2,h3{font-family:var(--hd);font-weight:600;letter-spacing:-.015em;line-height:1.05}
+h1,h2,h3{font-family:var(--hd);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 h2{font-size:clamp(2rem,3.4vw,3rem)}
 .wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .btn{display:inline-flex;align-items:center;gap:.6em;min-height:50px;padding:0 1.5em;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 1rem var(--bd);text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
 .btn:hover{background:var(--red)}
-.btn.red{background:var(--red)}.btn.red:hover{background:#b01d2a}
+.btn.red{background:var(--red)}.btn.red:hover{background:#635a42}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 .btn svg{width:18px;height:18px}
@@ -76,8 +77,8 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .js .hero{height:300vh}
 .pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .js .pin{position:sticky;top:0}
-.hero-txt{position:absolute;z-index:3;left:clamp(18px,5vw,72px);top:calc(var(--hdr) + 7vh);width:min(44vw,620px)}
-.hero-txt h1{font-size:clamp(3rem,6.2vw,6rem);letter-spacing:-.025em;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-txt{position:absolute;z-index:3;left:clamp(18px,5vw,72px);top:calc(var(--hdr) + 7vh);width:min(40vw,580px)}
+.hero-txt h1{font-size:clamp(2.4rem,4.2vw,4.4rem);letter-spacing:-.02em;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero-txt p{margin:22px 0 30px;font-size:1.15rem;color:#fff;font-weight:500;max-width:28em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .hero-txt .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn.ghost{color:#fff}.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
@@ -173,7 +174,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .pc .tr{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(251,251,250,.95);font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(6px);transition:.3s}
 .pc .tr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .pc:hover .tr,.pc .tr:focus-visible{opacity:1;transform:none}
-.pc h3{font:600 1.2rem/1.25 var(--hd);letter-spacing:-.01em;margin:14px 0 2px}
+.pc h3{font:500 1.05rem/1.3 var(--hd);letter-spacing:0;margin:14px 0 2px}
 .pc h3 a{text-decoration:none}
 .pc h3 a::after{content:"";position:absolute;inset:0}
 .pc .pp{color:var(--mut);font-size:.95rem}
@@ -222,11 +223,11 @@ form.f h3{font-size:1.7rem}
 .rev h2{color:#fff}
 .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px)}
 .qs figure{padding:28px 0;border-top:1px solid #34312e}
-.qs blockquote{font:italic 500 clamp(1.15rem,1.6vw,1.4rem)/1.38 var(--hd);letter-spacing:-.01em;color:#fff}
+.qs blockquote{font:500 clamp(1.02rem,1.3vw,1.15rem)/1.5 var(--hd);letter-spacing:-.01em;color:#fff}
 .qs figcaption{margin-top:14px;color:#a9a49d;font-size:.95rem;display:flex;gap:10px;align-items:center}
 .qs .stars{width:78px;height:14px;fill:#f2b33d;flex:none}
 .qs .big{grid-column:span 2}
-.qs .big blockquote{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.22}
+.qs .big blockquote{font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.35}
 
 /* blog */
 .blog{padding:clamp(80px,11vw,150px) 0;background:var(--white)}
@@ -236,7 +237,7 @@ form.f h3{font-size:1.7rem}
 .bp img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .bp:hover img{transform:scale(1.04)}
 .bp time{display:block;margin:16px 0 6px;color:var(--mut);font-size:.92rem}
-.bp h3{font:700 1.3rem/1.25 var(--hd);letter-spacing:-.01em}
+.bp h3{font:600 1.15rem/1.3 var(--hd);letter-spacing:-.01em}
 .bp:hover h3{color:var(--red)}
 
 /* stopka */
@@ -641,11 +642,11 @@ const hdr=document.getElementById('top');
 const setH=()=>root.style.setProperty('--hdr',hdr.offsetHeight+'px');setH();addEventListener('resize',setH);addEventListener('load',setH);
 
 /* HERO – prawdziwe wnętrze (Gemini), sofa 220 cm jako miara */
-const AR=1000/689, SC=.508, SW=.683, SY=.60, CM=90;
+const AR=1000/689, SC=.508, SW=.683, SY=.60;let CM=90;
 const mob=()=>innerWidth<760;
 const HW={AR:3712/1536,SC:.5145,SW:.4137,SY:.60};   // szeroka wersja hero (desktop)
 const hero=document.getElementById('hero'),hph=document.getElementById('hph'),art=document.getElementById('heroArt'),cap=document.getElementById('heroCap'),pnum=document.getElementById('pnum'),pbar=document.getElementById('pbar'),pin=hero.querySelector('.pin');
-const HS=P.slice(0,4);
+const HS=P.slice(0,4),txt=document.querySelector('.hero-txt');
 function imgs(box,list,wide){list.forEach((n,i)=>{const im=new Image();im.alt='';im.decoding='async';im.className=i?'':'on';im.dataset.w=n;
   im.src=`img/salon-${n}${mob()?'-m':wide?'-w':''}.webp`;box.appendChild(im)})}
 imgs(hph,HS.map(p=>p[3]),true);
@@ -655,12 +656,16 @@ function layout(){const W=pin.clientWidth,H=pin.clientHeight;let w,h,l,t;
   if(mob()){w=W*1.32;h=w/AR;l=W/2-SC*w;t=H-h}
   else{h=H*.9;w=h*HW.AR;if(w<W*1.06){w=W*1.06;h=w/HW.AR}l=W*.6-HW.SC*w;if(l>0)l=0;if(l+w<W)l=W-w;t=H-h}
   Object.assign(hph.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});
-  const G=mob()?{SC,SW,SY}:HW,px=G.SW*w/220,a=CM*px,cx=l+G.SC*w,bot=t+G.SY*h-24*px;
+  const G=mob()?{SC,SW,SY}:HW,px=G.SW*w/220,cx=l+G.SC*w,bot=t+G.SY*h-24*px;
+  // największy rozmiar, który mieści się pod menu z odstępem (90 → 80 → 70 → 50 cm)
+  const minTop=(mob()?0:hdr.offsetHeight)+40,txR=mob()?0:txt.offsetLeft+txt.offsetWidth+40;
+  CM=[90,80,70,50].find(c=>bot-c*px>=minTop&&cx-c*px/2>=txR)||50;const a=CM*px;capTxt();
   Object.assign(art.style,{left:cx-a/2+'px',top:bot-a+'px',width:a+'px',height:a+'px'});
   cap.style.display=(mob()||cx+a/2+230<W)?'':'none'}
+function capTxt(){const p=HS[cur];cap.innerHTML=`<a href="${url(p[2])}"><div class="nm">${p[1]}</div><div class="dt">${CM} × ${CM} cm · ${SIZES.find(s=>s[0]===CM)[1]} zł</div></a>`}
 function showHero(i){if(i===cur)return;cvs[cur].classList.remove('on');cvs[i].classList.add('on');
   hph.querySelectorAll('img').forEach(im=>im.classList.toggle('on',+im.dataset.w===HS[i][3]));cur=i;const p=HS[i];
-  hero.style.backgroundColor=p[4];cap.innerHTML=`<a href="${url(p[2])}"><div class="nm">${p[1]}</div><div class="dt">90 × 90 cm · 347 zł</div></a>`;pnum.textContent=`0${i+1} / 04`}
+  hero.style.backgroundColor=p[4];capTxt();pnum.textContent=`0${i+1} / 04`}
 hero.style.backgroundColor=HS[0][4];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function onScroll(){if(rm)return;const r=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/tot));
@@ -677,15 +682,17 @@ imgs(tph,[1,4,2,3],false);
 function trect(){const W=stage.clientWidth,H=stage.clientHeight;let w=W,h=W/AR;if(h<H){h=H;w=H*AR}return{w,h,l:(W-w)/2,t:H-h,W,H}}
 function pxcm(){const r=trect();return photo?(r.W*.5/220)*k:SW*r.w/220}
 function sizeDrag(){drag.style.width=drag.style.height=cm*pxcm()+'px'}
-function pick(i){sel=i;const p=P[i];drag.style.backgroundImage=`url(img/${p[0]}-p.webp)`;tName.textContent=p[1];tBuy.href=url(p[2])+'';
+function pick(i){sel=i;const p=P[i];drag.style.backgroundImage=`url(img/${p[0]}-p.webp),url(img/${p[0]}-p-t.webp)`;tName.textContent=p[1];tBuy.href=url(p[2])+'';
   [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
 function size(c){cm=c;sizeDrag();if(!moved&&!photo)place();tPrice.textContent=SIZES.find(s=>s[0]===c)[1]+' zł';[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c))}
-P.forEach((p,i)=>{const b=document.createElement('button');b.style.backgroundImage=`url(img/${p[0]}-p-s.webp)`;b.setAttribute('aria-label',p[1]);b.onclick=()=>pick(i);thumbs.appendChild(b)});
+P.forEach((p,i)=>{const b=document.createElement('button');b.style.backgroundImage=`url(img/${p[0]}-p-t.webp)`;b.setAttribute("aria-label",p[1]);b.onclick=()=>pick(i);thumbs.appendChild(b)});
 SIZES.forEach(([c])=>{const b=document.createElement('button');b.textContent=c+' × '+c;b.dataset.c=c;b.onclick=()=>size(c);sizes.appendChild(b)});
 // pozycja startowa: nad środkiem sofy
 function place(){const r=trect();if(!r.W)return;const px=pxcm(),cx=r.l+SC*r.w,cy=r.t+SY*r.h-24*px-cm*px/2;
   drag.style.left=cx/r.W*100+'%';drag.style.top=Math.max(8,cy/r.H*100)+'%'}
-pick(0);size(90);place();addEventListener('resize',()=>{sizeDrag()});addEventListener('load',()=>{sizeDrag();place()});
+pick(0);size(90);place();
+// duże pliki obrazów wczytujemy w tle, gdy strona jest bezczynna – wybór obrazu działa od razu
+(window.requestIdleCallback||setTimeout)(()=>P.forEach(p=>{const im=new Image();im.src=`img/${p[0]}-p.webp`}),{timeout:2500});addEventListener('resize',()=>{sizeDrag()});addEventListener('load',()=>{sizeDrag();place()});
 let dx=0,dy=0,dragging=false;
 drag.addEventListener('pointerdown',e=>{dragging=true;moved=true;drag.classList.add('grab');drag.setPointerCapture(e.pointerId);const r=drag.getBoundingClientRect();dx=e.clientX-(r.left+r.width/2);dy=e.clientY-(r.top+r.height/2);document.getElementById('hint').style.opacity=0});
 drag.addEventListener('pointermove',e=>{if(!dragging)return;const st=stage.getBoundingClientRect();

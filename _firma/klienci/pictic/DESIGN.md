@@ -25,3 +25,8 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Krój i sofa jak wyżej. Hero: tekst biały na zdjęciu z przyciemnieniem od lewej, pasek zaufania przeniesiony pod hero (osobny biały pas).
 - Karta produktu jako `<dialog>` (klik w nazwę bestsellera, link `#obraz-PTxxxxxx`): galeria W skali / Obraz / Aranżacja / Detal, rozmiary z cenami, „Przymierz” przenosi do przymierzalni, przyklejony koszyk na telefonie.
 - Strona dla klienta `p/pictic/przed-po/`: suwak obecna strona vs nowa (komputer i telefon). Zrzuty: `narzedzia/zrzut_stary.py` (Chrome z oknem – bez okna obrazki WoodMart się nie ładują), potem `narzedzia/przed_po.py`.
+
+## Runda 3 (9.12) – „za duża zmiana”
+- Daniel: krój Brygada „nie wygląda profesjonalnie”, czerwień to za duża zmiana – wracamy do systemu obecnej pictic.pl: **Montserrat** (nagłówki, jak w WoodMart) + **Lato** (tekst), akcent **złoto #b59f75** (przyciski przyciemnione do #84704b dla kontrastu białego napisu, najechanie #635a42 – z oryginału). Czerwień zostaje tylko w logo.
+- Hero: obraz sam dobiera rozmiar 90/80/70/50 cm, żeby zawsze był odstęp ≥40 px od menu i od kolumny tekstu (wcześniej na niższych ekranach wchodził pod menu); podpis pokazuje rozmiar i cenę.
+- Przymierzalnia: miniatury 240 px (`-p-t.webp`, ok. 10 KB), duże pliki 720 px q74 (ok. 80 KB) wczytywane w tle; do czasu wczytania widać miniaturę.
