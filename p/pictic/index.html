@@ -183,12 +183,23 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 
 /* tematy */
 .themes{background:var(--paper);color:var(--ink);padding:0 0 clamp(80px,11vw,150px);overflow:hidden}
-.tl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,80px);position:relative}
-.tl a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;font:600 clamp(1.4rem,2.4vw,2rem) var(--hd);color:var(--ink);transition:color .25s}
-.tl a:hover{color:var(--red)}
-.tl a>span{display:flex;gap:14px;align-items:center}
-.tl a small{font:400 .95rem var(--bd);color:var(--mut);letter-spacing:0}
-.tl a img{width:64px;height:64px;object-fit:cover;border-radius:3px;flex:0 0 64px;opacity:.95}
+.tl-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(40px,7vw,110px);align-items:center}
+.tl a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 20px;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tl a:last-child{border-bottom:1px solid var(--line)}
+.tl b{font:400 clamp(2rem,3.3vw,3rem)/1.05 var(--hd);letter-spacing:-.02em;position:relative;transition:transform .55s cubic-bezier(.22,.61,.36,1),color .3s}
+.tl b::before{content:"";position:absolute;left:-48px;top:.6em;width:32px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.tl a.on b,.tl a:focus-visible b{transform:translateX(48px);color:var(--red)}
+.tl a.on b::before,.tl a:focus-visible b::before{transform:scaleX(1)}
+.tl small{font:400 .98rem var(--bd);color:var(--mut);text-align:right;transition:color .3s}
+.tl a.on small{color:var(--ink)}
+.tl a img{display:none}
+.tl-pv{display:block;text-decoration:none;color:inherit}
+.tl-pv:hover .tl-cap span{color:var(--red)}
+.tl-fr{position:relative;aspect-ratio:1;background:#e4e2de;box-shadow:0 44px 70px -34px rgba(40,30,15,.5),0 8px 16px -6px rgba(0,0,0,.12)}
+.tl-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.05;transition:opacity .7s ease,scale 1.3s cubic-bezier(.22,.61,.36,1)}
+.tl-fr img.on{opacity:1;scale:1}
+.tl-cap{margin-top:22px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;color:var(--mut);font-size:.95rem}
+.tl-cap b{font:500 1.2rem var(--hd);color:var(--ink)}
 
 /* na zamówienie */
 .custom{padding:clamp(80px,11vw,150px) 0;background:var(--white)}
@@ -353,9 +364,11 @@ html:has(.pd[open]){overflow:hidden}
   .rsub .rt{aspect-ratio:4/5}
   .pgrid{grid-template-columns:1fr 1fr}
   .pc .tr{opacity:1;transform:none;min-height:40px;width:40px;padding:0;justify-content:center;font-size:0}.pc .tr svg{margin:0}
-  .tl{grid-template-columns:1fr}
-  .tl a{padding:14px 0}.tl a small{display:none}
-  .tl a img{width:52px;height:52px;flex-basis:52px}
+  .tl-wrap{grid-template-columns:1fr}.tl-pv{display:none!important}
+  .tl a.on b{transform:none;color:var(--ink)}.tl a.on b::before{transform:scaleX(0)}.tl a.on small{color:var(--mut)}
+  .tl a{grid-template-columns:1fr 60px;align-items:center;padding:14px 0}
+  .tl b{font-size:1.75rem}.tl small{text-align:left;grid-column:1;font-size:.92rem}
+  .tl a img{display:block;grid-column:2;grid-row:1/span 2;width:60px;height:60px;object-fit:cover;border-radius:3px}
   .cgrid{grid-template-columns:1fr}
   .f .two{grid-template-columns:1fr}
   .qs{grid-template-columns:1fr}.qs .big{grid-column:auto}
@@ -493,13 +506,16 @@ html:has(.pd[open]){overflow:hidden}
 <section class="themes" id="tematy">
   <div class="wrap">
     <div class="head"><h2>Albo zacznij od tematu</h2></div>
+    <div class="tl-wrap">
     <div class="tl">
-      <a href="https://pictic.pl/produkty/tematyka/abstrakcja/">Abstrakcja <span><small>refleksy, złoto, faktura</small><img src="img/PT000206-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
-      <a href="https://pictic.pl/produkty/tematyka/znane-obrazy/">Znane obrazy <span><small>Mona Lisa po nowemu</small><img src="img/PT000082-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
-      <a href="https://pictic.pl/produkty/tematyka/portrety/">Portrety <span><small>ikony popkultury</small><img src="img/PT000144-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
-      <a href="https://pictic.pl/produkty/tematyka/zwierzeta/">Zwierzęta <span><small>koty, psy, ptaki</small><img src="img/PT000231-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
-      <a href="https://pictic.pl/produkty/tematyka/krajobrazy/">Krajobrazy <span><small>droga, góry, światło</small><img src="img/PT000087-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
-      <a href="https://pictic.pl/produkty/tematyka/natura/">Natura <span><small>spokój i światło</small><img src="img/PT000057-p-s.webp" alt="" loading="lazy" width="480" height="480"></span></a>
+      <a href="https://pictic.pl/produkty/tematyka/abstrakcja/"><b>Abstrakcja</b><small>refleksy, złoto, faktura</small><img src="img/PT000206-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+      <a href="https://pictic.pl/produkty/tematyka/znane-obrazy/"><b>Znane obrazy</b><small>Mona Lisa po nowemu</small><img src="img/PT000082-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+      <a href="https://pictic.pl/produkty/tematyka/portrety/"><b>Portrety</b><small>ikony popkultury</small><img src="img/PT000144-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+      <a href="https://pictic.pl/produkty/tematyka/zwierzeta/"><b>Zwierzęta</b><small>koty, psy, ptaki</small><img src="img/PT000231-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+      <a href="https://pictic.pl/produkty/tematyka/krajobrazy/"><b>Krajobrazy</b><small>droga, góry, światło</small><img src="img/PT000087-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+      <a href="https://pictic.pl/produkty/tematyka/natura/"><b>Natura</b><small>spokój i światło</small><img src="img/PT000057-p-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+    </div>
+    <a class="tl-pv" href="#" tabindex="-1" aria-hidden="true"><div class="tl-fr"></div><span class="tl-cap"><b></b><span>Zobacz obrazy →</span></span></a>
     </div>
   </div>
 </section>
@@ -762,9 +778,14 @@ document.querySelector('.drop input').onchange=e=>{e.target.closest('.drop').que
 /* menu mobilne */
 const mn=document.querySelector('.mnav');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.open=false);
 
+/* tematy: duży podgląd obrazu */
+{const L=[...document.querySelectorAll('.tl a')],fr=document.querySelector('.tl-fr'),cb=document.querySelector('.tl-cap b'),pv=document.querySelector('.tl-pv');
+ const I=L.map(a=>{const im=new Image();im.src=a.querySelector('img').src.replace('-p-s.','-p.');im.alt='';im.decoding='async';fr.appendChild(im);return im});
+ const on=k=>{L.forEach((a,j)=>a.classList.toggle('on',j==k));I.forEach((m,j)=>m.classList.toggle('on',j==k));cb.textContent=L[k].querySelector('b').textContent;pv.href=L[k].href};
+ L.forEach((a,k)=>{a.addEventListener('mouseenter',()=>on(k));a.addEventListener('focus',()=>on(k))});on(0)}
 /* odsłanianie: nagłówki sekcji, karty, listy, opinie */
 const tag=(sel,extra)=>document.querySelectorAll(sel).forEach(e=>{if(e.closest('dialog'))return;const sib=[...e.parentElement.children].filter(x=>x.matches(sel));e.classList.add('rv');if(extra)e.classList.add(extra);e.style.setProperty('--i',sib.indexOf(e)%4)});
-tag('.head > *');tag('.rooms .rt','rv-c');tag('.best .pc');tag('.tl a');tag('.steps li');tag('.qs figure');tag('.bp');tag('#stage');tag('.news .wrap > *');
+tag('.head > *');tag('.rooms .rt','rv-c');tag('.best .pc');tag('.tl a');tag('.tl-pv');tag('.steps li');tag('.qs figure');tag('.bp');tag('#stage');tag('.news .wrap > *');
 document.addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('in')&&t.style.getPropertyValue('--i'))t.style.removeProperty('--i')});
 const els=document.querySelectorAll('.rv');let fired=false;
 if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){fired=true;x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));
