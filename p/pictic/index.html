@@ -28,7 +28,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 1.06rem/1.6 var(--bd);color:var(--ink);background:var(--white);overflow-x:hidden}
+body{font:400 1rem/1.6 var(--bd);color:var(--ink);background:var(--white);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 input,textarea{caret-color:var(--red)}
 input[type=range]{accent-color:var(--red)}
 h1,h2,h3{font-family:var(--hd);font-weight:500;text-wrap:balance;letter-spacing:-.015em;line-height:1.1}
-h2{font-size:clamp(2rem,3.4vw,3rem)}
+h2{font-size:clamp(1.85rem,2.9vw,2.6rem)}
 .wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .btn{display:inline-flex;align-items:center;gap:.6em;min-height:50px;padding:0 1.5em;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 1rem var(--bd);text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
@@ -74,7 +74,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 
 /* HERO: ten sam pokój, cztery charaktery */
 .hero{position:relative;background:#9c9186;transition:background-color .9s ease;color:#fff}
-.js .hero{height:300vh}
+.js .hero{height:240vh}
 .pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .js .pin{position:sticky;top:0}
 .hero-txt{position:absolute;z-index:3;left:clamp(18px,5vw,72px);top:calc(var(--hdr) + 7vh);width:min(40vw,580px)}
@@ -105,8 +105,8 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .trust svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:1.7}
 
 /* pokoje */
-.rooms{padding:clamp(80px,11vw,150px) 0;background:var(--white)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.rooms{padding:clamp(60px,7.5vw,104px) 0;background:var(--white)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .head p{max-width:30em;color:var(--mut);font-size:1.1rem}
 .rgrid{display:grid;grid-template-columns:7fr 5fr;gap:18px}
 .rt{position:relative;overflow:hidden;border-radius:6px;text-decoration:none;color:#fff;display:block;background:#ddd}
@@ -121,7 +121,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .rsub .rt span{font-size:clamp(1.15rem,1.7vw,1.5rem);padding:44px 18px 16px}
 
 /* przymierzalnia */
-.try{background:var(--dark);color:#efece8;padding:clamp(80px,11vw,150px) 0}
+.try{background:var(--dark);color:#efece8;padding:clamp(60px,7.5vw,104px) 0}
 .try h2{color:#fff}
 .try .head p{color:#a9a49d}
 .tgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(22px,3vw,44px);align-items:start}
@@ -163,7 +163,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .note svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#a9a49d;stroke-width:1.7;margin-top:3px}
 
 /* bestsellery */
-.best{padding:clamp(80px,11vw,150px) 0;background:var(--paper)}
+.best{padding:clamp(60px,7.5vw,104px) 0;background:var(--paper)}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px) clamp(14px,2vw,24px)}
 .pc{position:relative}
 .pc .im{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#e4e2de}
@@ -182,11 +182,11 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .more{margin-top:48px;text-align:center}
 
 /* tematy */
-.themes{background:var(--paper);color:var(--ink);padding:0 0 clamp(80px,11vw,150px);overflow:hidden}
+.themes{background:var(--paper);color:var(--ink);padding:0 0 clamp(60px,7.5vw,104px);overflow:hidden}
 .tl-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(40px,7vw,110px);align-items:center}
-.tl a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 20px;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tl a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 20px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .tl a:last-child{border-bottom:1px solid var(--line)}
-.tl b{font:400 clamp(2rem,3.3vw,3rem)/1.05 var(--hd);letter-spacing:-.02em;position:relative;transition:transform .55s cubic-bezier(.22,.61,.36,1),color .3s}
+.tl b{font:400 clamp(1.75rem,2.7vw,2.45rem)/1.05 var(--hd);letter-spacing:-.02em;position:relative;transition:transform .55s cubic-bezier(.22,.61,.36,1),color .3s}
 .tl b::before{content:"";position:absolute;left:-48px;top:.6em;width:32px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
 .tl a.on b,.tl a:focus-visible b{transform:translateX(48px);color:var(--red)}
 .tl a.on b::before,.tl a:focus-visible b::before{transform:scaleX(1)}
@@ -202,7 +202,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .tl-cap b{font:500 1.2rem var(--hd);color:var(--ink)}
 
 /* na zamówienie */
-.custom{padding:clamp(80px,11vw,150px) 0;background:var(--white)}
+.custom{padding:clamp(60px,7.5vw,104px) 0;background:var(--white)}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
 .steps{list-style:none;margin:40px 0 0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:72px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid var(--line)}
@@ -230,7 +230,7 @@ form.f h3{font-size:1.7rem}
 .voucher p{color:var(--mut)}.voucher b{color:var(--ink)}
 
 /* opinie */
-.rev{background:var(--dark);color:#efece8;padding:clamp(80px,11vw,150px) 0}
+.rev{background:var(--dark);color:#efece8;padding:clamp(60px,7.5vw,104px) 0}
 .rev h2{color:#fff}
 .qs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px)}
 .qs figure{padding:28px 0;border-top:1px solid #34312e}
@@ -241,7 +241,7 @@ form.f h3{font-size:1.7rem}
 .qs .big blockquote{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.3}
 
 /* blog */
-.blog{padding:clamp(80px,11vw,150px) 0;background:var(--white)}
+.blog{padding:clamp(60px,7.5vw,104px) 0;background:var(--white)}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
 .bp{text-decoration:none;display:block}
 .bp .im{aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#e4e2de}
@@ -266,6 +266,20 @@ footer ul{list-style:none;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 .news .rodo{display:block;margin-top:14px;font-size:.85rem;opacity:.9}.news .rodo a{color:inherit}
 .legal{margin-top:48px;padding-top:22px;border-top:1px solid #2f2c29;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.86rem;color:#8a857e}
+
+/* tekst o sklepie (SEO) */
+.seo{background:var(--paper);padding:clamp(60px,7.5vw,104px) 0}
+.seo-g{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(32px,5vw,80px);align-items:start}
+.seo h2{font-size:clamp(1.65rem,2.3vw,2.15rem)}
+.seo .lead{margin-top:16px;color:var(--mut)}.seo b{color:var(--ink);font-weight:600}
+.seo .cats{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.seo .cats a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;text-decoration:none;color:var(--ink);transition:border-color .25s,color .25s}
+.seo .cats a:hover{border-color:var(--red);color:var(--red)}
+.seo-c{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(24px,3.5vw,48px)}
+.seo-c>div{border-top:1px solid var(--line);padding-top:18px}
+.seo-c h3{font:500 1.18rem/1.3 var(--hd);margin-bottom:6px}
+.seo-c p{font-size:.95rem;color:var(--mut)}
+@media (max-width:760px){.seo-g,.seo-c{grid-template-columns:1fr}}
 
 /* odsłanianie */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1),color .25s;transition-delay:calc(var(--i,0)*90ms)}
@@ -624,6 +638,27 @@ html:has(.pd[open]){overflow:hidden}
 </dialog>
 </main>
 
+<!-- O SKLEPIE -->
+<section class="seo" id="o-sklepie">
+  <div class="wrap seo-g">
+    <div>
+      <h2>Nowoczesne obrazy na płótnie do salonu, sypialni i biura</h2>
+      <p class="lead">Kolorowe abstrakcje, portrety ikon popkultury i spokojne pejzaże: obrazy, które od razu nadają wnętrzu charakter. Wybierz <b>obraz do salonu</b>, który stanie się centralnym punktem domu, albo <b>obraz do sypialni</b>, który wyciszy wieczorem.</p>
+      <nav class="cats" aria-label="Obrazy według pomieszczenia">
+        <a href="https://pictic.pl/produkty/obrazy/do-salonu/">do salonu</a><a href="https://pictic.pl/produkty/obrazy/do-sypialni/">do sypialni</a><a href="https://pictic.pl/produkty/obrazy/do-gabinetu/">do gabinetu</a><a href="https://pictic.pl/produkty/obrazy/do-biura/">do biura</a><a href="https://pictic.pl/produkty/obrazy/do-restauracji/">do restauracji</a><a href="https://pictic.pl/produkty/obrazy/do-hotelu/">do hotelu</a><a href="https://pictic.pl/produkty/obrazy/na-prezent/">na prezent</a>
+      </nav>
+    </div>
+    <div class="seo-c">
+      <div><h3>Sztuka, która wyraża Ciebie</h3><p>Obraz na płótnie to coś więcej niż <b>dekoracja ścienna</b>. Elegancki akcent w gabinecie, energia w biurze albo artystyczny chaos w salonie: dobierasz go do siebie, nie odwrotnie.</p></div>
+      <div><h3>Obraz na prezent</h3><p>Urodziny, rocznica, parapetówka: <b>obraz na prezent</b> cieszy dłużej niż kwiaty. Możesz też zamówić obraz ze zdjęcia bliskiej osoby albo pupila.</p></div>
+      <div><h3>Płótno zamiast plakatu</h3><p>Matowe płótno z zadrukowanymi bokami nie daje odblasków, nie wymaga dokupowania ramy i jest lekkie, więc zawiesisz je bez wiercenia w ścianie.</p></div>
+      <div><h3>Szybka dostawa, solidne wykonanie</h3><p>Każdy obraz drukujemy na wysokiej jakości płótnie i naciągamy na solidną ramę, więc po rozpakowaniu od razu go wieszasz. Darmowa dostawa i 14 dni na zwrot.</p></div>
+      <div><h3>Do każdego stylu wnętrza</h3><p>Od klasyki przez industrial po boho. Nie wiesz, od czego zacząć? <a href="#przymierz">Przymierz obraz</a> na zdjęciu swojego pokoju.</p></div>
+      <div><h3>Zamień dom w galerię</h3><p>Wybierz ulubiony motyw i pozwól, żeby sztuka wypełniła dom kolorem. <b>Obrazy na płótnie</b> PicTic to gotowa dekoracja, bez szukania ramy i bez wiercenia.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="news" aria-label="Newsletter">
   <div class="wrap">
     <h2>Nowe obrazy i inspiracje raz w miesiącu.</h2>
@@ -785,7 +820,7 @@ const mn=document.querySelector('.mnav');mn.querySelectorAll('a').forEach(a=>a.o
  L.forEach((a,k)=>{a.addEventListener('mouseenter',()=>on(k));a.addEventListener('focus',()=>on(k))});on(0)}
 /* odsłanianie: nagłówki sekcji, karty, listy, opinie */
 const tag=(sel,extra)=>document.querySelectorAll(sel).forEach(e=>{if(e.closest('dialog'))return;const sib=[...e.parentElement.children].filter(x=>x.matches(sel));e.classList.add('rv');if(extra)e.classList.add(extra);e.style.setProperty('--i',sib.indexOf(e)%4)});
-tag('.head > *');tag('.rooms .rt','rv-c');tag('.best .pc');tag('.tl a');tag('.tl-pv');tag('.steps li');tag('.qs figure');tag('.bp');tag('#stage');tag('.news .wrap > *');
+tag('.head > *');tag('.rooms .rt','rv-c');tag('.best .pc');tag('.tl a');tag('.tl-pv');tag('.seo-g > div:first-child');tag('.seo-c > div');tag('.steps li');tag('.qs figure');tag('.bp');tag('#stage');tag('.news .wrap > *');
 document.addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('in')&&t.style.getPropertyValue('--i'))t.style.removeProperty('--i')});
 const els=document.querySelectorAll('.rv');let fired=false;
 if('IntersectionObserver' in window&&!rm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){fired=true;x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));
