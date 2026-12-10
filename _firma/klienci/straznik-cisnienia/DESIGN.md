@@ -29,3 +29,4 @@ Stara strona: jednostronicowy szablon (2020), brak zdjęcia produktu, sekcje: he
 - Błąd naprawiony: klasa odsłaniania `.in` kolidowała z kontenerem `.in` (wyśrodkowane nagłówki) → `.vis`.
 - Audyt: p/straznik-cisnienia-audyt/ (Familjen Grotesk + IBM Plex Mono do cytatów ze strony), język „czerwone/zielone okienko”.
 - Runda 2b (10.12): Daniel: „wszystko super wielkie” → nagłówki ×0,84, tekst ×0,94, odstępy sekcji ~×0,8 (audyt + hero + hero-jasna; skrypt /home/claude/sc/kompakt.py).
+- Runda 3 (11.12): przy Portfel/Środowisko liniowe ikony SVG w kółkach (dystrybutor, opona, stoper / liść, kropla z drobinkami, obieg), ikony w nagłówkach (portfel, glob), zielona kreska Środowiska i duży, bardzo blady globus z bieżnikiem na obwodzie, obracający się lekko przy przewijaniu. #dlaczego overflow:hidden (globus wystawał).
