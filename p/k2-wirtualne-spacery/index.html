@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K2 Wirtualne Spacery — spacery 3D Matterport, Kraków i cała Polska</title>
+<meta name="description" content="Wirtualne spacery 3D Matterport dla restauracji, hoteli, biur i nieruchomości. Kraków, cała Polska i zagranica. Zadzwoń: 505 222 123.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K2 Wirtualne Spacery — makieta nowej strony">
+<meta property="og:description" content="Przewiń i wejdź do środka: restauracja, hotel, lounge, salon. Spacery 3D Matterport od 2016 roku.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/k2-wirtualne-spacery/og.jpg">
+<meta property="og:url" content="https://www.odnovastudio.com/p/k2-wirtualne-spacery/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d3145d'/%3E%3Cstop offset='1' stop-color='%23832483'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M32 4 60 32 32 60 4 32Zm0 12L16 32l16 16 16-16Z'/%3E%3Cpath d='M32 25 39 32 32 39 25 32Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#0b0b12; --ink2:#14141f; --ink3:#1d1d2b;
+  --paper:#f2f2f5; --paper2:#e6e6ec;
+  --tx:#ececf2; --tx2:#a9a9bb; --txd:#16161f; --txd2:#55556a;
+  --mag:#d3145d; --vio:#832483; --blu:#0993fb; --blu2:#3876d7;
+  --grad:linear-gradient(90deg,#d3145d,#832483 48%,#0993fb);
+  --hdr-h:72px;
+  --f-d:'Unbounded',system-ui,sans-serif; --f-t:'Albert Sans',system-ui,sans-serif;
+  --wrap:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--tx);font:400 1.06rem/1.6 var(--f-t);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--mag);color:#fff}
+:focus-visible{outline:2px solid var(--blu);outline-offset:3px;border-radius:4px}
+input,select,textarea{caret-color:var(--mag);accent-color:var(--mag);font:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section[id]{scroll-margin-top:calc(var(--hdr-h) + 8px)}
+h1,h2,h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:500;letter-spacing:-.025em}
+h1,h2{text-wrap:balance}
+.how h2{font-size:clamp(2rem,4.4vw,3.7rem)}
+h3{font-size:1.18rem;line-height:1.25}
+p{margin:0 0 1em}
+.lead{font-size:clamp(1.08rem,1.4vw,1.22rem);color:var(--tx2);max-width:60ch}
+.light{background:var(--paper);color:var(--txd)}
+.light .lead{color:var(--txd2)}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.75em 1.35em;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-p{background:#fff;color:var(--ink);box-shadow:none;transition:background .25s,color .25s,transform .25s}
+.btn-p:hover{transform:translateY(-2px);background:var(--grad);color:#fff}
+.light .btn-p,form.card .btn-p{background:var(--ink);color:#fff}
+.light .btn-p:hover,form.card .btn-p:hover{background:var(--grad)}
+.btn-g{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.btn-g:hover{background:rgba(255,255,255,.16)}
+.light .btn-g{background:transparent;color:var(--txd);border-color:rgba(0,0,0,.2)}
+.arr{width:18px;height:18px;flex:none}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,11,18,.72);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s}
+.hdr.dark{background:rgba(11,11,18,.92)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;min-height:var(--hdr-h)}
+.hdr .logo img{width:170px;height:auto}
+.hdr nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:.98rem}
+.hdr nav a{text-decoration:none;color:var(--tx2);transition:color .2s}
+.hdr nav a:hover{color:#fff}
+.hdr .tel{font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.hdr .btn{min-height:42px;padding:.55em 1.1em}
+.mnav{display:none;margin-left:auto}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-weight:600}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;left:0;right:0;top:100%;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;padding:10px 20px 22px}
+.mnav nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;font-size:1.1rem}
+.mnav nav .btn{margin-top:16px;justify-content:center;border:0}
+
+/* HERO desktop: przelot */
+.hero{position:relative;background:#000}
+.js .hero.fly{height:420vh}
+.pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.js .hero.fly .pin{position:sticky;top:0}
+.stage{position:absolute;inset:0}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,11,18,.8) 0%,rgba(11,11,18,.5) 36%,rgba(11,11,18,0) 64%),
+             linear-gradient(180deg,rgba(11,11,18,.5) 0%,rgba(11,11,18,0) 20%,rgba(11,11,18,0) 60%,rgba(11,11,18,.85) 100%)}
+.hcopy{position:absolute;left:0;right:0;bottom:clamp(90px,14vh,150px);z-index:3}
+.hcopy h1{font-size:clamp(2.3rem,4.6vw,4.3rem);max-width:14ch;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hcopy .lead{color:#dcdce6;margin:22px 0 30px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hcopy .cta{display:flex;gap:12px;flex-wrap:wrap}
+.scn{position:absolute;left:0;right:0;bottom:34px;z-index:3;pointer-events:none}
+.scn .wrap{display:flex;align-items:center;gap:18px;font-weight:500}
+.scn .cnt{font-variant-numeric:tabular-nums;color:var(--tx2);font-size:.95rem}
+.scn .nm{font-family:var(--f-d);font-size:1rem;font-weight:500}
+.scn .nm small{font-family:var(--f-t);font-size:.92rem;color:var(--tx2);margin-left:.6em;font-weight:400}
+.scn a{pointer-events:auto;margin-left:auto;color:#fff;font-weight:600;text-decoration:none;display:inline-flex;gap:.5em;align-items:center;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:4;background:rgba(255,255,255,.1)}
+.prog i{display:block;height:100%;width:0;background:var(--grad)}
+.ticks{position:absolute;inset:0}
+.ticks b{position:absolute;top:-3px;width:1px;height:9px;background:rgba(255,255,255,.5)}
+.final{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(11,11,18,.78),rgba(11,11,18,.35) 70%,rgba(11,11,18,.2))}
+.final .wrap{position:relative}
+.final.on{opacity:1;pointer-events:auto}
+.final h2{font-size:clamp(1.8rem,3.6vw,3.2rem);max-width:20ch;margin:0 auto 18px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.final p{color:#dcdce6;margin:0 auto 26px;max-width:46ch}
+.load{position:absolute;right:clamp(20px,4vw,48px);top:calc(var(--hdr-h) + 18px);z-index:4;font-size:.85rem;color:var(--tx2);font-variant-numeric:tabular-nums}
+
+/* HERO mobile: telefon jako okno */
+.pano{display:none}
+.hero.win .stage,.hero.win .scn,.hero.win .final,.hero.win .prog,.hero.win .load{display:none}
+.hero.win{height:auto!important}
+.hero.win .pin{position:relative}
+.hero.win .pano{display:block;position:absolute;inset:0;overflow:hidden;background:#000;touch-action:pan-y}
+.pano img{position:absolute;top:50%;left:50%;height:118%;width:auto;max-width:none;transform:translate3d(-50%,-50%,0);will-change:transform;user-select:none;-webkit-user-drag:none}
+.pano::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,18,.6),rgba(11,11,18,0) 26%,rgba(11,11,18,0) 42%,rgba(11,11,18,.92) 88%)}
+.pchips{display:none;position:absolute;z-index:4;left:20px;right:20px;top:calc(var(--hdr-h) + 14px);gap:8px;overflow-x:auto;scrollbar-width:none}
+.pchips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(11,11,18,.45);color:#fff;font:500 .9rem var(--f-t);backdrop-filter:blur(8px)}
+.pchips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.gyro{position:absolute;z-index:4;left:20px;top:calc(var(--hdr-h) + 62px);display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(11,11,18,.45);backdrop-filter:blur(8px);color:#fff;font:600 .88rem var(--f-t)}
+.hero.win .gyro.show{display:inline-flex}
+.hero.win .pchips{display:flex}
+.hint{position:absolute;z-index:4;left:20px;top:calc(var(--hdr-h) + 70px);font-size:.85rem;color:#e8e8f0;display:none;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero.win .hint{display:inline-flex}
+.hero.win.perm .hint{display:none}
+.hero.win .hcopy{bottom:28px}
+.hero.win .hcopy h1{font-size:clamp(1.85rem,8vw,2.3rem)}
+.hero.win .hcopy .btn-g{display:none}
+.hero.win .hcopy .lead{font-size:1.02rem;margin:14px 0 20px}
+
+/* logotypy */
+.logos{padding:64px 0}
+.logos .wrap{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:40px;align-items:center}
+.logos p{margin:0;font-family:var(--f-d);font-weight:500;font-size:1.05rem;line-height:1.35}
+.lrow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 36px;align-items:center}
+.lrow img{max-height:54px;width:auto;margin:auto;filter:grayscale(1) contrast(1.1);opacity:.72;transition:filter .3s,opacity .3s}
+.lrow img:hover{filter:none;opacity:1}
+
+/* realizacje */
+.real{padding:clamp(80px,11vw,140px) 0}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.rhead h2{max-width:13ch}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--tx2);font:500 .95rem var(--f-t);cursor:pointer;transition:all .2s}
+.filt button:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.filt button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.rc{grid-column:span 4;position:relative;border-radius:14px;overflow:hidden;background:var(--ink3);cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font:inherit;aspect-ratio:16/11}
+.rc.big{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rc:hover img{transform:scale(1.05)}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,18,0) 35%,rgba(11,11,18,.92))}
+.rc .meta{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.rc .meta b{font-family:var(--f-d);font-weight:500;font-size:1.05rem;display:block;line-height:1.25}
+.rc.big .meta b{font-size:1.5rem}
+.rc .meta span{color:#cfcfdc;font-size:.92rem}
+.rc .go{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);transition:background .25s}
+.rc:hover .go{background:var(--mag)}
+.rc[hidden]{display:none}
+.rnote{margin-top:22px;color:var(--tx2);font-size:.95rem}
+
+/* modal spaceru */
+dialog.tour{width:min(1200px,94vw);height:min(760px,86vh);padding:0;border:0;border-radius:16px;background:#000;color:#fff;overflow:hidden}
+@media(max-width:640px){dialog.tour{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0}}
+dialog.tour::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
+.tbar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;background:var(--ink2);height:58px}
+.tbar b{font-family:var(--f-d);font-weight:500;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tbar a{margin-left:auto;font-size:.88rem;color:#fff;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px}
+.tbar button{min-width:44px;min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;font-size:1rem}
+dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
+
+/* W2 jak to robimy */
+.how{position:relative}
+.js .how .track{height:330vh}
+.how .sticky{position:relative}
+.js .how .sticky{position:sticky;top:0;height:100vh;height:100svh}
+.how .grid{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;height:100%;padding-top:calc(var(--hdr-h) + 20px);padding-bottom:30px}
+.how h2{max-width:12ch;margin-bottom:22px}
+.stages{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.12)}
+.stages li{padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12);display:grid;grid-template-columns:auto 1fr;gap:4px 16px;color:var(--txd2);transition:color .35s}
+.stages li b{font-family:var(--f-d);font-weight:500;color:var(--txd2);transition:color .35s}
+.stages li span{grid-column:2;font-size:.97rem}
+.stages li .dot{grid-row:span 2;width:12px;height:12px;border-radius:50%;margin-top:6px;border:2px solid rgba(0,0,0,.25);transition:all .35s}
+.stages li.on{color:var(--txd)}
+.stages li.on b{color:var(--txd)}
+.stages li.on .dot{background:var(--mag);border-color:var(--mag);box-shadow:0 0 0 5px rgba(211,20,93,.15)}
+.cloud{position:relative;height:min(72vh,640px);border-radius:18px;background:radial-gradient(90% 80% at 50% 60%,#fff,var(--paper2));overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.cloud canvas{position:absolute;inset:0;width:100%;height:100%}
+.cloud .cap{position:absolute;left:18px;bottom:14px;font-size:.88rem;color:var(--txd2)}
+
+/* kroki współpracy */
+.steps{padding:30px 0 clamp(80px,10vw,130px)}
+.steps h3.t{font-family:var(--f-d);font-size:clamp(1.5rem,2.4vw,2.1rem);margin-bottom:30px;max-width:24ch}
+.sl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;list-style:none;margin:0;padding:0}
+.sl li{padding:22px 22px 0 0;border-top:2px solid rgba(0,0,0,.12);position:relative;transition:border-color .5s}
+.sl li.in{border-color:var(--mag)}
+.sl li::before{counter-increment:s;content:counter(s);display:block;font-family:var(--f-d);font-size:2.4rem;font-weight:600;line-height:1;margin-bottom:14px;color:var(--mag);background-clip:text;color:transparent}
+.sl b{display:block;font-family:var(--f-d);font-weight:500;margin-bottom:8px;line-height:1.3}
+.sl span{font-size:.96rem;color:var(--txd2);display:block}
+
+/* kalkulator */
+.calc{padding:clamp(80px,11vw,140px) 0;background:radial-gradient(80% 70% at 85% 10%,rgba(131,36,131,.28),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(9,147,251,.16),transparent 60%),var(--ink)}
+.calc .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,80px);align-items:start}
+.calc h2{max-width:12ch;margin-bottom:22px}
+.tiers{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.12)}
+.tiers li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.98rem;color:var(--tx2)}
+.tiers li b{color:#fff;font-weight:600;white-space:nowrap}
+.panel{background:var(--ink2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:clamp(22px,3vw,36px)}
+.f{margin-bottom:22px}
+.f label,.f .lb{display:block;font-weight:500;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--tx2);font-size:.95rem;transition:all .2s}
+.chips input:checked+span{background:#fff;color:var(--ink);border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--blu);outline-offset:2px}
+.m2{display:flex;align-items:center;gap:16px}
+.m2 input[type=range]{flex:1;height:30px}
+.m2 output{font-family:var(--f-d);font-size:1.25rem;min-width:7ch;text-align:right;font-variant-numeric:tabular-nums}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--tx2);cursor:pointer}
+.ck input,form.card input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;flex:none;border:1.5px solid currentColor;border-radius:6px;display:grid;place-items:center;opacity:.8;background:transparent;cursor:pointer}
+.ck input:checked,form.card input[type=checkbox]:checked{background:var(--mag);border-color:var(--mag);opacity:1}
+.ck input:checked::after,form.card input[type=checkbox]:checked::after{content:"";width:10px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.res{margin-top:8px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:16px 26px;align-items:end;justify-content:space-between}
+.res .v{font-family:var(--f-d);font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:600;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.res .v small{font-family:var(--f-t);font-size:1rem;font-weight:500;color:var(--tx2)}
+.res .n{flex-basis:100%;font-size:.9rem;color:var(--tx2);margin:0}
+.res .x{font-size:.95rem;color:var(--tx2);max-width:34ch;margin:0}
+
+/* opinie */
+.ops{padding:clamp(80px,11vw,140px) 0}
+.ops .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,80px)}
+.ops h2{max-width:13ch;font-size:clamp(2rem,3.6vw,3.2rem);align-self:start;position:sticky;top:calc(var(--hdr-h) + 40px)}
+.q{margin:0;padding:28px 0;border-top:1px solid rgba(0,0,0,.14)}
+.q:last-child{border-bottom:1px solid rgba(0,0,0,.14)}
+.q p{font-size:clamp(1.15rem,1.7vw,1.38rem);line-height:1.5;color:var(--txd);margin-bottom:14px}
+.q footer{font-size:.95rem;color:var(--txd2)}
+.q footer b{color:var(--txd);font-weight:600}
+.more{margin-top:24px;color:var(--txd2);font-size:.95rem}
+
+/* o nas */
+.about{padding:clamp(80px,11vw,140px) 0}
+.about .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,90px);align-items:center}
+.about figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.about figure img{width:100%;aspect-ratio:1;object-fit:cover}
+.about figcaption{position:absolute;left:16px;bottom:14px;font-size:.88rem;color:#e6e6ee;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.about h2{margin-bottom:24px;max-width:14ch}
+.facts{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid rgba(255,255,255,.12)}
+.facts li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);color:var(--tx2)}
+.facts li b{color:#fff;font-family:var(--f-d);font-weight:500}
+
+/* kontakt */
+.kontakt{padding:clamp(80px,11vw,140px) 0}
+.kontakt .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,80px)}
+.kontakt h2{max-width:11ch;margin-bottom:22px}
+.big-tel{display:inline-block;font-family:var(--f-t);font-weight:600;font-size:clamp(2rem,4vw,3rem);text-decoration:none;margin:10px 0 6px;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.adr{margin-top:28px;font-style:normal;color:var(--txd2);line-height:1.7}
+.adr b{color:var(--txd)}
+form.card{background:#fff;border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px -40px rgba(11,11,18,.4)}
+form.card .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.card label{display:block;font-weight:500;margin-bottom:6px;font-size:.96rem}
+form.card input,form.card select,form.card textarea{width:100%;min-height:48px;border:1px solid #cfcfd9;border-radius:10px;padding:10px 14px;background:#fff;color:var(--txd);margin-bottom:16px}
+form.card textarea{min-height:110px;resize:vertical}
+
+form.card input:focus,form.card select:focus,form.card textarea:focus{outline:2px solid var(--blu);outline-offset:0;border-color:transparent}
+form.card .ok{display:none;margin:14px 0 0;color:#16794a;font-weight:500}
+form.card.sent .ok{display:block}
+.rodo{font-size:.85rem;color:var(--txd2);margin:4px 0 16px}
+
+/* stopka */
+footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:var(--tx2);font-size:.95rem}
+.ft .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.ft img{width:180px}
+.ft nav{display:flex;flex-direction:column;gap:8px}
+.ft a{text-decoration:none}
+.ft a:hover{color:#fff}
+.ft .bot{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem}
+.ft .eu{font-size:.8rem;max-width:80ch;margin-top:16px;color:#7d7d90}
+
+/* pasek mobilny */
+.mbar{display:none}
+
+/* odsłanianie */
+.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* cookies */
+.cook{position:fixed;right:16px;bottom:16px;z-index:60;max-width:380px;background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;font-size:.9rem;color:var(--tx2);box-shadow:0 20px 50px -20px #000}
+.cook p{margin:0 0 12px}
+.cook div{display:flex;gap:8px}
+.cook button{min-height:40px;padding:0 14px;border-radius:999px;font:600 .9rem var(--f-t);cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.cook button.a{background:#fff;color:var(--ink);border-color:#fff}
+.cook[hidden]{display:none}
+
+@media (max-width:1100px){
+  .hdr nav.d{gap:18px}
+  .lrow{grid-template-columns:repeat(5,1fr);gap:24px}
+}
+@media (max-width:980px){
+  .hdr nav.d,.hdr .tel,.hdr .btn.d{display:none}
+  .mnav{display:block}
+  .rc,.rc.big{grid-column:span 12;grid-row:auto;aspect-ratio:16/10}
+  .rgrid{grid-template-columns:repeat(12,1fr)}
+  .rc:not(.big){grid-column:span 6}
+  .how .grid,.calc .grid,.ops .grid,.about .grid,.kontakt .grid,.logos .wrap{grid-template-columns:1fr}
+  .how .grid{gap:18px;align-content:center}
+  .how h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:10px}
+  .how .lead{display:none}
+  .stages{border:0;margin:6px 0 0}
+  .stages li{display:none;border:0;padding:0}
+  .stages li.on:last-of-type,.stages li.on:has(+li:not(.on)){display:block}
+  .stages li span{display:block}
+  .stages li .dot{display:none}
+  .js .how .track{height:240vh}
+  .cloud{height:min(62vh,520px)}
+  .sl{grid-template-columns:1fr;gap:0}
+  .sl li{padding:18px 0 22px;display:grid;grid-template-columns:56px 1fr}
+  .sl li::before{grid-row:span 2;margin:0;font-size:2rem}
+  .lrow{grid-template-columns:repeat(3,1fr)}
+  .ft .grid{grid-template-columns:1fr 1fr}
+  .ft .grid>div:first-child{grid-column:1/-1}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,18,.94);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .35s}
+  .no-js .mbar,body.past-hero .mbar{transform:none}
+  .mbar a{flex:1;justify-content:center}
+  body{padding-bottom:0}
+  .cook{left:10px;right:10px;bottom:78px;max-width:none;padding:12px 14px;font-size:.84rem;display:flex;gap:10px;align-items:center}
+  .cook[hidden]{display:none}
+  .cook p{margin:0;flex:1}
+  .cook div{flex:none;flex-direction:column;gap:6px}
+  .cook button{min-height:36px}
+}
+@media (max-width:640px){
+  .rc:not(.big){grid-column:span 12}
+  .hdr .logo img{width:140px}
+  form.card .row{grid-template-columns:1fr}
+  .scn .nm small{display:none}
+  .lrow{gap:22px 18px}
+  .lrow img{max-height:44px}
+  .res{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .rc img{transition:none}
+  .js .hero.fly{height:auto}
+  .js .hero.fly .pin{position:relative}
+  .js .how .track{height:auto}
+  .js .how .sticky{position:relative;height:auto}
+}
+@media(max-width:980px){.tiers{display:none}}
+@media(max-width:640px){.rgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}.rc,.rc.big,.rc:not(.big){flex:0 0 82%;aspect-ratio:4/5;scroll-snap-align:start;grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="K2 Wirtualne Spacery — początek strony"><img src="img/logo-k2-white.png" alt="K2 Wirtualne Spacery" width="800" height="206"></a>
+    <nav class="d" aria-label="Główne menu">
+      <a href="#realizacje">Realizacje</a>
+      <a href="#jak">Jak to robimy</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#o-nas">O nas</a>
+    </nav>
+    <a class="tel" href="tel:+48505222123">505 222 123</a>
+    <a class="btn btn-p d" href="#kontakt">Umów spacer</a>
+    <details class="mnav">
+      <summary aria-label="Otwórz menu">Menu</summary>
+      <nav aria-label="Menu mobilne">
+        <a href="#realizacje">Realizacje</a>
+        <a href="#jak">Jak to robimy</a>
+        <a href="#cennik">Cennik i kalkulator</a>
+        <a href="#o-nas">O nas</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn btn-p" href="tel:+48505222123">Zadzwoń: 505 222 123</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+<section class="hero fly" id="start" aria-label="Przelot przez wnętrza z realizacji K2">
+  <div class="pin">
+    <div class="stage" aria-hidden="true">
+      <img class="poster" src="img/hero-poster.webp" alt="" width="1440" height="810">
+      <canvas id="fly"></canvas>
+    </div>
+    <div class="pano" id="pano" aria-label="Panorama wnętra — obróć telefon albo przesuń palcem">
+      <img id="panoImg" src="img/pano-vienna.jpg" alt="Lobby hotelu Vienna House Amber Baltic w Międzyzdrojach — kadr ze spaceru 3D K2" width="2048" height="1152">
+    </div>
+    <div class="pchips" role="group" aria-label="Wybierz wnętrze">
+      <button type="button" data-img="img/pano-vienna.jpg" data-alt="Lobby hotelu Vienna House w Międzyzdrojach" aria-pressed="true">Hotel</button>
+      <button type="button" data-img="img/pano-placnowy.jpg" data-alt="Sala restauracji Plac Nowy 1 w Krakowie" aria-pressed="false">Restauracja</button>
+      <button type="button" data-img="img/pano-balice.jpg" data-alt="Business Lounge na lotnisku Kraków-Balice" aria-pressed="false">Lounge</button>
+    </div>
+    <span class="hint" id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M3 9c-1.3 2-1.3 4 0 6M21 9c1.3 2 1.3 4 0 6"/></svg><span id="hintTx">Przesuń palcem, żeby się rozejrzeć</span></span>
+    <button class="gyro" id="gyro" type="button">Włącz ruch telefonu</button>
+
+    <div class="hcopy">
+      <div class="wrap">
+        <h1>Pokaż swoje wnętrze, zanim ktoś przekroczy próg.</h1>
+        <p class="lead">Skanujemy restauracje, hotele, biura i nieruchomości kamerą Matterport. Twój klient chodzi po nich w 3D z telefonu, komputera albo w goglach VR.</p>
+        <div class="cta">
+          <a class="btn btn-p" href="#kontakt">Umów spacer <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-g" href="#realizacje">Zobacz realizacje</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scn" id="scn">
+      <div class="wrap">
+        <span class="cnt" id="scnCnt">01 / 04</span>
+        <span class="nm" id="scnNm">Plac Nowy 1 <small>restauracja, Kraków</small></span>
+        <a href="#" id="scnGo" data-tour="moWUBmH6YBA" data-name="Plac Nowy 1">Wejdź do spaceru 3D <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="final" id="final">
+      <div class="wrap">
+        <h2>To był film. Spacer 3D jest prawdziwy.</h2>
+        <p>Każde z tych wnętrz zeskanowaliśmy kamerą Matterport. Wejdź do środka i chodź sam, gdzie chcesz.</p>
+        <a class="btn btn-p" href="#" data-tour="aNXGJE1RdGW" data-name="BMW Dobrzański">Wejdź do salonu BMW</a>
+      </div>
+    </div>
+    <div class="load" id="load" aria-hidden="true"></div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i><div class="ticks" id="ticks"></div></div>
+  </div>
+</section>
+
+<section class="logos light" aria-label="Klienci">
+  <div class="wrap">
+    <p>Skanowaliśmy dla hoteli, lotniska, stadionu, muzeum i fundacji.</p>
+    <div class="lrow">
+      <img src="img/logo/Marriott-logo6-2.webp" alt="Marriott" width="197" height="160" loading="lazy">
+      <img src="img/logo/logo-lotnisko.webp" alt="Kraków Airport" width="320" height="124" loading="lazy">
+      <img src="img/logo/termy-logoo.webp" alt="Chochołowskie Termy" width="320" height="108" loading="lazy">
+      <img src="img/logo/vienna-house-logo.webp" alt="Vienna House" width="320" height="90" loading="lazy">
+      <img src="img/logo/wislanowe-logo.webp" alt="Wisła Kraków" width="135" height="160" loading="lazy">
+      <img src="img/logo/nowe-logo-muzeum.webp" alt="Muzeum Narodowe w Krakowie" width="281" height="160" loading="lazy">
+      <img src="img/logo/logo-mcdon-1.webp" alt="Fundacja Ronalda McDonalda" width="127" height="160" loading="lazy">
+      <img src="img/logo/luxmed.webp" alt="LUX MED" width="136" height="48" loading="lazy">
+      <img src="img/logo/renault.webp" alt="Renault" width="144" height="56" loading="lazy">
+      <img src="img/logo/tak.webp" alt="TAURON Arena Kraków" width="96" height="90" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="real" id="realizacje">
+  <div class="wrap">
+    <div class="rhead">
+      <h2 class="reveal">Wejdź do naszych realizacji</h2>
+      <div class="filt" role="group" aria-label="Filtruj realizacje">
+        <button type="button" data-f="all" aria-pressed="true">Wszystkie</button>
+        <button type="button" data-f="hotel" aria-pressed="false">Hotele</button>
+        <button type="button" data-f="rest" aria-pressed="false">Restauracje</button>
+        <button type="button" data-f="uslugi" aria-pressed="false">Usługi i biura</button>
+        <button type="button" data-f="kultura" aria-pressed="false">Kultura i sport</button>
+      </div>
+    </div>
+    <div class="rgrid" id="rgrid">
+      <button class="rc big" data-cat="hotel" data-tour="iP1iZZmn21o" data-name="AC Hotel by Marriott Kraków"><img src="img/marriott-1600.webp" alt="Lobby i recepcja AC Hotel by Marriott w Krakowie" width="1600" height="900" loading="lazy"><span class="meta"><span><b>AC Hotel by Marriott</b><span>Hotel · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="rest" data-tour="moWUBmH6YBA" data-name="Plac Nowy 1"><img src="img/placnowy-800.webp" alt="Sala restauracji Plac Nowy 1 z drzewami oliwnymi" width="800" height="450" loading="lazy"><span class="meta"><span><b>Plac Nowy 1</b><span>Restauracja · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="hotel" data-tour="pZQ1a4mgTp2" data-name="Chochołowskie Termy"><img src="img/termy-800.webp" alt="Chochołowskie Termy nocą, widok z góry na baseny i zjeżdżalnie" width="800" height="450" loading="lazy"><span class="meta"><span><b>Chochołowskie Termy</b><span>Termy i hotel · Chochołów</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="uslugi" data-tour="YgG2nbYxFxR" data-name="Kraków Airport Business Lounge"><img src="img/balice-800.webp" alt="Business Lounge na lotnisku Kraków-Balice" width="800" height="450" loading="lazy"><span class="meta"><span><b>Balice Business Lounge</b><span>Lotnisko · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="uslugi" data-tour="aNXGJE1RdGW" data-name="BMW Dobrzański"><img src="img/bmw-800.webp" alt="Salon BMW Dobrzański z autem i motocyklem" width="800" height="450" loading="lazy"><span class="meta"><span><b>BMW Dobrzański</b><span>Salon samochodowy · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="kultura" data-tour="eECbFJAzMzz" data-name="TAURON Arena Kraków"><img src="img/tauron-800.webp" alt="Wnętrze hali TAURON Arena Kraków z trybunami" width="800" height="450" loading="lazy"><span class="meta"><span><b>TAURON Arena</b><span>Hala widowiskowa · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="hotel" data-tour="WYNvBYiHhL3" data-name="Hotel Pod Różą"><img src="img/podroza-800.webp" alt="Restauracja pod szklanym dachem w Hotelu Pod Różą" width="800" height="450" loading="lazy"><span class="meta"><span><b>Hotel Pod Różą</b><span>Hotel i restauracja · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="kultura" data-tour="wQp1FU5W2Zc" data-name="Galeria Sztuki Polskiej w Sukiennicach"><img src="img/sukiennice-800.webp" alt="Sala Galerii Sztuki Polskiej XIX wieku w Sukiennicach" width="800" height="450" loading="lazy"><span class="meta"><span><b>Sukiennice</b><span>Galeria sztuki · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="kultura" data-tour="v14nyLKdLNZ" data-name="Strefy VIP — stadion Wisły Kraków"><img src="img/wisla-800.webp" alt="Stadion Wisły Kraków z murawy" width="800" height="450" loading="lazy"><span class="meta"><span><b>Stadion Wisły — strefy VIP</b><span>Sport · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="hotel" data-tour="qr1H7UVVqhH" data-name="Vienna House Amber Baltic"><img src="img/vienna-800.webp" alt="Lobby hotelu Vienna House Amber Baltic w Międzyzdrojach" width="800" height="450" loading="lazy"><span class="meta"><span><b>Vienna House Amber Baltic</b><span>Hotel · Międzyzdroje</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="kultura" data-tour="nBUsE1txXPr" data-name="Park Wodny Kraków"><img src="img/parkwodny-800.webp" alt="Basen sportowy w Parku Wodnym w Krakowie" width="800" height="450" loading="lazy"><span class="meta"><span><b>Park Wodny</b><span>Rekreacja · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="uslugi" data-tour="ANRwtwiwUR2" data-name="Falmec Polska"><img src="img/falmec-800.webp" alt="Przeszklony salon Falmec Polska nocą" width="800" height="450" loading="lazy"><span class="meta"><span><b>Falmec Polska</b><span>Showroom</span></span><span class="go">Spacer 3D</span></span></button>
+    </div>
+    <p class="rnote">Kliknij kafelek: spacer otwiera się tutaj, bez przechodzenia na inną stronę.</p>
+  </div>
+</section>
+
+<section class="how light" id="jak" aria-label="Jak powstaje spacer 3D">
+  <div class="track">
+    <div class="sticky">
+      <div class="wrap grid">
+        <div>
+          <h2 class="reveal">Od skanu do domku dla lalek</h2>
+          <p class="lead">Nie sklejamy zdjęć z telefonu. Kamera Matterport Pro2 z czujnikiem laserowym mierzy każdą ścianę i mebel, a z pomiaru powstaje model 3D, po którym się chodzi.</p>
+          <ol class="stages" id="stages">
+            <li data-s="0"><i class="dot"></i><b>Skan</b><span>Kamera obraca się w kolejnych punktach i mierzy odległości laserem.</span></li>
+            <li data-s="1"><i class="dot"></i><b>Chmura punktów</b><span>Miliony pomiarów układają się w kształt wnętrza.</span></li>
+            <li data-s="2"><i class="dot"></i><b>Model 3D i rzut</b><span>Z punktów powstaje bryła: widok „domku dla lalek” i plan pięter.</span></li>
+            <li data-s="3"><i class="dot"></i><b>Spacer</b><span>Zdjęcia 4K na modelu, punkty z menu, cennikiem i filmem.</span></li>
+          </ol>
+        </div>
+        <div class="cloud"><canvas id="cloud" aria-label="Animacja: punkty skanu składają się w model 3D mieszkania" role="img"></canvas><span class="cap" id="cloudCap">Przewiń, żeby zeskanować wnętrze</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="wrap">
+      <h3 class="t reveal">Jak wygląda współpraca, od telefonu do gotowego spaceru</h3>
+      <ol class="sl">
+        <li><b>Rozmowa</b><span>Pytamy, do czego ma służyć spacer i komu go pokażesz.</span></li>
+        <li><b>Oględziny</b><span>Przy większych obiektach przyjeżdżamy zobaczyć miejsce przed podaniem ceny.</span></li>
+        <li><b>Oferta i termin</b><span>Stała cena za spacer i dodatki, potem umawiamy dzień skanowania.</span></li>
+        <li><b>Skanowanie</b><span>Od godziny do kilkunastu godzin, zależnie od metrażu. Wnętrze ma być posprzątane.</span></li>
+        <li><b>Gotowy spacer</b><span>Dostajesz link i kod do strony, ogłoszeń, Google i mediów.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="cennik">
+  <div class="wrap grid">
+    <div>
+      <h2 class="reveal">Ile kosztuje spacer w Twoim wnętrzu</h2>
+      <p class="lead">Cena zależy od metrażu, liczby pomieszczeń i dodatków. Wybierz branżę i powierzchnię, a zobaczysz widełki od razu.</p>
+      <ul class="tiers">
+        <li>Mikro firmy: kawiarnie, małe lokale <b>od 1000 zł</b></li>
+        <li>Małe firmy: restauracje, gabinety, salony <b>od 2000 zł</b></li>
+        <li>Średnie: małe hotele, showroomy, muzea, siłownie <b>od 4000 zł</b></li>
+        <li>Duże obiekty, sieci, hale <b>wycena indywidualna</b></li>
+      </ul>
+    </div>
+    <form class="panel" id="calcF" onsubmit="return false" aria-label="Kalkulator wyceny spaceru">
+      <div class="f">
+        <span class="lb" id="brL">Branża</span>
+        <div class="chips" role="radiogroup" aria-labelledby="brL">
+          <label><input type="radio" name="br" value="Restauracja" checked><span>Restauracja, kawiarnia</span></label>
+          <label><input type="radio" name="br" value="Hotel"><span>Hotel, agroturystyka</span></label>
+          <label><input type="radio" name="br" value="Biuro"><span>Biuro</span></label>
+          <label><input type="radio" name="br" value="Nieruchomość"><span>Mieszkanie, dom</span></label>
+          <label><input type="radio" name="br" value="Zdrowie i uroda"><span>Gabinet, salon</span></label>
+          <label><input type="radio" name="br" value="Usługi"><span>Showroom, usługi</span></label>
+          <label><input type="radio" name="br" value="Kultura"><span>Muzeum, kultura</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label for="m2">Powierzchnia do zeskanowania</label>
+        <div class="m2"><input type="range" id="m2" min="0" max="100" value="38" aria-describedby="m2o"><output id="m2o" for="m2">150 m²</output></div>
+      </div>
+      <div class="f">
+        <label class="ck"><input type="checkbox" id="mm"> Punkty multimedialne w spacerze: menu, cennik, film, linki</label>
+        <label class="ck"><input type="checkbox" id="en"> Opisy także po angielsku</label>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="v" id="price">2 000–2 900 zł <small>netto</small></div>
+        <a class="btn btn-p" href="#kontakt" id="calcGo">Zapytaj o dokładną cenę</a>
+        <p class="x" id="tip">W restauracji warto dodać menu w spacerze: gość klika stolik i widzi kartę.</p>
+        <p class="n">Widełki orientacyjne, policzone z cennika K2. Dokładną cenę podamy po krótkiej rozmowie, bez zobowiązań.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="ops light" aria-label="Opinie klientów">
+  <div class="wrap grid">
+    <h2 class="reveal">Co mówią ci, którzy już wpuścili nas do środka</h2>
+    <div>
+      <blockquote class="q"><p>Rodziny dzieci przebywających w szpitalu mogą wcześniej zobaczyć, jak wygląda ich przyszłe lokum. Dzięki temu spacerowi decyzja o przeprowadzce jest z pewnością łatwiejsza.</p><footer><b>Katarzyna Rodziewicz</b>, prezes Fundacji Ronalda McDonalda</footer></blockquote>
+      <blockquote class="q"><p>Współpracujemy od prawie 4 lat. Spacer po każdej sprzedawanej nieruchomości: sprzedaż znacznie wzrosła, a klienci oglądają mieszkanie zdalnie, zanim przyjadą.</p><footer><b>Katarzyna Pióro</b>, CEO biura nieruchomości Brand &amp; Sell</footer></blockquote>
+      <blockquote class="q"><p>Wystawa twórczości Wisławy Szymborskiej już się skończyła, a dzięki spacerowi możemy ciągle do niej wracać i odkrywać ją na nowo.</p><footer><b>Michał Rusinek</b>, prezes Fundacji Wisławy Szymborskiej</footer></blockquote>
+      <blockquote class="q"><p>Mogliśmy pokazać pacjentom wnętrza nowego krakowskiego oddziału i dostępne w nim usługi. Jesteśmy bardzo zadowoleni ze współpracy i profesjonalizmu.</p><footer><b>Ewa Wilczyńska</b>, dyrektor placówki LUX MED Tischnera</footer></blockquote>
+      <p class="more">Polecają nas też restauracja Euskadi, klinika 3G Dentist i agenci nieruchomości z Krakowa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="o-nas">
+  <div class="wrap grid">
+    <figure class="reveal"><img src="img/pawel-1200.webp" alt="Paweł Pieróg trzyma w dłoniach model 3D mieszkania w przekroju" width="1200" height="1200" loading="lazy"><figcaption>Paweł Pieróg, założyciel K2</figcaption></figure>
+    <div>
+      <h2>Zaczęło się od fotografii wnętrz</h2>
+      <p class="lead">Zdjęcie potrafi być piękne, ale nie odda wnętrza w całości. Spacer pokazuje je takim, jakie jest, razem z klimatem. Dlatego od 2016 roku robimy tylko to.</p>
+      <p style="color:var(--tx2)">Paweł zaczynał w nieruchomościach, więc wie, jak przygotować wnętrze do skanu i czego nie robić. To on odbiera telefon i po krótkiej rozmowie powie, czy spacer w ogóle Ci się opłaci.</p>
+      <ul class="facts">
+        <li><b>Od 2016 roku</b> skanujemy wnętrza dla firm, instytucji i osób prywatnych.</li>
+        <li><b>Z Krakowa w całą Polskę</b>: Warszawa, Wrocław, Gdańsk, a także Niemcy, Austria i Słowacja.</li>
+        <li><b>Od kawiarni do hali</b>: spacer po TAURON Arenie Kraków to jeden z największych skanów hali sportowej.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt light" id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <h2 class="reveal">Umówmy się na spacer</h2>
+      <p class="lead">Zadzwoń albo napisz. Rozmowa nic nie kosztuje, a dowiesz się, czy spacer ma sens w Twoim wnętrzu.</p>
+      <a class="big-tel" href="tel:+48505222123">505 222 123</a><br>
+      <a href="mailto:kontakt@k2wirtualnespacery.pl">kontakt@k2wirtualnespacery.pl</a>
+      <address class="adr"><b>K2 Wirtualne Spacery</b><br>ul. Rusznikarska 7/123<br>31-261 Kraków<br>NIP 945-203-18-54</address>
+    </div>
+    <form class="card" id="kf">
+      <div class="row">
+        <div><label for="k-im">Imię</label><input id="k-im" name="imie" autocomplete="given-name" required></div>
+        <div><label for="k-tel">Telefon lub e-mail</label><input id="k-tel" name="kontakt" autocomplete="tel" required></div>
+      </div>
+      <div class="row">
+        <div><label for="k-br">Branża</label><select id="k-br" name="branza"><option>Restauracja</option><option>Hotel</option><option>Biuro</option><option>Nieruchomość</option><option>Zdrowie i uroda</option><option>Usługi</option><option>Kultura</option><option>Inna</option></select></div>
+        <div><label for="k-m2">Powierzchnia (m²)</label><input id="k-m2" name="m2" inputmode="numeric" value="150"></div>
+      </div>
+      <label for="k-msg">Co chcesz pokazać?</label>
+      <textarea id="k-msg" name="wiadomosc" placeholder="Np. restauracja na dwóch piętrach z ogródkiem"></textarea>
+      <label class="ck rodo"><input type="checkbox" required> Zgadzam się na kontakt w sprawie wyceny. Zasady w polityce prywatności.</label>
+      <button class="btn btn-p" type="submit">Wyślij zapytanie</button>
+      <p class="ok" role="status">Dziękujemy! To makieta: w wersji docelowej wiadomość trafi na kontakt@k2wirtualnespacery.pl.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="grid">
+      <div><img src="img/logo-k2-white.png" alt="K2 Wirtualne Spacery" width="800" height="206" loading="lazy"><p style="margin-top:16px;max-width:40ch">Wirtualne spacery 3D Matterport dla firm, instytucji i nieruchomości. Kraków i cała Polska.</p></div>
+      <nav aria-label="Stopka"><a href="#realizacje">Realizacje</a><a href="#jak">Jak to robimy</a><a href="#cennik">Cennik</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav>
+      <div><a href="tel:+48505222123">505 222 123</a><br><a href="mailto:kontakt@k2wirtualnespacery.pl">kontakt@k2wirtualnespacery.pl</a><br><br>ul. Rusznikarska 7/123<br>31-261 Kraków<br><a href="https://www.instagram.com/k2wirtualnespacery" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/K2wirtualnespacery" rel="noopener">Facebook</a></div>
+    </div>
+    <p class="eu">Projekt współfinansowany z Europejskiego Funduszu Rozwoju Regionalnego w ramach Programu Operacyjnego Inteligentny Rozwój 2014–2020, działanie 3.3 „Polskie Mosty Technologiczne”, nr umowy POIR-03.03.01-00-0001/17-00.</p>
+    <div class="bot"><span>© 2026 K2 Wirtualne Spacery · NIP 945-203-18-54</span><span>Polityka prywatności · Projekt: ODNOVA studio</span></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-g" href="tel:+48505222123">Zadzwoń</a><a class="btn btn-p" href="#cennik">Wycena</a></div>
+
+<div class="cook" id="cook" hidden>
+  <p>Cookies tylko do statystyk odwiedzin. Bez zgody strona działa tak samo.</p>
+  <div><button class="a" type="button" data-c="1">Zgadzam się</button><button type="button" data-c="0">Nie, dziękuję</button></div>
+</div>
+
+<dialog class="tour" id="tour" aria-label="Spacer 3D">
+  <div class="tbar"><b id="tourName">Spacer 3D</b><a id="tourNew" href="#" target="_blank" rel="noopener">Pełny ekran</a><button type="button" id="tourX" aria-label="Zamknij spacer">✕</button></div>
+  <iframe id="tourFrame" title="Spacer 3D Matterport" allow="xr-spatial-tracking; fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+</dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hdr=$('#hdr');
+const mh=()=>document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px');
+mh(); addEventListener('resize',mh); addEventListener('load',mh);
+$$('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+
+/* modal spaceru */
+const dlg=$('#tour'), fr=$('#tourFrame');
+function openTour(id,name){
+  const u='https://my.matterport.com/show/?m='+id+'&play=1&qs=1&brand=0';
+  $('#tourName').textContent=name||'Spacer 3D'; $('#tourNew').href=u;
+  fr.src=u; dlg.showModal(); dlg.querySelector('button').focus();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tour]'); if(!t) return; e.preventDefault(); openTour(t.dataset.tour,t.dataset.name);});
+$('#tourX').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{fr.src='about:blank'});
+dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close()});
+
+/* filtr realizacji */
+$$('.filt button').forEach(b=>b.onclick=()=>{
+  $$('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  $$('.rc').forEach(c=>c.hidden=!(f==='all'||c.dataset.cat===f));
+});
+
+/* HERO */
+const hero=$('#start');
+const mobile=matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)').matches;
+const W=[
+  {nm:'Plac Nowy 1',sub:'restauracja, Kraków',tour:'moWUBmH6YBA'},
+  {nm:'AC Hotel by Marriott',sub:'hotel, Kraków',tour:'iP1iZZmn21o'},
+  {nm:'Balice Business Lounge',sub:'lotnisko, Kraków',tour:'YgG2nbYxFxR'},
+  {nm:'BMW Dobrzański',sub:'salon samochodowy, Kraków',tour:'aNXGJE1RdGW'}];
+
+if(mobile){ hero.classList.remove('fly'); hero.classList.add('win'); initPano(); }
+else if(RM){ /* jeden nieruchomy kadr */ }
+else initFly();
+
+function initFly(){
+  const cv=$('#fly'), cx=cv.getContext('2d');
+  const small=Math.min(innerWidth,screen.width)*Math.min(devicePixelRatio||1,2)<=1000;
+  const dir='seq/'+(small?'s':'b')+'/';
+  let N=0, T=null, G=[0], imgs=[], ready=0, cur=-1;
+  fetch('seq/seq.json').then(r=>r.json()).then(j=>{
+    N=j.n; T=(j.tempo&&j.tempo.length===N)?j.tempo:null; G=j.granice;
+    $('#ticks').innerHTML=G.slice(1).map(g=>`<b style="left:${(prog(g)*100).toFixed(2)}%"></b>`).join('');
+    for(let i=0;i<N;i++){const im=new Image(); im.decoding='async'; im.onload=()=>{ready++; $('#load').textContent=ready<N?('Wczytywanie przelotu '+Math.round(ready/N*100)+'%'):''; if(cur<0||i===cur) draw(true)}; im.src=dir+String(i).padStart(3,'0')+'.webp'; imgs[i]=im;}
+    loop();
+  });
+  function prog(f){ return T? T[f] : f/(N-1); }
+  function frameAt(p){ // odwrotność tabeli tempa
+    if(!T) return Math.round(p*(N-1));
+    let lo=0,hi=N-1; while(lo<hi){const m=(lo+hi+1)>>1; if(T[m]<=p) lo=m; else hi=m-1;} return lo;
+  }
+  function nearest(i){ for(let d=0;d<N;d++){ if(imgs[i-d]&&imgs[i-d].complete&&imgs[i-d].naturalWidth) return imgs[i-d]; if(imgs[i+d]&&imgs[i+d].complete&&imgs[i+d].naturalWidth) return imgs[i+d]; } return null; }
+  function size(){ const r=devicePixelRatio>1?1.5:1; cv.width=innerWidth*r; cv.height=innerHeight*r; draw(true); }
+  addEventListener('resize',size); size();
+  let tgt=0, sm=0, world=-1;
+  const pin=hero.querySelector('.pin');
+  function progress(){ const r=hero.getBoundingClientRect(); const span=hero.offsetHeight-pin.offsetHeight; return Math.min(1,Math.max(0,-r.top/(span*0.94))); }
+  function draw(force){
+    if(!N) return;
+    const f=frameAt(sm); if(!force&&f===cur) return; cur=f;
+    const im=nearest(f); if(!im) return;
+    const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight, s=Math.max(cw/iw,ch/ih);
+    const w=iw*s,h=ih*s; cx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);
+    $('.poster').style.opacity=0;
+    let wi=0; for(let k=0;k<G.length;k++) if(f>=G[k]) wi=k;
+    if(wi!==world){ world=wi; const w0=W[wi]; $('#scnCnt').textContent=String(wi+1).padStart(2,'0')+' / 04'; $('#scnNm').innerHTML=w0.nm+' <small>'+w0.sub+'</small>'; const a=$('#scnGo'); a.dataset.tour=w0.tour; a.dataset.name=w0.nm; }
+  }
+  function loop(){
+    tgt=progress(); sm+=(tgt-sm)*0.14; if(Math.abs(tgt-sm)<0.0004) sm=tgt;
+    draw(false);
+    $('#progBar').style.width=(sm*100).toFixed(2)+'%';
+    const hc=$('.hcopy'); const fa=Math.max(0,1-sm/0.1); hc.style.opacity=fa; hc.style.transform='translateY('+(-(1-fa)*30)+'px)'; hc.style.pointerEvents=fa<.2?'none':'auto';
+    $('#scn').style.opacity=sm>0.04&&sm<0.93?1:0;
+    $('#final').classList.toggle('on',sm>0.95);
+    requestAnimationFrame(loop);
+  }
+}
+
+function initPano(){
+  const box=$('#pano'), img=$('#panoImg');
+  let yaw=0, pitch=0, vx=0, drag=null, gyroOn=false, base=null, auto=true, t0=performance.now();
+  function lim(){ const iw=img.offsetWidth, bw=box.offsetWidth; return Math.max(0,(iw-bw)/2); }
+  function render(){
+    const L=lim(); yaw=Math.max(-L,Math.min(L,yaw)); const pv=Math.max(-40,Math.min(40,pitch));
+    const rot=L?(-yaw/L)*6:0;
+    img.style.transform=`translate3d(calc(-50% + ${yaw}px), calc(-50% + ${pv}px),0) perspective(900px) rotateY(${rot}deg)`;
+  }
+  function tick(t){
+    if(auto&&!RM){ const L=lim(); yaw=Math.sin((t-t0)/5200)*L*0.75; }
+    else if(!drag&&!gyroOn){ yaw+=vx; vx*=0.92; }
+    render(); requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  box.addEventListener('pointerdown',e=>{auto=false; drag={x:e.clientX,y:yaw}; vx=0;});
+  addEventListener('pointermove',e=>{ if(!drag) return; const ny=drag.y+(e.clientX-drag.x)*1.2; vx=ny-yaw; yaw=ny; });
+  addEventListener('pointerup',()=>drag=null); addEventListener('pointercancel',()=>drag=null);
+  function onOri(e){
+    if(e.gamma==null) return; auto=false; gyroOn=true;
+    if(!base) base={a:e.alpha||0,b:e.beta||0,g:e.gamma||0};
+    let da=(e.alpha||0)-base.a; if(da>180) da-=360; if(da<-180) da+=360;
+    const L=lim(); yaw=Math.max(-L,Math.min(L, da*(L/38) - ((e.gamma||0)-base.g)*(L/60) ));
+    pitch=((e.beta||0)-base.b)*2.2;
+  }
+  const g=$('#gyro');
+  if(window.DeviceOrientationEvent){
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      g.classList.add('show'); hero.classList.add('perm');
+      g.onclick=()=>DeviceOrientationEvent.requestPermission().then(s=>{ if(s==='granted'){ addEventListener('deviceorientation',onOri); g.classList.remove('show'); hero.classList.remove('perm'); $('#hintTx').textContent='Obracaj telefon jak okno'; }}).catch(()=>{});
+    } else {
+      addEventListener('deviceorientation',function f(e){ if(e.gamma==null) return; $('#hintTx').textContent='Obracaj telefon jak okno'; onOri(e); });
+    }
+  }
+  $$('.pchips button').forEach(b=>b.onclick=()=>{
+    $$('.pchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    img.style.opacity=0; setTimeout(()=>{ img.src=b.dataset.img; img.alt=b.dataset.alt; img.onload=()=>{img.style.transition='opacity .4s';img.style.opacity=1}; },180);
+    base=null;
+  });
+}
+
+/* pasek mobilny pod hero */
+addEventListener('scroll',()=>{ document.body.classList.toggle('past-hero', hero.getBoundingClientRect().bottom<innerHeight*0.5); hdr.classList.toggle('dark',scrollY>40); },{passive:true});
+
+/* W2: chmura punktów -> model domku */
+(function(){
+  const cv=$('#cloud'), cx=cv.getContext('2d'), sec=$('#jak'), track=sec.querySelector('.track'), st=sec.querySelector('.sticky');
+  // model: pudła [x0,y0,z0,x1,y1,z1,kolor]
+  const B=[], H=2.7;
+  const box=(a,b,c,d,e,f,col)=>B.push([a,b,c,d,e,f,col]);
+  box(0,-.12,0,11,0,8,'#d9d4cc');                 // podłoga
+  box(0,0,0,11,H,.14,'#ecebef'); box(0,0,0,.14,H,8,'#ecebef'); // ściany tylna i lewa
+  box(6.2,0,.14,6.34,H,3.2,'#ecebef'); box(6.2,0,4.4,6.34,H,8,'#ecebef'); // ściana działowa z przejściem
+  box(.14,0,5.6,2.4,.9,7.86,'#b9b1a6'); box(.14,.9,5.6,2.4,.95,7.86,'#efe9df'); // blat kuchni
+  box(1.2,0,1.0,4.6,.45,2.0,'#3c3c55'); box(1.2,.45,1.0,4.6,.95,1.3,'#3c3c55'); box(1.2,.45,1.0,1.5,.7,2.0,'#3c3c55'); box(4.3,.45,1.0,4.6,.7,2.0,'#3c3c55'); // sofa
+  box(2.2,0,2.7,3.7,.42,3.6,'#a07a55'); // stolik
+  box(3.0,0,5.2,4.8,.76,6.6,'#a07a55'); // stół
+  box(7.2,0,1.0,9.6,.5,3.4,'#eae6f0'); box(7.2,.5,1.0,9.6,1.1,1.25,'#6e5a8a'); // łóżko + wezgłowie
+  box(10.2,0,4.2,10.86,2.1,7.4,'#c9c2b6'); // szafa
+  box(7.4,0,5.6,8.6,.8,6.6,'#d3145d'); // fotel akcent
+  box(.2,2.0,2.8,.3,2.5,4.4,'#0993fb'); // ekran
+  const C={x:5.5,y:1.0,z:4.0};
+  // punkty na widocznych ścianach pudeł
+  const P=[];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  B.forEach(([x0,y0,z0,x1,y1,z1,col])=>{
+    const faces=[[x0,x1,y1,y1,z0,z1],[x0,x1,y0,y1,z0,z0],[x0,x1,y0,y1,z1,z1],[x0,x0,y0,y1,z0,z1],[x1,x1,y0,y1,z0,z1]];
+    faces.forEach(f=>{const area=Math.max(f[1]-f[0],.05)*Math.max(f[3]-f[2],.05)+Math.max(f[1]-f[0],.05)*Math.max(f[5]-f[4],.05)+Math.max(f[3]-f[2],.05)*Math.max(f[5]-f[4],.05);
+      const n=Math.min(900,Math.round(area*38));
+      for(let i=0;i<n;i++){const p={x:rnd(f[0],f[1]),y:rnd(f[2],f[3]),z:rnd(f[4],f[5]),col}; p.d=Math.hypot(p.x-C.x,p.y-C.y,p.z-C.z); p.j=Math.random(); P.push(p);} });
+  });
+  const maxD=Math.max(...P.map(p=>p.d));
+  const grad=t=>{const a=[211,20,93],b=[131,36,131],c=[9,147,251]; const k=t<.5?t*2:(t-.5)*2, u=t<.5?a:b, v=t<.5?b:c; return `rgb(${u.map((x,i)=>Math.round(x+(v[i]-x)*k)).join(',')})`;};
+  const pal=[...Array(24)].map((_,i)=>grad(i/23));
+  let w=0,h=0,dpr=1;
+  function size(){ const r=cv.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,2); w=r.width; h=r.height; cv.width=w*dpr; cv.height=h*dpr; }
+  addEventListener('resize',()=>{size();draw(lastP,true)}); size();
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+  function cam(p){
+    const o=ease(cl(.32,.72,p));
+    return {yaw:-.35+o*1.05, pitch:.30+o*.40, dist:11.5+o*3.2, fov:Math.min(w*1.05,h*1.5*1.12)};
+  }
+  function proj(x,y,z,c){
+    x-=5.5; y-=1.0; z-=4.0;
+    const cy=Math.cos(c.yaw), sy=Math.sin(c.yaw); let X=x*cy - z*sy, Z=x*sy + z*cy;
+    const cp=Math.cos(c.pitch), sp=Math.sin(c.pitch); let Y=y*cp - Z*sp; Z=y*sp + Z*cp;
+    Z=c.dist - Z; const s=c.fov/Z; return [w/2 + X*s, h*0.6 - Y*s, Z];
+  }
+  let lastP=-1;
+  function draw(p,force){
+    if(!force&&Math.abs(p-lastP)<0.0005) return; lastP=p;
+    cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,w,h);
+    const c=cam(p), scan=cl(0,.34,p), solid=ease(cl(.7,.95,p)), r=scan*maxD*1.02;
+    // bryły
+    if(solid>0){
+      const polys=[];
+      B.forEach(([x0,y0,z0,x1,y1,z1,col])=>{
+        const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(q=>proj(...q,c));
+        [[3,2,6,7,1],[4,5,6,7,.82],[1,2,6,5,.7],[0,3,7,4,.76],[0,1,2,3,.9]].forEach(([a,b,cc,d,sh])=>{
+          const z=(v[a][2]+v[b][2]+v[cc][2]+v[d][2])/4; polys.push({pts:[v[a],v[b],v[cc],v[d]],z,col,sh});});
+      });
+      polys.sort((a,b)=>b.z-a.z);
+      cx.globalAlpha=solid;
+      polys.forEach(q=>{cx.beginPath(); q.pts.forEach((pt,i)=>i?cx.lineTo(pt[0],pt[1]):cx.moveTo(pt[0],pt[1])); cx.closePath();
+        cx.fillStyle=q.col; cx.fill(); cx.fillStyle=`rgba(20,20,35,${(1-q.sh)*.9})`; cx.fill(); cx.strokeStyle='rgba(20,20,35,.12)'; cx.lineWidth=1; cx.stroke();});
+      cx.globalAlpha=1;
+    }
+    // punkty
+    const pa=1-solid*0.92, sz=Math.max(1.1,Math.min(w,h)/420);
+    if(pa>0.02){
+      for(const q of P){
+        if(q.d>r) continue;
+        const [X,Y,Z]=proj(q.x,q.y,q.z,c); const fresh=r-q.d<0.6&&scan<1;
+        cx.globalAlpha=pa*(fresh?1:0.78);
+        cx.fillStyle=fresh?'#ffffff':pal[Math.min(23,Math.floor((q.x/11)*23))];
+        const s2=fresh?sz*1.8:sz; cx.fillRect(X-s2/2,Y-s2/2,s2,s2);
+      }
+      cx.globalAlpha=1;
+    }
+    // skaner
+    if(scan<1||p<.5){
+      const [X,Y]=proj(C.x,C.y,C.z,c), a=1-cl(.36,.5,p);
+      if(a>0){ cx.globalAlpha=a; cx.fillStyle='#16161f'; cx.beginPath(); cx.arc(X,Y,6,0,7); cx.fill();
+        const [Xb,Yb]=proj(C.x,-0.1,C.z,c); cx.strokeStyle='#16161f'; cx.lineWidth=2; cx.beginPath(); cx.moveTo(X,Y); cx.lineTo(Xb-8,Yb); cx.moveTo(X,Y); cx.lineTo(Xb+8,Yb); cx.stroke();
+        if(scan<1){ const rr=(performance.now()/14)%60; cx.strokeStyle='rgba(211,20,93,'+(1-rr/60)*.8+')'; cx.beginPath(); cx.arc(X,Y,8+rr,0,7); cx.stroke(); }
+        cx.globalAlpha=1; }
+    }
+    const s=p<.34?0:p<.62?1:p<.9?2:3;
+    $$('#stages li').forEach(li=>li.classList.toggle('on',+li.dataset.s<=s));
+    $('#cloudCap').textContent=['Skanowanie: kamera mierzy wnętrze laserem','Chmura punktów: każdy punkt to jeden pomiar lasera','Model 3D: widok „domku dla lalek”','Gotowe: na model trafiają zdjęcia 4K'][s];
+  }
+  function prog(){ if(RM) return 1; const r=track.getBoundingClientRect(); const span=track.offsetHeight-st.offsetHeight; return span>0?Math.min(1,Math.max(0,-r.top/(span*0.92))):1; }
+  let vis=false; new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(cv);
+  (function loop(){ if(vis){ const p=prog(); draw(p, p<.36); } requestAnimationFrame(loop); })();
+  draw(RM?1:0,true);
+})();
+
+/* kalkulator */
+(function(){
+  const f=$('#calcF'), r=$('#m2'), o=$('#m2o');
+  const m2v=v=>{ const m=Math.round(Math.exp(Math.log(20)+(Math.log(5000)-Math.log(20))*v/100)); return m<100?Math.round(m/5)*5:m<1000?Math.round(m/10)*10:Math.round(m/100)*100; };
+  const tips={'Restauracja':'W restauracji warto dodać menu w spacerze: gość klika stolik i widzi kartę.','Hotel':'W hotelu każdy typ pokoju jako osobny punkt startu, link prosto z systemu rezerwacji.','Biuro':'Spacer po biurze działa w ogłoszeniach o pracę i ofertach najmu powierzchni.','Nieruchomość':'Do ogłoszenia: plan pięter i widok „domku dla lalek” są w cenie.','Zdrowie i uroda':'Pacjent widzi gabinet przed wizytą: mniej stresu, więcej rezerwacji.','Usługi':'W showroomie punkty z cenami i filmem przy każdym produkcie.','Kultura':'Wystawę czasową zostawiasz online na zawsze, jak Fundacja Szymborskiej.'};
+  const fmt=n=>n.toLocaleString('pl-PL');
+  function calc(){
+    const m=m2v(+r.value); o.textContent=fmt(m)+' m²';
+    const br=f.querySelector('input[name=br]:checked').value;
+    let lo, txt;
+    if(m>1500){ $('#price').innerHTML='wycena indywidualna <small>po oględzinach</small>'; }
+    else{
+      const floor=m<=80?1000:m<=300?2000:4000;
+      lo=Math.max(floor, Math.round((600+m*6.2)/100)*100);
+      let hi=Math.round(lo*1.45/100)*100;
+      const k=1+($('#mm').checked?.2:0)+($('#en').checked?.1:0);
+      lo=Math.round(lo*k/100)*100; hi=Math.round(hi*k/100)*100;
+      $('#price').innerHTML=fmt(lo)+'–'+fmt(hi)+' zł <small>netto</small>';
+    }
+    $('#tip').textContent=tips[br];
+    $('#k-br').value=br; $('#k-m2').value=m;
+  }
+  f.addEventListener('input',calc); calc();
+})();
+
+/* formularz */
+$('#kf').addEventListener('submit',e=>{e.preventDefault(); e.target.classList.add('sent');});
+
+/* cookies po polsku */
+const ck=$('#cook'); let ckWant=true; try{ ckWant=!localStorage.getItem('k2c'); }catch(e){}
+if(ckWant){ const sh=()=>{ if(scrollY>innerHeight*0.6){ ck.hidden=false; removeEventListener('scroll',sh);} }; addEventListener('scroll',sh,{passive:true}); }
+ck.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; try{localStorage.setItem('k2c',b.dataset.c)}catch(_){} ck.hidden=true;});
+
+/* odsłanianie */
+const rv=$$('.reveal'); let fired=false;
+const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ fired=true; x.target.classList.add('in'); io.unobserve(x.target);} }),{rootMargin:'0px 0px -8% 0px'});
+rv.forEach(el=>io.observe(el));
+const sweep=()=>rv.forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight) el.classList.add('in'); });
+let st; addEventListener('scroll',()=>{clearTimeout(st); st=setTimeout(sweep,120)},{passive:true});
+setTimeout(()=>{ if(!fired) rv.forEach(el=>el.classList.add('in')); },4000);
+const slo=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); slo.unobserve(x.target);} }),{rootMargin:'0px 0px -15% 0px'});
+$$('.sl li').forEach(li=>slo.observe(li));
+})();
+</script>
+</body>
+</html>
