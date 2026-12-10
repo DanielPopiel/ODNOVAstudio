@@ -28,3 +28,4 @@ Stara strona: jednostronicowy szablon (2020), brak zdjęcia produktu, sekcje: he
 - Źródła liczb: PZPO (−0,5 bar → do 4 m dłuższe hamowanie, 1/3 krótszy bieżnik; −1 bar → +30% aquaplaning), UNECE/Michelin via Auto Świat (42% kierowców, +5% paliwa).
 - Błąd naprawiony: klasa odsłaniania `.in` kolidowała z kontenerem `.in` (wyśrodkowane nagłówki) → `.vis`.
 - Audyt: p/straznik-cisnienia-audyt/ (Familjen Grotesk + IBM Plex Mono do cytatów ze strony), język „czerwone/zielone okienko”.
+- Runda 2b (10.12): Daniel: „wszystko super wielkie” → nagłówki ×0,84, tekst ×0,94, odstępy sekcji ~×0,8 (audyt + hero + hero-jasna; skrypt /home/claude/sc/kompakt.py).
