@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acta InterCulturalia — makieta W2 „Klasyczna” · Odnova Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Acta InterCulturalia — international interdisciplinary journal. Gold open access, ISSN 3072-1989.">
+<meta property="og:title" content="Acta InterCulturalia — makieta W2 „Klasyczna”">
+<meta property="og:description" content="Propozycja nowej strony czasopisma. Odnova Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/acta-interculturalia-w2/img/og.jpg">
+<link rel="icon" href="img/medal.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#28307f;--cobalt-d:#1c2260;--ochre:#c9a35a;--ochre-l:#f3e7cc;--sky-l:#eef3f7;--ink:#1d1f2b;--mute:#5d6070;--line:#e3e3ea;--paper:#f7f6f2;
+--serif:"Brygada 1918",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:1.08rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--cobalt)}
+::selection{background:var(--ochre-l)}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+section[id]{scroll-margin-top:72px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;color:var(--cobalt-d)}
+h2{font-size:clamp(1.9rem,3.2vw,2.6rem);margin-bottom:22px}
+h3{font-size:1.3rem}
+
+/* masthead jak w oryginale */
+.mast{text-align:center;padding:44px 0 26px}
+.mast img{width:128px;margin:0 auto 18px}
+.mast h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em}
+.mast p{color:var(--mute);margin-top:6px;font-size:1.02rem}
+.navbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.navbar nav{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 30px;padding:14px 0}
+.navbar a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.98rem;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.navbar a:hover{color:var(--cobalt);border-color:var(--ochre)}
+.mnav{display:none}
+
+/* główna kolumna + boczna */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding:56px 0 80px}
+.post{padding-bottom:48px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.post .date{font-size:.92rem;color:var(--ochre);font-weight:500;margin-bottom:6px;display:block}
+.post h2{margin-bottom:24px}
+.issue{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:start}
+.issue .cov{box-shadow:0 22px 40px -24px rgba(28,34,96,.55);border-radius:3px;transition:transform .35s}
+.issue .cov:hover{transform:translateY(-4px)}
+.issue p{margin-bottom:14px}
+.kv{font-size:.95rem;color:var(--mute);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:500;padding:13px 22px;border-radius:6px;transition:background .2s}
+.btn:hover{background:var(--cobalt-d)}
+.btn svg{width:16px;height:16px}
+.toc{margin-top:34px}
+.toc h3{font-size:1.1rem;margin:22px 0 6px;color:var(--cobalt)}
+.toc ol{list-style:none}
+.toc li{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dotted #cfd0da;font-size:1rem;line-height:1.45}
+.toc li span{color:var(--mute);font-size:.92rem;display:block}
+.toc li i{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news{list-style:none}
+.news li{padding:16px 0;border-bottom:1px solid var(--line)}
+.news li:last-child{border-bottom:0}
+.news a{font-family:var(--serif);font-size:1.2rem;font-weight:500;text-decoration:none;color:var(--cobalt-d)}
+.news a:hover{color:var(--cobalt);text-decoration:underline;text-decoration-color:var(--ochre)}
+.news small{display:block;color:var(--mute);font-size:.9rem}
+
+aside .box{border:1px solid var(--line);border-radius:8px;padding:22px 22px 20px;margin-bottom:22px;background:#fff}
+aside .box.tone{background:var(--sky-l);border-color:#dbe5ee}
+aside h3{font-size:1.15rem;margin-bottom:10px}
+aside p,aside li{font-size:.97rem}
+aside ul{list-style:none}
+aside li{padding:6px 0;border-bottom:1px solid var(--line)}
+aside li:last-child{border-bottom:0}
+aside li a{text-decoration:none}
+aside li a:hover{text-decoration:underline}
+.sticky{position:sticky;top:84px}
+.mini{display:flex;gap:14px;align-items:center}
+.mini img{width:70px;border-radius:2px}
+
+/* sekcje stron */
+.band{padding:84px 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--paper)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px}
+.person{padding:12px 0;border-bottom:1px solid var(--line)}
+.person b{font-weight:600;display:block}
+.person span{color:var(--mute);font-size:.95rem}
+.intro{max-width:44em;color:var(--mute);margin-bottom:30px}
+.partners{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.partner{border:1px solid var(--line);background:#fff;border-radius:8px;padding:26px 20px;text-align:center;transition:border-color .2s,background .2s}
+.partner:hover{border-color:var(--ochre);background:#fffdf8}
+.partner .lg{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--sky-l);font-family:var(--serif);font-size:1.4rem;color:var(--cobalt)}
+.partner b{display:block;font-weight:600;line-height:1.3}
+.partner span{font-size:.9rem;color:var(--mute)}
+.partner.ph .lg{background:#fff;border:1px dashed #c9c9d4}
+.partner.ph b{color:var(--ochre)}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px}
+.guide li{margin-left:1.2em;padding:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+.archive{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.archive a{text-decoration:none;color:var(--ink)}
+.archive img{border-radius:3px;box-shadow:0 16px 30px -20px rgba(28,34,96,.5);aspect-ratio:2/3;object-fit:cover;width:100%}
+.archive b{display:block;margin-top:12px;font-family:var(--serif);font-weight:500;color:var(--cobalt-d)}
+.archive span{font-size:.9rem;color:var(--mute)}
+footer{background:var(--cobalt-d);color:#c7cbea;padding:48px 0 36px;text-align:center;font-size:.95rem}
+footer img{width:54px;margin:0 auto 14px}
+footer b{font-family:var(--serif);color:#fff;font-size:1.25rem;font-weight:500;display:block}
+footer .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:22px 0}
+footer a{color:#c7cbea;text-decoration:none}footer a:hover{color:#fff}
+footer small{display:block;opacity:.75;margin-top:14px}
+
+.js .rv{opacity:0;transform:translateY(8px);transition:opacity .55s ease,transform .55s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .sticky{position:static}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .partners,.archive{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .wrap{padding:0 20px}
+  .mast{padding:30px 0 18px}.mast img{width:96px}
+  .navbar nav{display:none}
+  .mnav{display:block;padding:8px 0}
+  .mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;color:var(--cobalt)}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav nav{display:flex!important;flex-direction:column;padding:4px 0 10px}
+  .mnav nav a{padding:11px 0;border-bottom:1px solid var(--line);text-align:center}
+  .issue{grid-template-columns:1fr}.issue .cov{max-width:210px}
+  aside,.cols2,.guide{grid-template-columns:1fr}
+  .band{padding:64px 0}
+  .toc li{flex-direction:column;gap:2px}
+}
+@media(max-width:420px){.partners{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="mast" id="top">
+  <div class="wrap">
+    <img src="img/medal.png" alt="Medal Mrongovius — Expandit ideis humanitatis" width="200" height="200">
+    <h1>Acta InterCulturalia</h1>
+    <p>International journal of interdisciplinary research · ISSN 3072-1989</p>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#issue">Current issue</a>
+      <a href="#about">Aims &amp; Scope</a>
+      <a href="#board">Editorial Board</a>
+      <a href="#contributors">Contributors</a>
+      <a href="#partners">Partners</a>
+      <a href="#archive">Issues</a>
+      <a href="#authors">For Authors</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <details class="mnav">
+      <summary>Menu <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
+      <nav aria-label="Mobile">
+        <a href="#issue">Current issue</a><a href="#about">Aims &amp; Scope</a><a href="#board">Editorial Board</a><a href="#contributors">Contributors</a><a href="#partners">Partners</a><a href="#archive">Issues</a><a href="#authors">For Authors</a><a href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</div>
+
+<main>
+<div class="wrap layout">
+  <div>
+    <article class="post" id="issue">
+      <span class="date">December 30, 2025</span>
+      <h2>Acta InterCulturalia — Vol. 1(1) 2025</h2>
+      <div class="issue">
+        <a href="https://shmjournal.eu/wp-content/uploads/2025/12/Acta-InterCulturalia_nr1-www.pdf"><img class="cov" src="img/acta-vol1.webp" alt="Cover of Acta InterCulturalia Vol. 1(1) 2025" width="800" height="1187"></a>
+        <div>
+          <p>The first volume of Acta InterCulturalia: articles, source materials, essays, reviews and an interview — from ancient Egypt and Pompeii to Venice, Lithuania, India and Botswana.</p>
+          <p class="kv">Volume editor: Lech Kościelak · Publisher: FASS Warsaw · Cover: the Gniezno Doors (1173–1177)</p>
+          <a class="btn" href="https://shmjournal.eu/wp-content/uploads/2025/12/Acta-InterCulturalia_nr1-www.pdf">Download the issue (PDF)
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
+        </div>
+      </div>
+      <div class="toc">
+        <h3>Articles / Analysis</h3>
+        <ol>
+          <li><div>Between Egypt and Pompeii: The Cult of Isis Io in Egypt<span>Sara Kitat, Alexandria University, Egypt</span></div><i>9</i></li>
+          <li><div>Exploring the Journey of Indian Cuisines: A Historical Perspective from Ancient to Colonial Period<span>Meenu Sharma, CCS University Meerut, India</span></div><i>29</i></li>
+          <li><div>Św. Kazimierz królewicz – patron czy wzór postępowania dla rycerzy Zakonu Maltańskiego?<span>Marta Kowalczyk, Catholic University of Lublin, Poland</span></div><i>49</i></li>
+          <li><div>Jacopo Palma Giovane’s Mission Dedicated to Pasquale Cicogna<span>Canan Demirok Balci, Istanbul Okan University, Türkiye</span></div><i>67</i></li>
+          <li><div>Museum Branding and its Impact on Sustainable Development<span>Abeer El Gohary, The Grand Egyptian Museum, Cairo, Egypt</span></div><i>83</i></li>
+        </ol>
+        <h3>Materials / Sources</h3>
+        <ol><li><div>Henryk Łotysz, Kronika Liwonii, księga trzecia — tłumaczenie i komentarz<span>Aleksandra Araszkiewicz, Szamotuły, Poland</span></div><i>97</i></li></ol>
+        <h3>Essay Writing</h3>
+        <ol>
+          <li><div>The Mathura School of Art: Insight into Ancient Indian Culture<span>Saanchie Prashant Kamble, Mumbai, India</span></div><i>133</i></li>
+          <li><div>Il Piazzale delle Corporazioni ad Ostia Antica<span>Giovanna Arciprete, Parco Archeologico di Ostia Antica, Italy</span></div><i>137</i></li>
+          <li><div>Financial Planning Strategies in the African Setswana Culture<span>Keabetswe Lianna Koorapetse, Gaborone, Botswana</span></div><i>143</i></li>
+        </ol>
+        <h3>Reports / Reviews</h3>
+        <ol>
+          <li><div>Musetouch: An Artistic Journey Celebrating Humanity and the Boundless Spirit of Creativity<span>Maia Sylba, Los Angeles, USA</span></div><i>149</i></li>
+          <li><div>Hindu Heroes of Medieval Bhārat: Resistance and Valour (8th–16th Centuries)<span>Mamta Tyagi, University of Delhi, India</span></div><i>157</i></li>
+        </ol>
+        <h3>Biographies / Interviews</h3>
+        <ol><li><div>Noblesse oblige. Interview with Maja Princess von Hohenzollern<span>Lech Kościelak, FASS Academy, Warsaw, Poland</span></div><i>163</i></li></ol>
+      </div>
+    </article>
+
+    <section aria-labelledby="news-h">
+      <h2 id="news-h" class="rv">News</h2>
+      <ul class="news">
+        <li><a href="https://shmjournal.eu/index.php/2025/12/30/shm-journal-press-release-2/">SHM Journal – Press release 2</a><small>December 30, 2025</small></li>
+        <li><a href="https://shmjournal.eu/index.php/2025/12/30/shm-journal-press-release-1/">SHM Journal – Press release 1</a><small>December 30, 2025</small></li>
+        <li><a href="https://shmjournal.eu/index.php/2024/07/21/shm-journal-issue-1/">Studia Humanitatis Mrongoviensis – Issue 1</a><small>July 21, 2024</small></li>
+      </ul>
+    </section>
+  </div>
+
+  <aside>
+    <div class="sticky">
+      <div class="box tone">
+        <h3>Call for papers</h3>
+        <p>Published twice a year. Submission deadlines: <b>30 June</b> and <b>31 December</b>.</p>
+        <p style="margin-top:12px"><a href="#authors">Instructions for authors →</a></p>
+      </div>
+      <div class="box">
+        <h3>Open access</h3>
+        <p>Gold open access under CC BY. No fees or charges of any kind.</p>
+      </div>
+      <div class="box">
+        <h3>Contact</h3>
+        <p><a href="mailto:lechkoscielak@gmail.com">lechkoscielak@gmail.com</a></p>
+      </div>
+      <div class="box">
+        <h3>Sister journal</h3>
+        <div class="mini"><img src="img/shm-vol2.webp" alt="Studia Humanitatis Mrongoviensis cover" width="405" height="603"><p>Studia Humanitatis Mrongoviensis<br><span style="color:var(--mute);font-size:.9rem">ISSN 1507-451X · archive</span></p></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="band alt" id="about">
+  <div class="wrap">
+    <h2 class="rv">Aims and Scope</h2>
+    <p class="intro" style="color:var(--ink);font-size:1.15rem">Acta InterCulturalia is an international interdisciplinary research journal devoted to the interpenetration of different cultures in different areas. Our aim is to disseminate humanistic ideas around the world.</p>
+    <p class="intro">Owner and publisher: the Foundation of the Social Service Agency in Warsaw (FASS). The journal continues the work of Studia Humanitatis Mrongoviensis (ISSN 1507-451X).</p>
+  </div>
+</section>
+
+<section class="band" id="board">
+  <div class="wrap">
+    <h2 class="rv">Editorial Board &amp; Scientific Board</h2>
+    <div class="cols2">
+      <div>
+        <h3 style="margin-bottom:8px">Editorial Committee</h3>
+        <div class="person"><b>Lech Kościelak</b><span>Warsaw · volume editor</span></div>
+        <div class="person"><b>Haimanti Bagchi</b><span>Calcutta</span></div>
+        <div class="person"><b>Chandni Sengupta</b><span>New Delhi</span></div>
+        <div class="person"><b>Bethan Watts</b><span>Swansea</span></div>
+        <div class="person"><b>Monika Zaviš</b><span>Bratislava</span></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Scientific Board</h3>
+        <div class="person"><b>Elena-Maria Emandi</b><span>Suceava</span></div>
+        <div class="person"><b>Bohdana Hrynda</b><span>Lviv</span></div>
+        <div class="person"><b>C. JoyBell C.</b><span>Baltimore</span></div>
+        <div class="person"><b>Martina Kubealaková</b><span>Banská Bystrica</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contributors">
+  <div class="wrap">
+    <h2 class="rv">Contributors</h2>
+    <p class="intro">Authors who have published with us.</p>
+    <div class="cols2">
+      <div>
+        <div class="person"><b>Abeer El Gohary</b><span>The Grand Egyptian Museum, Cairo, Egypt</span></div>
+        <div class="person"><b>Alan V. Murray</b><span>University of Leeds, United Kingdom</span></div>
+        <div class="person"><b>Aleksandra Araszkiewicz</b><span>Szamotuły, Poland</span></div>
+        <div class="person"><b>Asmaa Hussein Abdelhamied</b><span>Akhenaten Museum, Egypt</span></div>
+        <div class="person"><b>C. JoyBell C.</b><span>Baltimore, USA</span></div>
+        <div class="person"><b>Canan Demirok Balci</b><span>Istanbul Okan University, Türkiye</span></div>
+        <div class="person"><b>Ewelina Siemianowska</b><span>Museum of the Origins of the Polish State, Gniezno, Poland</span></div>
+        <div class="person"><b>Giovanna Arciprete</b><span>Parco Archeologico di Ostia Antica, Italy</span></div>
+        <div class="person"><b>Kazimierz Madela</b><span>Robert Koch Institute, Berlin, Germany (emeritus)</span></div>
+        <div class="person"><b>Keabetswe Lianna Koorapetse</b><span>Gaborone, Botswana</span></div>
+      </div>
+      <div>
+        <div class="person"><b>Lech Kościelak</b><span>FASS Academy, Warsaw, Poland</span></div>
+        <div class="person"><b>Magdalena Ochmańska</b><span>University of Warmia and Mazury, Olsztyn, Poland</span></div>
+        <div class="person"><b>Maia Sylba</b><span>Musetouch, Los Angeles, USA</span></div>
+        <div class="person"><b>Małgorzata Birezowska</b><span>Workshop of Archeology and Monument Conservation, Olsztyn, Poland</span></div>
+        <div class="person"><b>Mamta Tyagi</b><span>University of Delhi, India</span></div>
+        <div class="person"><b>Marta Kowalczyk</b><span>Catholic University of Lublin, Poland</span></div>
+        <div class="person"><b>Meenu Sharma</b><span>CCS University Meerut, India</span></div>
+        <div class="person"><b>Omnia Zaghlol Shehatta</b><span>Akhenaten Museum, Egypt</span></div>
+        <div class="person"><b>Saanchie Prashant Kamble</b><span>Mumbai, India</span></div>
+        <div class="person"><b>Sara Kitat</b><span>Alexandria University, Egypt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="partners">
+  <div class="wrap">
+    <h2 class="rv">Partners</h2>
+    <p class="intro">Institutions supporting the journal.</p>
+    <div class="partners">
+      <div class="partner"><div class="lg">F</div><b>FASS Warsaw</b><span>Publisher</span></div>
+      <div class="partner"><div class="lg">S</div><b>Studia Humanitatis Mrongoviensis</b><span>Sister journal</span></div>
+      <div class="partner ph"><div class="lg">+</div><b>[Partner name]</b><span>Logo from the journal</span></div>
+      <div class="partner ph"><div class="lg">+</div><b>[Partner name]</b><span>Logo from the journal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="archive">
+  <div class="wrap">
+    <h2 class="rv">Schedule and Issues</h2>
+    <p class="intro">Acta InterCulturalia is a biannual journal. Submission deadlines are 30 June and 31 December.</p>
+    <div class="archive">
+      <a href="https://shmjournal.eu/wp-content/uploads/2025/12/Acta-InterCulturalia_nr1-www.pdf"><img src="img/acta-vol1.webp" alt="Acta InterCulturalia Vol. 1(1) 2025" width="800" height="1187" loading="lazy"><b>Acta InterCulturalia</b><span>Vol. 1(1) 2025 · PDF</span></a>
+      <a href="https://shmjournal.eu/index.php/2024/07/21/shm-journal-issue-1/"><img src="img/shm-vol2.webp" alt="Studia Humanitatis Mrongoviensis Vol. 2(11) 2024" width="405" height="603" loading="lazy"><b>Studia Humanitatis Mrongoviensis</b><span>Vol. 2(11) 2024 · PDF</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="authors">
+  <div class="wrap">
+    <h2 class="rv">For Authors</h2>
+    <div class="guide">
+      <ul>
+        <li>Manuscripts comprise author list, affiliations, title, abstract, keywords, references and bibliography.</li>
+        <li>Up to 40,000 characters in total; abstract up to 200 words.</li>
+        <li>References as footnotes at the bottom of each page, with Arabic numerals.</li>
+      </ul>
+      <ul>
+        <li>The main text excludes author names, affiliations and personal references.</li>
+        <li>A separate title page gives name, affiliation with country, postal and e-mail address.</li>
+        <li>Send the manuscript as a .docx file to the editor.</li>
+      </ul>
+    </div>
+    <div class="links">
+      <a href="#">Instructions for Reviewers</a><a href="#">Ethics and Malpractice</a><a href="#">Copyright and Fees</a><a href="#">Ownership</a><a href="#">Backup</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="contact">
+  <div class="wrap" style="text-align:center">
+    <h2 class="rv">Contact</h2>
+    <p style="font-family:var(--serif);font-size:1.6rem"><a href="mailto:lechkoscielak@gmail.com">lechkoscielak@gmail.com</a></p>
+    <p style="color:var(--mute);margin-top:8px">Foundation of the Social Service Agency (FASS), Warsaw</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/medal.png" alt="" width="200" height="200">
+    <b>Acta InterCulturalia</b>
+    <div class="fl"><a href="#about">Aims and Scope</a><a href="#board">Editorial Board</a><a href="#contributors">Contributors</a><a href="#partners">Partners</a><a href="#archive">Schedule and Issues</a><a href="#authors">Instructions for Authors</a><a href="#contact">Contact</a></div>
+    <small>© 2026 Acta InterCulturalia · ISSN 3072-1989 · CC BY · Makieta W2 „Klasyczna” — Odnova Studio</small>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+  const rv=document.querySelectorAll('.rv');let fired=false;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>io.observe(el));
+  let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>rv.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),120)},{passive:true});
+  setTimeout(()=>{if(!fired)rv.forEach(el=>el.classList.add('in'))},4000);
+})();
+</script>
+</body>
+</html>
