@@ -165,7 +165,7 @@ html:not(.js) .seq{display:none}
 @media (max-width:440px){.lg-w{font-size:15px;letter-spacing:.1em}.lg-s{display:none}.lg{gap:9px}.lg-m{width:30px;height:28px}}
 /* proces na miarce */
 .tp-pin>.wrap{width:100%}
-@media (min-width:861px) and (min-height:700px){
+@media (min-width:861px) and (min-height:620px){
  .js #wspolpraca{padding:0}
  .js .tp-stage{height:240vh}
  .js .tp-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:var(--hdr-h,100px);box-sizing:border-box}
@@ -352,6 +352,12 @@ html:not(.js) .seq{display:none}
  .js .pr-vcase{display:block}.pr-vcase{position:absolute;left:-4px;top:22px;transform:translate3d(0,var(--rpy,0px),0);will-change:transform;width:52px;height:52px;margin-top:-6px;border-radius:14px;background:linear-gradient(160deg,#3a3b36,#1D1E1B 70%);box-shadow:0 12px 24px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);z-index:3;pointer-events:none}
  .pr-vcase::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#DD3B40,#C8191F 55%,#A3141A);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
  .pr-vcase i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#1D1E1B;box-shadow:0 0 0 3px #A3141A}
+}
+
+/* r11f (10.12.2026): telefon – kadr szafy w hero wypełnia ekran (pod nim było puste pole po usuniętych podpisach kroków) */
+@media (max-width:860px){
+ .scene-box{aspect-ratio:auto!important;max-height:none!important;height:clamp(280px,calc(100vh - var(--hdr-h,77px) - 290px),620px)}
+ @supports (height:100svh){.scene-box{height:clamp(280px,calc(100svh - var(--hdr-h,77px) - 290px),620px)}}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "Meble Świerkosz", "url": "https://meblenawymiargliwice.pl/", "image": "https://meblenawymiargliwice.pl/og.jpg", "telephone": "+48796796770", "email": "mebleswierkosz@gmail.com", "foundingDate": "1996", "address": {"@type": "PostalAddress", "streetAddress": "ul. Staromiejska 15", "postalCode": "44-109", "addressLocality": "Gliwice", "addressCountry": "PL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}], "areaServed": ["Gliwice", "Zabrze", "Knurów", "Pyskowice"], "sameAs": ["https://www.facebook.com/szafygliwice"]}</script>
@@ -606,7 +612,7 @@ Panowie zostawili po sobie taki porządek, jakby ich wogole nie było. Brawo!”
  var vT=0,vC=-1,vH=0,vR=0;function vS(){vR=0;vC=vC<0?vT:vC+(vT-vC)*0.2;if(Math.abs(vT-vC)<0.0008)vC=vT;pr.style.setProperty('--rpm',vC.toFixed(4));pr.style.setProperty('--rpy',(vC*vH).toFixed(1)+'px');if(vC!==vT)vR=requestAnimationFrame(vS)}
  var pr=d.querySelector('.pr'),prl=d.querySelector('.pr-steps'),pls=[].slice.call(d.querySelectorAll('.pr-steps li'));
 
- var tpS=d.querySelector('.tp-stage'),tpP=d.querySelector('.tp-pin'),tpM=matchMedia('(min-width:861px) and (min-height:700px)');
+ var tpS=d.querySelector('.tp-stage'),tpP=d.querySelector('.tp-pin'),tpM=matchMedia('(min-width:861px) and (min-height:620px)');
  function tpProg(items){if(tpM.matches&&tpS){var r=tpS.getBoundingClientRect(),h=tpS.offsetHeight-tpP.offsetHeight,q=h>0?Math.min(1,Math.max(0,-r.top/h)):0;return {p:Math.min(1,Math.max(0,(q-0.06)/0.68)),pin:true}}
   var vh=innerHeight,n=0;items.forEach(function(l){if(l.getBoundingClientRect().top<vh*0.8)n++});return {p:n/items.length,pin:false}}
  function prU(){if(RM)return;var o=tpProg(pls),p=o.p;pr.style.setProperty('--rp',p.toFixed(3));if(!o.pin&&prl){var rr=prl.getBoundingClientRect();vT=Math.min(1,Math.max(0,(innerHeight*0.72-rr.top)/rr.height));vH=rr.height;if(!vR)vR=requestAnimationFrame(vS)}pls.forEach(function(l,k){l.classList.toggle('on',o.pin?p>=(k+0.3)/pls.length:k<Math.round(p*pls.length))})}
