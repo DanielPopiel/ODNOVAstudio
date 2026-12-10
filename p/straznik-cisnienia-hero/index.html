@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strażnik Ciśnienia – hero „Makro” · makieta</title>
+<title>Strażnik Ciśnienia – wersja ciemna „Makro” · makieta</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Nakrętka na wentyl, która kolorem pokazuje ciśnienie w oponie.">
-<meta property="og:title" content="Strażnik Ciśnienia – nowe hero „Makro”">
-<meta property="og:description" content="Przewijane hero ze slajdów makro. Propozycja od ODNOVA Studio.">
+<meta property="og:title" content="Strażnik Ciśnienia – wersja ciemna „Makro”">
+<meta property="og:description" content="Makieta nowej strony. Propozycja od ODNOVA Studio.">
 <meta property="og:image" content="https://www.odnovastudio.com/p/straznik-cisnienia-hero/img/og.jpg">
 <meta name="theme-color" content="#030507">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23030507'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2338e07b'/%3E%3C/svg%3E">
@@ -38,7 +38,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* ===== scroll hero ===== */
 .stage{position:relative}
-.js .stage{height:640vh}
+.js .stage{height:560vh}
 .pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .js .pin{position:sticky;top:0}
 .sl{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
@@ -68,7 +68,7 @@ img{display:block;max-width:100%;height:auto}
 .lead{font-size:clamp(17px,1.35vw,20px);margin-top:20px;max-width:34rem;color:var(--mute)}
 .lt .lead{color:#46525a}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv.vis{opacity:1;transform:none}
 /* kolory */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(44px,6vw,80px)}
 .col figure{aspect-ratio:1;border-radius:22px;overflow:hidden;background:#05080b}
@@ -76,7 +76,7 @@ img{display:block;max-width:100%;height:auto}
 .col h3{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:clamp(22px,2vw,28px);letter-spacing:-.015em;line-height:1.1}
 .col h3 i{width:12px;height:12px;border-radius:50%;flex:none}
 .col p{margin-top:8px;color:#46525a;max-width:26rem}
-.note{margin-top:28px;font-size:14px;color:#6b767d}
+.note{margin-top:28px;font-size:14px;color:#56626a}
 /* korzyści na kole */
 .wheel{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:120px;padding-bottom:120px}
 .wheel picture{position:absolute;inset:0}.wheel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
@@ -91,7 +91,7 @@ img{display:block;max-width:100%;height:auto}
 .steps{list-style:none;margin-top:44px;counter-reset:k}
 .steps li{display:grid;grid-template-columns:72px 1fr;gap:6px 18px;padding:22px 0;border-top:1px solid #cfd6d9}
 .steps li:last-child{border-bottom:1px solid #cfd6d9}
-.steps b{grid-row:span 2;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:#9aa6ac}
+.steps b{grid-row:span 2;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:#66737a}
 .steps strong{font-size:21px;letter-spacing:-.01em}
 .steps span{color:#46525a}
 .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#05080b}
@@ -128,6 +128,7 @@ input,select,textarea{font:inherit;font-size:16px;color:#0b1116;background:#f4f6
 input:focus,select:focus,textarea:focus{outline:2px solid #0b1116;outline-offset:1px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form .btn{background:#0b1116;color:#fff;margin-top:6px}
+form .btn:hover{background:#000;color:#fff}
 .ok{display:none;padding:14px 16px;border-radius:12px;background:#e3f6ea;color:#0f5c33;font-weight:600}
 form.sent .ok{display:block}
 footer{background:var(--bg);padding:40px max(6vw,22px) 48px;color:var(--mute);font-size:14px}
@@ -135,9 +136,34 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40
 footer img{width:160px}
 footer nav{display:flex;flex-wrap:wrap;gap:22px}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* runda 2: zysk / kalkulator / firmy */
+.cols{grid-template-columns:repeat(2,1fr);max-width:980px}
+.ben strong{font-size:19px}
+.zysk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,70px);margin-top:clamp(44px,6vw,72px)}
+.zc h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em;padding-bottom:16px;border-bottom:2px solid #0b1116}
+.zc ul{list-style:none}
+.zc li{padding:18px 0;border-bottom:1px solid #cfd6d9;color:#46525a}
+.zc li b{color:#0b1116;font-weight:700}
+.calc{margin-top:clamp(56px,7vw,90px);background:#05080b;color:var(--ink);border-radius:24px;padding:clamp(24px,3.4vw,48px)}
+.calc h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em}
+.cin{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.cin label{display:grid;gap:8px;color:var(--mute);font-weight:600;font-size:15px}
+.cin span{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.cin input{max-width:150px;font:inherit;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink);background:#0d1318;border:1px solid var(--line);border-radius:12px;padding:12px 14px;caret-color:var(--teal)}
+.cin input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.cout{margin-top:28px;font-size:clamp(20px,1.9vw,27px);line-height:1.35;letter-spacing:-.01em;max-width:44rem}
+.cout strong{color:#ff6a5c;font-variant-numeric:lining-nums tabular-nums}
+.cout strong#cm{color:#38e07b}
+.csrc{margin-top:16px;font-size:13px;color:var(--mute);max-width:52rem}
+#firmy .split{align-items:start}
+#firmy .ben{margin-top:0;max-width:none}
+.trust{margin-top:18px;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.zysk{grid-template-columns:1fr}.cin{grid-template-columns:1fr}.cin input{max-width:none;width:100%}.cin span{width:100%}}
+@media(max-width:700px){.cols{grid-template-columns:1fr 1fr;gap:14px}.col figure{aspect-ratio:1}.col h3{font-size:19px}.col p{font-size:15px}}
 @media(max-width:900px){.split,.order{grid-template-columns:1fr}.veh{grid-template-columns:1fr 1fr}.price .ph{max-width:520px}}
 @media(max-width:700px){.cols{grid-template-columns:1fr;gap:34px}.col figure{aspect-ratio:16/11}.veh{grid-template-columns:1fr}.veh div{padding:20px 0;border-bottom:1px solid #cfd6d9}.wheel{align-items:flex-end;min-height:auto;padding-top:62vw}.wheel picture{bottom:auto;height:78vw}.wheel img{height:78vw;object-position:72% 50%}.wheel::before{background:linear-gradient(transparent 0,transparent 40vw,var(--bg) 78vw)}.row2{grid-template-columns:1fr}.steps li{grid-template-columns:54px 1fr}.steps b{font-size:34px}}
-@media(max-width:900px){.hdr nav{display:none}}
+@media(max-width:1180px){.hdr nav{display:none}}
 @media(max-width:700px){
   :root{--hdr:62px}
   .hdr{gap:12px}.hdr .logo img{width:140px}.hdr .tel{display:none}.hdr .btn{margin-left:auto;min-height:42px;padding:0 18px;font-size:15px}
@@ -158,7 +184,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <body>
 <header class="hdr">
   <a class="logo" href="#top" aria-label="Strażnik Ciśnienia"><img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia"></a>
-  <nav aria-label="Menu"><a href="#kolory">Jak działa</a><a href="#cennik">Cennik</a><a href="#zamow">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#kolory">Jak działa</a><a href="#korzysci">Dlaczego warto</a><a href="#firmy">Dla firm</a><a href="#cennik">Cennik</a><a href="#zamow">Kontakt</a></nav>
   <a class="tel" href="tel:+48509234413">509 234 413</a>
   <a class="btn" href="#zamow">Zamów</a>
 </header>
@@ -166,12 +192,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <main id="top">
 <section class="stage" id="stage" aria-label="Strażnik Ciśnienia – jak działa">
   <div class="pin" id="pin">
-    <!-- slajdy: 0 zielony, 1 detal, 2 montaż, 3 zielony, 4 żółty, 5 czerwony, 6 koło, 7 komplet -->
+    <!-- slajdy: 0 zielony, 1 detal, 2 montaż, 3 zielony, 4 czerwony, 5 koło, 6 komplet -->
     <div class="sl first"><picture><source media="(max-width:700px)" srcset="img/s1-m.webp"><img src="img/s1.webp" width="2400" height="1350" alt="Nakrętka Strażnik Ciśnienia z zielonym wskaźnikiem na wentylu felgi"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s2-m.webp"><img src="img/s2.webp" width="2400" height="1350" alt="Zbliżenie na szklane okienko nakrętki z zielonym wskaźnikiem"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s3-m.webp"><img src="img/s3.webp" width="2400" height="1350" alt="Dłoń w rękawiczce nakręca nakrętkę na wentyl"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s1-m.webp"><img src="img/s1.webp" width="2400" height="1350" alt=""></picture></div>
-    <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s1a-m.webp"><img src="img/s1a.webp" width="2400" height="1350" alt="Ten sam wentyl, wskaźnik żółty"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s1r-m.webp"><img src="img/s1r.webp" width="2400" height="1350" alt="Ten sam wentyl, wskaźnik czerwony"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s4-m.webp"><img src="img/s4.webp" width="2400" height="1350" alt="Przednie koło ciemnego auta z zielonym punktem na wentylu"></picture></div>
     <div class="sl"><picture><source media="(max-width:700px)" srcset="img/s5-m.webp"><img src="img/s5.webp" width="2400" height="1350" alt="Komplet czterech nakrętek z zielonymi wskaźnikami"></picture></div>
@@ -179,8 +204,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="cap">
       <div class="tx on" data-a="0" data-b=".8">
         <h1>Ciśnienie w oponach. Widoczne na pierwszy rzut oka.</h1>
-        <p>Strażnik to nakrętka na wentyl, która kolorem mówi, czy możesz ruszać.</p>
-        <div class="cta"><a class="btn" href="#cennik">Zamów zestaw – od 43 zł <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn o" href="tel:+48509234413">Zadzwoń</a></div>
+        <p>Strażnik to nakrętka na wentyl, która kolorem mówi, czy możesz ruszać. Cztery w zestawie.</p>
+        <div class="cta"><a class="btn" href="#cennik">Zamów zestaw – 67,45 zł <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn o" href="tel:+48509234413">Zadzwoń</a></div>
       </div>
       <div class="tx" data-a=".8" data-b="1.8">
         <h2>Okienko, które mówi kolorem.</h2>
@@ -190,18 +215,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <h2>Zakładasz w kilka sekund.</h2>
         <p>Odkręcasz zwykłą nakrętkę z wentyla i nakręcasz Strażnika. Ręcznie, bez narzędzi, na każde koło jeden.</p>
       </div>
-      <div class="tx" data-a="2.8" data-b="5.8">
+      <div class="tx" data-a="2.8" data-b="4.8">
         <h2>Opona traci powietrze po cichu. Strażnik to widzi.</h2>
-        <p>Z fotela kierowcy niczego nie zauważysz. W okienku – od razu.</p>
+        <p>Gdy ciśnienie spadnie, zielone okienko robi się czerwone. Z fotela kierowcy tego nie zauważysz.</p>
         <div class="stt" aria-live="polite"><i></i><span id="stt">W normie – jedź spokojnie</span></div>
       </div>
-      <div class="tx" data-a="5.8" data-b="6.8">
+      <div class="tx" data-a="4.8" data-b="5.8">
         <h2>Jedno spojrzenie. Cztery koła.</h2>
         <p>Sprawdzasz ciśnienie w drodze do auta. Bez manometru, bez stacji, bez aplikacji.</p>
       </div>
-      <div class="tx" data-a="6.8" data-b="99">
-        <h2>Komplet od 43 zł.</h2>
-        <p>Do auta, motocykla i roweru. Jedyny producent i dystrybutor w Polsce.</p>
+      <div class="tx" data-a="5.8" data-b="99">
+        <h2>Cztery nakrętki. 67,45&nbsp;zł z&nbsp;dostawą.</h2>
+        <p>Do auta, motocykla i roweru – opony do 3 atm. Jedyny producent w Polsce.</p>
         <div class="cta"><a class="btn" href="#cennik">Zobacz ceny</a></div>
       </div>
     </div>
@@ -211,29 +236,76 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </section>
 
 <section class="sec lt" id="kolory"><div class="in">
-  <h2 class="h2 rv">Trzy kolory. Zero zgadywania.</h2>
+  <h2 class="h2 rv">Dwa kolory. Zero zgadywania.</h2>
   <p class="lead rv">Okienko pod szklaną kopułką pokazuje stan opony przez cały czas – w dzień, w nocy, w deszczu.</p>
   <div class="cols">
     <div class="col"><figure><img src="img/kg.webp" width="640" height="640" loading="lazy" alt="Zielony wskaźnik w okienku nakrętki"></figure><h3><i style="background:#21a35b"></i>Zielony</h3><p>Ciśnienie w normie. Wsiadasz i jedziesz.</p></div>
-    <div class="col"><figure><img src="img/ka.webp" width="640" height="640" loading="lazy" alt="Żółty wskaźnik w okienku nakrętki"></figure><h3><i style="background:#e3a21a"></i>Żółty</h3><p>Powietrza ubywa. Dopompuj przy najbliższej okazji.</p></div>
-    <div class="col"><figure><img src="img/kr.webp" width="640" height="640" loading="lazy" alt="Czerwony wskaźnik w okienku nakrętki"></figure><h3><i style="background:#d9372c"></i>Czerwony</h3><p>Ciśnienie za niskie. Zatrzymaj się na stacji.</p></div>
+    <div class="col"><figure><img src="img/kr.webp" width="640" height="640" loading="lazy" alt="Czerwony wskaźnik w okienku nakrętki"></figure><h3><i style="background:#d9372c"></i>Czerwony</h3><p>Powietrza za mało. Dopompuj na najbliższej stacji.</p></div>
   </div>
-  <p class="note">Zdjęcia poglądowe. Dokładne progi ciśnienia dla każdego koloru podamy w opisie produktu.</p>
+  <p class="note">Zdjęcia poglądowe. Strażnik pasuje do opon pompowanych do 3 atm – zalecane ciśnienie znajdziesz na naklejce na słupku drzwi albo na klapce wlewu paliwa.</p>
 </div></section>
 
 <section class="sec wheel" id="korzysci">
   <picture><source media="(max-width:700px)" srcset="img/s4-m.webp"><img src="img/s4.webp" width="2400" height="1350" loading="lazy" alt=""></picture>
   <div class="in">
-    <h2 class="h2 rv">Koniec z manometrem na stacji.</h2>
-    <p class="lead rv">Sprawdzasz cztery koła w czasie, w którym otwierasz drzwi.</p>
+    <h2 class="h2 rv">Pół bara, którego nie poczujesz za kierownicą.</h2>
+    <p class="lead rv">Tyle brakuje w oponach ponad 40% aut w Europie. Kierowca tego nie czuje – auto czuje to przy hamowaniu.</p>
     <div class="ben">
-      <div><strong>Bezpieczniejsza jazda.</strong><span>Właściwe ciśnienie to krótsza droga hamowania i pewne prowadzenie w zakręcie.</span></div>
-      <div><strong>Mniej paliwa.</strong><span>Niedopompowana opona stawia większy opór. Różnicę czuć przy każdym tankowaniu.</span></div>
-      <div><strong>Dłuższe życie opon.</strong><span>Opony zużywają się równo i wolniej, a sprawdzenie ciśnienia trwa sekundę.</span></div>
+      <div><strong>Hamujesz dłużej.</strong><span>Przy 0,5 bara za mało droga hamowania rośnie nawet o 4 metry – to mniej więcej długość auta.</span></div>
+      <div><strong>Łatwiej o poślizg na mokrym.</strong><span>Miękka opona gorzej odprowadza wodę. Przy 1 barze za mało ryzyko aquaplaningu rośnie o 30%.</span></div>
+      <div><strong>Auto gorzej trzyma zakręt.</strong><span>Za mało powietrza z przodu – auto wyjeżdża z łuku. Z tyłu – zaczyna zarzucać.</span></div>
+      <div><strong>Opona się grzeje.</strong><span>Ugina się przy każdym obrocie, nagrzewa i łatwiej ją uszkodzić – najgroźniej przy prędkości autostradowej.</span></div>
+      <div><strong>Gwóźdź widać, zanim złapiesz kapcia.</strong><span>Powolny ubytek zmienia kolor okienka na parkingu, a nie na środku trasy.</span></div>
     </div>
   </div>
 </section>
 
+<section class="sec lt" id="dlaczego"><div class="in">
+  <h2 class="h2 rv">Pilnuje portfela. I trochę planety.</h2>
+  <div class="zysk">
+    <div class="zc">
+      <h3>Portfel</h3>
+      <ul>
+        <li><b>Paliwo.</b> 0,5 bara za mało to nawet 5% więcej spalania – przy każdym tankowaniu.</li>
+        <li><b>Opony.</b> Przy takim niedoborze bieżnik może ścierać się nawet o jedną trzecią szybciej. Nowy komplet kupujesz wcześniej.</li>
+        <li><b>Czas.</b> Żadnych postojów z manometrem. Sprawdzasz koła w drodze do auta.</li>
+      </ul>
+    </div>
+    <div class="zc">
+      <h3>Środowisko</h3>
+      <ul>
+        <li><b>Mniej CO₂.</b> Mniej spalonego paliwa to mniej spalin z każdego kilometra.</li>
+        <li><b>Mniej pyłu z opon.</b> Opona z właściwym ciśnieniem ściera się wolniej – a starte opony to jedno z głównych źródeł mikroplastiku w glebie i wodzie.</li>
+        <li><b>Mniej odpadów.</b> Dłużej jeździsz na jednym komplecie, rzadziej oddajesz opony do utylizacji.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="calc rv" id="calc">
+    <h3>Ile kosztuje Cię pół bara?</h3>
+    <div class="cin">
+      <label>Przejeżdżam rocznie<span><input id="ck" type="number" inputmode="numeric" min="1000" step="1000" value="15000"> km</span></label>
+      <label>Auto pali<span><input id="cs" type="number" inputmode="decimal" min="2" step="0.5" value="7"> l / 100 km</span></label>
+      <label>Litr paliwa<span><input id="cp" type="number" inputmode="decimal" min="1" step="0.1" value="6.2"> zł</span></label>
+    </div>
+    <p class="cout">Nawet <strong id="cz">326 zł</strong> rocznie więcej na paliwo. Zestaw Strażników zwraca się po <strong id="cm">ok. 2,5 mies.</strong></p>
+    <p class="csrc">Szacunek przy spalaniu wyższym o 5% (ubytek ok. 0,5 bara). Bez kosztu szybszego zużycia opon. Dane: Polski Związek Przemysłu Oponiarskiego, UNECE, Michelin, Continental.</p>
+  </div>
+</div></section>
+<section class="sec" id="firmy"><div class="in">
+  <div class="split">
+    <div>
+      <h2 class="h2 rv">Strażnik z logo Twojej firmy.</h2>
+      <p class="lead rv">Mały gadżet, który klient ogląda przy każdym tankowaniu – i za każdym razem widzi Twoją markę.</p>
+      <div style="margin-top:32px"><a class="btn" href="#zamow">Zapytaj o wycenę z logo</a></div>
+    </div>
+    <div class="ben">
+      <div><strong>Wulkanizacje i serwisy</strong><span>Komplet z logo przy sezonowej wymianie. Klient patrzy na Twoją nazwę przez pół roku – i wraca.</span></div>
+      <div><strong>Floty aut osobowych</strong><span>Kierowca sprawdza koła w pięć sekund przed trasą. Mniej kapci i przestojów w drodze.</span></div>
+      <div><strong>Salony i komisy</strong><span>Drobny prezent przy wydaniu auta, który zostaje na kołach latami.</span></div>
+      <div><strong>Stacje, myjnie, ubezpieczyciele</strong><span>Gadżet na akcje i targi, który ktoś naprawdę używa – zamiast kolejnego długopisu.</span></div>
+    </div>
+  </div>
+</div></section>
 <section class="sec lt" id="montaz"><div class="in">
   <div class="split">
     <div>
@@ -247,22 +319,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="ph rv"><picture><source media="(max-width:700px)" srcset="img/s3-m.webp"><img src="img/s3-m.webp" width="844" height="1350" loading="lazy" alt="Dłoń nakręca Strażnika na wentyl"></picture></div>
   </div>
   <div class="veh">
-    <div><strong>Samochód</strong><span>Osobowy, SUV, dostawczy.</span></div>
+    <div><strong>Samochód</strong><span>Osobowy i SUV – opony do 3 atm.</span></div>
     <div><strong>Motocykl</strong><span>Na trasę i do miasta.</span></div>
-    <div><strong>Rower</strong><span>Szosa, trekking, miejski.</span></div>
-    <div><strong>Floty i warsztaty</strong><span>Warunki ustalamy indywidualnie.</span></div>
+    <div><strong>Rower</strong><span>Trekking, miejski, MTB.</span></div>
+    <div><strong>Na prezent</strong><span>Dla taty, który nie sprawdza ciśnienia.</span></div>
   </div>
 </div></section>
 
 <section class="sec price" id="cennik"><div class="in split">
   <div>
-    <h2 class="h2 rv">Komfort już od 43 zł za zestaw.</h2>
-    <p class="lead rv">Kupujesz bezpośrednio u producenta – jedynego w Polsce. Im więcej zestawów, tym taniej.</p>
+    <h2 class="h2 rv">Komplet na cztery koła – 67,45&nbsp;zł z&nbsp;dostawą.</h2>
+    <p class="lead rv">Kupujesz bezpośrednio u producenta – jedynego w Polsce. Niecałe 17 zł za koło, a im więcej zestawów, tym taniej.</p>
     <div class="pr">
-      <div><span><b>Jeden zestaw</b>Cena z przesyłką</span><strong>67,45 zł</strong></div>
-      <div><span><b>Od 10 zestawów</b>Dla rodziny, firmy, na prezent</span><strong>43 zł <small>/ zestaw</small></strong></div>
-      <div><span><b>Hurt i floty</b>Warsztaty, stacje, sklepy</span><strong>Zapytaj</strong></div>
+      <div><span><b>Zestaw – 4 nakrętki</b>Z dostawą: Poczta, DPD albo paczkomat</span><strong>67,45 zł</strong></div>
+      <div><span><b>Od 10 zestawów</b>Dla rodziny, firmy, na prezenty</span><strong>43 zł <small>/ zestaw</small></strong></div>
+      <div><span><b>Firmy i nadruk logo</b>Wulkanizacje, floty, salony</span><strong>Wycena</strong></div>
     </div>
+    <p class="trust">14 dni na zwrot · Wysyłka w 3 dni robocze · Dzwonisz prosto do producenta</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px"><a class="btn" href="#zamow">Zamów zestaw</a><a class="btn o" href="tel:+48509234413">Zadzwoń 509 234 413</a></div>
   </div>
   <div class="ph rv"><img src="img/s5-m.webp" width="844" height="1350" loading="lazy" alt="Komplet czterech nakrętek z zielonymi wskaźnikami"></div>
@@ -274,17 +347,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <p class="lead rv">Zostaw numer i liczbę zestawów – oddzwonimy i potwierdzimy zamówienie. Wolisz od razu? Zadzwoń.</p>
     <div class="contact"><a href="tel:+48509234413">509 234 413</a><a href="mailto:sklep@straznikcisnienia.pl">sklep@straznikcisnienia.pl</a></div>
     <div class="faq">
+      <details><summary>Ile nakrętek jest w zestawie?</summary><p>Cztery – po jednej na każde koło.</p></details>
+      <details><summary>Do jakiego ciśnienia pasuje?</summary><p>Do opon pompowanych do 3 atmosfer: aut osobowych, SUV-ów, motocykli i rowerów trekkingowych czy miejskich. Zalecane ciśnienie dla swojego auta znajdziesz na naklejce na słupku drzwi albo na klapce wlewu paliwa.</p></details>
+      <details><summary>Co oznaczają kolory?</summary><p>Zielony – ciśnienie w normie. Czerwony – powietrza jest za mało i trzeba dopompować oponę.</p></details>
       <details><summary>Jak założyć Strażnika?</summary><p>Odkręcasz zwykłą nakrętkę z wentyla i w jej miejsce nakręcasz Strażnika. Bez narzędzi, w kilka sekund na koło.</p></details>
       <details><summary>Do jakich pojazdów pasuje?</summary><p>Do samochodów, motocykli i rowerów. Jeśli nie masz pewności, jaki wentyl jest w Twoim pojeździe – zadzwoń, podpowiemy.</p></details>
       <details><summary>Ile czeka się na przesyłkę?</summary><p>Zamówienie kompletujemy w 3 dni robocze, a kurier dowozi je zwykle w kolejne 3 dni robocze.</p></details>
-      <details><summary>Czy mogę zwrócić zestaw?</summary><p>Tak, zgodnie z regulaminem sklepu możesz odstąpić od umowy i odesłać produkt.</p></details>
+      <details><summary>Czy mogę zwrócić zestaw?</summary><p>Tak. Masz 14 dni na odstąpienie od umowy bez podawania przyczyny – szczegóły w regulaminie sklepu.</p></details>
+      <details><summary>Czy można zamówić Strażniki z logo firmy?</summary><p>Tak. Przy większych zamówieniach przygotujemy wycenę z nadrukiem – zadzwoń albo napisz w formularzu.</p></details>
     </div>
   </div>
   <form id="f" novalidate>
     <h3>Zamów zestaw</h3>
     <label>Imię i nazwisko<input name="n" autocomplete="name" required></label>
     <div class="row2"><label>Telefon<input name="t" type="tel" autocomplete="tel" required></label><label>Liczba zestawów<input name="q" type="number" min="1" value="1" inputmode="numeric"></label></div>
-    <label>Pojazd<select name="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Flota / firma</option></select></label>
+    <label>Pojazd<select name="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Firma – zestawy z logo</option></select></label>
     <label>Wiadomość (opcjonalnie)<textarea name="m" rows="3"></textarea></label>
     <button class="btn" type="submit">Wyślij zamówienie</button>
     <p class="ok" role="status">Dziękujemy! W wersji docelowej zamówienie trafi prosto na skrzynkę sklepu.</p>
@@ -299,10 +376,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   const sl=[...document.querySelectorAll('.sl')],tx=[...document.querySelectorAll('.tx')];
   const bar=document.getElementById('bar'),lb=document.getElementById('lb'),stt=document.getElementById('stt'),root=document.documentElement;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const N=sl.length-1; // 7 przejść, postęp 0..7
+  const N=sl.length-1; // 6 przejść, postęp 0..6
   // rozdział: numer rozdziału (01–06) dla pozycji postępu
-  const chap=v=>v<.8?1:v<1.8?2:v<2.8?3:v<5.8?4:v<6.8?5:6;
-  const ST=[['#38e07b','W normie – jedź spokojnie'],['#f2b632','Za mało – dopompuj przy okazji'],['#ff4a3d','Za niskie – zatrzymaj się na stacji']];
+  const chap=v=>v<.8?1:v<1.8?2:v<2.8?3:v<4.8?4:v<5.8?5:6;
+  const ST=[['#38e07b','W normie – jedź spokojnie'],['#ff4a3d','Za mało powietrza – dopompuj']];
   let lastS=-1,lastC=-1;
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   function frame(){
@@ -317,12 +394,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       el.style.opacity=o;
       // powolny najazd: każdy kadr rośnie od 1.0 do 1.08 w swoim czasie; kadry 3–5 (zmiana koloru) bez ruchu względem siebie
       const local=Math.min(1,Math.max(0,v-i+1));
-      const z=(i>=3&&i<=5)?1.06:1+0.08*(reduce?0:local);
+      const z=(i>=3&&i<=4)?1.06:1+0.08*(reduce?0:local);
       el.style.transform='scale('+z+')';
     });
     const c=chap(v);
     if(c!==lastC){lastC=c;lb.textContent='0'+c+' / 06';tx.forEach(t=>t.classList.toggle('on',v>=+t.dataset.a&&v<+t.dataset.b))}
-    const si=v<3.8?0:v<4.8?1:2;
+    const si=v<3.8?0:1;
     if(si!==lastS){lastS=si;root.style.setProperty('--st',ST[si][0]);stt.textContent=ST[si][1]}
     bar.style.width=(prog*100)+'%';
   }
@@ -333,8 +410,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script>
 {
   const els=[...document.querySelectorAll('.rv')];
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('vis'));
   const f=document.getElementById('f');f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sent')});
+}
+
+{
+  const c=document.getElementById('calc');
+  if(c){const k=c.querySelector('#ck'),s=c.querySelector('#cs'),p=c.querySelector('#cp'),z=c.querySelector('#cz'),m=c.querySelector('#cm');
+  const num=e=>parseFloat(String(e.value).replace(',','.'))||0;
+  const fmt=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:1});
+  const go=()=>{const y=num(k)*num(s)/100*num(p)*0.05;z.textContent=Math.round(y).toLocaleString('pl-PL')+' zł';
+    const mo=y>0?67.45/(y/12):0;m.textContent=!y?'–':mo<1?'w niecały miesiąc':mo>24?'po ponad dwóch latach':'ok. '+fmt(Math.round(mo*2)/2)+' mies.'};
+  [k,s,p].forEach(e=>e.addEventListener('input',go));go()}
 }
 </script>
 </body>

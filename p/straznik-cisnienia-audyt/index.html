@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Audyt strony straznikcisnienia.pl · ODNOVA Studio</title>
+<meta name="description" content="Co dziś zatrzymuje klienta przed zamówieniem Strażnika Ciśnienia – i jak to naprawić.">
+<meta property="og:title" content="Audyt strony straznikcisnienia.pl">
+<meta property="og:description" content="Co dziś zatrzymuje klienta przed zamówieniem – i jak to naprawić. ODNOVA Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/straznik-cisnienia-audyt/img/og.jpg">
+<meta name="theme-color" content="#0b1116">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='6' width='16' height='22' rx='4' fill='%230b1116'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%2321a35b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#0b1116;--ink:#eef2f3;--mute:#9aa7ae;--line:rgba(238,242,243,.15);--lt:#eef1f0;--link:#0b1116;--lmute:#4a565d;--lline:#cfd7d8;--ok:#21a35b;--ok2:#38e07b;--bad:#e0453a;--bad2:#ff5a47;--teal:#1eacc7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ok2);color:#000}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.in{max-width:1240px;margin:0 auto}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px max(5vw,22px)}
+.hdr img{width:168px}
+.hdr span{font-size:14px;color:var(--mute)}
+/* hero */
+.hero{padding:clamp(50px,8vw,110px) max(5vw,22px) clamp(70px,9vw,120px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,100px);align-items:center}
+h1{font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.hero p{margin-top:26px;font-size:clamp(18px,1.5vw,21px);color:var(--mute);max-width:34rem}
+.meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+/* wskaźnik-werdykt */
+.gauge{border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,38px);background:#0f171d}
+.gauge h2{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.rows{margin-top:18px}
+.rows div{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:16px}
+.rows a{text-decoration:none}.rows a:hover{text-decoration:underline}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bad2);box-shadow:0 0 0 4px rgba(255,90,71,.16)}
+.dot.g{background:var(--ok2);box-shadow:0 0 0 4px rgba(56,224,123,.16)}
+.rows em{font-style:normal;font-size:13px;color:var(--mute)}
+.legend{margin-top:16px;font-size:14px;color:var(--mute)}
+/* sekcje */
+.sec{padding:clamp(80px,10vw,140px) max(5vw,22px)}
+.lt{background:var(--lt);color:var(--link)}
+.lt ::selection{background:var(--link);color:#fff}
+.h2{font-size:clamp(32px,4vw,58px);line-height:1.03;letter-spacing:-.03em;font-weight:700;text-wrap:balance;max-width:18ch}
+.lead{margin-top:18px;font-size:clamp(17px,1.35vw,20px);max-width:38rem;color:var(--mute)}
+.lt .lead{color:var(--lmute)}
+.tag{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin-bottom:22px}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--bad)}
+.tag.g i{background:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,90px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.q{position:relative;font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.55;padding:2px 0 2px 24px;margin:16px 0}
+.q::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--bad2)}
+.lt .q{color:#2a3439}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--lline);background:#fff}
+.shot+.cap{margin-top:10px;font-size:14px;color:var(--lmute)}
+.dark .shot{border-color:var(--line)}
+.dark .shot+.cap{color:var(--mute)}
+ul.ls{list-style:none;border-top:1px solid var(--lline)}
+ul.ls li{padding:16px 0;border-bottom:1px solid var(--lline);color:var(--lmute)}
+ul.ls li b{color:var(--link)}
+.dark ul.ls{border-color:var(--line)}.dark ul.ls li{border-color:var(--line);color:var(--mute)}.dark ul.ls li b{color:var(--ink)}
+.fix{margin-top:22px;padding:20px 22px;border-radius:16px;background:#fff;border:1px solid var(--lline)}
+.fix strong{display:flex;align-items:center;gap:9px;font-size:16px}
+.fix strong i{width:11px;height:11px;border-radius:50%;background:var(--ok)}
+.fix p{margin-top:6px;color:var(--lmute);font-size:16px}
+.dark .fix{background:#0f171d;border-color:var(--line)}.dark .fix p{color:var(--mute)}
+/* tabela cen */
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+th,td{text-align:left;padding:13px 10px 13px 0;border-bottom:1px solid var(--lline);vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--lmute)}
+td.n{font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+td.x{color:#b2261c;font-weight:600}
+/* konkurencja */
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.vs div{padding:26px 28px 26px 28px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs div:nth-child(3n+1){padding-left:0;border-left:0}
+.vs h3{font-size:21px;letter-spacing:-.01em}
+.vs p{margin-top:8px;color:var(--mute)}
+/* b2b */
+.b2b{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(30px,4vw,70px);margin-top:clamp(40px,5vw,64px)}
+.b2b div{padding:22px 0;border-top:1px solid var(--lline)}
+.b2b h3{font-size:21px;letter-spacing:-.01em}
+.b2b p{margin-top:6px;color:var(--lmute)}
+.note{margin-top:28px;font-size:14px;color:var(--lmute);max-width:48rem}
+/* makiety */
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.mk a{display:block;text-decoration:none}
+.mk figure{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1200/630;background:#000}
+.mk img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mk a:hover img{transform:scale(1.03)}
+.mk h3{margin-top:18px;font-size:22px;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
+.mk h3 svg{width:18px;height:18px;flex:none;transition:transform .3s}
+.mk a:hover h3 svg{transform:translate(3px,-3px)}
+.mk p{margin-top:6px;color:var(--mute)}
+/* plan */
+.plan{list-style:none;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--lline)}
+.plan li{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:10px 30px;padding:26px 0;border-bottom:1px solid var(--lline)}
+.plan b{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#66737a;font-variant-numeric:lining-nums}
+.plan strong{font-size:21px;letter-spacing:-.01em}
+.plan span{color:var(--lmute)}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--link);color:#fff;font-weight:600;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-1px)}
+.btn.o{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1.5px var(--link)}
+footer{padding:40px max(5vw,22px) 50px;color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;border-top:1px solid var(--line);padding-top:30px}
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.vis{opacity:1;transform:none}
+@media(max-width:960px){.hero .in,.two{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.vs div{padding-left:0;border-left:0}.plan li{grid-template-columns:56px 1fr}.plan li span{grid-column:2}.plan b{font-size:30px}}
+@media(max-width:700px){.b2b,.mk{grid-template-columns:1fr}.hdr span{display:none}.hdr img{width:140px}table{font-size:15px}.rows div{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="hdr"><img src="img/logo.png" width="640" height="185" alt="Strażnik Ciśnienia"><span>Audyt przygotowany przez ODNOVA Studio</span></header>
+<main>
+<section class="hero"><div class="in">
+  <div>
+    <h1>Strona sprawdzona tak, jak Strażnik sprawdza oponę.</h1>
+    <p>Produkt jest prosty i potrzebny. Strona straznikcisnienia.pl ma jednak kilka miejsc, w których traci powietrze – czyli klientów, którzy byli już blisko zamówienia. Każdy punkt poniżej sprawdziliśmy na żywej stronie.</p>
+    <div class="meta"><span><b>Strona:</b> straznikcisnienia.pl</span><span><b>Data:</b> 10 grudnia 2026</span><span><b>Dla:</b> P.P.H.U. NAMI Jan Nagadowski</span></div>
+  </div>
+  <div class="gauge rv" aria-label="Podsumowanie audytu">
+    <h2>Wynik w skrócie</h2>
+    <div class="rows">
+      <div><i class="dot"></i><a href="#cennik">Cennik, który się wzajemnie wyklucza</a><em>pilne</em></div>
+      <div><i class="dot"></i><a href="#produkt">Prawie nie widać produktu</a><em>pilne</em></div>
+      <div><i class="dot"></i><a href="#konkrety">Brak podstawowych informacji</a><em>pilne</em></div>
+      <div><i class="dot"></i><a href="#zaufanie">Mało sygnałów zaufania</a><em>ważne</em></div>
+      <div><i class="dot"></i><a href="#zamowienie">Trudne zamówienie z telefonu</a><em>ważne</em></div>
+      <div><i class="dot"></i><a href="#drobiazgi">Literówki i Google</a><em>szybkie</em></div>
+      <div><i class="dot g"></i><a href="#atuty">Mocne strony, które warto wyciągnąć</a><em>atut</em></div>
+    </div>
+    <p class="legend">Czerwone – kosztuje sprzedaż. Zielone – działa na Pana korzyść.</p>
+  </div>
+</div></section>
+
+<section class="sec lt" id="cennik"><div class="in">
+  <div class="tag"><i></i>Pilne</div>
+  <h2 class="h2 rv">Klient widzi kilka różnych cen i nie wie, która jest prawdziwa.</h2>
+  <p class="lead rv">Na jednej stronie stoją obok siebie cztery kwoty, a do tego większe zamówienie wychodzi drożej niż mniejsze. Kto nie rozumie ceny, zwykle nie dzwoni z pytaniem – po prostu zamyka kartę.</p>
+  <div class="two">
+    <div>
+      <figure class="shot rv"><img src="img/stara-cena.webp" width="1440" height="116" alt="Pasek z cenami na obecnej stronie" loading="lazy"></figure>
+      <p class="cap">Obecna strona, sekcja „Ile kosztuje zestaw?”</p>
+      <table>
+        <tr><th>Gdzie</th><th>Co widzi klient</th><th></th></tr>
+        <tr><td>Przycisk nad sekcją</td><td>„Komfort już od 49 zł!”</td><td class="n">49 zł</td></tr>
+        <tr><td>Jeden zestaw</td><td>z przesyłką</td><td class="n">67,45 zł</td></tr>
+        <tr><td>10 zestawów</td><td>cena za zestaw</td><td class="n">43 zł</td></tr>
+        <tr><td>36 zestawów</td><td>„tylko 49 zł” – drożej niż przy 10</td><td class="n x">49 zł</td></tr>
+        <tr><td>Wersja czeska</td><td>„od 49 Kč”, a obok ceny w złotych</td><td class="n x">49 Kč</td></tr>
+      </table>
+    </div>
+    <div>
+      <ul class="ls">
+        <li><b>Hasło „od 49 zł” nie zgadza się z niczym.</b> Najtańszy zestaw dla jednej osoby kosztuje 67,45 zł, a 43 zł dotyczy dopiero 10 sztuk.</li>
+        <li><b>Nie wiadomo, co jest w zestawie.</b> Ile nakrętek? Czy cena jest za komplet na auto? Strona tego nie mówi.</li>
+        <li><b>Cena hurtowa rośnie zamiast spadać.</b> 36 kompletów po 49 zł wygląda na pomyłkę – i podważa zaufanie do całej oferty.</li>
+      </ul>
+      <div class="fix"><strong><i></i>Jak to naprawić</strong><p>Jedna tabela, trzy wiersze: zestaw 4 nakrętek z dostawą, cena od 10 zestawów i wycena dla firm. W makietach dodaliśmy też przeliczenie „niecałe 17 zł za koło”.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="produkt"><div class="in">
+  <div class="tag"><i></i>Pilne</div>
+  <h2 class="h2 rv">Produkt, który działa wzrokowo, a na stronie prawie go nie widać.</h2>
+  <p class="lead rv">Strażnik sprzedaje się kolorem w okienku. Tymczasem pierwszy ekran pokazuje mechanika z manometrem – czyli dokładnie to narzędzie, którego Strażnik ma oszczędzić.</p>
+  <div class="two">
+    <div>
+      <figure class="shot rv"><img src="img/stara-hero.webp" width="1200" height="717" alt="Pierwszy ekran obecnej strony" loading="lazy"></figure>
+      <p class="cap">Pierwszy ekran: zdjęcie z banku zdjęć i hasło „INNOWACYJNY”.</p>
+    </div>
+    <div>
+      <ul class="ls">
+        <li><b>Jedyne zdjęcie produktu</b> to mała grafika z czterema nakrętkami, powtórzona po obu stronach napisu – i to na środku strony, nie na górze.</li>
+        <li><b>Napis „Najważniejsze funkcje” jest częścią obrazka</b>, więc Google go nie przeczyta.</li>
+        <li><b>Nie ma zdjęcia na kole ani zmiany koloru</b> – a to jest cała obietnica produktu w jednym kadrze.</li>
+        <li><b>Nie widać, że to polski wyrób.</b> Zdjęcia z produkcji byłyby najmocniejszym argumentem wobec tanich zamienników.</li>
+      </ul>
+      <figure class="shot rv" style="margin-top:22px"><img src="img/stara-funkcje.webp" width="1320" height="190" alt="Grafika z produktem na obecnej stronie" loading="lazy"></figure>
+      <div class="fix"><strong><i></i>Jak to naprawić</strong><p>Krótka sesja produktowa: nakrętka na kole, zbliżenie zielone i czerwone, dłoń przy montażu, komplet w pudełku i kilka ujęć z produkcji. Do tego 15-sekundowy film z montażu – przyda się też w mediach społecznościowych.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec lt" id="konkrety"><div class="in">
+  <div class="tag"><i></i>Pilne</div>
+  <h2 class="h2 rv">Klient nie znajdzie odpowiedzi na pięć pytań, które zadaje przed zakupem.</h2>
+  <div class="two">
+    <ul class="ls">
+      <li><b>Ile sztuk jest w zestawie?</b> Na stronie nie ma tej informacji. (Cztery – po jednej na koło.)</li>
+      <li><b>Co oznaczają kolory?</b> Nigdzie nie pada, że zielony to norma, a czerwony – za mało powietrza.</li>
+      <li><b>Do jakiego ciśnienia pasuje?</b> Brak. (Do opon pompowanych do 3 atm – ważne, bo np. rowery szosowe i część aut dostawczych mają więcej.)</li>
+      <li><b>Jak się montuje?</b> Brak instrukcji i zdjęcia montażu.</li>
+      <li><b>Z czego jest zrobiony i czy jest szczelny?</b> Brak – a to pierwsze pytanie kogoś, kto boi się, że nakrętka spuści mu powietrze.</li>
+    </ul>
+    <div>
+      <p class="q">„Stała kontrola ciśnienia z wykorzystaniem naszych mierników…”</p>
+      <p class="lead" style="margin-top:0">Ogólne hasła o bezpieczeństwie i oszczędności są na każdej stronie z akcesoriami. Sprzedają konkrety: <b>o ile dłużej hamuje auto z za niskim ciśnieniem</b>, ile paliwa ucieka, jak szybciej ściera się opona.</p>
+      <div class="fix"><strong><i></i>Jak to naprawić</strong><p>Sekcja „Dlaczego warto” z liczbami (np. 0,5 bara za mało to nawet 4 m dłuższa droga hamowania i do 5% więcej paliwa), kalkulator oszczędności i FAQ z tymi pięcioma pytaniami. Wszystko jest już w makietach.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="zaufanie"><div class="in">
+  <div class="tag"><i></i>Ważne</div>
+  <h2 class="h2 rv">Kupujący nie wie, od kogo kupuje.</h2>
+  <div class="two">
+    <ul class="ls">
+      <li><b>Dane firmy są tylko w regulaminie.</b> Na stronie głównej nie ma nazwy firmy, NIP-u ani adresu.</li>
+      <li><b>Brak opinii klientów</b> – ani cytatów, ani oceny z Google.</li>
+      <li><b>Brak informacji o zwrotach i reklamacjach</b> na stronie głównej, choć regulamin daje 14 dni na zwrot. To gotowy argument, który leży niewykorzystany.</li>
+      <li><b>W stopce widnieje „Copyright WirtualnyBiznes.pl”</b> – wygląda, jakby strona należała do kogoś innego.</li>
+    </ul>
+    <div class="fix" style="margin-top:0"><strong><i></i>Jak to naprawić</strong><p>Pasek pod cennikiem: „14 dni na zwrot · Wysyłka w 3 dni robocze · Dzwonisz prosto do producenta”. Dane firmy w stopce. Prośba o opinię Google w każdej paczce (karteczka z kodem QR) – po kilku tygodniach jest co pokazać.</p></div>
+  </div>
+</div></section>
+
+<section class="sec lt" id="zamowienie"><div class="in">
+  <div class="tag"><i></i>Ważne</div>
+  <h2 class="h2 rv">Zamówić można tylko mailem albo przepisując numer.</h2>
+  <div class="two">
+    <ul class="ls">
+      <li><b>Numer telefonu nie jest klikalny.</b> Na telefonie trzeba go przepisać ręcznie – część osób na tym etapie rezygnuje.</li>
+      <li><b>Nie ma formularza ani koszyka,</b> choć regulamin opisuje „Formularz Zamówienia”. Strona i regulamin mówią co innego.</li>
+      <li><b>Przycisk „Zamów teraz” prowadzi do kontaktu</b>, a nie do zamówienia.</li>
+    </ul>
+    <div>
+      <figure class="shot rv" style="max-width:300px"><img src="img/stara-mobile.webp" width="390" height="780" alt="Obecna strona na telefonie" loading="lazy"></figure>
+      <p class="cap">Na telefonie pierwszy ekran zajmują logo, adres i flagi.</p>
+      <div class="fix"><strong><i></i>Jak to naprawić</strong><p>Krótki formularz (imię, telefon, liczba zestawów), klikalny numer i przyklejony pasek „Zadzwoń / Zamów” na telefonie.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="drobiazgi"><div class="in">
+  <div class="tag"><i></i>Szybkie poprawki</div>
+  <h2 class="h2 rv">Drobiazgi, które widzi klient – i Google.</h2>
+  <div class="two">
+    <div>
+      <p class="q">„Skontaktuj sie z nami…”</p>
+      <p class="q">„All Right Reserved”</p>
+      <p class="q">„…każdy Kierowca oszczędzi mnóstwo paliwa…”</p>
+      <p class="q">„Komfort již od 49 Kč!” (wersja czeska, ceny dalej w złotych)</p>
+    </div>
+    <ul class="ls">
+      <li><b>Brak nagłówka H1.</b> Google nie dostaje jasnej informacji, o czym jest strona.</li>
+      <li><b>Brak opisu strony (meta description).</b> W wynikach wyszukiwania Google sam wycina przypadkowy fragment tekstu.</li>
+      <li><b>Brak podglądu przy udostępnianiu.</b> Link wklejony na Facebooku czy w Messengerze nie pokazuje zdjęcia.</li>
+      <li><b>„INNOWACYJNY” jako główne hasło</b> nic nie mówi o produkcie. Lepiej: „Ciśnienie w oponach widać gołym okiem”.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec lt" id="atuty"><div class="in">
+  <div class="tag g"><i></i>Atuty</div>
+  <h2 class="h2 rv">To, co już działa na Pana korzyść.</h2>
+  <div class="b2b">
+    <div><h3>Jedyny producent w Polsce</h3><p>Najmocniejszy argument w całej ofercie. Dziś to jeden pasek tekstu – a powinien być osobną historią ze zdjęciami.</p></div>
+    <div><h3>Prosty, zrozumiały produkt</h3><p>Zielony – jedziesz, czerwony – pompujesz. Da się to pokazać w trzech sekundach filmu.</p></div>
+    <div><h3>Szerokie zastosowanie</h3><p>Auto, motocykl, rower – jeden produkt dla całej rodziny i pomysł na prezent.</p></div>
+    <div><h3>Gotowe wersje językowe</h3><p>Angielska, niemiecka i czeska – po poprawkach to furtka do sprzedaży za granicę.</p></div>
+  </div>
+</div></section>
+
+<section class="sec dark" id="konkurencja"><div class="in">
+  <h2 class="h2 rv">Jak się wyróżnić, skoro na Allegro są nakrętki po 10–15 zł?</h2>
+  <p class="lead rv">Cenowo nie da się z nimi wygrać – i nie trzeba. Klient zapłaci więcej, jeśli zobaczy, za co płaci. Dziś strona mu tego nie pokazuje.</p>
+  <div class="vs">
+    <div><h3>Pokazać pochodzenie</h3><p>Zdjęcia z produkcji, właściciel z imienia, „produkowane w Polsce”. Anonimowy zamiennik tego nie ma.</p></div>
+    <div><h3>Pokazać jakość</h3><p>Materiał, szczelność, test na kole, gwarancja. Te informacje trzeba od Pana zebrać – to jedyna rzecz, której nie wymyślimy.</p></div>
+    <div><h3>Pokazać obsługę</h3><p>Telefon prosto do producenta, wysyłka w 3 dni, 14 dni na zwrot, faktura dla firm.</p></div>
+    <div><h3>Sprzedawać prezent</h3><p>Zestaw w pudełku na Mikołaja, Dzień Ojca czy dla świeżego kierowcy – tam nikt nie wybiera najtańszej nakrętki.</p></div>
+    <div><h3>Uczyć, nie krzyczeć</h3><p>Kalkulator oszczędności, krótkie filmy „sprawdź, ile Cię kosztuje pół bara”. Treść, którą ludzie udostępniają.</p></div>
+    <div><h3>Wejść tam, gdzie Allegro nie wchodzi</h3><p>Sprzedaż firmom – zestawy z ich logo. O tym niżej.</p></div>
+  </div>
+</div></section>
+
+<section class="sec lt" id="b2b"><div class="in">
+  <div class="tag g"><i></i>Nowy kanał sprzedaży</div>
+  <h2 class="h2 rv">Strażnik z logo – gadżet, którego nikt nie wyrzuca.</h2>
+  <p class="lead rv">Długopis z logo ląduje w szufladzie. Nakrętka z logo zostaje na kole na lata i klient widzi ją przy każdym tankowaniu. Jedno zamówienie od firmy to dziesiątki albo setki zestawów naraz.</p>
+  <div class="b2b">
+    <div><h3>Wulkanizacje i serwisy opon</h3><p>Komplet przy sezonowej wymianie. Klient pamięta, gdzie zmieniał opony – i wraca za pół roku.</p></div>
+    <div><h3>Floty aut osobowych</h3><p>Kierowca sprawdza koła w pięć sekund przed trasą. Mniej kapci i przestojów w drodze.</p></div>
+    <div><h3>Salony i komisy</h3><p>Drobny prezent przy wydaniu auta, z logo salonu na każdym kole.</p></div>
+    <div><h3>Stacje, myjnie, ubezpieczyciele</h3><p>Gadżet na akcje, targi i programy lojalnościowe.</p></div>
+  </div>
+  <p class="note">Do ustalenia: czy na nakrętce albo pudełku da się nanieść logo (nadruk, grawer, naklejka na opakowaniu) i od ilu sztuk. Na start wystarczy osobna podstrona „Dla firm” i 20 próbek wysłanych do wulkanizacji w regionie.</p>
+</div></section>
+
+<section class="sec dark" id="makiety"><div class="in">
+  <h2 class="h2 rv">Jak to może wyglądać – dwie propozycje nowej strony.</h2>
+  <p class="lead rv">Obie mają już poprawiony cennik, dwa kolory wskaźnika, zestaw 4 sztuk, informację o oponach do 3 atm, sekcję o bezpieczeństwie, kalkulator oszczędności i ofertę dla firm. Najlepiej otworzyć je na telefonie i przewinąć.</p>
+  <div class="mk">
+    <a href="https://www.odnovastudio.com/p/straznik-cisnienia-hero-jasna/"><figure><img src="img/mak-jasna.jpg" width="1200" height="630" alt="Makieta – wersja jasna" loading="lazy"></figure><h3>Wersja jasna „Dzień” <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></h3><p>Słoneczne kadry, produkt na kole i w dłoni. Spokojna, rodzinna.</p></a>
+    <a href="https://www.odnovastudio.com/p/straznik-cisnienia-hero/"><figure><img src="img/mak-ciemna.jpg" width="1200" height="630" alt="Makieta – wersja ciemna" loading="lazy"></figure><h3>Wersja ciemna „Makro” <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12 12 4M5 4h7v7"/></svg></h3><p>Zbliżenia nocą, okienko przechodzi z zielonego w czerwony przy przewijaniu.</p></a>
+  </div>
+</div></section>
+
+<section class="sec lt" id="plan"><div class="in">
+  <h2 class="h2 rv">Proponowana kolejność.</h2>
+  <ol class="plan">
+    <li><b>1</b><strong>Szybkie poprawki na obecnej stronie</strong><span>Jeden cennik, klikalny telefon, literówki, dane firmy w stopce. Kilka dni pracy.</span></li>
+    <li><b>2</b><strong>Zdjęcia i film produktu</strong><span>Sesja produktowa i ujęcia z produkcji – baza pod stronę, Allegro i media społecznościowe.</span></li>
+    <li><b>3</b><strong>Nowa strona z formularzem zamówienia</strong><span>Na podstawie wybranej makiety, z podstroną dla firm i wersjami językowymi.</span></li>
+    <li><b>4</b><strong>Ruch na stronę</strong><span>Posty i krótkie filmy w mediach społecznościowych, wysyłka próbek do firm.</span></li>
+  </ol>
+  <div class="end"><a class="btn" href="tel:+48503511148">Zadzwoń: 503 511 148</a><a class="btn o" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a></div>
+  <p class="note">Liczby o ciśnieniu w oponach: Polski Związek Przemysłu Oponiarskiego, UNECE i Michelin (za Auto Świat), Continental. Ceny i treści obecnej strony sprawdzone 10.12.2026.</p>
+</div></section>
+</main>
+<footer><div class="in"><span>Daniel Popiel · ODNOVA Studio · odnovastudio.com</span><span>Audyt przygotowany bezpłatnie dla Strażnika Ciśnienia</span></div></footer>
+<script>
+{const els=[...document.querySelectorAll('.rv')];let any=false;
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){any=true;e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e));setTimeout(()=>{if(!any)els.forEach(e=>e.classList.add('vis'))},4000)}else els.forEach(e=>e.classList.add('vis'))}
+</script>
+</body>
+</html>

@@ -82,8 +82,8 @@ section[id]{scroll-margin-top:var(--hdr-h)}
 .ctrl .stt{font-weight:600;display:flex;align-items:center;gap:8px;margin-top:2px}
 .ctrl .stt i{width:10px;height:10px;border-radius:50%;background:var(--st);transition:background .5s}
 input[type=range]{width:100%;margin-top:12px;height:28px;-webkit-appearance:none;appearance:none;background:transparent}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--warn) 30% 58%,var(--ok) 58% 100%)}
-input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 30%,var(--warn) 30% 58%,var(--ok) 58% 100%)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 43%,var(--ok) 43% 100%)}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--bad) 0 43%,var(--ok) 43% 100%)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.18);cursor:grab}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:grab}
 .ctrl small{display:block;margin-top:6px;color:var(--ink2);font-size:.86rem}
@@ -232,9 +232,9 @@ footer .lang{margin-top:12px}
   <div class="wrap">
     <div>
       <h1>Ciśnienie w oponach widać <span class="gl">gołym okiem.</span></h1>
-      <p class="lead">Strażnik Ciśnienia to nakrętka na wentyl, która kolorem pokazuje, czy w kole jest właściwe ciśnienie. Do auta, motocykla i roweru.</p>
+      <p class="lead">Strażnik Ciśnienia to nakrętka na wentyl, która kolorem pokazuje, czy w kole jest właściwe ciśnienie. Cztery w zestawie – do opon do 3 atm w aucie, motocyklu i rowerze.</p>
       <div class="cta">
-        <a class="btn teal" href="#zamow">Zamów zestaw – od 43 zł
+        <a class="btn teal" href="#zamow">Zamów zestaw – 67,45 zł
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
         <a class="btn ghost" href="tel:+48509234413">Zadzwoń 509 234 413</a>
       </div>
@@ -338,10 +338,10 @@ footer .lang{margin-top:12px}
 
 <section class="price" id="cennik">
   <div class="wrap">
-    <h2 class="reveal">Komfort już od 43 zł za zestaw.</h2>
+    <h2 class="reveal">Komplet na cztery koła – 67,45 zł z dostawą.</h2>
     <p class="intro">Im więcej zestawów, tym taniej. Floty, warsztaty i sklepy motoryzacyjne – zapraszamy do współpracy.</p>
     <div class="tbl">
-      <div class="r"><h3>Jeden zestaw</h3><p>Dla jednego auta, motocykla albo roweru. Cena z przesyłką.</p><div class="amt">67,45 zł</div></div>
+      <div class="r"><h3>Zestaw – 4 nakrętki</h3><p>Na jedno auto. Cena z dostawą.</p><div class="amt">67,45 zł</div></div>
       <div class="r"><h3>Od 10 zestawów</h3><p>Dla rodziny, firmy albo na prezent. Cena za jeden zestaw.</p><div class="amt">43 zł<small>/ zestaw</small></div></div>
       <div class="r"><h3>Współpraca</h3><p>Hurt, floty, warsztaty, stacje. Warunki ustalamy indywidualnie.</p><div class="amt"><a class="btn teal" href="#zamow">Zapytaj</a></div></div>
     </div>
@@ -377,7 +377,7 @@ footer .lang{margin-top:12px}
         <div class="f"><label for="t">Telefon</label><input id="t" name="t" type="tel" autocomplete="tel"></div>
         <div class="f"><label for="q">Liczba zestawów</label><input id="q" name="q" type="number" min="1" value="1" inputmode="numeric"></div>
       </div>
-      <div class="f"><label for="p">Pojazd</label><select id="p" name="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Flota / firma</option></select></div>
+      <div class="f"><label for="p">Pojazd</label><select id="p" name="p"><option>Samochód</option><option>Motocykl</option><option>Rower</option><option>Firma – zestawy z logo</option></select></div>
       <div class="f"><label for="m">Wiadomość (opcjonalnie)</label><textarea id="m" name="m" rows="3"></textarea></div>
       <button class="btn" type="submit">Wyślij zamówienie</button>
       <p class="ok" role="status">Dziękujemy! W wersji docelowej zamówienie trafi prosto na skrzynkę sklepu.</p>
@@ -411,10 +411,10 @@ footer .lang{margin-top:12px}
   const rng=document.getElementById('rng'),val=document.getElementById('val'),stt=document.getElementById('stt');
   const C={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'};
   function set(v){
-    const s=v>=2.0?'ok':v>=1.6?'warn':'bad';
+    const s=v>=1.8?'ok':'bad';
     root.style.setProperty('--st',C[s]);
     val.textContent=v.toFixed(1).replace('.',',')+' bar';
-    stt.textContent=s==='ok'?'W normie – jedź spokojnie':s==='warn'?'Za mało – dopompuj przy okazji':'Za niskie – zatrzymaj się na stacji';
+    stt.textContent=s==='ok'?'W normie – jedź spokojnie':'Za mało powietrza – dopompuj';
   }
   let touched=false; rng.addEventListener('input',()=>{touched=true;set(+rng.value)});
   set(+rng.value);
@@ -440,7 +440,7 @@ footer .lang{margin-top:12px}
   const dRL=document.getElementById('dRL');
   const co=new IntersectionObserver(es=>es.forEach(e=>{
     if(!e.isIntersecting) return; co.disconnect();
-    setTimeout(()=>dRL.setAttribute('fill','var(--warn)'),900);
+    setTimeout(()=>dRL.setAttribute('fill','var(--bad)'),900);
     setTimeout(()=>dRL.setAttribute('fill','var(--bad)'),1900);
   }),{threshold:.5});
   co.observe(document.getElementById('topcar'));

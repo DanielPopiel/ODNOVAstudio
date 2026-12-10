@@ -19,3 +19,12 @@ Stara strona: jednostronicowy szablon (2020), brak zdjęcia produktu, sekcje: he
 - Ile nakrętek w zestawie i jakie dokładnie kolory/progi pokazuje okienko (w makiecie zielony/żółty/czerwony, wartości poglądowe).
 - Cennik: na starej stronie „43 zł przy 10 zestawach lub 49 zł przy 36” – sprzeczne; w makiecie 67,45 zł (1 szt. z przesyłką) i 43 zł od 10 szt.
 - Zdjęcia produktu – na stronie nie ma ani jednego; potrzebna sesja produktowa (albo render 3D z W2).
+
+## Runda 2 (10.12.2026) – treść sprzedażowa, fakty od klienta, audyt
+- Główne warianty dla klienta: p/straznik-cisnienia-hero-jasna/ („Dzień”, Albert Sans) i p/straznik-cisnienia-hero/ („Makro”, Hanken Grotesk). W1/W2 tylko poprawione fakty.
+- Fakty: wskaźnik ma 2 kolory (zielony/czerwony) – usunięty kadr żółty z przelotu (N 7→6), żółta nakrętka na l5 przebarwiona na zieloną; 4 szt. w zestawie; opony do 3 atm (z listy wypadły szosa i auta dostawcze).
+- Jeden cennik: zestaw 4 szt. 67,45 zł z dostawą / od 10 zestawów 43 zł / firmy i logo – wycena. Hasło „od 43 zł” usunięte (mylące).
+- Nowe sekcje: „Pół bara…” (5 konkretnych skutków dla bezpieczeństwa), Portfel / Środowisko, kalkulator (5% spalania przy −0,5 bar), „Strażnik z logo” (B2B), FAQ o sztukach, ciśnieniu, kolorach, logo; pasek zaufania pod cennikiem.
+- Źródła liczb: PZPO (−0,5 bar → do 4 m dłuższe hamowanie, 1/3 krótszy bieżnik; −1 bar → +30% aquaplaning), UNECE/Michelin via Auto Świat (42% kierowców, +5% paliwa).
+- Błąd naprawiony: klasa odsłaniania `.in` kolidowała z kontenerem `.in` (wyśrodkowane nagłówki) → `.vis`.
+- Audyt: p/straznik-cisnienia-audyt/ (Familjen Grotesk + IBM Plex Mono do cytatów ze strony), język „czerwone/zielone okienko”.
