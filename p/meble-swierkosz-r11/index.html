@@ -354,10 +354,24 @@ html:not(.js) .seq{display:none}
  .pr-vcase i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#1D1E1B;box-shadow:0 0 0 3px #A3141A}
 }
 
-/* r11f (10.12.2026): telefon – kadr szafy w hero wypełnia ekran (pod nim było puste pole po usuniętych podpisach kroków) */
+
+/* r11g (11.12.2026): telefon – przypięty hero ma dokładnie wysokość ekranu, kadr szafy wypełnia całe miejsce pod tekstem
+   (wcześniej kadr miał stałe proporcje i pod nim zostawało puste pole po usuniętych podpisach kroków) */
 @media (max-width:860px){
- .scene-box{aspect-ratio:auto!important;max-height:none!important;height:clamp(280px,calc(100vh - var(--hdr-h,77px) - 290px),620px)}
- @supports (height:100svh){.scene-box{height:clamp(280px,calc(100svh - var(--hdr-h,77px) - 290px),620px)}}
+ .js .hero .pin{display:flex;flex-direction:column;align-items:stretch;height:100vh;height:100svh;min-height:0;padding-bottom:0!important;box-sizing:border-box}
+ .js .hero .hero-grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:14px}
+ .js .hero .hero-txt{flex:0 0 auto}
+ .js .hero .scene{flex:1 1 auto;min-height:0;display:flex}
+ .js .hero .scene-box{flex:1 1 auto;width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;min-height:240px}
+ .js .hero .sc-note{bottom:82px}
+}
+/* r11g: galeria na komputerze – licznik, tytuł i opis u góry obok zdjęcia, strzałki na dole (wcześniej licznik u góry, tytuł na dole i pusta przestrzeń między nimi) */
+@media (min-width:861px){
+ .car-side{justify-content:flex-start;padding-bottom:0}
+ .car-n{margin:0 0 18px}
+ .car-caps{margin:0 0 24px}
+ .cc{align-self:start}
+ .car-nav{margin-top:auto}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "Meble Świerkosz", "url": "https://meblenawymiargliwice.pl/", "image": "https://meblenawymiargliwice.pl/og.jpg", "telephone": "+48796796770", "email": "mebleswierkosz@gmail.com", "foundingDate": "1996", "address": {"@type": "PostalAddress", "streetAddress": "ul. Staromiejska 15", "postalCode": "44-109", "addressLocality": "Gliwice", "addressCountry": "PL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}], "areaServed": ["Gliwice", "Zabrze", "Knurów", "Pyskowice"], "sameAs": ["https://www.facebook.com/szafygliwice"]}</script>
@@ -409,7 +423,7 @@ html:not(.js) .seq{display:none}
 </div></section>
 
 <section class="s-light proc" id="wspolpraca"><div class="tp-stage"><div class="tp-pin"><div class="wrap">
-<div class="sh reveal"><h2>Prosty proces <br> w 6 krokach</h2><p>od pierwszego kontaktu po porządek po montażu.<br><br>Dwa pierwsze kroki są całkowicie darmowe i niezobowiązujące.</p></div>
+<div class="sh reveal"><h2>Prosty proces <br> w 6 krokach</h2><p>Od pierwszego kontaktu po porządek po montażu.<br>Dwa pierwsze kroki są całkowicie darmowe i niezobowiązujące.</p></div>
 <div class="pr">
 <ol class="pr-steps"><li><span class="k-n num">1</span><h3>Bezpłatny pomiar</h3><p>Szybki kontakt, dogodny termin i dokładny pomiar Twojego pomieszczenia. Nic to nie kosztuje i do niczego nie zobowiązuje.</p></li><li><span class="k-n num">2</span><h3>Projekt i wycena</h3><p>Słuchamy Twoich potrzeb i łączymy je z naszym doświadczeniem. Otrzymujesz indywidualny projekt, jasną wycenę oraz termin realizacji.</p></li><li><span class="k-n num">3</span><h3>Precyzyjna produkcja</h3><p>Tworzymy Twoje meble w naszym warsztacie w wybranych przez Ciebie materiałów. W każdej chwili możesz zapytać, na jakim etapie jest realizacja.</p></li><li><span class="k-n num">4</span><h3>Transport i ustalenie terminu</h3><p>Gdy meble są gotowe, kontaktujemy się z wyprzedzeniem i dobieramy dogodny dla Ciebie dzień. Przywozimy na miejsce i bezpiecznie wnosimy, niezależnie od piętra.</p></li><li><span class="k-n num">5</span><h3>Sprawny montaż</h3><p>Montaż przebiega sprawnie, czysto i z dbałością o najmniejsze szczegóły. Po wszystkim zostawiamy przestrzeń gotową do użycia.</p></li><li><span class="k-n num">6</span><h3>Gwarancja i wsparcie</h3><p>Otrzymujesz 36 miesięcy pełnej gwarancji. Jesteśmy do Twojej dyspozycji również po jej zakończeniu.</p></li></ol>
 <span class="pr-vtape" aria-hidden="true"><i></i></span><span class="pr-vcase" aria-hidden="true"><i></i></span>
