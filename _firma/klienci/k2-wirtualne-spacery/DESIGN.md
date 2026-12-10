@@ -19,3 +19,9 @@
 - 2026-12-10: film promocyjny z ich obecnej strony to stock Matterport (Nowy Jork) — nie użyty.
 - BMW Dobrzański gra „showroom/nieruchomości” (brak realizacji mieszkania z dobrym zdjęciem).
 - Higgsfield: 4 klipy × 10 kr = 40 kr (Hailuo 2.3, 1080p).
+
+## Runda 2 (11.12.2026) — uwagi Daniela
+- Hero: klatki były za słabe (1120 px q42, 6 kl./s, odszumianie) → 1440 px q56, 8 kl./s, lekkie odszumianie; przelot 420 → 640vh, żeby sceny nie zmieniały się za szybko. Waga kompletu dużego ok. 16 MB (tylko desktop).
+- Krój: Unbounded odrzucony („bajkowy”) → Geologica (nagłówki), Albert Sans bez zmian. Porównane: Familjen, Host Grotesk, Geologica, Onest.
+- W2: rysunek z brył 2D odrzucony („słaba jakość”) → Three.js: ok. 88 tys. punktów (53 tys. na telefonie), fala skanu od statywu, orbita kamery, przejście z gradientu marki w kolory materiałów, kursor rozpycha punkty, pinezki startu spaceru. Inspiracja: kropkowe modele ze scrolltide (zakładki X Daniela).
+- Naprawione nachodzenie listy etapów na „Jak wygląda współpraca” (opis tylko przy bieżącym etapie).
