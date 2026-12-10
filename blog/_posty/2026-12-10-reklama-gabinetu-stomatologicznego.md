@@ -1,0 +1,210 @@
+---
+title: "Reklama gabinetu stomatologicznego: co wolno po zmianie Kodeksu Etyki Lekarskiej i jak pozyskać pacjentów"
+seo_title: "Reklama gabinetu stomatologicznego — co wolno"
+slug: reklama-gabinetu-stomatologicznego
+description: "Reklama gabinetu stomatologicznego po zmianie KEL: co wolno na stronie, w Google i social mediach, czego unikać i lista kontrolna dla gabinetu."
+lead: "Krótka odpowiedź: od 1 stycznia 2025 r. lekarz dentysta może informować o swoich usługach (art. 71 nowego Kodeksu Etyki Lekarskiej), ale gabinet jako podmiot leczniczy nadal nie może się reklamować (art. 14 ustawy o działalności leczniczej). W praktyce wolno rzeczowo informować: zabiegi, ceny, lekarze, godziny, rejestracja. Nie wolno: obietnic efektów, „najlepszy w mieście”, presji czasu i promocji. Niżej masz tabelę, co wolno, a co nie, plan pozyskiwania pacjentów i listę kontrolną."
+date: 2026-12-10
+cluster: strony
+keywords: [reklama gabinetu stomatologicznego, marketing gabinetu stomatologicznego, czy dentysta może się reklamować, kodeks etyki lekarskiej reklama, jak pozyskać pacjentów do gabinetu stomatologicznego, strona gabinetu stomatologicznego]
+faq:
+  - q: "Czy gabinet stomatologiczny może się reklamować?"
+    a: "Gabinet jako podmiot wykonujący działalność leczniczą podlega art. 14 ustawy o działalności leczniczej: może i powinien informować o zakresie i rodzajach świadczeń, ale treść i forma tych informacji nie mogą mieć cech reklamy. Zmiana Kodeksu Etyki Lekarskiej z 2025 r. tego przepisu nie uchyliła."
+  - q: "Co zmienił nowy Kodeks Etyki Lekarskiej w sprawie reklamy?"
+    a: "Nowy KEL obowiązuje od 1 stycznia 2025 r. Zamiast dawnego zakazu reklamy art. 71 pozwala lekarzowi posługiwać się informacją o oferowanych usługach, jeśli jest zgodna z zasadami etyki. Lekarz odpowiada też za treści publikowane w jego imieniu przez inne osoby, np. agencję marketingową."
+  - q: "Czy na stronie gabinetu można podać cennik?"
+    a: "Tak. Rzeczowa informacja o cenach i formach płatności jest dopuszczalna. Ryzykowne są natomiast sformułowania typu „najtaniej”, „rabat 30% tylko do końca miesiąca” czy eksponowanie promocji, bo nadają informacji charakter reklamy."
+  - q: "Czy gabinet może publikować zdjęcia przed i po leczeniu?"
+    a: "Przepisy nie wymieniają tego wprost, a zdjęcia metamorfoz łatwo odczytać jako obietnicę efektu. Jeśli je publikujesz, rób to tylko za pisemną zgodą pacjenta, bez danych pozwalających go rozpoznać, z opisem przypadku i informacją, że efekt zależy od sytuacji klinicznej. W razie wątpliwości zapytaj prawnika okręgowej izby lekarskiej."
+  - q: "Jak odpowiadać na negatywne opinie pacjentów w Google?"
+    a: "Spokojnie i ogólnie, bez potwierdzania, że ktoś był pacjentem, i bez szczegółów leczenia, bo obowiązuje tajemnica lekarska. Zaproś do kontaktu telefonicznego lub mailowego i wyjaśnij sprawę poza internetem."
+  - q: "Ile kosztuje strona dla gabinetu stomatologicznego?"
+    a: "W ODNOVA°studio strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z opisami zabiegów, cennikiem, zespołem i formularzem od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony."
+---
+
+Reklama gabinetu stomatologicznego to temat, przy którym wielu właścicieli gabinetów woli nic nie robić, niż zrobić coś źle. Efekt jest taki, że strona nie zmienia się od lat, wizytówka Google ma trzy zdjęcia, a pacjenci trafiają do sieciówki, która ma dział marketingu i prawnika. Tymczasem od 2025 roku zasady są jaśniejsze niż wcześniej i rzeczowe informowanie o gabinecie daje sporo miejsca, żeby pacjent wybrał właśnie Ciebie.
+
+Ten poradnik jest dla lekarzy dentystów prowadzących własną praktykę i dla właścicieli klinik. Piszę z perspektywy praktyka: projektuję strony dla gabinetów, kancelarii, firm budowlanych i hoteli, i przy branżach regulowanych zawsze przechodzę z klientem przez te same punkty. To nie jest porada prawna. W sprawach granicznych najlepiej zapytać prawnika swojej okręgowej izby lekarskiej.
+
+## Krótka odpowiedź: co wolno, a czego unikać
+
+| Element | Status | Komentarz |
+|---|---|---|
+| Zakres zabiegów z opisem | wolno, a nawet trzeba | art. 14 ustawy wymaga informowania o zakresie świadczeń |
+| Cennik lub widełki cen | wolno | rzeczowo, bez „najtaniej” i bez eksponowania rabatów |
+| Lekarze: imię, nazwisko, tytuł, specjalizacja, szkolenia | wolno | fakty, bez superlatywów |
+| Godziny, adres, dojazd, parking, dostępność | wolno | to podstawowe informacje dla pacjenta |
+| Rejestracja online, formularz, telefon | wolno | im prościej, tym lepiej |
+| Wpisy edukacyjne (np. jak dbać o implant) | wolno | art. 78 KEL dopuszcza działalność edukacyjną |
+| „Najlepszy dentysta w mieście”, „bezbolesne leczenie gwarantowane” | unikaj | porównania i obietnice efektu to cechy reklamy |
+| „Promocja tylko do końca miesiąca”, kupony, rabaty | unikaj | presja czasu i zachęta cenowa to typowa reklama |
+| Opinie pacjentów wklejane na stronę jako slogan | ostrożnie | lepiej linkuj do profilu Google, niż cytuj wybrane zdania |
+| Zdjęcia przed i po | ostrożnie | tylko za zgodą, anonimowo, z opisem przypadku |
+| Lekarz polecający suplement albo kosmetyk | nie wolno | art. 71 ust. 5 KEL: autorytet lekarza nie służy do promocji niezwiązanej z zawodem |
+
+Najprostszy test: czy dany tekst **informuje** pacjenta, czy próbuje go **nakłonić**? Cennik informuje. „Tylko teraz wybielanie za pół ceny” nakłania.
+
+## Co się zmieniło w 2025 roku
+
+Do końca 2024 r. Kodeks Etyki Lekarskiej zakazywał lekarzom reklamy w ogóle. Nowy kodeks, przyjęty przez Krajowy Zjazd Lekarzy w maju 2024 r., obowiązuje od 1 stycznia 2025 r. i zmienia podejście.
+
+Najważniejsze punkty dla gabinetu:
+
+- **Art. 71 KEL** pozwala lekarzowi posługiwać się informacją o oferowanych usługach, jeśli jest zgodna z zasadami etyki. „Informacja” to w rozumieniu kodeksu każda forma przekazu, która upowszechnia wizerunek lekarza albo jego usługi — także post na Instagramie czy film na YouTube.
+- **Odpowiadasz za agencję.** Lekarz odpowiada za treści opublikowane w jego imieniu lub na jego korzyść przez inne osoby. Jeśli firma marketingowa napisze w reklamie coś niezgodnego z etyką, problem jest Twój, nie jej.
+- **Art. 71 ust. 5** zabrania używania autorytetu lekarza do promowania usług niezwiązanych z zawodem. Komentarz samorządu lekarskiego rozciąga to na produkty.
+- **Art. 73** zakazuje nieuczciwej konkurencji i wprowadzania w błąd co do usług, kwalifikacji i kosztów leczenia.
+
+## Dlaczego gabinet nadal nie może się „reklamować”
+
+Tu jest pułapka, w którą wpada wiele osób czytających nagłówki „lekarze mogą się już reklamować”. Kodeks etyki dotyczy lekarza. Gabinet, praktyka czy klinika to podmiot wykonujący działalność leczniczą, a jego obowiązuje **art. 14 ustawy o działalności leczniczej**. Ten przepis się nie zmienił: podmiot podaje do wiadomości publicznej informacje o zakresie i rodzajach świadczeń, ale ich treść i forma nie mogą mieć cech reklamy. Dotyczy to także indywidualnej praktyki lekarskiej.
+
+Za naruszenie grożą dwie ścieżki, niezależne od siebie:
+
+- **wykroczenie** z Kodeksu wykroczeń (rozpatruje sąd powszechny) — odpowiada osoba, która opublikowała informację o cechach reklamy,
+- **odpowiedzialność zawodowa** lekarza przed rzecznikiem i sądem lekarskim, gdy naruszy zasady KEL.
+
+Wniosek dla praktyki: nie potrzebujesz reklamy, żeby zdobywać pacjentów. Potrzebujesz dobrze podanej informacji w miejscach, w których pacjent szuka dentysty.
+
+## Gdzie pacjent szuka dentysty
+
+Pacjenci dzielą się mniej więcej na dwie grupy, i każda szuka inaczej.
+
+**Pacjent z bólem** wpisuje „dentysta [miasto]”, „stomatolog na NFZ”, „pogotowie stomatologiczne”. Patrzy na mapę, wybiera gabinet, który jest blisko, ma dobre opinie i wolny termin dziś. Decyzja trwa minuty. Wygrywa wizytówka Google z aktualnymi godzinami i telefonem.
+
+**Pacjent planujący leczenie** — implanty, ortodoncja, protetyka, leczenie kanałowe pod mikroskopem — porównuje kilka gabinetów przez dni albo tygodnie. Czyta opisy zabiegów, ogląda zespół i gabinet, sprawdza ceny, czyta opinie. Wygrywa strona, która odpowiada na jego pytania, zanim zadzwoni.
+
+Dlatego plan marketingu gabinetu ma dwa filary: wizytówka Google dla pierwszej grupy i strona z rzeczowymi treściami dla drugiej.
+
+## Krok 1. Wizytówka Google: informacja, nie reklama
+
+Profil Firmy w Google to dla gabinetu zwykle najważniejsze źródło nowych pacjentów i jednocześnie w pełni rzeczowa informacja: adres, godziny, telefon, zdjęcia, usługi.
+
+Co ustawić:
+
+- **Kategoria główna**: „Dentysta” albo „Klinika stomatologiczna”; dodatkowe tylko dla tego, co naprawdę robisz (np. „Ortodonta”, „Chirurg stomatologiczny”).
+- **Usługi** z krótkimi, rzeczowymi opisami: leczenie kanałowe, implanty, higienizacja, protetyka, stomatologia dziecięca. Każda usługa to szansa na pojawienie się przy konkretnym wyszukiwaniu.
+- **Godziny**, także specjalne w święta. Pacjent z bólem dzwoni tam, gdzie jest otwarte.
+- **Zdjęcia**: wejście do budynku (żeby łatwo trafić), poczekalnia, gabinet, sprzęt, zespół. Bez zdjęć pacjentów.
+- **Informacja o NFZ i dostępności** (winda, parking) w atrybutach i opisie.
+- **Link do rejestracji online**, jeśli z niej korzystasz.
+
+Wizytówkę zakładam i ustawiam w ramach każdej strony, osobno kosztuje 349 zł netto. Więcej o tym w [ofercie](/#oferta).
+
+## Krok 2. Strona gabinetu, która odpowiada na pytania pacjenta
+
+Pacjent planujący leczenie ma kilka pytań i strona powinna odpowiedzieć na każde z nich, bez szukania:
+
+1. **Czy robicie to, czego potrzebuję?** Osobna podstrona dla każdej ważnej grupy zabiegów: na czym polega, ile trwa, ile wizyt, jak się przygotować, czego się spodziewać po zabiegu. To jednocześnie najlepsza treść pod Google — pacjenci wpisują dokładnie te pytania.
+2. **Ile to kosztuje?** Cennik albo przynajmniej widełki. Brak cen to częsty powód, dla którego pacjent nie dzwoni, bo zakłada, że będzie drogo.
+3. **Kto mnie będzie leczył?** Lekarze z imieniem, nazwiskiem, tytułem, specjalizacją, ukończonymi szkoleniami i zdjęciem. Fakty, nie przymiotniki.
+4. **Jak się zapisać?** Telefon klikalny na telefonie, rejestracja online albo krótki formularz. Na każdej podstronie, nie tylko w zakładce „Kontakt”.
+5. **Jak dojechać?** Mapa, parking, wejście, piętro, winda.
+
+Szczegółowo, co musi mieć taka strona i jak ją układam, opisałem na podstronie [strona internetowa dla gabinetu stomatologicznego](/strona-internetowa-dla-gabinetu-stomatologicznego/). Ogólną listę dla każdej firmy znajdziesz w poradniku [strona internetowa dla małej firmy](/blog/strona-internetowa-dla-malej-firmy/).
+
+### Ton tekstów: jak pisać, żeby informować
+
+Różnica między informacją a reklamą często leży w jednym słowie. Kilka par dla porównania:
+
+| Zamiast (cechy reklamy) | Napisz (informacja) |
+|---|---|
+| Najlepsi implantolodzy w regionie | Implanty wszczepia lek. dent. [imię nazwisko], specjalista chirurgii stomatologicznej |
+| Bezbolesne leczenie gwarantowane | Zabiegi wykonujemy w znieczuleniu miejscowym; przy dużym stresie zapytaj o sedację |
+| Piękny uśmiech w tydzień! | Licówki kompozytowe wykonujemy zwykle podczas 1–2 wizyt |
+| Promocja: higienizacja -30% do końca miesiąca | Higienizacja (skaling, piaskowanie, fluoryzacja): [cena] zł |
+| Zaufało nam tysiące zadowolonych pacjentów | Opinie pacjentów znajdziesz w naszym profilu Google [link] |
+
+Zauważ, że druga kolumna jest bardziej konkretna. Pacjent dostaje więcej informacji, a nie mniej. Dlatego dobra strona gabinetu bez reklamy nie jest nudna — jest użyteczna.
+
+## Krok 3. Opinie pacjentów i tajemnica lekarska
+
+Opinie w Google są dla gabinetu kluczowe: wpływają na pozycję w Mapach i na decyzję pacjenta. Prosić o nie wolno, kupować nie wolno, a odpowiadać trzeba ostrożnie.
+
+**Jak zbierać:**
+- Po wizycie wyślij krótki SMS lub mail z bezpośrednim linkiem do wystawienia opinii. Bez nagród i rabatów za opinię — to i tak łamie zasady Google.
+- Nie filtruj: proś wszystkich, a nie tylko zadowolonych pacjentów.
+- Kod QR z linkiem do opinii w recepcji też działa.
+
+**Jak odpowiadać:**
+- Nie potwierdzaj, że autor był pacjentem, i nie pisz nic o jego leczeniu. Tajemnica lekarska obowiązuje także w odpowiedzi na opinię.
+- Przy negatywnej opinii: podziękuj, napisz ogólnie, że zależy Ci na wyjaśnieniu, i zaproś do kontaktu telefonicznego. Spór toczy się poza internetem.
+- Przy pozytywnej: krótko podziękuj, bez szczegółów zabiegu.
+
+Wzór odpowiedzi na negatywną opinię:
+
+> Dziękujemy za wiadomość. Ze względu na tajemnicę lekarską nie możemy odnosić się publicznie do szczegółów żadnej wizyty. Zależy nam na wyjaśnieniu sprawy — prosimy o kontakt z kierownikiem gabinetu pod numerem [telefon].
+
+Zbieranie opinii po wizycie można zautomatyzować. Robię to w ramach [opinii Google na autopilocie](/opinie-google/).
+
+## Krok 4. Social media i treści edukacyjne
+
+Nowy KEL wprost dopuszcza działalność edukacyjną lekarza i jego aktywność w mediach społecznościowych, na tych samych zasadach etyki co kontakt z pacjentem. To dobra wiadomość dla gabinetu, bo treści edukacyjne budują zaufanie lepiej niż jakikolwiek slogan.
+
+Pomysły, które mieszczą się w zasadach:
+
+- krótkie filmy „jak wygląda wizyta adaptacyjna u dziecka”,
+- odpowiedzi na częste pytania: ile trwa leczenie kanałowe, czy implant boli, jak czyścić aparat,
+- przedstawienie zespołu i sprzętu (np. jak działa mikroskop zabiegowy, skaner wewnątrzustny),
+- informacje praktyczne: nowe godziny, dyżur świąteczny, zmiana numeru telefonu.
+
+Czego unikać: postów z rabatami, konkursów z zabiegiem jako nagrodą, polecania produktów (pasty, szczoteczki, suplementy) z wizerunkiem lekarza, porównań z innymi gabinetami.
+
+Wpisy edukacyjne warto publikować także na stronie, w formie bloga albo sekcji „Pytania pacjentów”. Każdy taki tekst to szansa na wejście z Google na konkretne pytanie.
+
+## Krok 5. Płatne kampanie: Google Ads i Meta
+
+Kampanie płatne dla gabinetów są możliwe, ale wymagają dwóch rzeczy. Po pierwsze, treść reklamy musi spełniać te same zasady co strona: informacja, nie zachęta. Po drugie, platformy mają własne reguły dla usług zdrowotnych, które mogą ograniczać np. targetowanie czy niektóre treści — sprawdź je przed uruchomieniem kampanii.
+
+W praktyce dla małego gabinetu kolejność jest taka: najpierw wizytówka i strona, potem opinie, a kampania płatna dopiero wtedy, gdy wiesz, że strona zamienia odwiedziny na telefony. Inaczej płacisz za kliknięcia, które kończą się na stronie bez cennika i bez telefonu na wierzchu.
+
+## Lista kontrolna dla gabinetu stomatologicznego
+
+Przejdź przez listę z otwartą stroną i wizytówką w drugiej karcie.
+
+**Wizytówka Google**
+- [ ] Kategoria główna „Dentysta” lub „Klinika stomatologiczna”, dodatkowe tylko faktyczne
+- [ ] Usługi z rzeczowymi opisami
+- [ ] Aktualne godziny, także świąteczne
+- [ ] Zdjęcia wejścia, poczekalni, gabinetu, zespołu (bez pacjentów)
+- [ ] Informacja o NFZ, dostępności i parkingu
+- [ ] Link do strony i rejestracji
+
+**Strona**
+- [ ] Osobne podstrony dla głównych grup zabiegów
+- [ ] Cennik lub widełki cen, bez rabatów i „promocji”
+- [ ] Lekarze: imię, nazwisko, tytuł, specjalizacja, szkolenia
+- [ ] Telefon klikalny i rejestracja na każdej podstronie
+- [ ] Dojazd, parking, dostępność
+- [ ] Dane podmiotu leczniczego i polityka prywatności w stopce
+- [ ] Brak superlatywów, gwarancji efektu i porównań z konkurencją
+
+**Opinie**
+- [ ] Prośba o opinię wysyłana po każdej wizycie
+- [ ] Odpowiedzi bez szczegółów leczenia (tajemnica lekarska)
+- [ ] Żadnych nagród za opinie
+
+**Treści i kampanie**
+- [ ] Plan wpisów edukacyjnych (np. 1–2 w miesiącu)
+- [ ] Agencja lub osoba prowadząca social media zna zasady art. 71 KEL i art. 14 ustawy
+- [ ] Teksty kampanii sprawdzone tym samym testem: informuje czy nakłania?
+
+## Najczęstsze błędy w marketingu gabinetów
+
+1. **Zlecenie marketingu bez kontroli treści.** Agencja publikuje „metamorfozy” i rabaty, a odpowiedzialność zawodowa spada na lekarza.
+2. **Strona bez cen.** Pacjent planujący leczenie wybiera gabinet, który pokazał choć widełki.
+3. **Rejestracja tylko telefoniczna w godzinach pracy.** Duża część pacjentów szuka dentysty wieczorem. Formularz albo rejestracja online zbierają te zapytania.
+4. **Nieaktualne godziny w Google.** Pacjent z bólem przyjeżdża pod zamknięte drzwi i zostawia jedną gwiazdkę.
+5. **Odpowiadanie na opinie ze szczegółami leczenia.** Nawet w dobrej wierze to naruszenie tajemnicy.
+
+## Ile kosztuje strona dla gabinetu stomatologicznego
+
+Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na treściach Twojego gabinetu. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami zabiegów, cennikiem, zespołem i formularzami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne to od 199 zł miesięcznie, bez umowy na rok.
+
+Orientacyjną cenę policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Masz już stronę? Sprawdź ją w [darmowym audycie strony](/darmowy-audyt-strony/). Podobne zasady informowania o usługach obowiązują prawników — opisałem je w poradniku [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/).
+
+Chcesz zobaczyć, jak mogłaby wyglądać strona Twojego gabinetu? [Zamów trzy darmowe warianty makiety](/#zamow).
+
+## Podsumowanie
+
+Reklama gabinetu stomatologicznego w klasycznym sensie nadal jest zakazana, ale nie jest Ci potrzebna. Pacjent wybiera gabinet, który pokazał zakres leczenia, ceny, lekarzy i łatwy sposób zapisu, a w Google ma aktualny profil z opiniami. To wszystko jest rzeczową informacją, w pełni zgodną z przepisami. Zacznij od wizytówki i strony, dołóż system opinii i treści edukacyjne, a dopiero na końcu kampanie płatne.

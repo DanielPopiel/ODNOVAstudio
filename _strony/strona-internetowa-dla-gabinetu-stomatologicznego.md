@@ -70,3 +70,5 @@ Ten artykuł nie jest poradą prawną — przy wątpliwościach co do konkretnyc
 Podajesz adres obecnej strony gabinetu. Biorę zakres zabiegów, cennik, zespół i zdjęcia i w 2–3 dni przygotowuję trzy klikalne warianty — zwykle jeden jasny, „kliniczny”, jeden cieplejszy, „rodzinny”, i jeden bardziej premium. Wybierasz, poprawiamy, płacisz dopiero za zaakceptowaną stronę. Wizytówkę Google ustawiam w cenie.
 
 Widełki dla swojego zakresu sprawdzisz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/). Szerzej o kosztach piszę we wpisie [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
+
+Co wolno, a czego nie wolno w tekstach, opiniach i kampaniach gabinetu po zmianie Kodeksu Etyki Lekarskiej, opisałem z listą kontrolną w poradniku [reklama gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/).

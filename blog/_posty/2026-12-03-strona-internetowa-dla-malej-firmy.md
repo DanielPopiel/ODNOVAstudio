@@ -90,7 +90,7 @@ Nawet jeśli Cię to nie dotyczy, podstawy dostępności i tak się opłacają: 
 
 ### Branże z własnymi zasadami
 
-Niektóre zawody mają dodatkowe reguły informowania o usługach: adwokaci i radcowie prawni, lekarze i dentyści, biegli rewidenci, doradcy podatkowi. Dla prawników rozpisałem je w poradniku [reklama kancelarii prawnej — co wolno na stronie](/blog/reklama-kancelarii-prawnej/), a o pozostałych piszę na podstronach branżowych, np. [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/) i [strona dla gabinetu stomatologicznego](/strona-internetowa-dla-gabinetu-stomatologicznego/).
+Niektóre zawody mają dodatkowe reguły informowania o usługach: adwokaci i radcowie prawni, lekarze i dentyści, biegli rewidenci, doradcy podatkowi. Dla prawników rozpisałem je w poradniku [reklama kancelarii prawnej — co wolno na stronie](/blog/reklama-kancelarii-prawnej/), a o pozostałych piszę na podstronach branżowych, np. [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/) i [strona dla gabinetu stomatologicznego](/strona-internetowa-dla-gabinetu-stomatologicznego/). Dla gabinetów dentystycznych zasady po zmianie Kodeksu Etyki Lekarskiej opisałem w poradniku [reklama gabinetu stomatologicznego — co wolno](/blog/reklama-gabinetu-stomatologicznego/).
 
 ## Co musi mieć strona firmowa, żeby przynosiła zapytania
 
