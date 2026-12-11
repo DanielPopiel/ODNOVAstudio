@@ -26,3 +26,10 @@
 - W2: rysunek z brył 2D odrzucony („słaba jakość”) → Three.js: ok. 88 tys. punktów (53 tys. na telefonie), fala skanu od statywu, orbita kamery, przejście z gradientu marki w kolory materiałów, kursor rozpycha punkty, pinezki startu spaceru. Inspiracja: kropkowe modele ze scrolltide (zakładki X Daniela).
 - Naprawione nachodzenie listy etapów na „Jak wygląda współpraca” (opis tylko przy bieżącym etapie).
 - Hero (runda 2b): 4 sceny po 6 s → 3 sceny po ok. 11 s (Plac Nowy, Marriott, BMW; Balice wypadło). Każda scena to stary klip + dogrywka Hailuo 1080p 6 s od jego ostatniej klatki (3 × 10 kr.). Hailuo nie robi 10 s w 1080p, a inne modele kosztowały 96–160 kr. za klip. 7 kl./s, b ok. 21 MB.
+
+## Runda 3 (11.12.2026) — uwagi Daniela
+- Chmura punktów: z ciemnego pudełka na jasne tło sekcji (bez ramki, delikatna siatka kropek i poświata, krawędzie canvasu wygaszone maską). Kolory materiałów przyciemnione, żeby ściany nie znikały na bieli; czoło fali skanu magenta.
+- Bez długiego scrolla: zamiast 330vh przyklejonej sekcji animacja gra sama ok. 13 s, gdy model wjedzie w widok; etapy na liście klikalne, przycisk „Zeskanuj jeszcze raz”. Kamera dopasowana do kadru (odległość liczona z kąta widzenia), cały model mieści się na desktopie i telefonie.
+- Kursor: „czarna dziura” odrzucona → lekkie uniesienie punktów na niebiesko + delikatny pierścień zamiast strzałki.
+- Różowa linia nad etapami („zwykła”) → interaktywna fala kropek w gradiencie marki z 5 węzłami etapów; fala rośnie pod kursorem i przy najechaniu na etap. Naprawione niewidoczne cyfry etapów (były przezroczyste).
+- Logotypy klientów: po najechaniu skan zamienia logo w kropki (linia skanera, licznik „pkt”); na telefonie po kolei same, gdy pasek jest w widoku.
