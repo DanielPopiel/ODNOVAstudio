@@ -31,7 +31,7 @@ tworzenie stron internetowych 4400 · strony internetowe warszawa 1000 · strona
 Hub `/tworzenie-stron-internetowych/` (fraza 4 400/mies.) linkuje do wszystkich podstron — każdą nową dopisz w jego sekcji „Strony dla branż”.
 - [x] tworzenie-stron-internetowych-poznan → `/tworzenie-stron-internetowych-poznan/`
 - [x] tworzenie-stron-internetowych-wroclaw → `/tworzenie-stron-internetowych-wroclaw/`
-- [ ] tworzenie-stron-internetowych-krakow
+- [x] tworzenie-stron-internetowych-krakow → `/tworzenie-stron-internetowych-krakow/`
 - [ ] tworzenie-stron-internetowych-lodz
 - [ ] tworzenie-stron-internetowych-katowice (Śląsk: Gliwice, Rybnik, Bytom)
 - [ ] tworzenie-stron-internetowych-bydgoszcz (+ Toruń)
