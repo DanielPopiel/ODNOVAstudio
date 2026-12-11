@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>PicTic – obrazy na płótnie | hero C „Ściana w ruchu”</title>
+<meta name="description" content="Nowoczesne obrazy na płótnie PicTic – zobacz je w prawdziwej skali na ścianie salonu.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../pictic/img/salon-1-w.webp">
+<style>
+:root{
+  --paper:#f4f3f0; --white:#fbfbfa; --ink:#1a1918; --mute:#67635e; --line:#dcd9d4;
+  --gold:#b59f75; --btn:#84704b; --btn-h:#635a42; --g1:#161514; --g2:#23211f;
+  --hdr:68px;
+  /* wysokosc sciany = wysokosc kadru salonu; wszystko w skali liczone od niej */
+  --h:calc(100svh - var(--hdr));
+  --cm:calc(var(--h) * .004548);           /* 1 cm na scianie */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block}
+
+/* ---------- naglowek ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;height:var(--hdr);background:rgba(244,243,240,.94);
+  backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{height:100%;max-width:1520px;margin:0 auto;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;gap:28px}
+.logo img{height:34px;width:auto}
+.nav{display:flex;gap:clamp(16px,2.2vw,34px);margin-left:auto;font-size:15.5px;font-weight:500}
+.nav a{text-decoration:none;padding:6px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.icons{display:flex;gap:6px;align-items:center}
+.ico{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;text-decoration:none;transition:background .2s}
+.ico:hover{background:rgba(26,25,24,.06)}
+.ico svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mmenu{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative}
+.stick{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
+.wall{position:absolute;left:0;right:0;top:var(--hdr);height:var(--h);overflow:hidden;background:#8d8379}
+.track{position:absolute;left:0;top:0;height:100%;width:calc(var(--h) * 8.2233);will-change:transform;backface-visibility:hidden}
+.room{position:absolute;top:0;height:100%;width:calc(var(--h) * 2.4186);max-width:none;user-select:none;-webkit-user-drag:none}
+.room.r2,.room.r3,.room.r4{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.88) 16%,#000 20%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.88) 16%,#000 20%)}
+.r1{left:0}.r2{left:calc(var(--h) * 1.9349)}.r3{left:calc(var(--h) * 3.8698)}.r4{left:calc(var(--h) * 5.8047)}
+
+/* obraz na blejtramie: pozycja = srodek x (w jednostkach H), dol / srodek y, rozmiar w cm */
+.art{position:absolute;display:block;text-decoration:none;
+  width:calc(var(--cm) * var(--s));
+  left:calc(var(--h) * var(--x) - var(--cm) * var(--s) / 2);
+  top:calc(var(--h) * var(--y) - var(--cm) * var(--s));}
+.art.mid{top:calc(var(--h) * var(--y) - var(--cm) * var(--s) / 2)}
+.canvas{position:relative;width:100%;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.canvas img{width:100%;height:100%;object-fit:cover;border-radius:1px;
+  box-shadow:
+    0 0 0 .5px rgba(0,0,0,.28),
+    1px 1px 1px rgba(0,0,0,.22),
+    3px 5px 5px -1px rgba(0,0,0,.24),
+    calc(var(--cm) * 1.2) calc(var(--cm) * 2.2) calc(var(--cm) * 3.2) calc(var(--cm) * -.6) rgba(20,14,8,.34),
+    calc(var(--cm) * 2.4) calc(var(--cm) * 5) calc(var(--cm) * 8) calc(var(--cm) * -1.5) rgba(20,14,8,.18);
+  transition:box-shadow .45s}
+/* krawedz blejtramu: delikatne swiatlo z lewej, cien po prawej */
+.canvas::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,0) 6%,rgba(0,0,0,0) 92%,rgba(0,0,0,.14));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.art:hover .canvas,.art:focus-visible .canvas{transform:translateY(calc(var(--cm) * -1))}
+.art:hover .canvas img,.art:focus-visible .canvas img{box-shadow:
+    0 0 0 .5px rgba(0,0,0,.28),1px 1px 1px rgba(0,0,0,.22),3px 6px 7px -1px rgba(0,0,0,.24),
+    calc(var(--cm) * 1.8) calc(var(--cm) * 3.4) calc(var(--cm) * 4.4) calc(var(--cm) * -.6) rgba(20,14,8,.36),
+    calc(var(--cm) * 3.2) calc(var(--cm) * 7) calc(var(--cm) * 11) calc(var(--cm) * -1.5) rgba(20,14,8,.2)}
+.art:focus-visible{outline:none}
+.art:focus-visible .canvas{outline:2px solid var(--white);outline-offset:4px}
+.cap{position:absolute;left:50%;top:calc(100% + var(--cm) * 2);transform:translateX(-50%);
+  width:max-content;max-width:max(100%, calc(var(--cm) * 44));padding:.42em .75em .48em;text-align:center;line-height:1.2;color:var(--ink);
+  background:rgba(251,251,250,.93);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 3px 10px -4px rgba(0,0,0,.25);
+  font-size:max(11px, calc(var(--h) * .0152))}
+.cap b{display:block;font:400 1.08em/1.15 Gloock,Georgia,serif}
+.cap span{display:block;margin-top:.18em;font-weight:500;color:var(--mute)}
+.cap span i{font-style:normal;color:var(--ink);font-weight:600}
+.pair .cap{max-width:calc(100% + var(--cm) * 10)}
+
+/* tekst na scianie */
+.copy{position:absolute;z-index:3;left:clamp(22px,5vw,84px);top:calc(var(--hdr) + clamp(28px, 7.5vh, 96px));
+  width:min(44vw, calc(var(--h) * .95));will-change:transform,opacity}
+.copy h1{font:400 clamp(40px, min(4.5vw, calc(var(--h) * .078)), 70px)/1.02 Gloock,Georgia,serif;letter-spacing:-.012em;color:var(--ink)}
+.copy p{margin-top:clamp(14px,2.2vh,24px);max-width:34ch;font-size:clamp(16px,1.25vw,18.5px);color:#2a2725}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,30px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15.5px/1 Karla,sans-serif;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn-p{background:var(--btn);color:#fff}
+.btn-p:hover{background:var(--btn-h)}
+.btn-p svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.btn-s{border:1px solid rgba(26,25,24,.55);color:var(--ink);background:rgba(251,251,250,.22)}
+.btn-s:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+.hint{position:absolute;z-index:3;left:clamp(22px,5vw,84px);bottom:22px;display:none;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#2a2725}
+.hint svg{width:30px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}
+.prog{position:absolute;z-index:4;left:0;right:0;bottom:0;height:3px;background:rgba(251,251,250,.35);display:none}
+.prog i{position:absolute;inset:0;background:var(--g2);transform-origin:0 50%;transform:scaleX(0)}
+
+/* tryb przewijania (JS i bez ograniczenia ruchu) */
+@media (prefers-reduced-motion:no-preference){
+  .js .hero{height:350vh}
+  .js .stick{position:sticky;top:0}
+  .js .hint{display:flex}
+  .js .prog{display:block}
+}
+/* bez JS albo bez ruchu: sciana przewijana palcem/kolkiem w poziomie */
+html:not(.js) .wall{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+@media (prefers-reduced-motion:reduce){
+  .wall{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .track{position:relative;will-change:auto}
+  .art{scroll-snap-align:center}
+  .canvas,.canvas img{transition:none}
+}
+html:not(.js) .track{position:relative}
+html:not(.js) .art{scroll-snap-align:center}
+
+/* ---------- pasek konca ---------- */
+.next{background:var(--g1);color:#e9e6e0}
+.next-in{max-width:1520px;margin:0 auto;padding:30px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.next p{font:400 21px/1.3 Gloock,Georgia,serif}
+.next a{color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(181,159,117,.45);padding-bottom:2px}
+.next a:hover{color:#d4c19a}
+
+/* ---------- telefon ---------- */
+@media (max-width:860px){
+  .nav{display:none}
+  .icons{margin-left:auto}
+  .mmenu{display:block;position:relative}
+  .mmenu summary{list-style:none;cursor:pointer}
+  .mmenu summary::-webkit-details-marker{display:none}
+  .mmenu .x{display:none}
+  .mmenu[open] .x{display:block}.mmenu[open] .b{display:none}
+  .mpanel{position:fixed;left:0;right:0;top:var(--hdr);background:var(--white);border-bottom:1px solid var(--line);
+    padding:8px clamp(18px,4vw,56px) 18px;display:grid;box-shadow:0 18px 30px -18px rgba(0,0,0,.25)}
+  .mpanel a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 21px/1.2 Gloock,Georgia,serif}
+  .mpanel a:last-child{border-bottom:0}
+}
+@media (max-width:760px){
+  :root{--hdr:58px;
+    --h:clamp(330px, calc(100svh - var(--hdr) - 318px), 128vw)}
+  .logo img{height:28px}
+  .ico{width:40px;height:40px}
+  .wall{top:auto;bottom:0}
+  .copy{left:20px;right:20px;width:auto;top:calc(var(--hdr) + 20px)}
+  .copy h1{font-size:clamp(34px, 9.4vw, 44px);line-height:1.04}
+  .copy p{font-size:15.5px;margin-top:10px;max-width:none}
+  .cta{margin-top:16px;gap:8px}
+  .btn{min-height:46px;padding:0 17px;font-size:15px}
+  .hint{display:none!important}
+  .cap{font-size:10.5px;padding:.35em .6em .4em}
+  .btn-p svg{display:none}
+  .next p{font-size:18px}
+}
+@media (max-width:360px){
+  .btn{padding:0 15px;font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="../pictic/" aria-label="PicTic – strona główna"><img src="../pictic/img/logo.png" width="592" height="200" alt="PicTic"></a>
+    <nav class="nav" aria-label="Główne menu">
+      <a href="../pictic/#pokoje">Obrazy</a>
+      <a href="../pictic/#przymierz">Przymierz na ścianie</a>
+      <a href="../pictic/#zamowienie">Na zamówienie</a>
+      <a href="../pictic/#zamowienie-voucher">Voucher</a>
+      <a href="../pictic/#blog">Inspiracje</a>
+    </nav>
+    <div class="icons">
+      <a class="ico" href="../pictic/#pokoje" aria-label="Szukaj obrazu"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+      <a class="ico" href="../pictic/#bestsellery" aria-label="Koszyk"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></a>
+      <details class="mmenu">
+        <summary class="ico" aria-label="Menu"><svg class="b" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav class="mpanel" aria-label="Menu na telefonie">
+          <a href="../pictic/#pokoje">Obrazy</a>
+          <a href="../pictic/#przymierz">Przymierz na ścianie</a>
+          <a href="../pictic/#zamowienie">Na zamówienie</a>
+          <a href="../pictic/#zamowienie-voucher">Voucher</a>
+          <a href="../pictic/#blog">Inspiracje</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="Obrazy PicTic na ścianie salonu">
+  <div class="stick">
+    <div class="wall" id="wall">
+      <div class="track" id="track">
+        <img class="room r1" src="../pictic/img/salon-1-w.webp" width="2600" height="1075" alt="" fetchpriority="high">
+        <img class="room r2" src="../pictic/img/salon-2-w.webp" width="2600" height="1075" alt="" decoding="async">
+        <img class="room r3" src="../pictic/img/salon-3-w.webp" width="2600" height="1075" alt="" decoding="async">
+        <img class="room r4" src="../pictic/img/salon-4-w.webp" width="2600" height="1075" alt="" decoding="async">
+
+        <!-- pokoj 1: bezowa sciana -->
+        <a class="art" style="--x:1.24437;--y:.49085;--s:100" href="https://pictic.pl/obraz-ciemna-elegancja/">
+          <span class="canvas"><img src="../pictic/img/PT000045-p.webp" width="720" height="720" alt="Obraz Ciemna Elegancja"></span>
+          <span class="cap"><b>Ciemna Elegancja</b><span>100×100 cm · <i>397 zł</i></span></span>
+        </a>
+        <a class="art mid" style="--x:2.294;--y:.27;--s:70" href="https://pictic.pl/obraz-sciezka-przez-cisze/">
+          <span class="canvas"><img src="../pictic/img/PT000085-p-s.webp" width="480" height="480" alt="Obraz Ścieżka Przez Ciszę" decoding="async"></span>
+          <span class="cap"><b>Ścieżka Przez Ciszę</b><span>70×70 cm · <i>257 zł</i></span></span>
+        </a>
+
+        <!-- pokoj 2: szalwia -->
+        <a class="art pair" style="--x:3.0383;--y:.49085;--s:50" href="https://pictic.pl/obraz-monalisa-tajemnica-usmiechu/">
+          <span class="canvas"><img src="../pictic/img/PT000082-p-s.webp" width="480" height="480" alt="Obraz Mona Lisa Tajemnica Uśmiechu" decoding="async"></span>
+          <span class="cap"><b>Mona Lisa Tajemnica Uśmiechu</b><span>50×50 cm · <i>197 zł</i></span></span>
+        </a>
+        <a class="art pair" style="--x:3.3203;--y:.49085;--s:50" href="https://pictic.pl/obraz-nowa-epoka-marilyn/">
+          <span class="canvas"><img src="../pictic/img/PT000144-p-s.webp" width="480" height="480" alt="Obraz Nowa Epoka Marilyn" decoding="async"></span>
+          <span class="cap"><b>Nowa Epoka Marilyn</b><span>50×50 cm · <i>197 zł</i></span></span>
+        </a>
+        <a class="art mid " style="--x:4.229;--y:.27;--s:80" href="https://pictic.pl/obraz-apollo-party/">
+          <span class="canvas"><img src="../pictic/img/PT000261-p.webp" width="720" height="720" alt="Obraz Apollo Party" decoding="async"></span>
+          <span class="cap"><b>Apollo Party</b><span>80×80 cm · <i>297 zł</i></span></span>
+        </a>
+
+        <!-- pokoj 3: grafit -->
+        <a class="art " style="--x:5.1142;--y:.49085;--s:90" href="https://pictic.pl/obraz-abstrakcyjna-refleksja/">
+          <span class="canvas"><img src="../pictic/img/PT000206-p.webp" width="720" height="720" alt="Obraz Abstrakcyjna Refleksja" decoding="async"></span>
+          <span class="cap"><b>Abstrakcyjna Refleksja</b><span>90×90 cm · <i>347 zł</i></span></span>
+        </a>
+        <a class="art mid" style="--x:6.164;--y:.27;--s:70" href="https://pictic.pl/obraz-przeplatanie-dusz/">
+          <span class="canvas"><img src="../pictic/img/PT000057-p-s.webp" width="480" height="480" alt="Obraz Przeplatanie Dusz" decoding="async"></span>
+          <span class="cap"><b>Przeplatanie Dusz</b><span>70×70 cm · <i>257 zł</i></span></span>
+        </a>
+
+        <!-- pokoj 4: terakota -->
+        <a class="art" style="--x:7.0491;--y:.49085;--s:100" href="https://pictic.pl/obraz-wladca-kanapy/">
+          <span class="canvas"><img src="../pictic/img/PT000231-p.webp" width="720" height="720" alt="Obraz Władca Kanapy" decoding="async"></span>
+          <span class="cap"><b>Władca Kanapy</b><span>100×100 cm · <i>397 zł</i></span></span>
+        </a>
+        <a class="art" style="--x:7.643;--y:.42;--s:50" href="https://pictic.pl/obraz-mlody-elvis/">
+          <span class="canvas"><img src="../pictic/img/PT000159-p-s.webp" width="480" height="480" alt="Obraz Młody Elvis" decoding="async"></span>
+          <span class="cap"><b>Młody Elvis</b><span>50×50 cm · <i>197 zł</i></span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="copy" id="copy">
+      <h1>Obraz, który zmienia cały pokój.</h1>
+      <p>Każde płótno wisi tu w prawdziwej skali, nad sofą o szerokości 220 cm. Przewiń i przejdź wzdłuż ściany.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="../pictic/#przymierz"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 15l4.5-4.5L13 15l3-3 4 4"/></svg>Przymierz na swojej ścianie</a>
+        <a class="btn btn-s" href="../pictic/#bestsellery">Bestsellery</a>
+      </div>
+    </div>
+
+    <div class="hint" id="hint"><svg viewBox="0 0 30 12"><path d="M0 6h28M23 1l5 5-5 5"/></svg>Przewiń, ściana przesunie się w bok</div>
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="next-in">
+    <p>Dalej: reszta strony jak w obecnej wersji</p>
+    <a href="../pictic/">Zobacz obecną wersję PicTic</a>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var hero=document.getElementById('hero'), wall=document.getElementById('wall'),
+      track=document.getElementById('track'), copy=document.getElementById('copy'),
+      hint=document.getElementById('hint'), bar=document.getElementById('bar');
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var TRACK=8.2233, FIRST=1.24437;
+  var H=0, vw=0, x0=0, x1=0, top0=0, dist=1, mobile=false, cur=0, tgt=0, raf=0, on=false;
+
+  function measure(){
+    on=!rm.matches;
+    if(!on){track.style.transform='';copy.style.transform='';copy.style.opacity='';copy.style.visibility='';
+      if(!wall.dataset.s&&innerWidth<761){wall.scrollLeft=Math.max(0,1.24437*wall.clientHeight-innerWidth/2);wall.dataset.s=1}return}
+    H=wall.clientHeight; vw=document.documentElement.clientWidth; mobile=vw<761;
+    // na telefonie start z pierwszym obrazem na srodku ekranu
+    x0=mobile?Math.min(0, vw/2-FIRST*H):0;
+    x1=Math.min(x0, mobile?vw/2-7.2*H:vw-TRACK*H);
+    top0=hero.getBoundingClientRect().top+window.scrollY;
+    dist=Math.max(1, hero.offsetHeight-window.innerHeight);
+    tgt=prog(); cur=tgt; apply(cur);
+  }
+  function prog(){var p=(window.scrollY-top0)/dist;return p<0?0:p>1?1:p}
+  function apply(p){
+    // lekkie wygladzenie poczatku i konca jazdy
+    var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, m=p*.35+e*.65;
+    var x=x0+(x1-x0)*m;
+    track.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+    bar.style.transform='scaleX('+p.toFixed(4)+')';
+    if(mobile){
+      copy.style.transform='';copy.style.opacity='';copy.style.visibility='';
+    }else{
+      var f=Math.min(1,p/.2);
+      copy.style.transform='translate3d('+(x*1.15).toFixed(2)+'px,0,0)';
+      copy.style.opacity=(1-f).toFixed(3);
+      copy.style.visibility=f>=1?'hidden':'';
+    }
+    hint.style.opacity=Math.max(0,1-p/.06).toFixed(3);
+  }
+  function tick(){
+    var d=tgt-cur;
+    cur=Math.abs(d)<.00015?tgt:cur+d*.2;
+    apply(cur);
+    raf=cur!==tgt?requestAnimationFrame(tick):0;
+  }
+  function onScroll(){
+    if(!on)return;
+    tgt=prog();
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  var rt=0;
+  function onResize(){clearTimeout(rt);rt=setTimeout(measure,80)}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onResize);
+  if(rm.addEventListener)rm.addEventListener('change',measure);
+  window.addEventListener('load',measure);
+  measure();
+  // menu na telefonie: zamknij po wyborze
+  var dm=document.querySelector('.mmenu');
+  if(dm)dm.addEventListener('click',function(e){if(e.target.closest('.mpanel a'))dm.removeAttribute('open')});
+})();
+</script>
+</body>
+</html>

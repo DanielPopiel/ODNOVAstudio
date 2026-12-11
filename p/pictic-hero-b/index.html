@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PicTic – obrazy na płótnie (szkic hero B)</title>
+<script>if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="preload" as="image" href="../pictic/img/PT000045-p.webp">
+<style>
+:root{
+  --paper:#f4f3f0;--white:#fbfbfa;--ink:#1a1918;--ink2:#3b3936;--mute:#67635e;--line:#dcd9d4;
+  --gold:#b59f75;--btn:#84704b;--btn-h:#635a42;--graph:#161514;--graph2:#23211f;
+  --hdr:64px;--p:clamp(20px,3.2vw,48px);--r:clamp(300px,27vw,400px);
+  --sans:"Familjen Grotesk",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- nagłówek ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:32px;
+  padding:0 var(--p);background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a,.mnav nav a{text-decoration:none;font-size:15px;color:var(--ink2)}
+.nav a:hover,.mnav nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--gold)}
+.icons{display:flex;gap:6px}
+.icon{display:grid;place-items:center;width:40px;height:40px;color:var(--ink);border-radius:50%}
+.icon:hover{background:var(--white)}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.mnav{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative}
+.stage{position:relative;min-height:100vh;min-height:100svh;padding:var(--hdr) var(--p) 0;
+  display:grid;grid-template-columns:1fr var(--r);grid-template-rows:1fr auto;overflow:hidden}
+.lines{position:absolute;inset:0;pointer-events:none}
+.lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.lines i:nth-child(1){left:var(--p)}
+.lines i:nth-child(2){right:var(--p)}
+.lines i:nth-child(3){right:calc(var(--p) + var(--r))}
+
+.intro{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(28px,5vh,56px) clamp(20px,3vw,44px) clamp(24px,4vh,40px) clamp(20px,2.4vw,36px);transform-origin:0 0}
+.disp{font-weight:500;font-size:clamp(54px,9.2vw,150px);line-height:.94;letter-spacing:-.035em;max-width:9.5em;text-wrap:balance}
+.disp em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--ink2)}
+.below{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.lead{max-width:32em;color:var(--ink2);font-size:17px;line-height:1.5}
+.links{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;
+  font:500 16px/1 var(--sans);text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--white);
+  border-radius:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--btn-h);border-color:var(--btn-h)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink2)}
+.btn.ghost:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn:focus-visible,.size:focus-visible,.icon:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.lot{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(24px,4vh,40px)}
+.cell{display:flex;align-items:flex-end;justify-content:space-between;padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+.slot{width:clamp(150px,13vw,200px);aspect-ratio:1}
+.art{width:100%;height:100%;position:relative;background:var(--white)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art img+img{opacity:0}
+.js .art img+img{opacity:1;clip-path:inset(100% 0 0 0)}
+.lotno{font-size:13px;color:var(--mute);text-align:right;line-height:1.3}
+.lotno b{display:block;font-weight:500;font-size:44px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.card{padding:0 24px}
+.card div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.card div:last-child{border-bottom:0}
+.card dt{color:var(--mute)}
+.card dd{text-align:right;color:var(--ink)}
+.card .nm{font-family:var(--serif);font-size:21px;line-height:1.2}
+.card .pr{font-weight:600}
+
+.side{display:none}
+
+/* pasek końcowy */
+.bar{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:28px;padding:18px 24px;border-top:1px solid var(--line);
+  background:var(--paper)}
+.bar .id{min-width:0;flex:1 1 auto}
+.bar .id small{display:block;font-size:13px;color:var(--mute)}
+.bar .id strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sizes{display:flex;border:1px solid var(--line);background:var(--white)}
+.size{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;min-width:58px;height:48px;padding:0 10px;
+  font:500 15px/1 var(--sans);color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
+.size:first-child{border-left:0}
+.size:hover{color:var(--ink);background:var(--paper)}
+.size[aria-pressed="true"]{background:var(--graph2);color:var(--white)}
+.size span{font-size:12px;color:inherit;opacity:.7;margin-left:1px}
+.price{min-width:92px;text-align:right}
+.price small{display:block;font-size:13px;color:var(--mute)}
+.price b{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.acts{display:flex;gap:10px}
+
+/* ---------- tryb z animacją (.js) ---------- */
+.js .hero{height:280vh}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.js .art{position:absolute;left:0;top:0;width:auto;height:auto;transform-origin:0 0;will-change:transform;z-index:3;
+  box-shadow:0 1px 2px rgba(22,21,20,.06),0 18px 40px -18px rgba(22,21,20,.28)}
+.js .slot{background:rgba(251,251,250,var(--f,1));outline:1px solid rgba(220,217,212,var(--f,1))}
+.js .cell{border-bottom-color:rgba(220,217,212,var(--f,1))}
+.js .bar{position:absolute;left:var(--p);right:var(--p);bottom:0;opacity:0;visibility:hidden;z-index:4}
+.js .bar.on{visibility:visible}
+.js .side{display:block;position:absolute;opacity:0;z-index:2}
+.side-l{left:calc(var(--p) + 36px);bottom:calc(var(--barh,100px) + 32px);max-width:calc(var(--sidew,300px) - var(--p) - 72px)}
+.side-l .n{font-size:clamp(64px,6vw,104px);font-weight:500;line-height:.9;letter-spacing:-.04em}
+.side-l .t{font-family:var(--serif);font-size:clamp(24px,2.1vw,34px);line-height:1.1;margin-top:18px}
+.side-l .s{color:var(--mute);font-size:15px;margin-top:8px}
+.side-r{right:calc(var(--p) + 36px);top:calc(var(--hdr) + 28px);width:calc(var(--sidew,300px) - var(--p) - 72px);list-style:none}
+.side-r li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;transition:color .3s}
+.side-r li:first-child{border-top:1px solid var(--line)}
+.side-r li span{font-family:var(--serif);font-size:19px}
+.side-r li.on{color:var(--ink)}
+.side-r li.on b{color:var(--btn)}
+.side-r b{font-weight:500;min-width:22px}
+
+/* ---------- koniec ---------- */
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px var(--p);border-top:1px solid var(--line);background:var(--white);color:var(--ink2)}
+.next a{color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--gold)}
+
+/* ---------- telefon / tablet ---------- */
+@media (max-width:1100px){.nav{gap:20px}.nav a{font-size:14px}}
+@media (max-width:980px){
+  :root{--hdr:58px}
+  .nav{display:none}
+  .icons{margin-left:auto}
+  .mnav{display:block;position:relative}
+  .mnav summary{list-style:none;cursor:pointer}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav[open] .ic-open{display:none}
+  .mnav:not([open]) .ic-close{display:none}
+  .mnav nav{position:fixed;left:0;right:0;top:var(--hdr);background:var(--paper);border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;padding:8px var(--p) 20px}
+  .mnav nav a{font-size:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .top{gap:12px}
+  .logo img{height:26px}
+}
+@media (max-width:760px){
+  :root{--p:16px}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .lines i:nth-child(3){display:none}
+  .intro{grid-column:1;grid-row:1;padding:24px 16px 0;justify-content:flex-start}
+  .disp{font-size:clamp(40px,12.6vw,64px);line-height:.95}
+  .below{display:block;margin-top:22px;padding-top:16px}
+  .lead{font-size:16px}
+  .links{margin-top:16px}
+  .links .btn{flex:1 1 0;padding:0 12px;font-size:15px}
+  .lot{grid-column:1;grid-row:2;flex-direction:row;align-items:stretch;justify-content:flex-start;padding:22px 16px 20px;gap:16px}
+  .cell{padding:0;border:0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+  .slot{width:118px}
+  .lotno{display:none}
+  .card{padding:0;flex:1;min-width:0;border-top:1px solid var(--line)}
+  .card div{padding:6px 0;font-size:13px;gap:8px}
+  .card dt{white-space:nowrap}
+  .card .nm{font-size:16px}
+  .card .tech{display:none}
+  .bar{grid-row:3;flex-wrap:wrap;gap:12px;padding:14px 16px 16px}
+  .bar .id{flex:1 1 60%}
+  .bar .id strong{font-size:20px}
+  .price{min-width:0}
+  .price b{font-size:22px}
+  .sizes{order:3;flex:1 1 100%}
+  .size{flex:1 1 0;min-width:0;height:44px;padding:0 4px;font-size:14px}
+  .size span{display:none}
+  .acts{order:4;flex:1 1 100%}
+  .acts .btn{flex:1 1 0;padding:0 10px;font-size:15px;min-height:46px}
+  .js .hero{height:210vh}
+  .js .bar .id strong{display:none}
+  .stage{align-content:start}
+  .slot{width:136px}
+  .js .side-l{left:16px;right:16px;bottom:auto;max-width:none;display:flex;align-items:baseline;gap:12px}
+  .side-l .n{font-size:40px}
+  .side-l .t{font-size:22px;margin:0}
+  .side-l .s{display:none}
+  .js .bar{left:0;right:0}
+  .next{flex-direction:column;align-items:flex-start;padding:24px 16px}
+}
+@media (max-width:370px){.disp{font-size:38px}.card dt{display:none}.card div{justify-content:flex-start}.card dd{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../pictic/" aria-label="PicTic – strona główna"><img src="../pictic/img/logo.png" alt="PicTic" width="592" height="200"></a>
+  <nav class="nav" aria-label="Główne menu">
+    <a href="../pictic/#pokoje">Obrazy</a>
+    <a href="../pictic/#przymierz">Przymierz na ścianie</a>
+    <a href="../pictic/#zamowienie">Na zamówienie</a>
+    <a href="../pictic/#zamowienie-voucher">Voucher</a>
+    <a href="../pictic/#blog">Inspiracje</a>
+  </nav>
+  <div class="icons">
+    <a class="icon" href="../pictic/#pokoje" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+    <a class="icon" href="../pictic/" aria-label="Koszyk"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a>
+  </div>
+  <details class="mnav">
+    <summary class="icon" aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg><svg class="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></summary>
+    <nav aria-label="Menu na telefonie">
+      <a href="../pictic/#pokoje">Obrazy</a>
+      <a href="../pictic/#przymierz">Przymierz na ścianie</a>
+      <a href="../pictic/#zamowienie">Na zamówienie</a>
+      <a href="../pictic/#zamowienie-voucher">Voucher</a>
+      <a href="../pictic/#blog">Inspiracje</a>
+    </nav>
+  </details>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="stage">
+    <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="intro">
+      <h1 class="disp" id="h1">Obraz, który zmienia <em>cały pokój.</em></h1>
+      <div class="below">
+        <p class="lead">Nowoczesne obrazy na płótnie, naciągnięte na drewniany blejtram. Każdy w pięciu rozmiarach, od 50 do 100&nbsp;cm.</p>
+        <div class="links">
+          <a class="btn" href="../pictic/#pokoje">Zobacz obrazy</a>
+          <a class="btn ghost" href="../pictic/#przymierz">Przymierz na ścianie</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lot">
+      <div class="cell">
+        <div class="slot">
+          <div class="art">
+            <img src="../pictic/img/PT000045-p.webp" alt="Obraz Ciemna Elegancja" width="720" height="720" fetchpriority="high">
+            <img src="../pictic/img/PT000261-p.webp" alt="" width="720" height="720" decoding="async">
+            <img src="../pictic/img/PT000085-p.webp" alt="" width="720" height="720" decoding="async">
+          </div>
+        </div>
+        <p class="lotno">Pozycja<b class="num" data-f="lot">01</b></p>
+      </div>
+      <dl class="card">
+        <div><dt>Nr</dt><dd class="num" data-f="code">PT000045</dd></div>
+        <div><dt>Nazwa</dt><dd class="nm" data-f="name">Ciemna Elegancja</dd></div>
+        <div class="tech"><dt>Technika</dt><dd>Płótno na drewnianym blejtramie</dd></div>
+        <div><dt>Wymiary</dt><dd class="num">50–100 cm</dd></div>
+        <div><dt>Cena</dt><dd class="num pr">od 197 zł</dd></div>
+      </dl>
+    </div>
+
+    <div class="side side-l" aria-hidden="true">
+      <div class="n num" data-f="lot">01</div>
+      <div class="t" data-f="name">Ciemna Elegancja</div>
+      <div class="s">Płótno na drewnianym blejtramie</div>
+    </div>
+    <ol class="side side-r" aria-hidden="true">
+      <li class="on"><b class="num">01</b><span>Ciemna Elegancja</span></li>
+      <li><b class="num">02</b><span>Apollo Party</span></li>
+      <li><b class="num">03</b><span>Ścieżka Przez Ciszę</span></li>
+    </ol>
+
+    <div class="bar" role="group" aria-label="Wybór rozmiaru">
+      <div class="id"><small class="num">Nr <span data-f="code">PT000045</span></small><strong data-f="name">Ciemna Elegancja</strong></div>
+      <div class="sizes" role="radiogroup" aria-label="Rozmiar w cm">
+        <button class="size num" type="button" aria-pressed="true" data-s="50">50<span>×50</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="70">70<span>×70</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="80">80<span>×80</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="90">90<span>×90</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="100">100<span>×100</span></button>
+      </div>
+      <div class="price"><small class="num" data-f="dim">50 × 50 cm</small><b class="num" data-f="price">197 zł</b></div>
+      <div class="acts">
+        <a class="btn" data-f="href" href="https://pictic.pl/obraz-ciemna-elegancja/">Dodaj do koszyka</a>
+        <a class="btn ghost" href="../pictic/#przymierz">Przymierz na ścianie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <p>Dalej: reszta strony jak w obecnej wersji</p>
+  <a href="../pictic/">Przejdź do obecnej wersji</a>
+</section>
+</main>
+
+<script>
+(function(){
+  var LOTS=[
+    {lot:'01',code:'PT000045',name:'Ciemna Elegancja',slug:'ciemna-elegancja'},
+    {lot:'02',code:'PT000261',name:'Apollo Party',slug:'apollo-party'},
+    {lot:'03',code:'PT000085',name:'Ścieżka Przez Ciszę',slug:'sciezka-przez-cisze'}
+  ];
+  var PRICES={50:197,70:257,80:297,90:347,100:397};
+  var root=document.documentElement;
+  var bar=document.querySelector('.bar');
+  var cur=0, size=50;
+
+  function fill(i){
+    var L=LOTS[i];
+    document.querySelectorAll('[data-f="lot"]').forEach(function(e){e.textContent=L.lot});
+    document.querySelectorAll('[data-f="code"]').forEach(function(e){e.textContent=L.code});
+    document.querySelectorAll('[data-f="name"]').forEach(function(e){e.textContent=L.name});
+    document.querySelector('[data-f="href"]').href='https://pictic.pl/obraz-'+L.slug+'/';
+    document.querySelector('.art img').alt='Obraz '+L.name;
+    document.querySelectorAll('.side-r li').forEach(function(li,k){li.classList.toggle('on',k===i)});
+  }
+  // rozmiary działają zawsze (także bez animacji)
+  bar.querySelectorAll('.size').forEach(function(b){
+    b.addEventListener('click',function(){
+      size=+b.dataset.s;
+      bar.querySelectorAll('.size').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      bar.querySelector('[data-f="price"]').textContent=PRICES[size]+' zł';
+      bar.querySelector('[data-f="dim"]').textContent=size+' × '+size+' cm';
+    });
+  });
+
+  if(!root.classList.contains('js'))return;
+
+  var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),
+      art=document.querySelector('.art'),slot=document.querySelector('.slot'),
+      imgs=art.querySelectorAll('img'),intro=document.querySelector('.intro'),
+      card=document.querySelector('.card'),lotno=document.querySelector('.lotno'),line3=document.querySelector('.lines i:nth-child(3)'),
+      sideL=document.querySelector('.side-l'),sideR=document.querySelector('.side-r'),
+      header=document.querySelector('.top');
+  var G={},target=0,p=-1,raf=0,lastIdx=-1,mobile=false;
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function seg(v,a,b){return clamp((v-a)/(b-a))}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+
+  function measure(){
+    mobile=innerWidth<=760;
+    var st=stage.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+    var W=stage.clientWidth,H=stage.clientHeight,hdr=header.offsetHeight;
+    var barH=bar.offsetHeight,gap=mobile?16:24;
+    var S=Math.min(H-hdr-barH-gap*2-(mobile?60:0),W-(mobile?32:96));
+    if(!mobile)S=Math.min(S,W*.56);
+    S=Math.round(S);
+    var ey=hdr+gap;
+    if(mobile){
+      sideL.style.display='';
+      var lh=sideL.offsetHeight,blk=lh+14+S,t0=Math.round(hdr+Math.max(gap,(H-hdr-barH-blk)/2));
+      sideL.style.top=t0+'px';ey=t0+lh+14;
+    }else{sideL.style.top=''}
+    G={sx:sr.left-st.left,sy:sr.top-st.top,ss:sr.width,
+       ex:Math.round((W-S)/2),ey:ey,es:S};
+    art.style.width=art.style.height=S+'px';
+    stage.style.setProperty('--barh',barH+'px');
+    stage.style.setProperty('--sidew',Math.max(0,(W-S)/2)+'px');
+    var showSides=!mobile&&(W-S)/2>250;
+    sideR.style.display=showSides?'':'none';
+    if(!mobile)sideL.style.display=showSides?'':'none';
+    p=-1;
+  }
+
+  function progress(){
+    var r=hero.getBoundingClientRect(),span=hero.offsetHeight-stage.offsetHeight;
+    return span>0?clamp(-r.top/span):0;
+  }
+
+  function render(v){
+    // 1) wzrost obrazu
+    var g=ease(seg(v,0,mobile?.62:.7));
+    var x=G.sx+(G.ex-G.sx)*g,y=G.sy+(G.ey-G.sy)*g,s=(G.ss+(G.es-G.ss)*g)/G.es;
+    art.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+s.toFixed(5)+')';
+    // 2) napis odpływa i maleje
+    var h=easeOut(seg(v,0,mobile?.32:.42));
+    intro.style.transform='translate3d(0,'+(-h*70).toFixed(1)+'px,0) scale('+(1-h*.12).toFixed(4)+')';
+    intro.style.opacity=(1-h).toFixed(3);
+    // 3) karta znika, pasek się pojawia
+    var c=seg(v,mobile?.18:.3,mobile?.36:.5);
+    card.style.opacity=lotno.style.opacity=line3.style.opacity=(1-c).toFixed(3);
+    card.style.transform='translate3d(0,'+(c*24).toFixed(1)+'px,0)';
+    stage.style.setProperty('--f',(1-c).toFixed(3));
+    var b=easeOut(seg(v,mobile?.58:.66,mobile?.78:.84));
+    bar.style.opacity=b.toFixed(3);
+    bar.style.transform='translate3d(0,'+((1-b)*28).toFixed(1)+'px,0)';
+    bar.classList.toggle('on',b>.02);
+    // boki (desktop)
+    var sd=easeOut(seg(v,.6,.8));
+    sideL.style.opacity=sideR.style.opacity=sd.toFixed(3);
+    sideL.style.transform='translate3d('+((1-sd)*-24).toFixed(1)+'px,0,0)';
+    sideR.style.transform='translate3d('+((1-sd)*24).toFixed(1)+'px,0,0)';
+    // 4) kolejne pozycje katalogu
+    var t1=mobile?.3:.36,t2=mobile?.5:.6,w=.06;
+    var o1=seg(v,t1-w,t1+w),o2=seg(v,t2-w,t2+w);
+    imgs[1].style.clipPath='inset('+((1-ease(o1))*100).toFixed(2)+'% 0 0 0)';
+    imgs[2].style.clipPath='inset('+((1-ease(o2))*100).toFixed(2)+'% 0 0 0)';
+    var idx=v>=t2?2:v>=t1?1:0;
+    if(idx!==lastIdx){lastIdx=idx;fill(idx)}
+  }
+
+  function tick(){
+    raf=0;
+    var d=target-p;
+    if(p<0||Math.abs(d)<.0004){p=target}else{p+=d*.22}
+    render(p);
+    if(p!==target)raf=requestAnimationFrame(tick);
+  }
+  function onScroll(){target=progress();if(!raf)raf=requestAnimationFrame(tick)}
+
+  function init(){measure();target=progress();p=-1;tick()}
+  addEventListener('scroll',onScroll,{passive:true});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,80)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);
+  addEventListener('load',init);
+  init();
+})();
+</script>
+</body>
+</html>
