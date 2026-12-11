@@ -414,7 +414,7 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
 
     <div class="scn" id="scn">
       <div class="wrap">
-        <span class="cnt" id="scnCnt">01 / 04</span>
+        <span class="cnt" id="scnCnt">01 / 03</span>
         <span class="nm" id="scnNm">Plac Nowy 1 <small>restauracja, Kraków</small></span>
         <a href="#" id="scnGo" data-tour="moWUBmH6YBA" data-name="Plac Nowy 1">Wejdź do spaceru 3D <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
@@ -669,7 +669,6 @@ const mobile=matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024
 const W=[
   {nm:'Plac Nowy 1',sub:'restauracja, Kraków',tour:'moWUBmH6YBA'},
   {nm:'AC Hotel by Marriott',sub:'hotel, Kraków',tour:'iP1iZZmn21o'},
-  {nm:'Balice Business Lounge',sub:'lotnisko, Kraków',tour:'YgG2nbYxFxR'},
   {nm:'BMW Dobrzański',sub:'salon samochodowy, Kraków',tour:'aNXGJE1RdGW'}];
 
 if(mobile){ hero.classList.remove('fly'); hero.classList.add('win'); initPano(); }
@@ -706,7 +705,7 @@ function initFly(){
     const w=iw*s,h=ih*s; cx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);
     $('.poster').style.opacity=0;
     let wi=0; for(let k=0;k<G.length;k++) if(f>=G[k]) wi=k;
-    if(wi!==world){ world=wi; const w0=W[wi]; $('#scnCnt').textContent=String(wi+1).padStart(2,'0')+' / 04'; $('#scnNm').innerHTML=w0.nm+' <small>'+w0.sub+'</small>'; const a=$('#scnGo'); a.dataset.tour=w0.tour; a.dataset.name=w0.nm; }
+    if(wi!==world){ world=wi; const w0=W[wi]; $('#scnCnt').textContent=String(wi+1).padStart(2,'0')+' / 03'; $('#scnNm').innerHTML=w0.nm+' <small>'+w0.sub+'</small>'; const a=$('#scnGo'); a.dataset.tour=w0.tour; a.dataset.name=w0.nm; }
   }
   function loop(){
     tgt=progress(); sm+=(tgt-sm)*0.14; if(Math.abs(tgt-sm)<0.0004) sm=tgt;

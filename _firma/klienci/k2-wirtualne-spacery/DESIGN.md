@@ -25,3 +25,4 @@
 - Krój: Unbounded odrzucony („bajkowy”) → Geologica (nagłówki), Albert Sans bez zmian. Porównane: Familjen, Host Grotesk, Geologica, Onest.
 - W2: rysunek z brył 2D odrzucony („słaba jakość”) → Three.js: ok. 88 tys. punktów (53 tys. na telefonie), fala skanu od statywu, orbita kamery, przejście z gradientu marki w kolory materiałów, kursor rozpycha punkty, pinezki startu spaceru. Inspiracja: kropkowe modele ze scrolltide (zakładki X Daniela).
 - Naprawione nachodzenie listy etapów na „Jak wygląda współpraca” (opis tylko przy bieżącym etapie).
+- Hero (runda 2b): 4 sceny po 6 s → 3 sceny po ok. 11 s (Plac Nowy, Marriott, BMW; Balice wypadło). Każda scena to stary klip + dogrywka Hailuo 1080p 6 s od jego ostatniej klatki (3 × 10 kr.). Hailuo nie robi 10 s w 1080p, a inne modele kosztowały 96–160 kr. za klip. 7 kl./s, b ok. 21 MB.
