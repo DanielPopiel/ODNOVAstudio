@@ -194,18 +194,67 @@ dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
 .cloud .hud::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mag);margin-right:8px;vertical-align:1px;animation:rec 1.6s ease-in-out infinite}
 @keyframes rec{50%{opacity:.25}}
 .cloud .hint3d{position:absolute;right:20px;top:4px;font-size:.82rem;color:#66667c;z-index:2}
-.cloud .replay{position:absolute;right:20px;bottom:2px;z-index:2;font:500 .82rem var(--f-t);color:var(--txd);background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.12);border-radius:99px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s;backdrop-filter:blur(6px)}
+.cloud .ctl{position:absolute;right:20px;bottom:2px;z-index:3;display:flex;gap:8px}
+.cloud .replay,.cloud .meas{font:500 .82rem var(--f-t);color:var(--txd);background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.12);border-radius:99px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s;backdrop-filter:blur(6px)}
 .cloud .cur3d{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(9,147,251,.35);pointer-events:none;z-index:2;opacity:0}
 .cloud .cur3d::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--blu)}
 @media (hover:none){.cloud .cur3d{display:none}}
-.cloud .replay.on{opacity:1;pointer-events:auto}
-.cloud .replay:hover{border-color:var(--mag)}
+.cloud .replay.on,.cloud.done .meas{opacity:1;pointer-events:auto}
+.cloud .replay:hover,.cloud .meas:hover{border-color:var(--mag)}
 .stages li{cursor:pointer}
 .stages li:hover b{color:var(--txd)}
 .cloud.nogl{background:url(img/pawel-1200.webp) center/cover}
 .stages li span{display:none}
 .stages li.cur span{display:block}
 @media (hover:none){.cloud .hint3d{display:none}}
+/* R4: znaczniki na modelu + pomiar */
+.cloud .meas{display:inline-flex;align-items:center;gap:7px}
+.cloud .meas svg{width:15px;height:15px}
+.cloud.measuring .meas{background:var(--txd);color:#fff;border-color:var(--txd)}
+.cloud.measuring canvas{cursor:crosshair}
+.cloud.measuring .cur3d{display:none}
+.cloud .tg{position:absolute;left:0;top:0;width:0;height:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .5s}
+.cloud.done:not(.measuring) .tg{opacity:1;pointer-events:auto}
+.cloud .tg>button{position:absolute;left:-11px;top:-11px;display:flex;align-items:center;gap:8px;margin:0;padding:0 10px 0 0;background:none;border:0;cursor:pointer;font:500 .8rem/1 var(--f-t);color:var(--txd)}
+.cloud .tg i{position:relative;flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--mag);box-shadow:0 2px 10px rgba(22,22,31,.18)}
+.cloud .tg i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--mag);transition:transform .3s}
+.cloud .tg i::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(211,20,93,.45);animation:tgp 2.4s ease-out infinite}
+@keyframes tgp{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
+.cloud .tg .tl{background:rgba(255,255,255,.86);backdrop-filter:blur(6px);padding:6px 9px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 0 rgba(22,22,31,.06)}
+.cloud .tg>button:hover .tl,.cloud .tg.open .tl{background:var(--txd);color:#fff}
+.cloud .tg.open i::after{transform:scale(.55)}
+.cloud .tc{position:absolute;left:-11px;top:20px;width:230px;padding:14px 16px;background:#fff;border-radius:10px;box-shadow:0 14px 40px rgba(22,22,31,.16);font-size:.86rem;line-height:1.45;color:var(--txd2);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s}
+.cloud .tg.l .tc{left:auto;right:-11px}
+.cloud .tg.l>button{left:auto;right:-11px;flex-direction:row-reverse;padding:0 0 0 10px}
+.cloud .tg.u .tc{top:auto;bottom:20px;transform:translateY(6px)}
+.cloud .tg.open .tc{opacity:1;transform:none;pointer-events:auto}
+.cloud .tc small{display:block;font:600 .68rem/1 var(--f-t);letter-spacing:.08em;text-transform:uppercase;color:var(--mag);margin-bottom:7px}
+.cloud .tc b{display:block;color:var(--txd);font:500 .98rem/1.25 var(--f-d);margin-bottom:5px}
+.cloud .tg.open{z-index:4}
+.cloud .mlab{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font:600 .9rem/1 var(--f-d);color:#fff;background:var(--txd);padding:7px 10px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s}
+.cloud .mlab.on{opacity:1}
+.cloud .mlab.live{background:rgba(22,22,31,.72)}
+@media (max-width:640px){.cloud .tg .tl{display:none}.cloud .tc{width:200px}.cloud.done .hud{opacity:0}}
+
+/* R4: mapa realizacji z kropek */
+.geo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:clamp(70px,9vw,120px);padding-top:clamp(50px,6vw,80px);border-top:1px solid rgba(255,255,255,.08)}
+.gnum{font:600 clamp(4.2rem,9vw,7.6rem)/.9 var(--f-d);letter-spacing:-.045em;margin:0 0 10px;color:#fff;font-variant-numeric:tabular-nums}
+.gnum span{color:var(--mag)}
+.glab{font:500 clamp(1.2rem,1.8vw,1.5rem)/1.25 var(--f-d);margin:0 0 16px;color:#fff}
+.gsub{color:var(--tx2);margin:0 0 26px;max-width:38ch}
+.gpan{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;min-height:150px}
+.gpan h3{font:500 1.05rem var(--f-d);margin:0 0 4px;color:#fff;display:flex;align-items:center;gap:10px}
+.gpan h3 i{width:8px;height:8px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 4px rgba(211,20,93,.2)}
+.gpan p{margin:0 0 12px;color:var(--tx2);font-size:.92rem}
+.gpan ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.gpan button{font:500 .84rem var(--f-t);color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 12px;cursor:pointer;transition:background .2s,border-color .2s}
+.gpan button:hover{background:var(--mag);border-color:var(--mag);color:#fff}
+.gmap{position:relative;aspect-ratio:74/54}
+.gmap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+.gmap .gtip{position:absolute;left:0;top:0;pointer-events:none;font:500 .8rem/1 var(--f-t);color:var(--ink);background:#fff;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s;transform:translate(-50%,-150%)}
+.gmap .gtip.on{opacity:1}
+@media (max-width:980px){.geo{grid-template-columns:1fr;gap:0}.geo>div:first-child{display:contents}.gmap{order:1;margin:0 0 26px}.gpan{order:2;min-height:0}}
+
 
 /* kroki współpracy */
 .steps{padding:30px 0 clamp(80px,10vw,130px)}
@@ -333,7 +382,7 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
   .stages li span{display:block}
   .stages li .dot{display:none}
   .cloud{height:min(56vh,500px);margin-right:0}
-  .cloud .replay{top:0;bottom:auto;right:0}
+  .cloud .ctl{top:0;bottom:auto;right:0}
   .cloud .cap{left:0;right:0}
   .sl{grid-template-columns:1fr;gap:0}
   .sl li{padding:18px 0 22px;display:grid;grid-template-columns:56px 1fr}
@@ -490,6 +539,15 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
       <button class="rc" data-cat="uslugi" data-tour="ANRwtwiwUR2" data-name="Falmec Polska"><img src="img/falmec-800.webp" alt="Przeszklony salon Falmec Polska nocą" width="800" height="450" loading="lazy"><span class="meta"><span><b>Falmec Polska</b><span>Showroom</span></span><span class="go">Spacer 3D</span></span></button>
     </div>
     <p class="rnote">Kliknij kafelek: spacer otwiera się tutaj, bez przechodzenia na inną stronę.</p>
+    <div class="geo" id="geo">
+      <div>
+        <p class="gnum" aria-label="ponad 700"><b id="geoN">700</b><span>+</span></p>
+        <p class="glab">spacerów od 2016 roku</p>
+        <p class="gsub">Z Krakowa w całą Polskę, a także do Niemiec, Austrii i na Słowację. Wskaż punkt na mapie, żeby zobaczyć realizacje z tego miejsca.</p>
+        <div class="gpan" id="geoPan" aria-live="polite"></div>
+      </div>
+      <div class="gmap"><canvas id="geoMap" role="img" aria-label="Mapa z kropek: Polska, Niemcy, Austria i Słowacja z zaznaczonymi miastami realizacji K2"></canvas><span class="gtip" id="geoTip"></span></div>
+    </div>
   </div>
 </section>
 
@@ -507,7 +565,7 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
             <li data-s="3"><i class="dot"></i><b>Spacer</b><span>Zdjęcia 4K na modelu, punkty z menu, cennikiem i filmem.</span></li>
           </ol>
         </div>
-        <div class="cloud"><canvas id="cloud" aria-label="Animacja: punkty skanu składają się w model 3D mieszkania. Najedź myszką, żeby poruszyć punktami." role="img"></canvas><span class="hud" id="cloudN" aria-hidden="true">0 punktów</span><span class="hint3d" aria-hidden="true">Przesuń kursor po modelu</span><span class="cap" id="cloudCap">Skanowanie wnętrza…</span><button type="button" class="replay" id="cloudReplay">Zeskanuj jeszcze raz</button></div>
+        <div class="cloud"><canvas id="cloud" aria-label="Animacja: punkty skanu składają się w model 3D mieszkania. Najedź myszką, żeby poruszyć punktami." role="img"></canvas><span class="hud" id="cloudN" aria-hidden="true">0 punktów</span><span class="hint3d" aria-hidden="true">Przesuń kursor po modelu</span><span class="cap" id="cloudCap">Skanowanie wnętrza…</span><span class="mlab" id="cloudLab" aria-live="polite"></span><div class="ctl"><button type="button" class="meas" id="cloudMeas" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 13 1.6 1.6M10 10l2.4 2.4M13 7l1.6 1.6"/></svg><span>Zmierz sam</span></button><button type="button" class="replay" id="cloudReplay">Zeskanuj jeszcze raz</button></div></div>
       </div>
     </div>
   </div>
@@ -926,15 +984,56 @@ import * as THREE from './js/three.module.min.js';
   let ph=RMq?1:0, playing=false, lastNow=0; const DUR=9;
   const rp=document.getElementById('cloudReplay');
   let started=RMq, linked=true;
-  rp.addEventListener('click',()=>{ linked=false; ph=0; sp=0; playing=true; rp.classList.remove('on'); });
+  rp.addEventListener('click',()=>{ setMeas(false); linked=false; ph=0; sp=0; playing=true; rp.classList.remove('on'); });
   function size(){ const r=box.getBoundingClientRect(); R.setSize(r.width,r.height,false); cam.aspect=r.width/r.height; cam.fov=cam.aspect<1?46:34; cam.updateProjectionMatrix();
     const vf=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect); fitD=6.6/Math.sin(Math.min(vf,hf)/2); }
   let fitD=18;
   new ResizeObserver(size).observe(box); size();
   const cap=document.getElementById('cloudCap'), cnt=document.getElementById('cloudN'), lis=[...document.querySelectorAll('#stages li')];
   lis.forEach(li=>li.addEventListener('click',()=>{ linked=false; ph=[.02,.4,.7,.97][+li.dataset.s]; playing=true; rp.classList.remove('on'); }));
+
+  /* R4: klikalne znaczniki (to, co K2 dodaje w spacerze) */
+  const TAGS=[
+    {p:[-1.6,.95,1.8],t:'Menu i stolik',h:'Menu i rezerwacja',d:'Gość klika punkt przy stole: otwiera się menu albo od razu rezerwacja stolika.'},
+    {p:[-5.4,1.5,-1.75],t:'Film',h:'Film w środku spaceru',d:'Film z YouTube albo Vimeo odtwarza się na ścianie, bez wychodzenia ze spaceru.'},
+    {p:[2.9,.75,-1.6],t:'Rezerwacja pokoju',h:'Rezerwacja pokoju',d:'Przycisk prowadzi prosto do Booking.com albo Twojego systemu rezerwacji.'},
+    {p:[-4.2,1.0,2.7],t:'Opis i cena',h:'Opis, cena, link',d:'Przy meblu albo produkcie: opis, cena i link do sklepu. Spacer sprzedaje sam.'}];
+  const tgs=TAGS.map((o,i)=>{ const w=document.createElement('div'); w.className='tg'; w.innerHTML='<button type="button" aria-expanded="false"><i></i><span class="tl">'+o.t+'</span></button><div class="tc"><small>Znacznik w spacerze</small><b>'+o.h+'</b>'+o.d+'</div>';
+    const b=w.firstChild; b.addEventListener('click',e=>{ e.stopPropagation(); const op=!w.classList.contains('open'); tgs.forEach(x=>{x.el.classList.remove('open'); x.el.firstChild.setAttribute('aria-expanded','false');}); if(op){ w.classList.add('open'); b.setAttribute('aria-expanded','true'); } });
+    box.appendChild(w); return {el:w,v:new THREE.Vector3(...o.p)}; });
+  document.addEventListener('click',e=>{ if(!e.target.closest||!e.target.closest('.tg')) tgs.forEach(x=>{x.el.classList.remove('open'); x.el.firstChild.setAttribute('aria-expanded','false');}); });
+  /* R4: „Zmierz sam” – dwa kliknięcia na modelu = odległość w metrach (model ma prawdziwą skalę: 11 × 8 m) */
+  const ms=document.getElementById('cloudMeas'), lab=document.getElementById('cloudLab'), PA=g.attributes.position.array;
+  let mOn=false, mA=null, mB=null, mH=null, mDirty=false;
+  const dotM=new THREE.MeshBasicMaterial({color:0xd3145d,depthTest:false,transparent:true}), hovM=new THREE.MeshBasicMaterial({color:0x0993fb,depthTest:false,transparent:true,opacity:.9});
+  const dA=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),dotM), dB=dA.clone(), dH=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),hovM);
+  const lG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);
+  const mLine=new THREE.Line(lG,new THREE.LineBasicMaterial({color:0x16161f,depthTest:false,transparent:true}));
+  [dA,dB,dH,mLine].forEach(o=>{ o.visible=false; o.renderOrder=9; scene.add(o); });
+  const fmt=d=>d.toFixed(2).replace('.',',')+' m';
+  function pick(){ ray.setFromCamera(mouse,cam); const o=ray.ray.origin, d=ray.ray.direction; let best=-1, bt=1e9;
+    for(let i=0;i<N;i++){ const x=PA[i*3]-o.x, y=PA[i*3+1]-o.y, z=PA[i*3+2]-o.z, t=x*d.x+y*d.y+z*d.z; if(t<=0||t>=bt) continue;
+      const px=x-d.x*t, py=y-d.y*t, pz=z-d.z*t, r=.009*t; if(px*px+py*py+pz*pz<r*r){ bt=t; best=i; } }
+    return best<0?null:new THREE.Vector3(PA[best*3],PA[best*3+1],PA[best*3+2]); }
+  function setMeas(on){ mOn=on; box.classList.toggle('measuring',on); ms.setAttribute('aria-pressed',on); ms.lastChild.textContent=on?'Zakończ pomiar':'Zmierz sam';
+    mA=mB=mH=null; [dA,dB,dH,mLine].forEach(o=>o.visible=false); lab.classList.remove('on','live'); lastS=-1;
+    if(on){ cap.textContent='Kliknij pierwszy punkt na modelu, np. róg ściany'; tgs.forEach(x=>x.el.classList.remove('open')); } }
+  ms.addEventListener('click',()=>setMeas(!mOn));
+  cv.addEventListener('pointermove',()=>{ mDirty=true; });
+  cv.addEventListener('click',e=>{ if(!mOn) return; onMove(e); const p=pick(); if(!p) return;
+    if(!mA||mB){ mA=p; mB=null; dA.position.copy(p); dA.visible=true; dB.visible=false; cap.textContent='Teraz kliknij drugi punkt'; }
+    else { mB=p; dB.position.copy(p); dB.visible=true; cap.textContent='Odległość: '+fmt(mA.distanceTo(mB))+'. Kliknij znowu, żeby zmierzyć coś innego.'; } });
+  const pv=new THREE.Vector3();
+  function place(el,v,dx,dy){ pv.copy(v).project(cam); const x=(pv.x*.5+.5)*box.clientWidth, y=(-pv.y*.5+.5)*box.clientHeight; el.style.transform='translate('+(x+(dx||0)).toFixed(1)+'px,'+(y+(dy||0)).toFixed(1)+'px)'; return [x,y]; }
+  const mid=new THREE.Vector3();
+  function measFrame(){
+    if(mOn&&mDirty&&inside&&!mB&&!(matchMedia('(hover:none)').matches)){ mDirty=false; mH=pick(); dH.visible=!!mH; if(mH) dH.position.copy(mH); }
+    if(!mOn) return;
+    const e=mB||(mA&&mH); if(mA&&e){ const a=lG.attributes.position; a.setXYZ(0,mA.x,mA.y,mA.z); a.setXYZ(1,e.x,e.y,e.z); a.needsUpdate=true; mLine.visible=true;
+      mid.copy(mA).add(e).multiplyScalar(.5); lab.textContent=fmt(mA.distanceTo(e)); const r=place(lab,mid,0,0); lab.style.transform+=' translate(-50%,-150%)'; lab.classList.add('on'); lab.classList.toggle('live',!mB); }
+    else { mLine.visible=false; lab.classList.remove('on'); } }
   const curEl=document.createElement('span'); curEl.className='cur3d'; curEl.setAttribute('aria-hidden','true'); box.appendChild(curEl);
-  const CAPS=['Skanowanie: kamera obraca się i mierzy wnętrze laserem','Chmura punktów: każdy punkt to jeden pomiar','Model 3D: widok „domku dla lalek”','Gotowe: punkty startu spaceru, zdjęcia 4K na modelu'];
+  const CAPS=['Skanowanie: kamera obraca się i mierzy wnętrze laserem','Chmura punktów: każdy punkt to jeden pomiar','Model 3D: widok „domku dla lalek”','Gotowe: kliknij znacznik na modelu albo zmierz pokój'];
   let sp=RMq?1:0, lastS=-1, vis=false, t0=performance.now();
   new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'120px'}).observe(box);
   function frame(now){
@@ -948,17 +1047,20 @@ import * as THREE from './js/three.module.min.js';
     const scan=1-Math.pow(1-cl(0,.33,sp),2), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
     U.uScan.value=scan*maxD; U.uMat.value=solid; U.uTime.value=RMq?0:t;
     hov+=((inside?1:0)-hov)*.1;
-    if(inside){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } TS[ti]=Math.max(TS[ti],hov); }
-    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.965; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside?1:0)-smx)*.06; smy+=(my*(inside?1:0)-smy)*.06;
+    if(inside&&!mOn){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } TS[ti]=Math.max(TS[ti],hov); }
+    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.965; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside&&!mOn?1:0)-smx)*.06; smy+=(my*(inside&&!mOn?1:0)-smy)*.06;
     const yaw=-.5+orbit*1.15+smx*.35+(RMq?0:Math.sin(t*.25)*.04*done), pitch=.2+orbit*.5-smy*.15, dist=fitD*(.9+orbit*.12);
     cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist, tgt.y+Math.sin(pitch)*dist, Math.cos(yaw)*Math.cos(pitch)*dist); cam.lookAt(tgt);
     ray.setFromCamera(mouse,cam); U.uRayO.value.copy(ray.ray.origin); U.uRayD.value.copy(ray.ray.direction);
     const sa=1-cl(.34,.5,sp); head.material.opacity=sa; ink.opacity=sa*.9; scn.visible=sa>0.01;
     const rr=scan<1?scan*maxD:0; ring.visible=scan>0.002&&scan<.995; ring.scale.setScalar(Math.max(.01,rr)); ringM.opacity=.65*(1-scan);
     pinM.opacity=done*.95; pins.forEach((m,i)=>{ const k=1+.18*Math.sin(t*3+i); m.scale.setScalar(done*k); });
+    box.classList.toggle('done',done>.9);
+    if(done>.9){ const W=box.clientWidth, Hh=box.clientHeight; tgs.forEach(x=>{ const [px,py]=place(x.el,x.v); x.el.classList.toggle('l',px>W*.55); x.el.classList.toggle('u',py>Hh*.62); }); }
+    measFrame();
     R.render(scene,cam);
     const s=sp<.33?0:sp<.62?1:sp<.88?2:3;
-    if(s!==lastS){ lastS=s; cap.textContent=CAPS[s]; lis.forEach(li=>{const k=+li.dataset.s; li.classList.toggle('on',k<=s); li.classList.toggle('cur',k===s);}); }
+    if(s!==lastS&&!mOn){ lastS=s; cap.textContent=CAPS[s]; lis.forEach(li=>{const k=+li.dataset.s; li.classList.toggle('on',k<=s); li.classList.toggle('cur',k===s);}); }
     // licznik punktów: ile pomiarów jest w zasięgu fali
     let lo=0,hi=N; const rad=U.uScan.value; while(lo<hi){const m=(lo+hi)>>1; if(sorted[m]<rad) lo=m+1; else hi=m;}
     cnt.textContent=lo.toLocaleString('pl-PL')+' punktów';
@@ -1063,5 +1165,67 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
 })();
 </script>
 
+<script>
+/* R4: mapa realizacji z kropek – fala rozchodzi się z Krakowa jak skan */
+(function(){
+  const cv=document.getElementById('geoMap'); if(!cv) return; const box=cv.parentNode, ctx=cv.getContext('2d'), tip=document.getElementById('geoTip'), pan=document.getElementById('geoPan'), nEl=document.getElementById('geoN');
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ROWS='..........oooooo....oooooooooooo..........................oooooooooooooooo|..........oooooo.....ooooo..oooo..........................oooooooooooooooo|...........ooooo.....ooooo................................oooooooooooooooo|...........ooooo.......oo................................ooooooooooooooooo|...........DooooD.......o.............................oooooooooooooooooooo|...........DDDDDD...........................PPP......ooooooooooooooooooooo|...........DDDDDD........................PPPPPPPP....ooooooooooooooooooooo|............DDDDDDDD......D............PPPPPPPPPPPPPPooooooooooooooooooooo|............DDDDDDDD....DDDDD........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|............DDDDDDDD.DDDDDDDDD.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|............DDDDDDDDDDDDDDDDDDD..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|........D..DDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|......DDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|.oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|oooDDDDDDDDDDDDDDDDDDDDDDDDDDDDooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDooooooooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooPoooPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooPPPPPPPPPPPPPPPPPPPPPoooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooooPPPPPPPPPPPPPPPPPooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooooPPPPPPPPPPPPPPPPPooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooooooooooPPPPPPPPPPPPPPPoooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooooooooSSSSPPPPPPPPPPPooooooooooo|ooooDDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooSSSSSPSSSSSSSPPPoooooooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooSSSSSSSSSSSSSSSSPoooooooooo|ooooooooooDDDDDDDDDDDDDDDDDDDDoooooAAoooooooooSSSSSSSSSSSSSSSSSooooooooooo|oooooooooDDDDDDDDDDDDDDDDDDDDDAoooAAAAAooooSSSSSSSSSSSSSSSSSSSoooooooooooo|oooooooooDDDDDDDDDDDDDDDDDDDDAAAoAAAAAAAAAoSSSSSSSSSSSSSSSSSSSoooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAASSSSSSSSSSSSSooooSSSoooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAASSSSSSSSSSSSoooooooooooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAASSSSSSSSooooooooooooooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAAoSSSSSooooooooooooooooooooooooo|ooooooooDDDoDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooo|ooooooooooooooDDDDDDDDDAAAADAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAADDAAAAAAAAAAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAAAAAAAAAAAAAAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAAAAAAAAAoAAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooooo|oooooooooooooooooAAAAooooAAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooooo|ooooooooooooooooooooooooooAAAAAAAAAAAAAooooooooooooooooooooooooooooooooooo|oooooooooooooooooooooooooooooAAAAAAooooooooooooooooooooooooooooooooooooooo'.split('|'), L0=5.6, B1=55.6, ST=0.27, SY=0.1701, C=ROWS[0].length, Rn=ROWS.length;
+  const cc=(lon,lat)=>[(lon-L0)/ST,(B1-lat)/SY];
+  const tour=n=>document.querySelector('.rc[data-name="'+n+'"]');
+  const CITY=[
+    {n:'Kraków',ll:[19.94,50.06],base:1,d:'Tu jest baza K2. Na tej stronie:',t:['AC Hotel by Marriott Kraków','Plac Nowy 1','Kraków Airport Business Lounge','BMW Dobrzański','TAURON Arena Kraków','Hotel Pod Różą','Galeria Sztuki Polskiej w Sukiennicach','Strefy VIP — stadion Wisły Kraków','Park Wodny Kraków']},
+    {n:'Chochołów',ll:[19.81,49.35],d:'Termy i hotel pod Tatrami.',t:['Chochołowskie Termy']},
+    {n:'Międzyzdroje',ll:[14.45,53.93],d:'Hotel nad morzem.',t:['Vienna House Amber Baltic']},
+    {n:'Warszawa',ll:[21.01,52.23],d:'Realizacje w stolicy. Zapytaj o przykłady z Twojej branży.'},
+    {n:'Wrocław',ll:[17.04,51.11],d:'Realizacje we Wrocławiu. Zapytaj o przykłady z Twojej branży.'},
+    {n:'Gdańsk',ll:[18.65,54.35],d:'Realizacje w Trójmieście. Zapytaj o przykłady z Twojej branży.'}];
+  CITY.forEach(c=>{ c.c=cc(...c.ll); });
+  const KR=CITY[0].c, LAND={D:'Niemcy',A:'Austria',S:'Słowacja',P:'Polska'};
+  const dots=[]; let maxD=0;
+  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch==='.') continue; const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d}); }
+  const grad=x=>{ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,x)); const a=t<.5?A:B, b=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return a.map((v,i)=>Math.round(v+(b[i]-v)*k)); };
+  let W=0,H=0,cell=0,dpr=1;
+  function size(){ dpr=Math.min(devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cell=Math.min(W/C,H/Rn); kick(); }
+  const px=(q,r)=>[(q+.5)*cell+(W-cell*C)/2,(r+.5)*cell+(H-cell*Rn)/2];
+  let t0=0, started=RM, mxp=-999, myp=-999, hot=null, run=false;
+  function kick(){ if(!run){ run=true; requestAnimationFrame(draw); } }
+  function draw(now){ run=false; const t=started?(RM?99:(now-t0)/1000):0; ctx.clearRect(0,0,W,H);
+    const front=t*22, R0=cell*.3; let busy=started&&front<maxD+8;
+    for(const o of dots){ let a=o.d<front?Math.min(1,(front-o.d)/3):0; if(!a) continue; const [x,y]=px(o.q,o.r);
+      const fl=Math.max(0,1-Math.abs(front-o.d)/2.2)*(front<maxD+3?1:0);
+      const md=Math.hypot(x-mxp,y-myp), lift=md<90?(1-md/90):0;
+      let col, al, rr=R0*(1+lift*.55+fl*.5);
+      if(o.ch==='P'){ const g=grad((o.q-30)/38); col=g; al=.92; }
+      else if(o.ch==='o'){ col=[255,255,255]; al=.08+lift*.08; rr=R0*.8*(1+lift*.3); }
+      else { col=[120,150,235]; al=.42+lift*.2; }
+      if(fl>0){ col=col.map(v=>Math.round(v+(255-v)*fl*.8)); al=Math.min(1,al+fl*.5); }
+      ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(al*a).toFixed(3)+')'; ctx.beginPath(); ctx.arc(x,y,rr,0,6.283); ctx.fill(); }
+    // miasta: pulsujące pierścienie po przejściu fali
+    CITY.forEach((c,i)=>{ const d=Math.hypot(c.c[0]-KR[0],c.c[1]-KR[1]); const a=Math.min(1,Math.max(0,(front-d-2)/4)); if(!a) return; const [x,y]=px(c.c[0],c.c[1]);
+      const on=hot===c, base=c.base?1.25:1;
+      if(!RM){ const k=((t*.6+i*.17)%1); ctx.strokeStyle='rgba(255,255,255,'+(.5*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,cell*(.6+k*2.2)*base,0,6.283); ctx.stroke(); busy=true; }
+      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,cell*(on?.62:.46)*base,0,6.283); ctx.fill();
+      ctx.fillStyle='#d3145d'; ctx.beginPath(); ctx.arc(x,y,cell*.24*base,0,6.283); ctx.fill();
+      if(c.base){ ctx.font='600 '+Math.max(11,cell*1.05)+'px Geologica,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,'+(a*.92)+')'; ctx.fillText('Kraków',x+cell*1.3,y+cell*.35); } });
+    if(started&&!RM){ const k=Math.min(1,t/2.2), e=1-Math.pow(1-k,3); nEl.textContent=Math.round(700*e); }
+    if(busy) kick(); }
+  function show(c){ if(c===hot) return; hot=c; if(!c) return; let h='<h3><i></i>'+c.n+'</h3><p>'+c.d+'</p>';
+    if(c.t){ h+='<ul>'+c.t.filter(tour).map(n=>'<li><button type="button" data-n="'+n+'">'+(tour(n).querySelector('b').textContent)+'</button></li>').join('')+'</ul>'; }
+    pan.innerHTML=h; kick(); }
+  pan.addEventListener('click',e=>{ const b=e.target.closest('button[data-n]'); if(b){ const r=tour(b.dataset.n); if(r) r.click(); } });
+  function near(x,y){ let best=null,bd=(cell*2.2)**2; CITY.forEach(c=>{ const [cx,cy]=px(c.c[0],c.c[1]); const d=(cx-x)**2+(cy-y)**2; if(d<bd){bd=d;best=c;} }); return best; }
+  function move(e){ const r=cv.getBoundingClientRect(); mxp=e.clientX-r.left; myp=e.clientY-r.top; const c=near(mxp,myp);
+    if(c){ show(c); const [x,y]=px(c.c[0],c.c[1]); tip.textContent=c.n; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); cv.style.cursor='pointer'; }
+    else { cv.style.cursor='default'; const q=Math.floor((mxp-(W-cell*C)/2)/cell), rr=Math.floor((myp-(H-cell*Rn)/2)/cell); const ch=(ROWS[rr]||'')[q]; const L=LAND[ch];
+      if(L&&ch!=='P'){ tip.textContent=L+': realizacje za granicą'; tip.style.left=mxp+'px'; tip.style.top=myp+'px'; tip.classList.add('on'); } else tip.classList.remove('on'); }
+    kick(); }
+  cv.addEventListener('pointermove',move); cv.addEventListener('click',move);
+  cv.addEventListener('pointerleave',()=>{ mxp=myp=-999; tip.classList.remove('on'); kick(); });
+  new ResizeObserver(size).observe(box); size(); show(CITY[0]);
+  if(RM){ nEl.textContent='700'; kick(); }
+  else { nEl.textContent='0'; new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ started=true; t0=performance.now(); ob.disconnect(); kick(); } },{threshold:.35}).observe(box); }
+})();
+</script>
 </body>
 </html>

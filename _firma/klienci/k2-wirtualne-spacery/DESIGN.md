@@ -34,3 +34,9 @@
 - Różowa linia nad etapami („zwykła”) → interaktywna fala kropek w gradiencie marki z 5 węzłami etapów; fala rośnie pod kursorem i przy najechaniu na etap. Naprawione niewidoczne cyfry etapów (były przezroczyste).
 - Logotypy klientów: po najechaniu skan zamienia logo w kropki (linia skanera, licznik „pkt”); na telefonie po kolei same, gdy pasek jest w widoku.
 - Runda 3b: kursor bez „kuli” → cząstki rozsypują się jak pył wzdłuż drogi kursora (ślad z 8 ostatnich pozycji, nierówna krawędź, bez niebieskiego zabarwienia) i po ok. 1–2 s wracają na miejsce. Start skanu: rośnie razem z przewijaniem od chwili, gdy model wjeżdża na ekran, a gdy użytkownik się zatrzyma, kończy się sam (ok. 9 s); wcześniej animacja czekała i „nie włączała się”. Naprawiony poziomy pasek przewijania (puste płótna logotypów 300×150).
+
+## Runda 4 (11.12.2026) – pomysły z analizy starej strony i zakładek X
+- **Znaczniki na modelu** (koniec animacji, klasa `.cloud.done`): 4 klikalne punkty – Menu i stolik, Film, Rezerwacja pokoju, Opis i cena – z kartą „Znacznik w spacerze”. Powód: pokazują w praktyce dodatki, które K2 sprzedaje (stara strona tylko je opisywała). Na telefonie same kropki, tytuł w karcie.
+- **„Zmierz sam”**: przycisk obok „Zeskanuj jeszcze raz”; dwa kliknięcia na model = odległość w metrach (model ma prawdziwą skalę 11 × 8 m, punkt wybierany najbliżej promienia). W trybie pomiaru kamera stoi, pył pod kursorem wyłączony. Powód: dowód, że skan laserowy mierzy.
+- **Mapa realizacji z kropek** na końcu sekcji Realizacje (ciemna): 700+ spacerów od 2016, fala odsłania mapę z Krakowa jak skan. Miasta tylko te, które są na stronie (Kraków, Chochołów, Międzyzdroje, Warszawa, Wrocław, Gdańsk) + DE/AT/SK jako kraje – bez zmyślonych realizacji. Lista spacerów z miasta otwiera spacer w modalu. Dane konturów: `jarvis/mozg/lib/countries.geo.json`.
+- Do potwierdzenia u K2: lista miast/realizacji za granicą, aktualna liczba spacerów.
