@@ -135,7 +135,7 @@ p{margin:0 0 1em}
 .lrow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 36px;align-items:center}
 .lrow .lg{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;cursor:default}
 .lrow img{max-height:54px;width:auto;margin:auto;filter:grayscale(1) contrast(1.1);opacity:.72}
-.lrow .lg canvas{position:absolute;pointer-events:none}
+.lrow .lg canvas{position:absolute;pointer-events:none;width:0;height:0;left:0;top:0}
 .lrow .lg i{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font:500 .68rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#66667c;font-style:normal;white-space:nowrap;opacity:0;transition:opacity .3s;font-variant-numeric:tabular-nums}
 .lrow .lg.on i{opacity:1}
 
@@ -195,7 +195,7 @@ dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
 @keyframes rec{50%{opacity:.25}}
 .cloud .hint3d{position:absolute;right:20px;top:4px;font-size:.82rem;color:#66667c;z-index:2}
 .cloud .replay{position:absolute;right:20px;bottom:2px;z-index:2;font:500 .82rem var(--f-t);color:var(--txd);background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.12);border-radius:99px;padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,border-color .3s;backdrop-filter:blur(6px)}
-.cloud .cur3d{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(9,147,251,.55);background:radial-gradient(circle,rgba(9,147,251,.10),transparent 70%);pointer-events:none;z-index:2;opacity:0}
+.cloud .cur3d{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1px solid rgba(9,147,251,.35);pointer-events:none;z-index:2;opacity:0}
 .cloud .cur3d::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--blu)}
 @media (hover:none){.cloud .cur3d{display:none}}
 .cloud .replay.on{opacity:1;pointer-events:auto}
@@ -883,19 +883,23 @@ import * as THREE from './js/three.module.min.js';
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('aCol',new THREE.Float32BufferAttribute(CM,3));
   g.setAttribute('aMat',new THREE.Float32BufferAttribute(MT,3)); g.setAttribute('aSeed',new THREE.Float32BufferAttribute(SD,1)); g.setAttribute('aDist',new THREE.BufferAttribute(dist,1));
   g.translate(-5.5,0,-4); SC.x=0; SC.z=0;
-  const U={uScan:{value:0},uMat:{value:0},uTime:{value:0},uRayO:{value:new THREE.Vector3()},uRayD:{value:new THREE.Vector3(0,0,-1)},uHover:{value:0},uSize:{value:3.6/Math.sqrt(K)},uPx:{value:R.getPixelRatio()}};
+  const U={uScan:{value:0},uMat:{value:0},uTime:{value:0},uRayO:{value:new THREE.Vector3()},uRayD:{value:new THREE.Vector3(0,0,-1)},uHover:{value:0},uTO:{value:Array.from({length:8},()=>new THREE.Vector3())},uTD:{value:Array.from({length:8},()=>new THREE.Vector3(0,0,-1))},uTS:{value:new Array(8).fill(0)},uSize:{value:3.6/Math.sqrt(K)},uPx:{value:R.getPixelRatio()}};
   const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
     vertexShader:`attribute vec3 aCol; attribute vec3 aMat; attribute float aSeed; attribute float aDist;
-      uniform float uScan,uMat,uTime,uHover,uSize,uPx; uniform vec3 uRayO,uRayD; varying vec3 vC; varying float vA;
+      uniform float uScan,uMat,uTime,uHover,uSize,uPx; uniform vec3 uRayO,uRayD; uniform vec3 uTO[8]; uniform vec3 uTD[8]; uniform float uTS[8]; varying vec3 vC; varying float vA;
       void main(){ vec3 p=position;
         float br=(1.-uMat*.75)*.018; p+=br*vec3(sin(uTime*1.3+aSeed*40.),sin(uTime*1.1+aSeed*23.),cos(uTime*1.2+aSeed*31.));
-        vec3 w=p-uRayO; vec3 cp=uRayO+uRayD*dot(w,uRayD); vec3 dv=p-cp; float d=length(dv);
-        float f=uHover*smoothstep(.95,0.,d); f=f*f*(3.-2.*f); p+=normalize(dv+vec3(1e-4))*f*.2; p.y+=f*.07+f*.03*sin(uTime*3.+aSeed*20.);
+        /* kursor rozsypuje cząstki jak pył; ślad z 8 ostatnich pozycji powoli wraca na miejsce */
+        vec3 rd=normalize(vec3(fract(aSeed*91.7)-.5,fract(aSeed*53.3)-.35,fract(aSeed*27.1)-.5)+vec3(1e-4));
+        vec3 disp=vec3(0.); float f=0.;
+        for(int i=0;i<8;i++){ vec3 w=p-uTO[i]; vec3 cp=uTO[i]+uTD[i]*dot(w,uTD[i]); vec3 dv=p-cp; float d=length(dv);
+          float k=uTS[i]*smoothstep(1.35*(.45+.75*fract(aSeed*7.31)),0.,d); k*=k; disp+=(normalize(dv+vec3(1e-4))*.3+rd*1.6)*k; f=max(f,k); }
+        f=min(f,1.); p+=disp*.62+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*.07;
         float vis=1.-smoothstep(uScan-.4,uScan,aDist);
         float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-step(9.,uScan));
         vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
-        gl_PointSize=uSize*(1.+uMat*.7+fr*1.2+f*.7)*uPx*(9./-mv.z);
-        vec3 c=mix(aCol,aMat,uMat); c=mix(c,vec3(.83,.08,.36),fr*.75); c=mix(c,vec3(.035,.58,.98),f*.55); vC=c; vA=vis*(.8+.2*uMat);
+        gl_PointSize=uSize*(1.+uMat*.7+fr*1.2)*(1.-f*.35)*uPx*(9./-mv.z);
+        vec3 c=mix(aCol,aMat,uMat); c=mix(c,vec3(.83,.08,.36),fr*.75); c=mix(c,min(c*1.15+.06,vec3(1.)),f); vC=c; vA=vis*(.8+.2*uMat)*(1.-f*.25);
       }`,
     fragmentShader:`varying vec3 vC; varying float vA; void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(vC,vA*smoothstep(.5,.28,r)); }`});
   const pts=new THREE.Points(g,mat); scene.add(pts);
@@ -912,23 +916,23 @@ import * as THREE from './js/three.module.min.js';
   [[-3,-2.2],[-2.2,1.8],[0,0],[2.9,-1.6],[2.6,2.1],[-4.4,2.6]].forEach(([x,z])=>{ const m=new THREE.Mesh(new THREE.RingGeometry(.16,.22,40),pinM); m.rotation.x=-Math.PI/2; m.position.set(x,.03,z); scene.add(m); pins.push(m); });
   /* kamera, mysz, przewijanie */
   const tgt=new THREE.Vector3(0,.55,0), ray=new THREE.Raycaster(), mouse=new THREE.Vector2(9,9);
-  let mx=0,my=0,smx=0,smy=0,hov=0,inside=false;
+  let mx=0,my=0,smx=0,smy=0,hov=0,inside=false,ti=0,lmx=9,lmy=9; const TO=U.uTO.value, TD=U.uTD.value, TS=U.uTS.value;
   function onMove(e){ const r=cv.getBoundingClientRect(), t=e.touches?e.touches[0]:e; const x=(t.clientX-r.left)/r.width, y=(t.clientY-r.top)/r.height;
     mouse.set(x*2-1,-(y*2-1)); mx=x-.5; my=y-.5; inside=true; }
   cv.addEventListener('pointermove',onMove); cv.addEventListener('touchmove',onMove,{passive:true});
   cv.addEventListener('pointerleave',()=>{inside=false;}); cv.addEventListener('touchend',()=>{inside=false;});
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
   /* bez przewijania: animacja gra sama, gdy model wjedzie w widok (ok. 13 s); etapy na liście są klikalne */
-  let ph=RMq?1:0, playing=false, lastNow=0; const DUR=13;
+  let ph=RMq?1:0, playing=false, lastNow=0; const DUR=9;
   const rp=document.getElementById('cloudReplay');
-  let started=RMq;
-  rp.addEventListener('click',()=>{ ph=0; sp=0; playing=true; rp.classList.remove('on'); });
+  let started=RMq, linked=true;
+  rp.addEventListener('click',()=>{ linked=false; ph=0; sp=0; playing=true; rp.classList.remove('on'); });
   function size(){ const r=box.getBoundingClientRect(); R.setSize(r.width,r.height,false); cam.aspect=r.width/r.height; cam.fov=cam.aspect<1?46:34; cam.updateProjectionMatrix();
     const vf=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*cam.aspect); fitD=6.6/Math.sin(Math.min(vf,hf)/2); }
   let fitD=18;
   new ResizeObserver(size).observe(box); size();
   const cap=document.getElementById('cloudCap'), cnt=document.getElementById('cloudN'), lis=[...document.querySelectorAll('#stages li')];
-  lis.forEach(li=>li.addEventListener('click',()=>{ ph=[.02,.4,.7,.97][+li.dataset.s]; playing=true; rp.classList.remove('on'); }));
+  lis.forEach(li=>li.addEventListener('click',()=>{ linked=false; ph=[.02,.4,.7,.97][+li.dataset.s]; playing=true; rp.classList.remove('on'); }));
   const curEl=document.createElement('span'); curEl.className='cur3d'; curEl.setAttribute('aria-hidden','true'); box.appendChild(curEl);
   const CAPS=['Skanowanie: kamera obraca się i mierzy wnętrze laserem','Chmura punktów: każdy punkt to jeden pomiar','Model 3D: widok „domku dla lalek”','Gotowe: punkty startu spaceru, zdjęcia 4K na modelu'];
   let sp=RMq?1:0, lastS=-1, vis=false, t0=performance.now();
@@ -936,12 +940,16 @@ import * as THREE from './js/three.module.min.js';
   function frame(now){
     requestAnimationFrame(frame); if(!vis) return;
     const dt=Math.min(.05,(now-(lastNow||now))/1000); lastNow=now;
-    if(!started){ const r=box.getBoundingClientRect(); if(r.top<innerHeight*.7&&r.bottom>innerHeight*.3){ started=true; playing=true; } }
+    /* skan rusza od razu przy przewijaniu (zanim model dojedzie na środek ekranu), a gdy użytkownik się zatrzyma, kończy się sam */
+    if(!RMq&&ph<1){ const r=box.getBoundingClientRect(), vh=innerHeight; const sc=Math.min(.72,Math.max(0,(vh-r.top)/((vh+r.height)*.5))*.72);
+      if(linked&&sc>ph){ ph=sc; } if(!started&&r.top<vh*.6&&r.bottom>vh*.25){ started=true; playing=true; } }
     if(playing&&!RMq){ ph=Math.min(1,ph+dt/DUR); if(ph>=1){ playing=false; rp.classList.add('on'); } }
     sp+=(ph-sp)*.08; const t=(now-t0)/1000;
-    const scan=ease(cl(0,.33,sp)), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
+    const scan=1-Math.pow(1-cl(0,.33,sp),2), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
     U.uScan.value=scan*maxD; U.uMat.value=solid; U.uTime.value=RMq?0:t;
-    hov+=((inside?1:0)-hov)*.06; curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside?1:0)-smx)*.06; smy+=(my*(inside?1:0)-smy)*.06;
+    hov+=((inside?1:0)-hov)*.1;
+    if(inside){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } TS[ti]=Math.max(TS[ti],hov); }
+    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.965; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside?1:0)-smx)*.06; smy+=(my*(inside?1:0)-smy)*.06;
     const yaw=-.5+orbit*1.15+smx*.35+(RMq?0:Math.sin(t*.25)*.04*done), pitch=.2+orbit*.5-smy*.15, dist=fitD*(.9+orbit*.12);
     cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist, tgt.y+Math.sin(pitch)*dist, Math.cos(yaw)*Math.cos(pitch)*dist); cam.lookAt(tgt);
     ray.setFromCamera(mouse,cam); U.uRayO.value.copy(ray.ray.origin); U.uRayD.value.copy(ray.ray.direction);

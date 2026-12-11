@@ -33,3 +33,4 @@
 - Kursor: „czarna dziura” odrzucona → lekkie uniesienie punktów na niebiesko + delikatny pierścień zamiast strzałki.
 - Różowa linia nad etapami („zwykła”) → interaktywna fala kropek w gradiencie marki z 5 węzłami etapów; fala rośnie pod kursorem i przy najechaniu na etap. Naprawione niewidoczne cyfry etapów (były przezroczyste).
 - Logotypy klientów: po najechaniu skan zamienia logo w kropki (linia skanera, licznik „pkt”); na telefonie po kolei same, gdy pasek jest w widoku.
+- Runda 3b: kursor bez „kuli” → cząstki rozsypują się jak pył wzdłuż drogi kursora (ślad z 8 ostatnich pozycji, nierówna krawędź, bez niebieskiego zabarwienia) i po ok. 1–2 s wracają na miejsce. Start skanu: rośnie razem z przewijaniem od chwili, gdy model wjeżdża na ekran, a gdy użytkownik się zatrzyma, kończy się sam (ok. 9 s); wcześniej animacja czekała i „nie włączała się”. Naprawiony poziomy pasek przewijania (puste płótna logotypów 300×150).
