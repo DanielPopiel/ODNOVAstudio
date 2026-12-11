@@ -70,6 +70,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;padding:0 4px}
 .mnav summary::-webkit-details-marker{display:none}
 .mnav nav{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);padding:8px clamp(18px,4vw,48px) 18px;display:grid}
+.msrch{display:flex;gap:8px;padding:6px 0 12px}.msrch input{flex:1;min-width:0;min-height:46px;border:1.5px solid #cfccc6;border-radius:999px;padding:0 16px;font:inherit;background:#fff}.msrch .btn{min-height:46px;padding:0 1.1em}
 .mnav nav a{padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font:700 1.25rem var(--hd)}
 
 /* HERO: ten sam pokój, cztery charaktery */
@@ -151,16 +152,40 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .panel .pr{font:600 1.6rem var(--hd);color:#fff;margin:6px 0 22px}
 .panel .pr small{font:400 .95rem var(--bd);color:#a9a49d}
 .lbl{font-size:.95rem;color:#a9a49d;margin:0 0 10px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:22px}
 .thumbs button{aspect-ratio:1;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;border-radius:4px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s}
 .thumbs button:hover{transform:translateY(-2px)}
 .thumbs button[aria-pressed=true]{outline-color:var(--red-l)}
-.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.sizes button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #4a4743;background:transparent;color:#efece8;cursor:pointer;font-weight:600;font-size:.95rem}
+.sizes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.sizes button{min-height:44px;padding:0 11px;border-radius:999px;border:1.5px solid #4a4743;background:transparent;color:#efece8;cursor:pointer;font-weight:600;font-size:.95rem}
 .sizes button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
 .panel .btn{width:100%;justify-content:center}
 .note{display:flex;gap:10px;margin-top:18px;font-size:.92rem;color:#a9a49d}
 .note svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#a9a49d;stroke-width:1.7;margin-top:3px}
+
+/* mini-koszyk */
+.cart{position:fixed;inset:0 0 0 auto;z-index:60;width:min(420px,100vw);background:var(--white);color:var(--ink);box-shadow:-20px 0 50px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.cart.on{transform:none;visibility:visible}
+.cart-bg{position:fixed;inset:0;z-index:59;background:rgba(18,17,16,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-bg.on{opacity:1;pointer-events:auto}
+.cart-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.cart-h h2{font-size:1.5rem}
+.cart-h button{width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cart-h svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.cart-ok{margin:16px 22px 0;padding:10px 14px;border-radius:6px;background:#eef3ea;color:#2f5130;font-weight:600;font-size:.92rem;display:none}
+.cart-ok.on{display:block}
+.cart-l{list-style:none;flex:1;overflow:auto;padding:6px 22px}
+.cart-l li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cart-l img{width:76px;height:76px;object-fit:cover;border-radius:3px;box-shadow:2px 4px 10px rgba(0,0,0,.14)}
+.cart-l b{font:500 1.08rem/1.25 var(--hd);display:block}
+.cart-l small{color:var(--mut);font-size:.88rem}
+.cart-l .pz{font-weight:600;white-space:nowrap}
+.cart-l .rm{grid-column:2;justify-self:start;border:0;background:none;color:var(--mut);font-size:.85rem;text-decoration:underline;cursor:pointer;padding:4px 0}
+.cart-e{padding:40px 22px;color:var(--mut)}
+.cart-f{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
+.cart-f .sum{display:flex;justify-content:space-between;font:600 1.3rem var(--hd)}
+.cart-f .ship{margin:0 0 4px}
+.cart-f .btn{justify-content:center}
 
 /* bestsellery */
 .best{padding:clamp(60px,7.5vw,104px) 0;background:var(--paper)}
@@ -171,9 +196,9 @@ section[id]{scroll-margin-top:calc(var(--hdr) + 8px)}
 .pc .im img+img{opacity:0}
 .pc:hover .im img+img{opacity:1}
 .pc:hover .im img{transform:scale(1.03)}
-.pc .tr{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(251,251,250,.95);font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(6px);transition:.3s}
+.pc .tr{position:absolute;left:10px;bottom:10px;z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(251,251,250,.95);font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:background .25s,color .25s}
+.pc .tr:hover{background:var(--ink);color:#fff}
 .pc .tr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
-.pc:hover .tr,.pc .tr:focus-visible{opacity:1;transform:none}
 .pc h3{font:500 1.05rem/1.3 var(--hd);letter-spacing:0;margin:14px 0 2px}
 .pc h3 a{text-decoration:none}
 .pc h3 a::after{content:"";position:absolute;inset:0}
@@ -217,6 +242,10 @@ form.f h3{font-size:1.7rem}
 .f input,.f select,.f textarea{width:100%;min-height:50px;border:1.5px solid #cfccc6;border-radius:6px;background:#fff;padding:12px 14px;font-size:1rem}
 .f textarea{min-height:110px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none}
+.f :is(input,select,textarea):focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.f .rodo{font-size:.85rem;color:var(--mut);margin-top:-4px}
+.drop svg{display:block;margin:0 auto 8px;width:26px;height:26px;fill:none;stroke:var(--mut);stroke-width:1.6}
+.drop.has{border-style:solid;border-color:var(--ink);color:var(--ink)}
 .f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .drop{position:relative;border:1.5px dashed #b9b5ae;border-radius:6px;padding:18px;text-align:center;color:var(--mut);cursor:pointer;background:#fff}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
@@ -225,8 +254,11 @@ form.f h3{font-size:1.7rem}
 .f .btn{justify-content:center}
 .f small{color:var(--mut)}
 .voucher{margin-top:28px;display:flex;align-items:center;gap:22px;padding:22px 0;border-top:1px solid var(--line)}
-.voucher .vc{flex:0 0 112px;aspect-ratio:1.6;border-radius:6px;background:var(--dark);display:grid;place-items:center;padding:14px}
-.voucher .vc span{color:var(--red-l)}
+.voucher .vc{flex:0 0 150px;aspect-ratio:1.6;border-radius:8px;background:var(--dark);position:relative;padding:12px 14px;color:#efece8;box-shadow:inset 0 0 0 1px #b59f75,inset 0 0 0 5px var(--dark),inset 0 0 0 6px rgba(181,159,117,.45),0 10px 24px rgba(0,0,0,.18);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.voucher:hover .vc{transform:rotate(0)}
+.voucher .vc b{display:block;font:500 1.9rem/1 var(--hd);color:#fff;margin-top:6px}
+.voucher .vc small{font-size:.72rem;color:#b59f75;letter-spacing:.02em}
+.voucher .vc img{position:absolute;right:12px;bottom:10px;width:46px;height:auto;opacity:.9}
 .voucher p{color:var(--mut)}.voucher b{color:var(--ink)}
 
 /* opinie */
@@ -238,6 +270,7 @@ form.f h3{font-size:1.7rem}
 .qs figcaption{margin-top:14px;color:#a9a49d;font-size:.95rem;display:flex;gap:10px;align-items:center}
 .qs .stars{width:78px;height:14px;fill:#f2b33d;flex:none}
 .qs .big{grid-column:span 2}
+.qs-hint{display:none;margin-top:14px;color:#a9a49d;font-size:.9rem}
 .qs .big blockquote{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.3}
 
 /* blog */
@@ -271,7 +304,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .seo{background:var(--paper);padding:clamp(60px,7.5vw,104px) 0}
 .seo-g{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(32px,5vw,80px);align-items:start}
 .seo h2{font-size:clamp(1.65rem,2.3vw,2.15rem)}
-.seo .lead{margin-top:16px;color:var(--mut)}.seo b{color:var(--ink);font-weight:600}
+.seo .lead{margin-top:16px;color:var(--mut)}
+.seo p a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(181,159,117,.7);transition:color .2s,border-color .2s}.seo p a:hover{color:var(--red);border-color:currentColor}
 .seo .cats{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .seo .cats a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;text-decoration:none;color:var(--ink);transition:border-color .25s,color .25s}
 .seo .cats a:hover{border-color:var(--red);color:var(--red)}
@@ -295,7 +329,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media (max-width:700px){.js .rv{transform:translateY(16px);transition-duration:.7s}.js .rv-c{transform:none}}
 
 /* karta produktu */
-.pd{border:0;padding:0;margin:auto;width:min(1180px,100vw);max-height:100dvh;max-width:100vw;background:var(--white);color:var(--ink);border-radius:10px;overflow:auto;overscroll-behavior:contain}
+.pd{border:0;padding:0;margin:auto;width:min(1180px,100vw);max-height:calc(100dvh - 48px);max-width:100vw;background:var(--white);color:var(--ink);border-radius:10px;overflow:auto;overscroll-behavior:contain}
 .pd::backdrop{background:rgba(18,17,16,.62);backdrop-filter:blur(3px)}
 .pd[open]{animation:pdin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes pdin{from{opacity:0;transform:translateY(18px)}}
@@ -319,9 +353,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 html:has(.pd[open]){overflow:hidden}
 .pd-price{font:600 2rem var(--hd)}
 .pd-price small{font:500 .95rem var(--bd);color:var(--mut);margin-left:8px}
+.ship{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--mut);margin-top:6px}
+.ship svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.panel .ship{color:#a9a49d;margin:-14px 0 20px}
 .pd-r .lbl{font-weight:600;margin:26px 0 10px;color:var(--mut)}
 .pd-sz{display:flex;flex-wrap:wrap;gap:8px}
-.pd-sz button{min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:500}
+.pd-sz button{min-height:46px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:500}
 .pd-sz button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .pd-scale{margin-top:12px;color:var(--mut);font-size:.95rem}
 .pd-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
@@ -341,7 +378,7 @@ html:has(.pd[open]){overflow:hidden}
 .pd-more .pgrid{grid-template-columns:repeat(4,1fr)}
 .pd-sticky{display:none}
 @media (max-width:860px){
-  .pd{border-radius:0;height:100dvh;width:100vw}
+  .pd{border-radius:0;height:100dvh;max-height:100dvh;width:100vw}
   .pd-in{grid-template-columns:1fr;padding:0 0 96px}
   .pd-g{margin:0}.pd-main{border-radius:0}
   .pd-th{padding:0 16px}.pd-r{padding:0 18px}.pd-more{margin:0 18px}
@@ -364,11 +401,11 @@ html:has(.pd[open]){overflow:hidden}
   .logo{margin-right:auto}
   .logo img{width:88px}
   .icons .wish{display:none}
-  .hero-txt{top:calc(var(--hdr) + 22px);width:auto;right:18px}
+  .hero-txt{top:calc(var(--hdr) + 14px);width:auto;right:18px}
   .hero-txt h1{font-size:clamp(2.3rem,10.4vw,3.2rem)}
   .hero-txt p{margin:12px 0 18px;font-size:1rem}
   .hero-txt .ctas .ghost{display:none}
-  .cap{left:50%;right:auto;top:auto;bottom:calc(100% + 12px);transform:translateX(-50%);text-align:center}
+  .cap{left:50%;right:auto;top:calc(100% + 10px);bottom:auto;transform:translateX(-50%);text-align:center}
   .cap .nm{font-size:1.05rem}.cap .dt{font-size:.85rem}
   .prog{display:none}
   .room::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.08) 45%,transparent 60%)}
@@ -377,7 +414,7 @@ html:has(.pd[open]){overflow:hidden}
   .rgrid>.rt:first-child{aspect-ratio:4/3}
   .rsub .rt{aspect-ratio:4/5}
   .pgrid{grid-template-columns:1fr 1fr}
-  .pc .tr{opacity:1;transform:none;min-height:40px;width:40px;padding:0;justify-content:center;font-size:0}.pc .tr svg{margin:0}
+  .pc .tr{left:8px;bottom:8px;min-height:36px;padding:0 11px;font-size:.8rem}
   .tl-wrap{grid-template-columns:1fr}.tl-pv{display:none!important}
   .tl a.on b{transform:none;color:var(--ink)}.tl a.on b::before{transform:scaleX(0)}.tl a.on small{color:var(--mut)}
   .tl a{grid-template-columns:1fr 60px;align-items:center;padding:14px 0}
@@ -385,14 +422,19 @@ html:has(.pd[open]){overflow:hidden}
   .tl a img{display:block;grid-column:2;grid-row:1/span 2;width:60px;height:60px;object-fit:cover;border-radius:3px}
   .cgrid{grid-template-columns:1fr}
   .f .two{grid-template-columns:1fr}
-  .qs{grid-template-columns:1fr}.qs .big{grid-column:auto}
+  .qs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;margin-right:calc(-1*clamp(18px,4vw,48px));padding-right:clamp(18px,4vw,48px);scrollbar-width:none}.qs::-webkit-scrollbar{display:none}
+  .qs .big{grid-column:auto}.qs figure{scroll-snap-align:start}.qs .big blockquote{font-size:1.65rem}
+  .qs-hint{display:block!important}
   .bgrid{grid-template-columns:1fr}
   .fg{grid-template-columns:1fr 1fr}
   .stage{aspect-ratio:1.1}
-  .thumbs{grid-template-columns:repeat(6,1fr)}
+  .tgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}.tgrid>div{display:contents}
+  #stage{order:1}.thumbs{order:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,4vw,48px);gap:8px;margin:12px calc(-1*clamp(18px,4vw,48px)) 0;padding:3px clamp(18px,4vw,48px) 6px;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
+  .thumbs button{flex:0 0 64px;scroll-snap-align:start}
+  .try .wl{order:3;margin-top:14px}.walls{order:4}#tName{order:5;margin-top:22px}.panel .pr{order:6}.panel .ship{order:7}.lbl-sz{order:8}.sizes{order:9}#tBuy{order:10}.note{order:11}.lbl-ob{display:none}
   .news form{flex-direction:column}
 }
-@media (max-width:400px){.icons .srch{display:none}}
+@media (max-width:400px){.icons{gap:0}.ic{width:40px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .js .hero{height:auto}.js .pin{position:relative}
@@ -405,7 +447,7 @@ html:has(.pd[open]){overflow:hidden}
   <div class="bar"><b>Darmowa dostawa</b><span class="bx"> · 14 dni na zwrot · pomoc pn–pt 10–17</span> · <a href="tel:+48729911011" style="color:#fff;text-decoration:none;font-weight:600">729 911 011</a></div>
   <header class="hdr">
     <div class="wrap">
-      <a class="logo" href="#" aria-label="PicTic – strona główna"><img src="img/logo.png" alt="PicTic" width="592" height="200"></a>
+      <a class="logo" href="#top" aria-label="PicTic – strona główna"><img src="img/logo.png" alt="PicTic" width="592" height="200"></a>
       <nav class="nav" aria-label="Menu główne">
         <a href="#pokoje">Obrazy</a>
         <a href="#przymierz">Przymierz na ścianie</a>
@@ -416,9 +458,10 @@ html:has(.pd[open]){overflow:hidden}
       <div class="icons">
         <a class="ic srch" href="https://pictic.pl/?s=" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
         <a class="ic wish" href="https://pictic.pl/wishlist/" aria-label="Lista życzeń"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
-        <a class="ic" href="https://pictic.pl/koszyk/" aria-label="Koszyk"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="n"></span></a>
+        <a class="ic" id="cartBtn" href="https://pictic.pl/koszyk/" aria-label="Koszyk"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="n"></span></a>
         <details class="mnav"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <nav aria-label="Menu mobilne">
+            <form class="msrch" action="https://pictic.pl/" role="search"><input type="search" name="s" placeholder="Szukaj obrazu, np. kot, Mona Lisa" aria-label="Szukaj obrazu"><button class="btn" type="submit">Szukaj</button></form>
             <a href="#pokoje">Obrazy</a><a href="#przymierz">Przymierz na ścianie</a><a href="#bestsellery">Bestsellery</a><a href="#zamowienie">Obraz na zamówienie</a><a href="#zamowienie-voucher">Voucher na prezent</a><a href="#blog">Inspiracje</a>
           </nav>
         </details>
@@ -449,10 +492,10 @@ html:has(.pd[open]){overflow:hidden}
   </div>
 </section>
 <div class="trust"><div class="wrap"><ul>
-  <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Darmowa dostawa</li>
+  <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Wysyłka w 3–5 dni roboczych</li>
   <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>14 dni na zwrot</li>
   <li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Płótno na drewnianym blejtramie</li>
-  <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/></svg>Bezpieczne płatności</li>
+  <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Przelew lub płatność online HotPay</li>
 </ul></div></div>
 
 <!-- POKOJE -->
@@ -494,13 +537,14 @@ html:has(.pd[open]){overflow:hidden}
         </div>
       </div>
       <div class="panel">
-        <p class="lbl">Obraz</p>
+        <p class="lbl lbl-ob">Obraz</p>
         <div class="thumbs" id="thumbs"></div>
         <h3 id="tName">Ciemna Elegancja</h3>
         <div class="pr"><span id="tPrice">347 zł</span> <small>z darmową dostawą</small></div>
-        <p class="lbl">Rozmiar (cm)</p>
+        <p class="ship"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Wysyłka w 3–5 dni roboczych</p>
+        <p class="lbl lbl-sz">Rozmiar (cm)</p>
         <div class="sizes" id="sizes"></div>
-        <a class="btn red" id="tBuy" href="#">Zobacz kartę i dodaj do koszyka <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn red" id="tBuy" href="#">Dodaj do koszyka · <span id="tBuyP">347 zł</span></a>
         <p class="note"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Twoje zdjęcie zostaje na Twoim urządzeniu. Nic nie wysyłamy na serwer.</p>
       </div>
     </div>
@@ -510,7 +554,7 @@ html:has(.pd[open]){overflow:hidden}
 <!-- BESTSELLERY -->
 <section class="best" id="bestsellery">
   <div class="wrap">
-    <div class="head"><h2>Najczęściej wybierane</h2><p>Kliknij nazwę, żeby otworzyć kartę obrazu. „Przymierz” przenosi go na ścianę wyżej.</p></div>
+    <div class="head"><h2>Najczęściej wybierane</h2><p>Każdy w pięciu rozmiarach, od 50 do 100 cm, z darmową dostawą.</p></div>
     <div class="pgrid" id="pgrid"></div>
     <div class="more"><a class="btn ghost" href="https://pictic.pl/produkty/obrazy/">Wszystkie obrazy</a></div>
   </div>
@@ -547,7 +591,7 @@ html:has(.pd[open]){overflow:hidden}
       </ol>
       <p class="ideas"><b>Przykład:</b> znajomy uwielbia kebaby, jest bankierem i obchodzi 35. urodziny? Zrobimy z tego obraz, elegancki albo z przymrużeniem oka.</p>
       <div class="voucher" id="zamowienie-voucher">
-        <div class="vc" aria-hidden="true"><img src="img/logo-jasne.png" alt="" width="592" height="200" loading="lazy"></div>
+        <div class="vc" aria-hidden="true"><small>Voucher na obraz</small><b>200 zł</b><img src="img/logo-jasne.png" alt="" width="592" height="200" loading="lazy"></div>
         <p><b>Nie wiesz, co wybrać?</b> Voucher na prezent od 200 zł, do wykorzystania na dowolny obraz. <a class="lnk" href="https://pictic.pl/voucher/">Kup voucher</a></p>
       </div>
     </div>
@@ -557,13 +601,14 @@ html:has(.pd[open]){overflow:hidden}
         <label>Imię<input name="imie" autocomplete="given-name" required></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
       </div>
-      <label class="drop"><span>Dodaj zdjęcie lub kilka zdjęć</span><br><small>JPG lub PNG, przeciągnij albo kliknij</small><input type="file" accept="image/*" multiple></label>
+      <label class="drop"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Dodaj zdjęcie lub kilka zdjęć</span><br><small>JPG lub PNG, przeciągnij albo kliknij</small><input type="file" accept="image/*" multiple></label>
       <div class="two">
         <label>Rozmiar<select name="rozmiar"><option>50 × 50 cm</option><option>70 × 70 cm</option><option selected>80 × 80 cm</option><option>90 × 90 cm</option><option>100 × 100 cm</option><option>Inny – opiszę</option></select></label>
         <label>Na kiedy?<input name="termin" placeholder="np. na urodziny 20.01"></label>
       </div>
       <label>Opisz pomysł<textarea name="opis" placeholder="Kto jest na zdjęciu, co lubi, jaki styl: elegancki czy zabawny?"></textarea></label>
       <button class="btn red" type="submit">Wyślij i poproś o wycenę</button>
+      <p class="rodo">Zdjęć używamy tylko do przygotowania projektu i wyceny. <a href="https://pictic.pl/polityka-prywatnosci/">Polityka prywatności</a></p>
       <small>Odpowiadamy w dni robocze 10–17.</small>
     </form>
   </div>
@@ -580,6 +625,7 @@ html:has(.pd[open]){overflow:hidden}
       <figure><blockquote>„Kolory są naprawdę żywe. Obraz wprowadził nową energię do mojego wnętrza.”</blockquote><figcaption><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Patrycja W.</figcaption></figure>
       <figure><blockquote>„Dodał tajemniczości i elegancji w salonie. Polecam wszystkim.”</blockquote><figcaption><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Szymon D.</figcaption></figure>
     </div>
+    <p class="qs-hint" aria-hidden="true">Przesuń, żeby zobaczyć kolejne opinie →</p>
   </div>
 </section>
 
@@ -614,6 +660,7 @@ html:has(.pd[open]){overflow:hidden}
     <div class="pd-r">
       <h2 id="pdName" tabindex="-1" autofocus></h2>
       <div class="pd-price"><span id="pdPrice"></span><small>darmowa dostawa</small></div>
+      <p class="ship"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Wysyłka w 3–5 dni roboczych · przelew lub HotPay</p>
       <p class="lbl">Rozmiar (cm)</p>
       <div class="pd-sz" id="pdSz" role="group" aria-label="Rozmiar obrazu"></div>
       <p class="pd-scale" id="pdScale"></p>
@@ -628,7 +675,7 @@ html:has(.pd[open]){overflow:hidden}
       <div class="pd-acc">
         <details open><summary>Opis</summary><p id="pdDesc"></p></details>
         <details><summary>Wykonanie i montaż</summary><p>Druk na płótnie naciągniętym na drewnianą ramę. Obraz przychodzi gotowy do powieszenia, wystarczy jeden lub dwa haczyki w ścianie.</p></details>
-        <details><summary>Dostawa i zwroty</summary><p>Wysyłka kurierem, dostawa w cenie. 14 dni na zwrot, szczegóły w <a href="https://pictic.pl/zwroty-i-reklamacje/">zwrotach i reklamacjach</a>.</p></details>
+        <details><summary>Dostawa i zwroty</summary><p>Wysyłka kurierem w 3–5 dni roboczych, dostawa w cenie. Płatność przelewem lub online przez HotPay. 14 dni na zwrot, szczegóły w <a href="https://pictic.pl/zwroty-i-reklamacje/">zwrotach i reklamacjach</a>.</p></details>
       </div>
       <p class="pd-code" id="pdCode"></p>
     </div>
@@ -636,6 +683,18 @@ html:has(.pd[open]){overflow:hidden}
   </div>
   <div class="pd-sticky"><b id="pdStP"></b><a class="btn red" id="pdStBuy" href="#">Dodaj do koszyka</a></div>
 </dialog>
+<div class="cart-bg" id="cartBg"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT" tabindex="-1">
+  <div class="cart-h"><h2 id="cartT">Koszyk</h2><button type="button" id="cartX" aria-label="Zamknij koszyk"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="cart-ok" id="cartOk" role="status"></p>
+  <ul class="cart-l" id="cartL"></ul>
+  <div class="cart-f" id="cartF">
+    <div class="sum"><span>Razem</span><span id="cartSum"></span></div>
+    <p class="ship"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Darmowa dostawa · wysyłka w 3–5 dni roboczych</p>
+    <a class="btn red" href="https://pictic.pl/koszyk/">Przejdź do kasy</a>
+    <button class="btn ghost" type="button" id="cartGo">Kontynuuj zakupy</button>
+  </div>
+</aside>
 </main>
 
 <!-- O SKLEPIE -->
@@ -643,18 +702,18 @@ html:has(.pd[open]){overflow:hidden}
   <div class="wrap seo-g">
     <div>
       <h2>Nowoczesne obrazy na płótnie do salonu, sypialni i biura</h2>
-      <p class="lead">Kolorowe abstrakcje, portrety ikon popkultury i spokojne pejzaże: obrazy, które od razu nadają wnętrzu charakter. Wybierz <b>obraz do salonu</b>, który stanie się centralnym punktem domu, albo <b>obraz do sypialni</b>, który wyciszy wieczorem.</p>
+      <p class="lead">Kolorowe abstrakcje, portrety ikon popkultury i spokojne pejzaże: obrazy, które od razu nadają wnętrzu charakter. Wybierz <a href="https://pictic.pl/produkty/obrazy/do-salonu/">obraz do salonu</a>, który stanie się centralnym punktem domu, albo <a href="https://pictic.pl/produkty/obrazy/do-sypialni/">obraz do sypialni</a>, który wyciszy wieczorem.</p>
       <nav class="cats" aria-label="Obrazy według pomieszczenia">
         <a href="https://pictic.pl/produkty/obrazy/do-salonu/">do salonu</a><a href="https://pictic.pl/produkty/obrazy/do-sypialni/">do sypialni</a><a href="https://pictic.pl/produkty/obrazy/do-gabinetu/">do gabinetu</a><a href="https://pictic.pl/produkty/obrazy/do-biura/">do biura</a><a href="https://pictic.pl/produkty/obrazy/do-restauracji/">do restauracji</a><a href="https://pictic.pl/produkty/obrazy/do-hotelu/">do hotelu</a><a href="https://pictic.pl/produkty/obrazy/na-prezent/">na prezent</a>
       </nav>
     </div>
     <div class="seo-c">
-      <div><h3>Sztuka, która wyraża Ciebie</h3><p>Obraz na płótnie to coś więcej niż <b>dekoracja ścienna</b>. Elegancki akcent w gabinecie, energia w biurze albo artystyczny chaos w salonie: dobierasz go do siebie, nie odwrotnie.</p></div>
-      <div><h3>Obraz na prezent</h3><p>Urodziny, rocznica, parapetówka: <b>obraz na prezent</b> cieszy dłużej niż kwiaty. Możesz też zamówić obraz ze zdjęcia bliskiej osoby albo pupila.</p></div>
+      <div><h3>Sztuka, która wyraża Ciebie</h3><p>Obraz na płótnie to coś więcej niż <a href="https://pictic.pl/produkty/obrazy/">dekoracja ścienna</a>. Elegancki akcent w gabinecie, energia w biurze albo artystyczny chaos w salonie: dobierasz go do siebie, nie odwrotnie.</p></div>
+      <div><h3>Obraz na prezent</h3><p>Urodziny, rocznica, parapetówka: <a href="https://pictic.pl/produkty/obrazy/na-prezent/">obraz na prezent</a> cieszy dłużej niż kwiaty. Możesz też zamówić obraz ze zdjęcia bliskiej osoby albo pupila.</p></div>
       <div><h3>Płótno zamiast plakatu</h3><p>Matowe płótno z zadrukowanymi bokami nie daje odblasków, nie wymaga dokupowania ramy i jest lekkie, więc zawiesisz je bez wiercenia w ścianie.</p></div>
       <div><h3>Szybka dostawa, solidne wykonanie</h3><p>Każdy obraz drukujemy na wysokiej jakości płótnie i naciągamy na solidną ramę, więc po rozpakowaniu od razu go wieszasz. Darmowa dostawa i 14 dni na zwrot.</p></div>
       <div><h3>Do każdego stylu wnętrza</h3><p>Od klasyki przez industrial po boho. Nie wiesz, od czego zacząć? <a href="#przymierz">Przymierz obraz</a> na zdjęciu swojego pokoju.</p></div>
-      <div><h3>Zamień dom w galerię</h3><p>Wybierz ulubiony motyw i pozwól, żeby sztuka wypełniła dom kolorem. <b>Obrazy na płótnie</b> PicTic to gotowa dekoracja, bez szukania ramy i bez wiercenia.</p></div>
+      <div><h3>Zamień dom w galerię</h3><p>Wybierz ulubiony motyw i pozwól, żeby sztuka wypełniła dom kolorem. <a href="https://pictic.pl/produkty/obrazy/">Obrazy na płótnie</a> PicTic to gotowa dekoracja, bez szukania ramy i bez wiercenia.</p></div>
     </div>
   </div>
 </section>
@@ -673,7 +732,7 @@ html:has(.pd[open]){overflow:hidden}
       <div><img src="img/logo-jasne.png" alt="PicTic" width="592" height="200"><p>Nowoczesne obrazy na płótnie do salonu, sypialni i biura.</p></div>
       <div><h3>Sklep</h3><ul><li><a href="https://pictic.pl/produkty/obrazy/do-salonu/">Do salonu</a></li><li><a href="https://pictic.pl/produkty/obrazy/do-sypialni/">Do sypialni</a></li><li><a href="https://pictic.pl/produkty/obrazy/do-biura/">Do biura</a></li><li><a href="https://pictic.pl/voucher/">Voucher</a></li></ul></div>
       <div><h3>Pomoc</h3><ul><li><a href="https://pictic.pl/kontakt/">Kontakt</a></li><li><a href="https://pictic.pl/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="https://pictic.pl/regulamin/">Regulamin</a></li><li><a href="https://pictic.pl/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
-      <div><h3>Kontakt</h3><ul><li><a href="tel:+48729911011">729 911 011</a></li><li><a href="mailto:info@pictic.pl">info@pictic.pl</a></li><li>pn–pt 10–17</li><li>NIP [uzupełnić]</li></ul></div>
+      <div><h3>Kontakt</h3><ul><li><a href="tel:+48729911011">729 911 011</a></li><li><a href="mailto:info@pictic.pl">info@pictic.pl</a></li><li>pn–pt 10–17</li></ul></div>
     </div>
     <div class="legal"><span>© 2026 PicTic</span><span>Odświeżenie strony: ODNOVA Studio</span></div>
   </div>
@@ -744,7 +803,7 @@ function pxcm(){const r=trect();return photo?(r.W*.5/220)*k:SW*r.w/220}
 function sizeDrag(){drag.style.width=drag.style.height=cm*pxcm()+'px'}
 function pick(i){sel=i;const p=P[i];drag.style.backgroundImage=`url(img/${p[0]}-p.webp),url(img/${p[0]}-p-t.webp)`;tName.textContent=p[1];tBuy.href=url(p[2])+'';
   [...thumbs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
-function size(c){cm=c;sizeDrag();if(!moved&&!photo)place();tPrice.textContent=SIZES.find(s=>s[0]===c)[1]+' zł';[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c))}
+function size(c){cm=c;sizeDrag();if(!moved&&!photo)place();tPrice.textContent=document.getElementById('tBuyP').textContent=SIZES.find(s=>s[0]===c)[1]+' zł';[...sizes.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c))}
 P.forEach((p,i)=>{const b=document.createElement('button');b.style.backgroundImage=`url(img/${p[0]}-p-t.webp)`;b.setAttribute("aria-label",p[1]);b.onclick=()=>pick(i);thumbs.appendChild(b)});
 SIZES.forEach(([c])=>{const b=document.createElement('button');b.textContent=c+' × '+c;b.dataset.c=c;b.onclick=()=>size(c);sizes.appendChild(b)});
 // pozycja startowa: nad środkiem sofy
@@ -776,7 +835,7 @@ const g=document.getElementById('pgrid');
 P.slice(0,8).forEach((p,i)=>{const a=document.createElement('article');a.className='pc';
   a.innerHTML=`<div class="im"><img src="img/${p[0]}-p-s.webp" alt="Obraz ${p[1]}" loading="lazy" width="480" height="480"><img src="img/${p[0]}-room-s.webp" alt="" loading="lazy" width="480" height="480">
   <button class="tr" type="button" data-i="${i}" aria-label="Przymierz ${p[1]} na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
-  <h3><a href="${url(p[2])}">${p[1]}</a></h3><p class="pp">od <b>197 zł</b></p>`;g.appendChild(a)});
+  <h3><a href="${url(p[2])}">${p[1]}</a></h3><p class="pp">od <b>197 zł</b> · 50–100 cm</p>`;g.appendChild(a)});
 g.addEventListener('click',e=>{const b=e.target.closest('.tr');if(b){e.preventDefault();pick(+b.dataset.i);stage.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});return}
   const a=e.target.closest('.pc h3 a');if(a){e.preventDefault();openPD(+a.closest('.pc').querySelector('.tr').dataset.i)}});
 
@@ -788,27 +847,41 @@ function pdArt(){const W=$('pdWall').clientWidth;if(!W)return;const w=W*AR,l=(W-
   Object.assign($('pdArt').style,{width:a+'px',left:cx-a/2+'px',top:bot-a+'px'})}
 function pdSize(c){pdc=c;const z=SIZES.find(s=>s[0]===c)[1]+' zł';$('pdPrice').textContent=z;$('pdStP').textContent=c+' × '+c+' · '+z;
   [...$('pdSz').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c));
-  $('pdScale').textContent=c<=50?'Dobry do wąskiej ściany albo w parze z drugim obrazem.':c>=90?'Wypełni ścianę nad 3-osobową sofą.':'Najczęściej wybierany nad sofę lub komodę.';pdArt()}
+  $('pdScale').textContent=c<=50?'Dobry do wąskiej ściany albo w parze z drugim obrazem.':c>=90?'Wypełni ścianę nad 3-osobową sofą.':'Dobry nad sofę lub komodę.';pdArt()}
 function pdView(v){[...$('pdMain').children].forEach((x,j)=>x.classList.toggle('on',j===v));[...$('pdTh').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===v))}
 $('pdTh').onclick=e=>{const b=e.target.closest('button');if(b)pdView(+b.dataset.v)};
-function openPD(i,c=70){pdi=i;const p=P[i];$('pdName').textContent=p[1];$('pdCode').textContent='Kod produktu: '+p[0];
+function openPD(i,c=90){pdi=i;const p=P[i];$('pdName').textContent=p[1];$('pdCode').textContent='Kod produktu: '+p[0];
   $('pdImg').src=`img/${p[0]}-p.webp`;$('pdImg').alt='Obraz '+p[1];$('pdRoom').src=`img/${p[0]}-room.webp`;$('pdRoom').alt='Obraz '+p[1]+' w aranżacji';
   $('pdWall').style.backgroundImage=`url(img/salon-1${mob()?'-m':''}.webp)`;$('pdArt').style.backgroundImage=`url(img/${p[0]}-p.webp)`;$('pdDet').style.backgroundImage=`url(img/${p[0]}-p.webp)`;
   $('pdTh').children[0].style.background=`url(img/${p[0]}-p-s.webp) 50% 30%/24% no-repeat,url(img/salon-1-m.webp) 50% 100%/cover`;$('pdTh').children[1].style.backgroundImage=`url(img/${p[0]}-p-s.webp)`;$('pdTh').children[2].style.backgroundImage=`url(img/${p[0]}-room-s.webp)`;$('pdTh').children[3].style.backgroundImage=`url(img/${p[0]}-p-s.webp)`;$('pdTh').children[3].style.backgroundSize='260%';
   $('pdDesc').textContent=`„${p[1]}” to nowoczesny obraz na płótnie, który od razu nadaje wnętrzu charakter. Dobierz rozmiar do ściany: na zdjęciu „W skali” widać go nad sofą o szerokości 220 cm.`;
   $('pdBuy').href=$('pdStBuy').href=url(p[2]);
-  $('pdMore').innerHTML=P.filter((_,j)=>j!==i).slice(0,4).map(q=>`<article class="pc"><div class="im"><img src="img/${q[0]}-p-s.webp" alt="Obraz ${q[1]}" loading="lazy" width="480" height="480"></div><h3><a href="${url(q[2])}" data-i="${P.indexOf(q)}">${q[1]}</a></h3><p class="pp">od <b>197 zł</b></p></article>`).join('');
+  $('pdMore').innerHTML=P.filter((_,j)=>j!==i).slice(0,4).map(q=>`<article class="pc"><div class="im"><img src="img/${q[0]}-p-s.webp" alt="Obraz ${q[1]}" loading="lazy" width="480" height="480"></div><h3><a href="${url(q[2])}" data-i="${P.indexOf(q)}">${q[1]}</a></h3><p class="pp">od <b>197 zł</b> · 50–100 cm</p></article>`).join('');
   const wasOpen=pd.open;pdView(0);if(!wasOpen)pd.showModal();pd.scrollTop=0;pdSize(c);if(location.hash!=='#obraz-'+p[0])history[wasOpen?'replaceState':'pushState'](null,'','#obraz-'+p[0])}
 $('pdMore').onclick=e=>{const a=e.target.closest('a[data-i]');if(a){e.preventDefault();openPD(+a.dataset.i)}};
 $('pdX').onclick=()=>pd.close();pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 pd.addEventListener('close',()=>{if(location.hash.startsWith('#obraz-'))history.replaceState(null,'',location.pathname+location.search)});
 addEventListener('popstate',()=>{if(pd.open&&!location.hash.startsWith('#obraz-'))pd.close()});
-tBuy.onclick=e=>{e.preventDefault();openPD(sel,cm)};
+tBuy.onclick=e=>{e.preventDefault();addCart(sel,cm)};
+/* MINI-KOSZYK (makieta: koszyk w pamięci strony, kasa na pictic.pl) */
+const cart=$('cart'),cartBg=$('cartBg'),CART=[];let lastF=null;
+const zl=n=>n.toLocaleString('pl-PL')+' zł';
+function drawCart(){const n=document.querySelector('#cartBtn .n');n.textContent=CART.length||'';
+  $('cartL').innerHTML=CART.length?CART.map((it,j)=>{const p=P[it.i];return `<li><img src="img/${p[0]}-p-t.webp" alt=""><div><b>${p[1]}</b><small>${it.c} × ${it.c} cm · płótno na blejtramie</small></div><span class="pz">${zl(it.z)}</span><button class="rm" type="button" data-j="${j}">Usuń</button></li>`}).join(''):'<li class="cart-e">Koszyk jest pusty. Wybierz obraz i rozmiar.</li>';
+  $('cartSum').textContent=zl(CART.reduce((a,it)=>a+it.z,0));$('cartF').style.display=CART.length?'':'none'}
+function openCart(msg){lastF=document.activeElement;$('cartOk').textContent=msg||'';$('cartOk').classList.toggle('on',!!msg);drawCart();cart.classList.add('on');cartBg.classList.add('on');cart.focus()}
+function closeCart(){cart.classList.remove('on');cartBg.classList.remove('on');if(lastF&&lastF.focus)lastF.focus()}
+function addCart(i,c){const z=SIZES.find(s=>s[0]===c)[1];CART.push({i,c,z});if(pd.open)pd.close();openCart('Dodano do koszyka: '+P[i][1]+', '+c+' × '+c+' cm')}
+[$('pdBuy'),$('pdStBuy')].forEach(b=>b.onclick=e=>{e.preventDefault();addCart(pdi,pdc)});
+$('cartBtn').onclick=e=>{e.preventDefault();openCart()};
+$('cartX').onclick=$('cartGo').onclick=cartBg.onclick=closeCart;
+$('cartL').onclick=e=>{const b=e.target.closest('.rm');if(b){CART.splice(+b.dataset.j,1);drawCart()}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cart.classList.contains('on'))closeCart()});
 $('pdTry').onclick=()=>{pd.close();pick(pdi);size(pdc);place();stage.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})};
 addEventListener('resize',()=>{if(pd.open)pdArt()});
 const fromHash=()=>{const m=location.hash.match(/^#obraz-(PT\d+)/);if(m&&!(pd.open&&P[pdi][0]===m[1])){const j=P.findIndex(p=>p[0]===m[1]);if(j>=0)openPD(j)}};fromHash();addEventListener('hashchange',fromHash);
 
-document.querySelector('.drop input').onchange=e=>{e.target.closest('.drop').querySelector('span').textContent='Dodano zdjęć: '+e.target.files.length};
+document.querySelector('.drop input').onchange=e=>{const d=e.target.closest('.drop'),f=[...e.target.files];d.classList.toggle('has',f.length>0);d.querySelector('span').textContent=f.length?`Dodano ${f.length===1?'1 zdjęcie':f.length+(f.length<5?' zdjęcia':' zdjęć')}: `+f.map(x=>x.name).join(', '):'Dodaj zdjęcie lub kilka zdjęć'};
 
 /* menu mobilne */
 const mn=document.querySelector('.mnav');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.open=false);
