@@ -40,3 +40,8 @@
 - **„Zmierz sam”**: przycisk obok „Zeskanuj jeszcze raz”; dwa kliknięcia na model = odległość w metrach (model ma prawdziwą skalę 11 × 8 m, punkt wybierany najbliżej promienia). W trybie pomiaru kamera stoi, pył pod kursorem wyłączony. Powód: dowód, że skan laserowy mierzy.
 - **Mapa realizacji z kropek** na końcu sekcji Realizacje (ciemna): 700+ spacerów od 2016, fala odsłania mapę z Krakowa jak skan. Miasta tylko te, które są na stronie (Kraków, Chochołów, Międzyzdroje, Warszawa, Wrocław, Gdańsk) + DE/AT/SK jako kraje – bez zmyślonych realizacji. Lista spacerów z miasta otwiera spacer w modalu. Dane konturów: `jarvis/mozg/lib/countries.geo.json`.
 - Do potwierdzenia u K2: lista miast/realizacji za granicą, aktualna liczba spacerów.
+
+## Runda 4b (12.12.2026)
+- Mapa: kursor rozrzuca kropki jak pył (ślad 8 pozycji, wraca na miejsce), tak jak chmura punktów.
+- Chmura: koniec animacji zostaje w gradiencie marki (magenta → fiolet → błękit), bez kolorów materiałów – Daniel: „fajniej wygląda”. Punkty prawie nie rosną na końcu (drobna faktura).
+- Mniej drgania: szum punktów .018 → .004 (zero na końcu), pył .07 → .02, usunięte kołysanie kamery.
