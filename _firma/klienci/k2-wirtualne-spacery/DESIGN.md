@@ -50,3 +50,9 @@
 - Hero: klatki źródła na styku scen (76–79 i 149–153) to zdublowane przenikanie – „duchy”. Pomijamy je; przejście między scenami to skan z kropek (półton odsłania nową scenę od lewej, czoło w kolorach marki, stara scena lekko się przybliża). Sąsiednie klatki przenikają się (płynniej), wygładzanie przewijania .14 → .1. Cięcia: `CUTS=[{a:75,b:80},{a:148,b:154}]`.
 - Mapa: bez kropek sąsiednich krajów (kontury), przycięta od 11,4° E (mniej Niemiec). Wszystkie 12 spacerów na mapie: Kraków 9 (wachlarz punktów nad miastem), Chochołów, Międzyzdroje, Warszawa (Falmec – showroom w Warszawie wg starej strony). Klik w punkt otwiera spacer. Usunięte Wrocław i Gdańsk (brak spacerów na stronie).
 - Chmura: drgania usunięte – ślad kursora narasta płynnie zamiast skoku, kamera nie kiwa się za myszką, punkty min. 1,7 px (bez migotania), bez szumu na rozsypanych punktach. Etykiety znaczników odwracają się w lewo tylko przy prawej krawędzi.
+
+## Runda 6 (12.12.2026)
+- Mapa: głównie Polska (13,7–24,4° E, 48,95–55° N), drobniejsza siatka (krok .16°, ok. 3,5 tys. kropek); Niemcy i Słowacja tylko wąskim, przygaszonym pasem.
+- Wszystkie realizacje ze starej strony (3 strony listy /realizacje) – 36 spacerów w 10 miejscach; klik otwiera spacer w modalu. Spacery spoza Matterport mają id „mp:<kod>” (odtwarzacz my.mpskin.com, osadzalny). Kraków 21 spacerów w wachlarzu łuków w prawo w górę (nie zasłania Katowic/Żor/Woźnik), podpis „Kraków” pod punktem.
+- Pominięty: Interioro Showroom (stara strona nie podaje miasta). Do potwierdzenia u K2: Hotel Pałac Czarny Las = Woźniki.
+- Chmura: kursor mocniej i ciekawiej rozbija model (większy zasięg, wir wokół promienia z losowym kierunkiem, siła .62 → .85), dalej płynnie narasta.

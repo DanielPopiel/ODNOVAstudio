@@ -244,12 +244,13 @@ dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
 .gsub{color:var(--tx2);margin:0 0 26px;max-width:38ch}
 .gpan{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;min-height:150px}
 .gpan h3{font:500 1.05rem var(--f-d);margin:0 0 4px;color:#fff;display:flex;align-items:center;gap:10px}
+.gpan h3 small{font:400 .82rem var(--f-t);color:var(--tx2);margin-left:auto}
 .gpan h3 i{width:8px;height:8px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 4px rgba(211,20,93,.2)}
 .gpan p{margin:0 0 12px;color:var(--tx2);font-size:.92rem}
-.gpan ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.gpan ul{list-style:none;margin:0;padding:0 4px 0 0;display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto;scrollbar-width:thin}
 .gpan button{font:500 .84rem var(--f-t);color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 12px;cursor:pointer;transition:background .2s,border-color .2s}
 .gpan button:hover{background:var(--mag);border-color:var(--mag);color:#fff}
-.gmap{position:relative;aspect-ratio:51/50;max-width:640px;width:100%;margin-left:auto}
+.gmap{position:relative;aspect-ratio:67/59;max-width:640px;width:100%;margin-left:auto}
 .gmap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default}
 .gmap .gtip{position:absolute;left:0;top:0;pointer-events:none;font:500 .8rem/1 var(--f-t);color:var(--ink);background:#fff;padding:8px 11px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s;transform:translate(-50%,-150%)}
 .gmap .gtip.on{opacity:1}
@@ -543,7 +544,7 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
       <div>
         <p class="gnum" aria-label="ponad 700"><b id="geoN">700</b><span>+</span></p>
         <p class="glab">spacerów od 2016 roku</p>
-        <p class="gsub">Z Krakowa w całą Polskę, a także do Niemiec, Austrii i na Słowację. Kliknij punkt na mapie, żeby wejść do spaceru.</p>
+        <p class="gsub">Z Krakowa w całą Polskę, a także do Niemiec, Austrii i na Słowację. Na mapie <b id="geoAll">36</b> spacerów, które możesz otworzyć. Kliknij punkt i wejdź do środka.</p>
         <div class="gpan" id="geoPan" aria-live="polite"></div>
       </div>
       <div class="gmap"><canvas id="geoMap" role="img" aria-label="Mapa z kropek: Polska, Niemcy, Austria i Słowacja z zaznaczonymi miastami realizacji K2"></canvas><span class="gtip" id="geoTip"></span></div>
@@ -720,7 +721,7 @@ $$('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details')
 /* modal spaceru */
 const dlg=$('#tour'), fr=$('#tourFrame');
 function openTour(id,name){
-  const u='https://my.matterport.com/show/?m='+id+'&play=1&qs=1&brand=0';
+  const u=id.startsWith('mp:')?'https://my.mpskin.com/pl/tour/'+id.slice(3):'https://my.matterport.com/show/?m='+id+'&play=1&qs=1&brand=0';
   $('#tourName').textContent=name||'Spacer 3D'; $('#tourNew').href=u;
   fr.src=u; dlg.showModal(); dlg.querySelector('button').focus();
 }
@@ -971,8 +972,8 @@ import * as THREE from './js/three.module.min.js';
         vec3 rd=normalize(vec3(fract(aSeed*91.7)-.5,fract(aSeed*53.3)-.35,fract(aSeed*27.1)-.5)+vec3(1e-4));
         vec3 disp=vec3(0.); float f=0.;
         for(int i=0;i<8;i++){ vec3 w=p-uTO[i]; vec3 cp=uTO[i]+uTD[i]*dot(w,uTD[i]); vec3 dv=p-cp; float d=length(dv);
-          float k=uTS[i]*smoothstep(1.35*(.45+.75*fract(aSeed*7.31)),0.,d); k*=k; disp+=(normalize(dv+vec3(1e-4))*.3+rd*1.6)*k; f=max(f,k); }
-        f=min(f,1.); p+=disp*.62+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
+          float k=uTS[i]*smoothstep(1.7*(.4+.9*fract(aSeed*7.31)),0.,d); k=pow(k,1.6); vec3 sw=normalize(cross(uTD[i],dv)+vec3(1e-4))*(fract(aSeed*13.7)-.5)*1.8; disp+=(normalize(dv+vec3(1e-4))*.45+rd*1.9+sw)*k; f=max(f,k); }
+        f=min(f,1.); p+=disp*.85+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
         float vis=1.-smoothstep(uScan-.4,uScan,aDist);
         float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-uMat);
         vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
@@ -1186,20 +1187,26 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
 </script>
 
 <script>
-/* R4: mapa realizacji z kropek – fala rozchodzi się z Krakowa jak skan */
+/* R6: mapa realizacji – Polska z drobnych kropek, wszystkie spacery K2 ze starej strony (klik = spacer) */
 (function(){
   const cv=document.getElementById('geoMap'); if(!cv) return; const box=cv.parentNode, ctx=cv.getContext('2d'), tip=document.getElementById('geoTip'), pan=document.getElementById('geoPan'), nEl=document.getElementById('geoN');
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ROWS='.......................PP..........................|....................PPPPPPP........................|....D.............PPPPPPPPPP.......................|...DDDD.........PPPPPPPPPPPPPPPPPPPPPPPPPPP........|.DDDDDDD......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDD..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDD.D.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDDDD.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDD..........PPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDD...........PPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDD..............PP..PPPPPPPPPPPPPPPPPPPPPPP.....|DDDD...................PPPPPPPPPPPPPPPPPPPPPP......|DDDD.....................PPPPPPPPPPPPPPPPPPP.......|DDDD.......................PPPPPPPPPPPPPPPP........|DDDDD......................PPPPPPPPPPPPPPPP........|DDDDD.......................PSPPPPPPPPPPPP.........|DDDDDD.....................SSSSPPSSPSSSPPP.........|DDDDDDD..................SSSSSSSSSSSSSSSSP.........|DDDDDDDD......A..........SSSSSSSSSSSSSSSSS.........|DDDDDDDDD....AAAA.......SSSSSSSSSSSSSSSSS..........|DDDDDDDDAA..AAAAAAAA.SSSSSSSSSSSSSSSSSSSS..........|DDDDDDDDAAAAAAAAAAAAASSSSSSSSSSSSS...SSS...........|DDDDDDAAAAAAAAAAAAAAASSSSSSSSSSSS..................|DDDDDDAAAAAAAAAAAAAAASSSSSSSSS.....................|DDDDDDAAAAAAAAAAAAAAA.SSSSSS.......................|DDDDDDAAAAAAAAAAAAAAA...SS.........................|DDAAADDAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|....AAAAAAAAAAAAAAA................................|....AAAAAAAAAAAAAA.................................|.......AAAAAAA.....................................|............A......................................'.split('|'), L0=11.4, B1=54.7897, ST=0.27, SY=0.1701, C=ROWS[0].length, Rn=ROWS.length;
+  const ROWS='........................PPP........................................|.....................PPPPPPPPPP....................................|...................PPPPPPPPPPPP....................................|.................PPPPPPPPPPPPPPP...................................|...............PPPPPPPPPPPPPPPPPPPPPPPPP...........................|.............PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.........|..........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|D......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DD...PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDD.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|DDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|DDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|DDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|DDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDD.DDD.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|DDD.......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|D..........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|.............PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP..|................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP..|................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP..|................PPPP.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP...|.................PPP.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|...................P.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|.........................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|.........................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|..............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPP........|...............................PPPPPPPPPPPPPPPPPPPPPPPPPPP.........|...............................PPPPPPPPPPPPPPPPPPPPPPPPPPP.........|................................PPPPPPPPPPPPPPPPPPPPPPPPP..........|................................PPPSPPPPPPPPPPPPPPPPPPPP...........|...............................SSSSSSPPPPPPPPPPPPSPPPPPP...........|..............................SSSSSSSSPPPSSSSPSSSSSSPPPP...........|............................SSSSSSSSSSPSSSSSSSSSSSSSSPPP...........|............................SSSSSSSSSSSSSSSSSSSSSSSSSSSPP..........|............................SSSSSSSSSSSSSSSSSSSSSSSSSSSS...........|........AAAA...............SSSSSSSSSSSSSSSSSSSSSSSSSSSS............'.split('|'), L0=13.7, B1=54.7984, ST=0.16, SY=0.1008, C=ROWS[0].length, Rn=ROWS.length;
   const cc=(lon,lat)=>[(lon-L0)/ST,(B1-lat)/SY];
-  const tour=n=>document.querySelector('.rc[data-name="'+n+'"]');
-  /* każdy spacer ze strony ma swoje miejsce na mapie (12/12) */
+  /* [nazwa, id spaceru] – id Matterport albo „mp:” dla spacerów w odtwarzaczu mpskin */
   const CITY=[
-    {n:'Kraków',ll:[19.94,50.06],base:1,d:'Tu jest baza K2. Kliknij spacer na mapie albo poniżej.',t:['AC Hotel by Marriott Kraków','Plac Nowy 1','Kraków Airport Business Lounge','BMW Dobrzański','TAURON Arena Kraków','Hotel Pod Różą','Galeria Sztuki Polskiej w Sukiennicach','Strefy VIP — stadion Wisły Kraków','Park Wodny Kraków']},
-    {n:'Chochołów',ll:[19.81,49.35],d:'Termy i hotel pod Tatrami.',t:['Chochołowskie Termy']},
-    {n:'Międzyzdroje',ll:[14.45,53.93],d:'Hotel nad morzem.',t:['Vienna House Amber Baltic']},
-    {n:'Warszawa',ll:[21.01,52.23],d:'Showroom w stolicy.',t:['Falmec Polska']}];
-  CITY.forEach(c=>{ c.c=cc(...c.ll); c.t=c.t.filter(tour); });
+    {n:'Kraków',ll:[19.94,50.06],base:1,d:'Tu jest baza K2.',t:[['AC Hotel by Marriott','iP1iZZmn21o'],['Plac Nowy 1','moWUBmH6YBA'],['Balice Business Lounge','YgG2nbYxFxR'],['BMW Dobrzański, Jana Pawła II','aNXGJE1RdGW'],['BMW Dobrzański, Wielicka','fjrcKoHNgNJ'],['TAURON Arena','eECbFJAzMzz'],['Hotel Pod Różą','WYNvBYiHhL3'],['Galeria w Sukiennicach','wQp1FU5W2Zc'],['Restauracja Sukiennice','vim7eAHbc4S'],['Wieża Ratuszowa','BedExmTuY3h'],['Stadion Wisły — strefy VIP','v14nyLKdLNZ'],['Park Wodny','nBUsE1txXPr'],['Zalipianki','mp:59312c456m'],['Emalia Zabłocie','mp:6z9ympbet9'],['Cargo Grill & Deli','mp:ca2x16khtx'],['Le Scandale','mp:ndre6mdyht'],['Scandale Royal','nnRx1BDWuN5'],['Klub Feniks','ecpYjhDXNk4'],['LUX MED','mp:j2yh8n934m'],['Knuplerz & Partnerzy','mp:3aatzamzjd'],['Wystawa „Osoba pozornie logiczna”','9But8M8XGYj']]},
+    {n:'Warszawa',ll:[21.01,52.23],d:'Muzeum, fundacja, showroom.',t:[['Muzeum POLIN','qHgyppFAWXQ'],['Dom Fundacji Ronalda McDonalda','hEC4Ksjp9N2'],['Trzeci Dom Fundacji Ronalda McDonalda','mp:r6mhdcx9dj'],['Falmec Polska','ANRwtwiwUR2']]},
+    {n:'Katowice',ll:[19.02,50.26],d:'Hotel i salon samochodowy.',t:[['Vienna House Easy','mp:w34kqmrgez'],['Salon Renault','gDnbCMwwZxG']]},
+    {n:'Żory',ll:[18.70,50.04],d:'Pałac.',t:[['Pałac Baranowice','mp:mkaeagr86c']]},
+    {n:'Woźniki',ll:[18.96,50.59],d:'Hotel w parku.',t:[['Hotel Pałac Czarny Las','ivScXQkE4e3']]},
+    {n:'Szydłowiec',ll:[20.86,51.23],d:'Muzeum Instrumentów Ludowych.',t:[['Zamek w Szydłowcu','e4Ze56TpN8o'],['Wystawa „Lira korbowa”','mp:zdyz8qx6dr']]},
+    {n:'Chochołów',ll:[19.81,49.35],d:'Termy pod Tatrami.',t:[['Chochołowskie Termy','pZQ1a4mgTp2']]},
+    {n:'Białka i Bukowina Tatrzańska',ll:[20.10,49.37],d:'Podhale.',t:[['ApartHotel Diamond','inpxZAY5fes'],['Schronisko Bukowina','ywDZA3KET9G']]},
+    {n:'Szklarska Poręba',ll:[15.52,50.83],d:'Hotel w Karkonoszach.',t:[['Mercure Szklarska Poręba','fMNQ8tkY8e8']]},
+    {n:'Międzyzdroje',ll:[14.45,53.93],d:'Hotel nad morzem.',t:[['Vienna House Amber Baltic','qr1H7UVVqhH']]}];
+  CITY.forEach(c=>{ c.c=cc(...c.ll); });
+  const ALL=CITY.reduce((a,c)=>a+c.t.length,0);
   const KR=CITY[0].c, LAND={D:'Niemcy',A:'Austria',S:'Słowacja'};
   const dots=[]; let maxD=0, qa=1e9, qb=0;
   for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch==='.') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
@@ -1208,59 +1215,66 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   let W=0,H=0,cell=0,dpr=1;
   function size(){ dpr=Math.min(devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cell=Math.min(W/C,H/Rn); kick(); }
   const px=(q,r)=>[(q+.5)*cell+(W-cell*C)/2,(r+.5)*cell+(H-cell*Rn)/2];
-  /* spacery z Krakowa rozkładają się wachlarzem nad miastem */
-  const KT=CITY[0].t; let fan=RM?1:0;
-  function sats(){ const [x,y]=px(KR[0],KR[1]), R=cell*4.6*(.35+.65*fan); return KT.map((n,i)=>{ const a=(-168+i*(150/(KT.length-1)))*Math.PI/180; return {n,x:x+Math.cos(a)*R,y:y+Math.sin(a)*R}; }); }
+  /* spacery miasta rozkładają się wachlarzem (łuki nad punktem), gdy miasto jest wybrane */
+  const opener=document.createElement('button'); opener.type='button'; opener.hidden=true; document.body.appendChild(opener);
+  function openT(tt){ opener.dataset.tour=tt[1]; opener.dataset.name=tt[0]; opener.click(); }
+  let fan=0, fanC=null;
+  function sats(c){ const [x,y]=px(c.c[0],c.c[1]), n=c.t.length, out=[]; const sc=Math.max(.6,Math.min(1,W/560)); let i=0, ring=0;
+    while(i<n){ const R=(30+ring*21)*sc*(.4+.6*fan), cap=7+ring*3, m=Math.min(cap,n-i);
+      for(let k=0;k<m;k++,i++){ const a=(m===1?-60:(-118+k*(138/(m-1))))*Math.PI/180; out.push({tt:c.t[i],x:x+Math.cos(a)*R,y:y+Math.sin(a)*R}); } ring++; }
+    return out; }
   let t0=0, started=RM, mxp=-999, myp=-999, hot=null, hsat=null, run=false;
   function kick(){ if(!run){ run=true; requestAnimationFrame(draw); } }
   function draw(now){ run=false; const t=started?(RM?99:(now-t0)/1000):0; ctx.clearRect(0,0,W,H);
-    const front=t*22, R0=cell*.3; let busy=started&&front<maxD+8;
+    const front=t*26, R0=cell*.3; let busy=started&&front<maxD+8;
     let trOn=false; for(const p of TR){ if(p.s>.01){ trOn=true; if(!RM) p.s*=.955; else p.s=0; } else p.s=0; } if(trOn) busy=true;
     for(const o of dots){ let a=o.d<front?Math.min(1,(front-o.d)/3):0; if(!a) continue; let [x,y]=px(o.q,o.r);
-      let f=0; if(trOn){ let dx=0,dy=0; const rad=cell*(4+5*o.s); for(const p of TR){ if(!p.s) continue; const ex=x-p.x, ey=y-p.y, dd=Math.hypot(ex,ey); if(dd>rad) continue;
+      let f=0; if(trOn){ let dx=0,dy=0; const rad=cell*(5+6*o.s); for(const p of TR){ if(!p.s) continue; const ex=x-p.x, ey=y-p.y, dd=Math.hypot(ex,ey); if(dd>rad) continue;
           let k=p.s*(1-dd/rad); k*=k; const nx=ex/(dd||1), ny=ey/(dd||1); dx+=(nx*.6+Math.cos(o.an)*1.3)*k; dy+=(ny*.6+Math.sin(o.an)*1.3-.25)*k; f=Math.max(f,k); }
-        x+=dx*cell*3.2; y+=dy*cell*3.2; f=Math.min(1,f); }
-      const fl=Math.max(0,1-Math.abs(front-o.d)/2.2)*(front<maxD+3?1:0);
+        x+=dx*cell*4; y+=dy*cell*4; f=Math.min(1,f); }
+      const fl=Math.max(0,1-Math.abs(front-o.d)/2.6)*(front<maxD+3?1:0);
       let col, al, rr=R0*(1+fl*.5)*(1-f*.3);
-      if(o.ch==='P'){ col=grad((o.q-qa)/(qb-qa)); al=.92; } else { col=[120,150,235]; al=.36; }
+      if(o.ch==='P'){ col=grad((o.q-qa)/(qb-qa)); al=.9; } else { col=[120,150,235]; al=.28; }
       if(f>0){ col=col.map(v=>Math.round(v+(255-v)*f*.35)); al=Math.min(1,al+f*.25); }
       if(fl>0){ col=col.map(v=>Math.round(v+(255-v)*fl*.8)); al=Math.min(1,al+fl*.5); }
       ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(al*a).toFixed(3)+')'; ctx.beginPath(); ctx.arc(x,y,rr,0,6.283); ctx.fill(); }
-    const ka=Math.min(1,Math.max(0,(front-2)/4));
-    // wachlarz spacerów Krakowa
-    const want=hot===CITY[0]?1:0; if(!RM&&Math.abs(want-fan)>.002){ fan+=(want-fan)*.14; busy=true; } else fan=want;
-    if(fan>.01&&ka>0){ const [kx,ky]=px(KR[0],KR[1]); sats().forEach(s=>{ const on=hsat===s.n, al=fan*ka;
-      ctx.strokeStyle='rgba(255,255,255,'+(.22*al).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(kx,ky); ctx.lineTo(s.x,s.y); ctx.stroke();
-      ctx.fillStyle='rgba(255,255,255,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,cell*(on?.5:.36),0,6.283); ctx.fill();
-      ctx.fillStyle='rgba(211,20,93,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,cell*(on?.24:.16),0,6.283); ctx.fill(); }); }
+    // wachlarz spacerów wybranego miasta
+    const want=hot&&hot.t.length>1?1:0; if(fanC!==hot){ if(fan<.05||!fanC){ fanC=hot; } }
+    const tg=fanC===hot?want:0; if(!RM&&Math.abs(tg-fan)>.003){ fan+=(tg-fan)*.16; busy=true; } else fan=tg;
+    if(fanC&&fanC.t.length>1&&fan>.01){ const d=Math.hypot(fanC.c[0]-KR[0],fanC.c[1]-KR[1]), ka=Math.min(1,Math.max(0,(front-d-2)/4)); const [kx,ky]=px(fanC.c[0],fanC.c[1]);
+      if(ka>0) sats(fanC).forEach(s=>{ const on=hsat===s.tt, al=fan*ka;
+        ctx.strokeStyle='rgba(255,255,255,'+(.16*al).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(kx,ky); ctx.lineTo(s.x,s.y); ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,on?5.5:4,0,6.283); ctx.fill();
+        ctx.fillStyle='rgba(211,20,93,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,on?2.6:1.8,0,6.283); ctx.fill(); }); }
     // miasta
     CITY.forEach(c=>{ const d=Math.hypot(c.c[0]-KR[0],c.c[1]-KR[1]); const a=Math.min(1,Math.max(0,(front-d-2)/4)); if(!a) return; const [x,y]=px(c.c[0],c.c[1]);
-      const on=hot===c, base=c.base?1.2:1;
-      if(on&&!RM){ const k=(t*.55)%1; ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,cell*(.6+k*1.8)*base,0,6.283); ctx.stroke(); busy=true; }
-      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,cell*(on?.6:.46)*base,0,6.283); ctx.fill();
-      ctx.fillStyle='#d3145d'; ctx.beginPath(); ctx.arc(x,y,cell*.24*base,0,6.283); ctx.fill();
-      if(c.base){ ctx.font='600 '+Math.max(11,cell*1.05)+'px Geologica,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,'+(a*.92)+')'; ctx.fillText('Kraków',x+cell*1.3,y+cell*.35); } });
+      const on=hot===c, base=c.base?1.25:1;
+      if(on&&!RM){ const k=(t*.55)%1; ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,(7+k*14)*base,0,6.283); ctx.stroke(); busy=true; }
+      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,(on?7:5.5)*base,0,6.283); ctx.fill();
+      ctx.fillStyle='#d3145d'; ctx.beginPath(); ctx.arc(x,y,2.7*base,0,6.283); ctx.fill();
+      if(c.base){ ctx.font='600 13px Geologica,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,'+(a*.92)+')'; ctx.textAlign='center'; ctx.fillText('Kraków',x,y+24); ctx.textAlign='left'; } });
     if(started&&!RM){ const k=Math.min(1,t/2.2), e=1-Math.pow(1-k,3); nEl.textContent=Math.round(700*e); }
     if(busy) kick(); }
-  const nm=n=>tour(n).querySelector('b').textContent;
-  function show(c){ if(c===hot) return; hot=c; if(!c) return; let h='<h3><i></i>'+c.n+'</h3><p>'+c.d+'</p>';
-    h+='<ul>'+c.t.map(n=>'<li><button type="button" data-n="'+n+'">'+nm(n)+'</button></li>').join('')+'</ul>';
+  function show(c){ if(c===hot) return; hot=c; if(!c) return; const n=c.t.length;
+    let h='<h3><i></i>'+c.n+'<small>'+n+(n===1?' spacer':n<5?' spacery':' spacerów')+'</small></h3><p>'+c.d+' Kliknij, żeby wejść do środka.</p>';
+    h+='<ul>'+c.t.map(tt=>'<li><button type="button" data-tour="'+tt[1]+'" data-name="'+tt[0].replace(/"/g,'&quot;')+'">'+tt[0]+'</button></li>').join('')+'</ul>';
     pan.innerHTML=h; kick(); }
-  pan.addEventListener('click',e=>{ const b=e.target.closest('button[data-n]'); if(b){ const r=tour(b.dataset.n); if(r) r.click(); } });
-  function hit(x,y){ if(fan>.5){ let bs=null,bd=(cell*.95)**2; sats().forEach(s=>{ const d=(s.x-x)**2+(s.y-y)**2; if(d<bd){bd=d;bs=s;} }); if(bs) return {s:bs}; }
-    let best=null,bd=(cell*1.9)**2; CITY.forEach(c=>{ const [cx,cy]=px(c.c[0],c.c[1]); const d=(cx-x)**2+(cy-y)**2; if(d<bd){bd=d;best=c;} }); return best?{c:best}:null; }
+  function hit(x,y){ if(fanC&&fan>.5){ let bs=null,bd=9*9; sats(fanC).forEach(s=>{ const d=(s.x-x)**2+(s.y-y)**2; if(d<bd){bd=d;bs=s;} }); if(bs) return {s:bs}; }
+    let best=null,bd=14*14; CITY.forEach(c=>{ const [cx,cy]=px(c.c[0],c.c[1]); const d=(cx-x)**2+(cy-y)**2; if(d<bd){bd=d;best=c;} }); return best?{c:best}:null; }
   function tipAt(txt,x,y){ tip.textContent=txt; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); }
+  const cnt=n=>n+(n<5?' spacery':' spacerów');
   function move(e){ const r=cv.getBoundingClientRect(); mxp=e.clientX-r.left; myp=e.clientY-r.top; const h=hit(mxp,myp);
-    if(Math.hypot(mxp-lx,myp-ly)>cell*.9){ tri=(tri+1)%8; TR[tri].x=lx=mxp; TR[tri].y=ly=myp; TR[tri].s=1; } else TR[tri].s=1;
-    hsat=h&&h.s?h.s.n:null;
-    if(h&&h.s){ tipAt(nm(h.s.n)+' · otwórz spacer',h.s.x,h.s.y); cv.style.cursor='pointer'; }
-    else if(h&&h.c){ show(h.c); const [x,y]=px(h.c.c[0],h.c.c[1]); tipAt(h.c.t.length===1?nm(h.c.t[0])+' · otwórz spacer':h.c.n+': '+h.c.t.length+' spacerów',x,y); cv.style.cursor='pointer'; }
+    if(Math.hypot(mxp-lx,myp-ly)>cell*1.2){ tri=(tri+1)%8; TR[tri].x=lx=mxp; TR[tri].y=ly=myp; TR[tri].s=1; } else TR[tri].s=1;
+    hsat=h&&h.s?h.s.tt:null;
+    if(h&&h.s){ tipAt(h.s.tt[0],h.s.x,h.s.y); cv.style.cursor='pointer'; }
+    else if(h&&h.c){ show(h.c); const [x,y]=px(h.c.c[0],h.c.c[1]); tipAt(h.c.t.length===1?h.c.t[0][0]:h.c.n+': '+cnt(h.c.t.length),x,y); cv.style.cursor='pointer'; }
     else { cv.style.cursor='default'; const q=Math.floor((mxp-(W-cell*C)/2)/cell), rr=Math.floor((myp-(H-cell*Rn)/2)/cell); const L=LAND[(ROWS[rr]||'')[q]];
       if(L) tipAt(L+': realizacje za granicą',mxp,myp); else tip.classList.remove('on'); }
     kick(); return h; }
   cv.addEventListener('pointermove',move);
-  cv.addEventListener('click',e=>{ const h=move(e); if(!h) return; const n=h.s?h.s.n:(h.c.t.length===1?h.c.t[0]:null); if(n){ const r=tour(n); if(r) r.click(); } });
+  cv.addEventListener('click',e=>{ const h=move(e); if(!h) return; if(h.s) openT(h.s.tt); else if(h.c.t.length===1) openT(h.c.t[0]); });
   cv.addEventListener('pointerleave',()=>{ mxp=myp=-999; hsat=null; tip.classList.remove('on'); kick(); });
+  document.getElementById('geoAll').textContent=ALL;
   new ResizeObserver(size).observe(box); size(); show(CITY[0]);
   if(RM){ nEl.textContent='700'; kick(); }
   else { nEl.textContent='0'; new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ started=true; t0=performance.now(); ob.disconnect(); kick(); } },{threshold:.35}).observe(box); }
