@@ -779,19 +779,28 @@ function initFly(){
   function paint(c,im,sc,a){ c.globalAlpha=a==null?1:a; c.drawImage(im,...cover(im,sc)); c.globalAlpha=1; }
   function fpos(p){ if(!T) return p*(N-1); const lo=frameAt(p); if(lo>=N-1) return N-1; const a=T[lo],b=T[lo+1]; return lo+(b>a?Math.min(1,Math.max(0,(p-a)/(b-a))):0); }
   function dotCol(g,a){ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,g)); const p=t<.5?A:B, q=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return 'rgba('+p.map((v,i)=>Math.round(v+(q[i]-v)*k)).join(',')+','+a.toFixed(2)+')'; }
-  function scanWipe(im,k){ const cw=cv.width,ch=cv.height; if(mc.width!==cw||mc.height!==ch){ mc.width=cw; mc.height=ch; }
-    const cs=Math.max(14,Math.round(cw/110)), cols=Math.ceil(cw/cs), rows=Math.ceil(ch/cs), e0=k*1.3, edge=[];
+  /* każde przejście losuje kierunek, kształt czoła i rozkład drobin – za każdym razem inaczej */
+  let WS=null;
+  function seedWipe(){ const an=Math.random()*6.283; WS={dx:Math.cos(an),dy:Math.sin(an),ox:Math.random()*50,oy:Math.random()*50,ns:2.5+Math.random()*4,sd:Math.random()*99,mix:.25+Math.random()*.2}; }
+  function vnoise(x,y){ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
+    const a=hash(xi,yi), b=hash(xi+1,yi), c=hash(xi,yi+1), d=hash(xi+1,yi+1); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+  function scanWipe(im,k){ const cw=cv.width,ch=cv.height; if(mc.width!==cw||mc.height!==ch){ mc.width=cw; mc.height=ch; } if(!WS) seedWipe();
+    const cs=Math.max(9,Math.round(cw/150)), cols=Math.ceil(cw/cs), rows=Math.ceil(ch/cs), e0=k*1.25, edge=[], S=WS;
+    const ext=Math.abs(cw/2*S.dx)+Math.abs(ch/2*S.dy), asp=ch/cw;
     mx2.globalCompositeOperation='source-over'; mx2.clearRect(0,0,cw,ch); mx2.fillStyle='#fff';
-    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const th=(i/cols)*.88+hash(i,j)*.1, l=Math.min(1,Math.max(0,(e0-th-.04)/.22)); if(l<=0) continue;
-      const x=(i+.5)*cs, y=(j+.5)*cs; mx2.beginPath(); mx2.arc(x,y,l*cs*.75,0,6.283); mx2.fill(); if(l<.75) edge.push(x,y,l); }
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const x=(i+.5)*cs, y=(j+.5)*cs, h=hash(i+S.sd,j-S.sd);
+      const pr=(((x-cw/2)*S.dx+(y-ch/2)*S.dy)/ext+1)/2, nz=vnoise(i/cols*S.ns+S.ox,j/rows*S.ns*asp+S.oy);
+      const th=pr*(1-S.mix-.08)+nz*S.mix+h*.08, l=Math.min(1,Math.max(0,(e0-th-.03)/.18)); if(l<=0) continue;
+      mx2.beginPath(); mx2.arc(x,y,l*cs*(.68+.16*h),0,6.283); mx2.fill(); if(l<.85) edge.push(x,y,l,h); }
     mx2.globalCompositeOperation='source-in'; mx2.drawImage(im,...cover(im,1.06-.06*k)); mx2.globalCompositeOperation='source-over';
     cx.drawImage(mc,0,0);
-    for(let q=0;q<edge.length;q+=3){ const l=edge[q+2]; cx.fillStyle=dotCol(edge[q+1]/ch,(.75-l)*1.2); cx.beginPath(); cx.arc(edge[q],edge[q+1],cs*(.12+.1*(1-l)),0,6.283); cx.fill(); } }
+    for(let q=0;q<edge.length;q+=4){ const l=edge[q+2], h=edge[q+3]; if(h<.35) continue; cx.fillStyle=dotCol(edge[q+1]/ch*.7+h*.3,(.85-l)*1.15); cx.beginPath(); cx.arc(edge[q],edge[q+1],cs*(.08+.22*(1-l)*h),0,6.283); cx.fill(); } }
   let lastSm=-1;
   function draw(force){
     if(!N) return; if(!force&&Math.abs(sm-lastSm)<1e-5) return; lastSm=sm;
     /* klatki źródła na styku scen są zdublowanym przenikaniem („duchy”) – pomijamy je i zastępujemy skanem */
     let tr=null; for(const c of CUTS){ let p0=prog(c.a), p1=prog(c.b); const m=(p0+p1)/2, h=Math.max(TW,p1-p0)/2; p0=m-h; p1=m+h; if(sm>p0&&sm<p1){ tr={a:c.a,b:c.b,k:(sm-p0)/(p1-p0)}; break; } }
+    if(!tr) WS=null;
     let f;
     if(tr){ const out=rdy(tr.a)||nearest(tr.a), inn=rdy(tr.b); if(!out) return; f=tr.k<.5?tr.a:tr.b;
       paint(cx,out,1+.04*tr.k); if(inn) scanWipe(inn,tr.k); }
@@ -972,8 +981,8 @@ import * as THREE from './js/three.module.min.js';
         vec3 rd=normalize(vec3(fract(aSeed*91.7)-.5,fract(aSeed*53.3)-.35,fract(aSeed*27.1)-.5)+vec3(1e-4));
         vec3 disp=vec3(0.); float f=0.;
         for(int i=0;i<8;i++){ vec3 w=p-uTO[i]; vec3 cp=uTO[i]+uTD[i]*dot(w,uTD[i]); vec3 dv=p-cp; float d=length(dv);
-          float k=uTS[i]*smoothstep(1.7*(.4+.9*fract(aSeed*7.31)),0.,d); k=pow(k,1.4+1.6*fract(aSeed*5.17)); vec3 sw=normalize(cross(uTD[i],dv)+vec3(1e-4))*(fract(aSeed*13.7)-.5)*1.8; disp+=(normalize(dv+vec3(1e-4))*.45+rd*1.9+sw)*k; f=max(f,k); }
-        f=min(f,1.); p+=disp*.85+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
+          float k=uTS[i]*smoothstep(2.1*(.4+.9*fract(aSeed*7.31)),0.,d); k=pow(k,1.4+1.6*fract(aSeed*5.17)); vec3 sw=normalize(cross(uTD[i],dv)+vec3(1e-4))*(fract(aSeed*13.7)-.5)*1.8; disp+=(normalize(dv+vec3(1e-4))*.6+rd*2.4+sw*1.3)*k*(1.+2.2*step(.82,fract(aSeed*3.71))); f=max(f,k); }
+        f=min(f,1.); p+=disp*1.15+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
         float vis=1.-smoothstep(uScan-.4,uScan,aDist);
         float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-uMat);
         vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
@@ -1207,9 +1216,9 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
     {n:'Międzyzdroje',ll:[14.45,53.93],d:'Hotel nad morzem.',t:[['Vienna House Amber Baltic','qr1H7UVVqhH']]}];
   CITY.forEach(c=>{ c.c=cc(...c.ll); });
   const ALL=CITY.reduce((a,c)=>a+c.t.length,0);
-  const KR=CITY[0].c, LAND={D:'Niemcy',A:'Austria',S:'Słowacja'};
+  const KR=CITY[0].c, LAND={};
   const dots=[]; let maxD=0, qa=1e9, qb=0;
-  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch==='.') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
+  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch!=='P') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
   const TR=Array.from({length:8},()=>({x:-999,y:-999,s:0})); let tri=0, lx=-999, ly=-999;
   const grad=x=>{ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,x)); const a=t<.5?A:B, b=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return a.map((v,i)=>Math.round(v+(b[i]-v)*k)); };
   let W=0,H=0,cell=0,dpr=1;

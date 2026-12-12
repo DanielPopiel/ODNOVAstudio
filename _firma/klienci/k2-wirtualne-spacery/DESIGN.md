@@ -57,3 +57,8 @@
 - Pominięty: Interioro Showroom (stara strona nie podaje miasta). Do potwierdzenia u K2: Hotel Pałac Czarny Las = Woźniki.
 - Chmura: kursor mocniej i ciekawiej rozbija model (większy zasięg, wir wokół promienia z losowym kierunkiem, siła .62 → .85), dalej płynnie narasta.
 - 6b: po wyjechaniu kursorem drobiny nie układają się od razu – chmura wraca ok. 4–5 s (.975 → .992), mapa (.955 → .986); każda drobina w swoim tempie (losowy wykładnik siły), na mapie więcej losowego kierunku.
+
+## Runda 7 (12.12.2026)
+- Hero: przejście losowane przy każdym wejściu w styk scen (kierunek pod dowolnym kątem, poszarpane czoło z szumu, różna wielkość drobin), drobniejsza siatka (szer./150), kolorowe drobiny na czole w kolorach marki.
+- Mapa: sama Polska (bez Niemiec i Słowacji – Daniel: „żeby nie mieszać”).
+- Chmura: mocniejsze rozbijanie (zasięg 1.7 → 2.1, siła .85 → 1.15, ok. 18% drobin wylatuje ponad 3× dalej).
