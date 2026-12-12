@@ -249,7 +249,7 @@ dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
 .gpan ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .gpan button{font:500 .84rem var(--f-t);color:var(--tx);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 12px;cursor:pointer;transition:background .2s,border-color .2s}
 .gpan button:hover{background:var(--mag);border-color:var(--mag);color:#fff}
-.gmap{position:relative;aspect-ratio:74/54}
+.gmap{position:relative;aspect-ratio:51/50;max-width:640px;width:100%;margin-left:auto}
 .gmap canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default}
 .gmap .gtip{position:absolute;left:0;top:0;pointer-events:none;font:500 .8rem/1 var(--f-t);color:var(--ink);background:#fff;padding:8px 11px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s;transform:translate(-50%,-150%)}
 .gmap .gtip.on{opacity:1}
@@ -536,14 +536,14 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
       <button class="rc" data-cat="kultura" data-tour="v14nyLKdLNZ" data-name="Strefy VIP — stadion Wisły Kraków"><img src="img/wisla-800.webp" alt="Stadion Wisły Kraków z murawy" width="800" height="450" loading="lazy"><span class="meta"><span><b>Stadion Wisły — strefy VIP</b><span>Sport · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
       <button class="rc" data-cat="hotel" data-tour="qr1H7UVVqhH" data-name="Vienna House Amber Baltic"><img src="img/vienna-800.webp" alt="Lobby hotelu Vienna House Amber Baltic w Międzyzdrojach" width="800" height="450" loading="lazy"><span class="meta"><span><b>Vienna House Amber Baltic</b><span>Hotel · Międzyzdroje</span></span><span class="go">Spacer 3D</span></span></button>
       <button class="rc" data-cat="kultura" data-tour="nBUsE1txXPr" data-name="Park Wodny Kraków"><img src="img/parkwodny-800.webp" alt="Basen sportowy w Parku Wodnym w Krakowie" width="800" height="450" loading="lazy"><span class="meta"><span><b>Park Wodny</b><span>Rekreacja · Kraków</span></span><span class="go">Spacer 3D</span></span></button>
-      <button class="rc" data-cat="uslugi" data-tour="ANRwtwiwUR2" data-name="Falmec Polska"><img src="img/falmec-800.webp" alt="Przeszklony salon Falmec Polska nocą" width="800" height="450" loading="lazy"><span class="meta"><span><b>Falmec Polska</b><span>Showroom</span></span><span class="go">Spacer 3D</span></span></button>
+      <button class="rc" data-cat="uslugi" data-tour="ANRwtwiwUR2" data-name="Falmec Polska"><img src="img/falmec-800.webp" alt="Przeszklony salon Falmec Polska nocą" width="800" height="450" loading="lazy"><span class="meta"><span><b>Falmec Polska</b><span>Showroom · Warszawa</span></span><span class="go">Spacer 3D</span></span></button>
     </div>
     <p class="rnote">Kliknij kafelek: spacer otwiera się tutaj, bez przechodzenia na inną stronę.</p>
     <div class="geo" id="geo">
       <div>
         <p class="gnum" aria-label="ponad 700"><b id="geoN">700</b><span>+</span></p>
         <p class="glab">spacerów od 2016 roku</p>
-        <p class="gsub">Z Krakowa w całą Polskę, a także do Niemiec, Austrii i na Słowację. Wskaż punkt na mapie, żeby zobaczyć realizacje z tego miejsca.</p>
+        <p class="gsub">Z Krakowa w całą Polskę, a także do Niemiec, Austrii i na Słowację. Kliknij punkt na mapie, żeby wejść do spaceru.</p>
         <div class="gpan" id="geoPan" aria-live="polite"></div>
       </div>
       <div class="gmap"><canvas id="geoMap" role="img" aria-label="Mapa z kropek: Polska, Niemcy, Austria i Słowacja z zaznaczonymi miastami realizacji K2"></canvas><span class="gtip" id="geoTip"></span></div>
@@ -770,18 +770,38 @@ function initFly(){
   let tgt=0, sm=0, world=-1;
   const pin=hero.querySelector('.pin');
   function progress(){ const r=hero.getBoundingClientRect(); const span=hero.offsetHeight-pin.offsetHeight; return Math.min(1,Math.max(0,-r.top/(span*0.94))); }
+  /* R5: płynniej – sąsiednie klatki przenikają się; między scenami przejście „skanem” z kropek w kolorach marki */
+  const mc=document.createElement('canvas'), mx2=mc.getContext('2d'), TW=.05, CUTS=[{a:75,b:80},{a:148,b:154}];
+  const hash=(i,j)=>{ const v=Math.sin(i*12.9898+j*78.233)*43758.5453; return v-Math.floor(v); };
+  const rdy=i=>{ const im=imgs[i]; return im&&im.complete&&im.naturalWidth?im:null; };
+  function cover(im,sc){ const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight, s=Math.max(cw/iw,ch/ih)*(sc||1); const w=iw*s,h=ih*s; return [(cw-w)/2,(ch-h)/2,w,h]; }
+  function paint(c,im,sc,a){ c.globalAlpha=a==null?1:a; c.drawImage(im,...cover(im,sc)); c.globalAlpha=1; }
+  function fpos(p){ if(!T) return p*(N-1); const lo=frameAt(p); if(lo>=N-1) return N-1; const a=T[lo],b=T[lo+1]; return lo+(b>a?Math.min(1,Math.max(0,(p-a)/(b-a))):0); }
+  function dotCol(g,a){ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,g)); const p=t<.5?A:B, q=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return 'rgba('+p.map((v,i)=>Math.round(v+(q[i]-v)*k)).join(',')+','+a.toFixed(2)+')'; }
+  function scanWipe(im,k){ const cw=cv.width,ch=cv.height; if(mc.width!==cw||mc.height!==ch){ mc.width=cw; mc.height=ch; }
+    const cs=Math.max(14,Math.round(cw/110)), cols=Math.ceil(cw/cs), rows=Math.ceil(ch/cs), e0=k*1.3, edge=[];
+    mx2.globalCompositeOperation='source-over'; mx2.clearRect(0,0,cw,ch); mx2.fillStyle='#fff';
+    for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const th=(i/cols)*.88+hash(i,j)*.1, l=Math.min(1,Math.max(0,(e0-th-.04)/.22)); if(l<=0) continue;
+      const x=(i+.5)*cs, y=(j+.5)*cs; mx2.beginPath(); mx2.arc(x,y,l*cs*.75,0,6.283); mx2.fill(); if(l<.75) edge.push(x,y,l); }
+    mx2.globalCompositeOperation='source-in'; mx2.drawImage(im,...cover(im,1.06-.06*k)); mx2.globalCompositeOperation='source-over';
+    cx.drawImage(mc,0,0);
+    for(let q=0;q<edge.length;q+=3){ const l=edge[q+2]; cx.fillStyle=dotCol(edge[q+1]/ch,(.75-l)*1.2); cx.beginPath(); cx.arc(edge[q],edge[q+1],cs*(.12+.1*(1-l)),0,6.283); cx.fill(); } }
+  let lastSm=-1;
   function draw(force){
-    if(!N) return;
-    const f=frameAt(sm); if(!force&&f===cur) return; cur=f;
-    const im=nearest(f); if(!im) return;
-    const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight, s=Math.max(cw/iw,ch/ih);
-    const w=iw*s,h=ih*s; cx.drawImage(im,(cw-w)/2,(ch-h)/2,w,h);
-    $('.poster').style.opacity=0;
+    if(!N) return; if(!force&&Math.abs(sm-lastSm)<1e-5) return; lastSm=sm;
+    /* klatki źródła na styku scen są zdublowanym przenikaniem („duchy”) – pomijamy je i zastępujemy skanem */
+    let tr=null; for(const c of CUTS){ let p0=prog(c.a), p1=prog(c.b); const m=(p0+p1)/2, h=Math.max(TW,p1-p0)/2; p0=m-h; p1=m+h; if(sm>p0&&sm<p1){ tr={a:c.a,b:c.b,k:(sm-p0)/(p1-p0)}; break; } }
+    let f;
+    if(tr){ const out=rdy(tr.a)||nearest(tr.a), inn=rdy(tr.b); if(!out) return; f=tr.k<.5?tr.a:tr.b;
+      paint(cx,out,1+.04*tr.k); if(inn) scanWipe(inn,tr.k); }
+    else { const fp=fpos(sm), a=Math.floor(fp), fr=fp-a; f=Math.round(fp); const im=nearest(a); if(!im) return; paint(cx,im,1);
+      const b=a+1; if(fr>.02&&b<N&&!G.includes(b)){ const im2=rdy(b); if(im2) paint(cx,im2,1,fr); } }
+    cur=f; $('.poster').style.opacity=0;
     let wi=0; for(let k=0;k<G.length;k++) if(f>=G[k]) wi=k;
     if(wi!==world){ world=wi; const w0=W[wi]; $('#scnCnt').textContent=String(wi+1).padStart(2,'0')+' / 03'; $('#scnNm').innerHTML=w0.nm+' <small>'+w0.sub+'</small>'; const a=$('#scnGo'); a.dataset.tour=w0.tour; a.dataset.name=w0.nm; }
   }
   function loop(){
-    tgt=progress(); sm+=(tgt-sm)*0.14; if(Math.abs(tgt-sm)<0.0004) sm=tgt;
+    tgt=progress(); sm+=(tgt-sm)*0.1; if(Math.abs(tgt-sm)<0.0004) sm=tgt;
     draw(false);
     $('#progBar').style.width=(sm*100).toFixed(2)+'%';
     const hc=$('.hcopy'); const fa=Math.max(0,1-sm/0.1); hc.style.opacity=fa; hc.style.transform='translateY('+(-(1-fa)*30)+'px)'; hc.style.pointerEvents=fa<.2?'none':'auto';
@@ -952,11 +972,11 @@ import * as THREE from './js/three.module.min.js';
         vec3 disp=vec3(0.); float f=0.;
         for(int i=0;i<8;i++){ vec3 w=p-uTO[i]; vec3 cp=uTO[i]+uTD[i]*dot(w,uTD[i]); vec3 dv=p-cp; float d=length(dv);
           float k=uTS[i]*smoothstep(1.35*(.45+.75*fract(aSeed*7.31)),0.,d); k*=k; disp+=(normalize(dv+vec3(1e-4))*.3+rd*1.6)*k; f=max(f,k); }
-        f=min(f,1.); p+=disp*.62+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*.02;
+        f=min(f,1.); p+=disp*.62+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
         float vis=1.-smoothstep(uScan-.4,uScan,aDist);
-        float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-step(9.,uScan));
+        float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-uMat);
         vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
-        gl_PointSize=uSize*(1.+uMat*.25+fr*1.2)*(1.-f*.35)*uPx*(9./-mv.z);
+        gl_PointSize=max(uSize*(1.+uMat*.25+fr*1.2)*(1.-f*.35)*uPx*(9./-mv.z),1.7*uPx);
         vec3 c=aCol; c=mix(c,vec3(.83,.08,.36),fr*.75); c=mix(c,min(c*1.15+.06,vec3(1.)),f); vC=c; vA=vis*(.8+.2*uMat)*(1.-f*.25);
       }`,
     fragmentShader:`varying vec3 vC; varying float vA; void main(){ float r=length(gl_PointCoord-.5); if(r>.5) discard; gl_FragColor=vec4(vC,vA*smoothstep(.5,.28,r)); }`});
@@ -1047,16 +1067,16 @@ import * as THREE from './js/three.module.min.js';
     const scan=1-Math.pow(1-cl(0,.33,sp),2), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
     U.uScan.value=scan*maxD; U.uMat.value=solid; U.uTime.value=RMq?0:t;
     hov+=((inside?1:0)-hov)*.1;
-    if(inside&&!mOn){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } TS[ti]=Math.max(TS[ti],hov); }
-    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.965; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside&&!mOn?1:0)-smx)*.06; smy+=(my*(inside&&!mOn?1:0)-smy)*.06;
-    const yaw=-.5+orbit*1.15+smx*.35, pitch=.2+orbit*.5-smy*.15, dist=fitD*(.9+orbit*.12);
+    if(inside&&!mOn){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; TS[ti]=0; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } TS[ti]+=(hov-TS[ti])*.12; }
+    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.975; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside&&!mOn?1:0)-smx)*.06; smy+=(my*(inside&&!mOn?1:0)-smy)*.06;
+    const yaw=-.5+orbit*1.15, pitch=.2+orbit*.5, dist=fitD*(.9+orbit*.12);
     cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist, tgt.y+Math.sin(pitch)*dist, Math.cos(yaw)*Math.cos(pitch)*dist); cam.lookAt(tgt);
     ray.setFromCamera(mouse,cam); U.uRayO.value.copy(ray.ray.origin); U.uRayD.value.copy(ray.ray.direction);
     const sa=1-cl(.34,.5,sp); head.material.opacity=sa; ink.opacity=sa*.9; scn.visible=sa>0.01;
     const rr=scan<1?scan*maxD:0; ring.visible=scan>0.002&&scan<.995; ring.scale.setScalar(Math.max(.01,rr)); ringM.opacity=.65*(1-scan);
     pinM.opacity=done*.95; pins.forEach((m,i)=>{ const k=1+.18*Math.sin(t*3+i); m.scale.setScalar(done*k); });
     box.classList.toggle('done',done>.9);
-    if(done>.9){ const W=box.clientWidth, Hh=box.clientHeight; tgs.forEach(x=>{ const [px,py]=place(x.el,x.v); x.el.classList.toggle('l',px>W*.55); x.el.classList.toggle('u',py>Hh*.62); }); }
+    if(done>.9){ const W=box.clientWidth, Hh=box.clientHeight; tgs.forEach(x=>{ const [px,py]=place(x.el,x.v); x.el.classList.toggle('l',px>W-190); x.el.classList.toggle('u',py>Hh*.62); }); }
     measFrame();
     R.render(scene,cam);
     const s=sp<.33?0:sp<.62?1:sp<.88?2:3;
@@ -1170,26 +1190,28 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
 (function(){
   const cv=document.getElementById('geoMap'); if(!cv) return; const box=cv.parentNode, ctx=cv.getContext('2d'), tip=document.getElementById('geoTip'), pan=document.getElementById('geoPan'), nEl=document.getElementById('geoN');
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ROWS='..........oooooo....oooooooooooo..........................oooooooooooooooo|..........oooooo.....ooooo..oooo..........................oooooooooooooooo|...........ooooo.....ooooo................................oooooooooooooooo|...........ooooo.......oo................................ooooooooooooooooo|...........DooooD.......o.............................oooooooooooooooooooo|...........DDDDDD...........................PPP......ooooooooooooooooooooo|...........DDDDDD........................PPPPPPPP....ooooooooooooooooooooo|............DDDDDDDD......D............PPPPPPPPPPPPPPooooooooooooooooooooo|............DDDDDDDD....DDDDD........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|............DDDDDDDD.DDDDDDDDD.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|............DDDDDDDDDDDDDDDDDDD..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|........D..DDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|......DDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|.oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooooo|oooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|oooDDDDDDDDDDDDDDDDDDDDDDDDDDDDooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPPooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDDDooooooooooooPPPPPPPPPPPPPPPPPPPPPPPPPPPPoooooo|ooDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooPoooPPPPPPPPPPPPPPPPPPPPPPooooooo|ooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooPPPPPPPPPPPPPPPPPPPPPoooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooooPPPPPPPPPPPPPPPPPooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooooPPPPPPPPPPPPPPPPPooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooooooooooPPPPPPPPPPPPPPPoooooooooo|oooDDDDDDDDDDDDDDDDDDDDDDDDoooooooooooooooooooooSSSSPPPPPPPPPPPooooooooooo|ooooDDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooooSSSSSPSSSSSSSPPPoooooooooo|ooooooDDDDDDDDDDDDDDDDDDDDDDDooooooooooooooooooSSSSSSSSSSSSSSSSPoooooooooo|ooooooooooDDDDDDDDDDDDDDDDDDDDoooooAAoooooooooSSSSSSSSSSSSSSSSSooooooooooo|oooooooooDDDDDDDDDDDDDDDDDDDDDAoooAAAAAooooSSSSSSSSSSSSSSSSSSSoooooooooooo|oooooooooDDDDDDDDDDDDDDDDDDDDAAAoAAAAAAAAAoSSSSSSSSSSSSSSSSSSSoooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAASSSSSSSSSSSSSooooSSSoooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAASSSSSSSSSSSSoooooooooooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAASSSSSSSSooooooooooooooooooooooo|ooooooooDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAAoSSSSSooooooooooooooooooooooooo|ooooooooDDDoDDDDDDDDDDDDDDDDAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooo|ooooooooooooooDDDDDDDDDAAAADAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAADDAAAAAAAAAAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAAAAAAAAAAAAAAAAAAAAAAAAAAooooooooooooooooooooooooooooooooo|oooooooooooooooAAAAAAAAAoAAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooooo|oooooooooooooooooAAAAooooAAAAAAAAAAAAAAAoooooooooooooooooooooooooooooooooo|ooooooooooooooooooooooooooAAAAAAAAAAAAAooooooooooooooooooooooooooooooooooo|oooooooooooooooooooooooooooooAAAAAAooooooooooooooooooooooooooooooooooooooo'.split('|'), L0=5.6, B1=55.6, ST=0.27, SY=0.1701, C=ROWS[0].length, Rn=ROWS.length;
+  const ROWS='.......................PP..........................|....................PPPPPPP........................|....D.............PPPPPPPPPP.......................|...DDDD.........PPPPPPPPPPPPPPPPPPPPPPPPPPP........|.DDDDDDD......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDD..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......|DDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDDDDDPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....|DDDDDDDDDDD.D.PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDDDD.....PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDDD..........PPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDDDD...........PPPPPPPPPPPPPPPPPPPPPPPPPPPPP....|DDDDD..............PP..PPPPPPPPPPPPPPPPPPPPPPP.....|DDDD...................PPPPPPPPPPPPPPPPPPPPPP......|DDDD.....................PPPPPPPPPPPPPPPPPPP.......|DDDD.......................PPPPPPPPPPPPPPPP........|DDDDD......................PPPPPPPPPPPPPPPP........|DDDDD.......................PSPPPPPPPPPPPP.........|DDDDDD.....................SSSSPPSSPSSSPPP.........|DDDDDDD..................SSSSSSSSSSSSSSSSP.........|DDDDDDDD......A..........SSSSSSSSSSSSSSSSS.........|DDDDDDDDD....AAAA.......SSSSSSSSSSSSSSSSS..........|DDDDDDDDAA..AAAAAAAA.SSSSSSSSSSSSSSSSSSSS..........|DDDDDDDDAAAAAAAAAAAAASSSSSSSSSSSSS...SSS...........|DDDDDDAAAAAAAAAAAAAAASSSSSSSSSSSS..................|DDDDDDAAAAAAAAAAAAAAASSSSSSSSS.....................|DDDDDDAAAAAAAAAAAAAAA.SSSSSS.......................|DDDDDDAAAAAAAAAAAAAAA...SS.........................|DDAAADDAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|AAAAAAAAAAAAAAAAAAA................................|....AAAAAAAAAAAAAAA................................|....AAAAAAAAAAAAAA.................................|.......AAAAAAA.....................................|............A......................................'.split('|'), L0=11.4, B1=54.7897, ST=0.27, SY=0.1701, C=ROWS[0].length, Rn=ROWS.length;
   const cc=(lon,lat)=>[(lon-L0)/ST,(B1-lat)/SY];
   const tour=n=>document.querySelector('.rc[data-name="'+n+'"]');
+  /* każdy spacer ze strony ma swoje miejsce na mapie (12/12) */
   const CITY=[
-    {n:'Kraków',ll:[19.94,50.06],base:1,d:'Tu jest baza K2. Na tej stronie:',t:['AC Hotel by Marriott Kraków','Plac Nowy 1','Kraków Airport Business Lounge','BMW Dobrzański','TAURON Arena Kraków','Hotel Pod Różą','Galeria Sztuki Polskiej w Sukiennicach','Strefy VIP — stadion Wisły Kraków','Park Wodny Kraków']},
+    {n:'Kraków',ll:[19.94,50.06],base:1,d:'Tu jest baza K2. Kliknij spacer na mapie albo poniżej.',t:['AC Hotel by Marriott Kraków','Plac Nowy 1','Kraków Airport Business Lounge','BMW Dobrzański','TAURON Arena Kraków','Hotel Pod Różą','Galeria Sztuki Polskiej w Sukiennicach','Strefy VIP — stadion Wisły Kraków','Park Wodny Kraków']},
     {n:'Chochołów',ll:[19.81,49.35],d:'Termy i hotel pod Tatrami.',t:['Chochołowskie Termy']},
     {n:'Międzyzdroje',ll:[14.45,53.93],d:'Hotel nad morzem.',t:['Vienna House Amber Baltic']},
-    {n:'Warszawa',ll:[21.01,52.23],d:'Realizacje w stolicy. Zapytaj o przykłady z Twojej branży.'},
-    {n:'Wrocław',ll:[17.04,51.11],d:'Realizacje we Wrocławiu. Zapytaj o przykłady z Twojej branży.'},
-    {n:'Gdańsk',ll:[18.65,54.35],d:'Realizacje w Trójmieście. Zapytaj o przykłady z Twojej branży.'}];
-  CITY.forEach(c=>{ c.c=cc(...c.ll); });
-  const KR=CITY[0].c, LAND={D:'Niemcy',A:'Austria',S:'Słowacja',P:'Polska'};
-  const dots=[]; let maxD=0;
-  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch==='.') continue; const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
+    {n:'Warszawa',ll:[21.01,52.23],d:'Showroom w stolicy.',t:['Falmec Polska']}];
+  CITY.forEach(c=>{ c.c=cc(...c.ll); c.t=c.t.filter(tour); });
+  const KR=CITY[0].c, LAND={D:'Niemcy',A:'Austria',S:'Słowacja'};
+  const dots=[]; let maxD=0, qa=1e9, qb=0;
+  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch==='.') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
   const TR=Array.from({length:8},()=>({x:-999,y:-999,s:0})); let tri=0, lx=-999, ly=-999;
   const grad=x=>{ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,x)); const a=t<.5?A:B, b=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return a.map((v,i)=>Math.round(v+(b[i]-v)*k)); };
   let W=0,H=0,cell=0,dpr=1;
   function size(){ dpr=Math.min(devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cell=Math.min(W/C,H/Rn); kick(); }
   const px=(q,r)=>[(q+.5)*cell+(W-cell*C)/2,(r+.5)*cell+(H-cell*Rn)/2];
-  let t0=0, started=RM, mxp=-999, myp=-999, hot=null, run=false;
+  /* spacery z Krakowa rozkładają się wachlarzem nad miastem */
+  const KT=CITY[0].t; let fan=RM?1:0;
+  function sats(){ const [x,y]=px(KR[0],KR[1]), R=cell*4.6*(.35+.65*fan); return KT.map((n,i)=>{ const a=(-168+i*(150/(KT.length-1)))*Math.PI/180; return {n,x:x+Math.cos(a)*R,y:y+Math.sin(a)*R}; }); }
+  let t0=0, started=RM, mxp=-999, myp=-999, hot=null, hsat=null, run=false;
   function kick(){ if(!run){ run=true; requestAnimationFrame(draw); } }
   function draw(now){ run=false; const t=started?(RM?99:(now-t0)/1000):0; ctx.clearRect(0,0,W,H);
     const front=t*22, R0=cell*.3; let busy=started&&front<maxD+8;
@@ -1199,36 +1221,46 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
           let k=p.s*(1-dd/rad); k*=k; const nx=ex/(dd||1), ny=ey/(dd||1); dx+=(nx*.6+Math.cos(o.an)*1.3)*k; dy+=(ny*.6+Math.sin(o.an)*1.3-.25)*k; f=Math.max(f,k); }
         x+=dx*cell*3.2; y+=dy*cell*3.2; f=Math.min(1,f); }
       const fl=Math.max(0,1-Math.abs(front-o.d)/2.2)*(front<maxD+3?1:0);
-      const lift=0;
       let col, al, rr=R0*(1+fl*.5)*(1-f*.3);
-      if(o.ch==='P'){ const g=grad((o.q-30)/38); col=g; al=.92; }
-      else if(o.ch==='o'){ col=[255,255,255]; al=.08+lift*.08; rr=R0*.8*(1+lift*.3); }
-      else { col=[120,150,235]; al=.42+lift*.2; }
+      if(o.ch==='P'){ col=grad((o.q-qa)/(qb-qa)); al=.92; } else { col=[120,150,235]; al=.36; }
       if(f>0){ col=col.map(v=>Math.round(v+(255-v)*f*.35)); al=Math.min(1,al+f*.25); }
       if(fl>0){ col=col.map(v=>Math.round(v+(255-v)*fl*.8)); al=Math.min(1,al+fl*.5); }
       ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(al*a).toFixed(3)+')'; ctx.beginPath(); ctx.arc(x,y,rr,0,6.283); ctx.fill(); }
-    // miasta: pulsujące pierścienie po przejściu fali
-    CITY.forEach((c,i)=>{ const d=Math.hypot(c.c[0]-KR[0],c.c[1]-KR[1]); const a=Math.min(1,Math.max(0,(front-d-2)/4)); if(!a) return; const [x,y]=px(c.c[0],c.c[1]);
-      const on=hot===c, base=c.base?1.25:1;
-      if(!RM){ const k=((t*.6+i*.17)%1); ctx.strokeStyle='rgba(255,255,255,'+(.5*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,cell*(.6+k*2.2)*base,0,6.283); ctx.stroke(); busy=true; }
-      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,cell*(on?.62:.46)*base,0,6.283); ctx.fill();
+    const ka=Math.min(1,Math.max(0,(front-2)/4));
+    // wachlarz spacerów Krakowa
+    const want=hot===CITY[0]?1:0; if(!RM&&Math.abs(want-fan)>.002){ fan+=(want-fan)*.14; busy=true; } else fan=want;
+    if(fan>.01&&ka>0){ const [kx,ky]=px(KR[0],KR[1]); sats().forEach(s=>{ const on=hsat===s.n, al=fan*ka;
+      ctx.strokeStyle='rgba(255,255,255,'+(.22*al).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(kx,ky); ctx.lineTo(s.x,s.y); ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,cell*(on?.5:.36),0,6.283); ctx.fill();
+      ctx.fillStyle='rgba(211,20,93,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,cell*(on?.24:.16),0,6.283); ctx.fill(); }); }
+    // miasta
+    CITY.forEach(c=>{ const d=Math.hypot(c.c[0]-KR[0],c.c[1]-KR[1]); const a=Math.min(1,Math.max(0,(front-d-2)/4)); if(!a) return; const [x,y]=px(c.c[0],c.c[1]);
+      const on=hot===c, base=c.base?1.2:1;
+      if(on&&!RM){ const k=(t*.55)%1; ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,cell*(.6+k*1.8)*base,0,6.283); ctx.stroke(); busy=true; }
+      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,cell*(on?.6:.46)*base,0,6.283); ctx.fill();
       ctx.fillStyle='#d3145d'; ctx.beginPath(); ctx.arc(x,y,cell*.24*base,0,6.283); ctx.fill();
       if(c.base){ ctx.font='600 '+Math.max(11,cell*1.05)+'px Geologica,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,'+(a*.92)+')'; ctx.fillText('Kraków',x+cell*1.3,y+cell*.35); } });
     if(started&&!RM){ const k=Math.min(1,t/2.2), e=1-Math.pow(1-k,3); nEl.textContent=Math.round(700*e); }
     if(busy) kick(); }
+  const nm=n=>tour(n).querySelector('b').textContent;
   function show(c){ if(c===hot) return; hot=c; if(!c) return; let h='<h3><i></i>'+c.n+'</h3><p>'+c.d+'</p>';
-    if(c.t){ h+='<ul>'+c.t.filter(tour).map(n=>'<li><button type="button" data-n="'+n+'">'+(tour(n).querySelector('b').textContent)+'</button></li>').join('')+'</ul>'; }
+    h+='<ul>'+c.t.map(n=>'<li><button type="button" data-n="'+n+'">'+nm(n)+'</button></li>').join('')+'</ul>';
     pan.innerHTML=h; kick(); }
   pan.addEventListener('click',e=>{ const b=e.target.closest('button[data-n]'); if(b){ const r=tour(b.dataset.n); if(r) r.click(); } });
-  function near(x,y){ let best=null,bd=(cell*2.2)**2; CITY.forEach(c=>{ const [cx,cy]=px(c.c[0],c.c[1]); const d=(cx-x)**2+(cy-y)**2; if(d<bd){bd=d;best=c;} }); return best; }
-  function move(e){ const r=cv.getBoundingClientRect(); mxp=e.clientX-r.left; myp=e.clientY-r.top; const c=near(mxp,myp);
+  function hit(x,y){ if(fan>.5){ let bs=null,bd=(cell*.95)**2; sats().forEach(s=>{ const d=(s.x-x)**2+(s.y-y)**2; if(d<bd){bd=d;bs=s;} }); if(bs) return {s:bs}; }
+    let best=null,bd=(cell*1.9)**2; CITY.forEach(c=>{ const [cx,cy]=px(c.c[0],c.c[1]); const d=(cx-x)**2+(cy-y)**2; if(d<bd){bd=d;best=c;} }); return best?{c:best}:null; }
+  function tipAt(txt,x,y){ tip.textContent=txt; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); }
+  function move(e){ const r=cv.getBoundingClientRect(); mxp=e.clientX-r.left; myp=e.clientY-r.top; const h=hit(mxp,myp);
     if(Math.hypot(mxp-lx,myp-ly)>cell*.9){ tri=(tri+1)%8; TR[tri].x=lx=mxp; TR[tri].y=ly=myp; TR[tri].s=1; } else TR[tri].s=1;
-    if(c){ show(c); const [x,y]=px(c.c[0],c.c[1]); tip.textContent=c.n; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); cv.style.cursor='pointer'; }
-    else { cv.style.cursor='default'; const q=Math.floor((mxp-(W-cell*C)/2)/cell), rr=Math.floor((myp-(H-cell*Rn)/2)/cell); const ch=(ROWS[rr]||'')[q]; const L=LAND[ch];
-      if(L&&ch!=='P'){ tip.textContent=L+': realizacje za granicą'; tip.style.left=mxp+'px'; tip.style.top=myp+'px'; tip.classList.add('on'); } else tip.classList.remove('on'); }
-    kick(); }
-  cv.addEventListener('pointermove',move); cv.addEventListener('click',move);
-  cv.addEventListener('pointerleave',()=>{ mxp=myp=-999; tip.classList.remove('on'); kick(); });
+    hsat=h&&h.s?h.s.n:null;
+    if(h&&h.s){ tipAt(nm(h.s.n)+' · otwórz spacer',h.s.x,h.s.y); cv.style.cursor='pointer'; }
+    else if(h&&h.c){ show(h.c); const [x,y]=px(h.c.c[0],h.c.c[1]); tipAt(h.c.t.length===1?nm(h.c.t[0])+' · otwórz spacer':h.c.n+': '+h.c.t.length+' spacerów',x,y); cv.style.cursor='pointer'; }
+    else { cv.style.cursor='default'; const q=Math.floor((mxp-(W-cell*C)/2)/cell), rr=Math.floor((myp-(H-cell*Rn)/2)/cell); const L=LAND[(ROWS[rr]||'')[q]];
+      if(L) tipAt(L+': realizacje za granicą',mxp,myp); else tip.classList.remove('on'); }
+    kick(); return h; }
+  cv.addEventListener('pointermove',move);
+  cv.addEventListener('click',e=>{ const h=move(e); if(!h) return; const n=h.s?h.s.n:(h.c.t.length===1?h.c.t[0]:null); if(n){ const r=tour(n); if(r) r.click(); } });
+  cv.addEventListener('pointerleave',()=>{ mxp=myp=-999; hsat=null; tip.classList.remove('on'); kick(); });
   new ResizeObserver(size).observe(box); size(); show(CITY[0]);
   if(RM){ nEl.textContent='700'; kick(); }
   else { nEl.textContent='0'; new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ started=true; t0=performance.now(); ob.disconnect(); kick(); } },{threshold:.35}).observe(box); }

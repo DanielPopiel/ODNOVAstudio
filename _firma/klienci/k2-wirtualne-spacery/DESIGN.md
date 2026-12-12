@@ -45,3 +45,8 @@
 - Mapa: kursor rozrzuca kropki jak pył (ślad 8 pozycji, wraca na miejsce), tak jak chmura punktów.
 - Chmura: koniec animacji zostaje w gradiencie marki (magenta → fiolet → błękit), bez kolorów materiałów – Daniel: „fajniej wygląda”. Punkty prawie nie rosną na końcu (drobna faktura).
 - Mniej drgania: szum punktów .018 → .004 (zero na końcu), pył .07 → .02, usunięte kołysanie kamery.
+
+## Runda 5 (12.12.2026)
+- Hero: klatki źródła na styku scen (76–79 i 149–153) to zdublowane przenikanie – „duchy”. Pomijamy je; przejście między scenami to skan z kropek (półton odsłania nową scenę od lewej, czoło w kolorach marki, stara scena lekko się przybliża). Sąsiednie klatki przenikają się (płynniej), wygładzanie przewijania .14 → .1. Cięcia: `CUTS=[{a:75,b:80},{a:148,b:154}]`.
+- Mapa: bez kropek sąsiednich krajów (kontury), przycięta od 11,4° E (mniej Niemiec). Wszystkie 12 spacerów na mapie: Kraków 9 (wachlarz punktów nad miastem), Chochołów, Międzyzdroje, Warszawa (Falmec – showroom w Warszawie wg starej strony). Klik w punkt otwiera spacer. Usunięte Wrocław i Gdańsk (brak spacerów na stronie).
+- Chmura: drgania usunięte – ślad kursora narasta płynnie zamiast skoku, kamera nie kiwa się za myszką, punkty min. 1,7 px (bez migotania), bez szumu na rozsypanych punktach. Etykiety znaczników odwracają się w lewo tylko przy prawej krawędzi.
