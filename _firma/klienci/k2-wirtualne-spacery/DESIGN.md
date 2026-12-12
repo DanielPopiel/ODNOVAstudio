@@ -56,3 +56,4 @@
 - Wszystkie realizacje ze starej strony (3 strony listy /realizacje) – 36 spacerów w 10 miejscach; klik otwiera spacer w modalu. Spacery spoza Matterport mają id „mp:<kod>” (odtwarzacz my.mpskin.com, osadzalny). Kraków 21 spacerów w wachlarzu łuków w prawo w górę (nie zasłania Katowic/Żor/Woźnik), podpis „Kraków” pod punktem.
 - Pominięty: Interioro Showroom (stara strona nie podaje miasta). Do potwierdzenia u K2: Hotel Pałac Czarny Las = Woźniki.
 - Chmura: kursor mocniej i ciekawiej rozbija model (większy zasięg, wir wokół promienia z losowym kierunkiem, siła .62 → .85), dalej płynnie narasta.
+- 6b: po wyjechaniu kursorem drobiny nie układają się od razu – chmura wraca ok. 4–5 s (.975 → .992), mapa (.955 → .986); każda drobina w swoim tempie (losowy wykładnik siły), na mapie więcej losowego kierunku.
