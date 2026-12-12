@@ -58,3 +58,8 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Styki salonów: zamiast przenikania kolorów jedna panorama `p/pictic-hero-c/img/sciana.webp` (+ `-m` na telefon) z narożnym wysunięciem ściany (pilaster 22 cm, cień rzucany w prawo) – kolor zmienia się na narożniku jak przy ścianie akcentowej. Skrypt: `Claude/Pictic/narzedzia/hero_c_sciany.py`. Podłoga przenika się na szerokim odcinku (boki kadrów to poziome smugi desek).
 - Nagłówek: Hedvig Letters Serif (plansza `zrzuty/hero-c/kroje.jpg`; odrzucone Libre Caslon Display, Gilda, Marcellus – za cienkie na ścianie; Unbounded, Epilogue – za blisko groteski z B). Na desktopie stoi na pustym odcinku ściany (0,6 H z lewej), sofa i obrazy zaczynają się za nim; na telefonie, tablecie pionowo, bez JS i przy reduced-motion tekst jest nad ścianą.
 - Obrazy „mid” przesunięte o ok. 3 cm w prawo, żeby nie wisiały na narożniku. Koniec ścieżki na telefonie liczony od prawej krawędzi ostatniego obrazu (Elvis cały). Podpisy: padding 7/12 px, min. 12 px.
+
+## Hero C, runda 2 (12.12.2026)
+- Napis w dwóch krojach jak w B (Daniel: „podoba mi się wersja z dwoma czcionkami”): Familjen Grotesk 500 + Newsreader kursywa na „cały pokój.”; Hedvig i Karla odpadły.
+- Za tekstem miękkie światło (radial na ::before), bo lewa część ściany ma winietę; wyłączone w układzie „tekst nad ścianą”.
+- Podpis obrazu jak etykieta w galerii (kreska między nazwą a ceną, cyfry tabelaryczne), przyciski z cieniem / matowym tłem.

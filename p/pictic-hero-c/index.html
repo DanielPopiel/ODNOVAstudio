@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap&subset=latin-ext" rel="stylesheet">
 <link rel="preload" as="image" href="img/sciana.webp" media="(min-width:761px)">
 <link rel="preload" as="image" href="img/sciana-m.webp" media="(max-width:760px)">
 <style>
@@ -17,11 +17,11 @@
   --paper:#f4f3f0; --white:#fbfbfa; --ink:#1a1918; --mute:#615d58; --line:#dcd9d4;
   --gold:#b59f75; --btn:#84704b; --btn-h:#635a42; --g1:#161514; --g2:#23211f;
   --hdr:68px; --gut:clamp(22px,5vw,84px);
-  --serif:"Hedvig Letters Serif",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif;--ink2:#3b3936;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit}
 img{display:block}
 
@@ -75,26 +75,30 @@ img{display:block}
 .art:focus-visible{outline:none}
 .art:focus-visible .canvas{outline:2px solid var(--white);outline-offset:4px}
 .cap{position:absolute;left:50%;top:calc(100% + var(--cm) * 2);transform:translateX(-50%);
-  width:max-content;max-width:max(100%, calc(var(--cm) * 46));padding:7px 12px 8px;text-align:center;line-height:1.2;color:var(--ink);
-  background:var(--white);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 3px 10px -4px rgba(0,0,0,.25);
+  width:max-content;max-width:max(100%, calc(var(--cm) * 46));padding:8px 14px 8px;text-align:center;line-height:1.2;color:var(--ink);
+  background:var(--white);border-radius:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.1),0 8px 16px -10px rgba(20,14,8,.45);
   font-size:max(12px, calc(var(--h) * .0152));text-wrap:balance}
-.cap b{display:block;font:400 1.08em/1.15 var(--serif)}
-.cap span{display:block;margin-top:.22em;font-weight:500;color:var(--mute)}
+.cap b{display:block;font:400 1.16em/1.12 var(--serif);letter-spacing:-.005em}
+.cap span{display:block;margin-top:.38em;padding-top:.38em;border-top:1px solid var(--line);font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 .cap span i{font-style:normal;color:var(--ink);font-weight:600}
 .pair .cap{max-width:calc(100% + var(--cm) * 8)}
 
 /* tekst: na pustym odcinku sciany po lewej (desktop) */
 .copy{position:absolute;z-index:3;left:var(--gut);top:calc(var(--hdr) + clamp(30px, 8.5vh, 110px));
-  width:min(36vw, 31rem);will-change:transform,opacity}
-.copy h1{font:400 clamp(46px, min(5.3vw, calc((100svh - var(--hdr)) * .095)), 88px)/.98 var(--serif);letter-spacing:-.022em;color:var(--ink)}
+  width:min(37vw, 33rem);isolation:isolate;will-change:transform,opacity}
+.copy h1{font:500 clamp(46px, min(5.6vw, calc((100svh - var(--hdr)) * .1)), 92px)/.94 var(--sans);letter-spacing:-.035em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.22)}
+.copy h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--ink2);font-size:1.04em}
+/* miekkie swiatlo za tekstem: sciana po lewej ma winiete */
+.copy::before{content:"";position:absolute;z-index:-1;left:calc(var(--gut) * -1);top:-12%;width:135%;height:128%;pointer-events:none;
+  background:radial-gradient(60% 56% at 36% 48%, rgba(238,235,230,.62), rgba(238,235,230,.34) 50%, rgba(238,235,230,0) 76%)}
 .copy h1 span{display:block}
-.copy p{margin-top:clamp(16px,2.6vh,28px);max-width:33ch;font-size:clamp(16px,1.2vw,18px);color:#24211f}
+.copy p{margin-top:clamp(18px,2.8vh,30px);max-width:34ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#24211f}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,30px)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15.5px/1 Karla,sans-serif;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
-.btn-p{background:var(--btn);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 15.5px/1 var(--sans);text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.btn-p{background:var(--btn);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -12px rgba(52,40,18,.7)}
 .btn-p:hover{background:var(--btn-h)}
 .btn-p svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.btn-s{border:1px solid rgba(26,25,24,.6);color:var(--ink);background:rgba(251,251,250,.3)}
+.btn-s{border:1px solid rgba(26,25,24,.42);color:var(--ink);background:rgba(251,251,250,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn-s:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 
 .hint{position:absolute;z-index:3;left:var(--gut);bottom:22px;display:none;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#24211f}
@@ -116,10 +120,12 @@ img{display:block}
   .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
   .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px}
   .copy h1 span{display:inline}
+  .copy::before{display:none}
   .hint{display:none!important}
 }
 html:not(.js) .stick{display:flex;flex-direction:column;padding-top:var(--hdr)}
 html:not(.js) .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
+html:not(.js) .copy::before{display:none}
 html:not(.js) .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 html:not(.js) .art{scroll-snap-align:center}
 html:not(.js) .track{left:min(0px, calc(50vw - 100cqh * 1.84437))} /* bez JS: start z pierwszym obrazem na srodku */
@@ -128,6 +134,7 @@ html:not(.js) .track{left:min(0px, calc(50vw - 100cqh * 1.84437))} /* bez JS: st
   .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
   .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
   .track{will-change:auto}
+  .copy::before{display:none}
   .art{scroll-snap-align:center}
   .canvas,.canvas img{transition:none}
 }
@@ -256,7 +263,7 @@ html:not(.js) .track{left:min(0px, calc(50vw - 100cqh * 1.84437))} /* bez JS: st
     </div>
 
     <div class="copy" id="copy">
-      <h1><span>Obraz, który</span> <span>zmienia</span> <span>cały pokój.</span></h1>
+      <h1><span>Obraz, który</span> <span>zmienia</span> <span><em>cały pokój.</em></span></h1>
       <p>Każde płótno wisi tu w prawdziwej skali, nad sofą o szerokości 220 cm. Przewiń i przejdź wzdłuż ściany.</p>
       <div class="cta">
         <a class="btn btn-p" href="../pictic/#przymierz"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 15l4.5-4.5L13 15l3-3 4 4"/></svg>Przymierz na swojej ścianie</a>
