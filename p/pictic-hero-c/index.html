@@ -9,16 +9,15 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../pictic/img/salon-1-w.webp">
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sciana.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/sciana-m.webp" media="(max-width:760px)">
 <style>
 :root{
-  --paper:#f4f3f0; --white:#fbfbfa; --ink:#1a1918; --mute:#67635e; --line:#dcd9d4;
+  --paper:#f4f3f0; --white:#fbfbfa; --ink:#1a1918; --mute:#615d58; --line:#dcd9d4;
   --gold:#b59f75; --btn:#84704b; --btn-h:#635a42; --g1:#161514; --g2:#23211f;
-  --hdr:68px;
-  /* wysokosc sciany = wysokosc kadru salonu; wszystko w skali liczone od niej */
-  --h:calc(100svh - var(--hdr));
-  --cm:calc(var(--h) * .004548);           /* 1 cm na scianie */
+  --hdr:68px; --gut:clamp(22px,5vw,84px);
+  --serif:"Hedvig Letters Serif",Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -44,19 +43,19 @@ img{display:block}
 /* ---------- hero ---------- */
 .hero{position:relative}
 .stick{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
-.wall{position:absolute;left:0;right:0;top:var(--hdr);height:var(--h);overflow:hidden;background:#8d8379}
-.track{position:absolute;left:0;top:0;height:100%;width:calc(var(--h) * 8.2233);will-change:transform;backface-visibility:hidden}
-.room{position:absolute;top:0;height:100%;width:calc(var(--h) * 2.4186);max-width:none;user-select:none;-webkit-user-drag:none}
-.room.r2,.room.r3,.room.r4{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.88) 16%,#000 20%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.5) 10%,rgba(0,0,0,.88) 16%,#000 20%)}
-.r1{left:0}.r2{left:calc(var(--h) * 1.9349)}.r3{left:calc(var(--h) * 3.8698)}.r4{left:calc(var(--h) * 5.8047)}
+/* sciana: wysokosc kontenera = H; wszystko w srodku liczone w cqh (1 cm = .4548 cqh, sofa 220 cm) */
+.wall{position:absolute;left:0;right:0;top:var(--hdr);bottom:0;overflow:hidden;background:#9a9086;container-type:size}
+.track{--h:100cqh;--cm:calc(100cqh * .004548);--pre:.6;
+  position:absolute;left:0;top:0;height:100%;width:calc(var(--h) * 8.8233);will-change:transform;backface-visibility:hidden}
+.pano,.pano img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
 
-/* obraz na blejtramie: pozycja = srodek x (w jednostkach H), dol / srodek y, rozmiar w cm */
+/* obraz na blejtramie: pozycja = srodek x (w jednostkach H, od poczatku salonu 1), dol / srodek y, rozmiar w cm */
 .art{position:absolute;display:block;text-decoration:none;
   width:calc(var(--cm) * var(--s));
-  left:calc(var(--h) * var(--x) - var(--cm) * var(--s) / 2);
+  left:calc(var(--h) * (var(--x) + var(--pre)) - var(--cm) * var(--s) / 2);
   top:calc(var(--h) * var(--y) - var(--cm) * var(--s));}
 .art.mid{top:calc(var(--h) * var(--y) - var(--cm) * var(--s) / 2)}
-.canvas{position:relative;width:100%;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.canvas{position:relative;display:block;width:100%;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .canvas img{width:100%;height:100%;object-fit:cover;border-radius:1px;
   box-shadow:
     0 0 0 .5px rgba(0,0,0,.28),
@@ -65,7 +64,6 @@ img{display:block}
     calc(var(--cm) * 1.2) calc(var(--cm) * 2.2) calc(var(--cm) * 3.2) calc(var(--cm) * -.6) rgba(20,14,8,.34),
     calc(var(--cm) * 2.4) calc(var(--cm) * 5) calc(var(--cm) * 8) calc(var(--cm) * -1.5) rgba(20,14,8,.18);
   transition:box-shadow .45s}
-/* krawedz blejtramu: delikatne swiatlo z lewej, cien po prawej */
 .canvas::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:1px;
   background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,0) 6%,rgba(0,0,0,0) 92%,rgba(0,0,0,.14));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
@@ -77,28 +75,29 @@ img{display:block}
 .art:focus-visible{outline:none}
 .art:focus-visible .canvas{outline:2px solid var(--white);outline-offset:4px}
 .cap{position:absolute;left:50%;top:calc(100% + var(--cm) * 2);transform:translateX(-50%);
-  width:max-content;max-width:max(100%, calc(var(--cm) * 44));padding:.42em .75em .48em;text-align:center;line-height:1.2;color:var(--ink);
-  background:rgba(251,251,250,.93);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 3px 10px -4px rgba(0,0,0,.25);
-  font-size:max(11px, calc(var(--h) * .0152))}
-.cap b{display:block;font:400 1.08em/1.15 Gloock,Georgia,serif}
-.cap span{display:block;margin-top:.18em;font-weight:500;color:var(--mute)}
+  width:max-content;max-width:max(100%, calc(var(--cm) * 46));padding:7px 12px 8px;text-align:center;line-height:1.2;color:var(--ink);
+  background:var(--white);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.16),0 3px 10px -4px rgba(0,0,0,.25);
+  font-size:max(12px, calc(var(--h) * .0152));text-wrap:balance}
+.cap b{display:block;font:400 1.08em/1.15 var(--serif)}
+.cap span{display:block;margin-top:.22em;font-weight:500;color:var(--mute)}
 .cap span i{font-style:normal;color:var(--ink);font-weight:600}
-.pair .cap{max-width:calc(100% + var(--cm) * 10)}
+.pair .cap{max-width:calc(100% + var(--cm) * 8)}
 
-/* tekst na scianie */
-.copy{position:absolute;z-index:3;left:clamp(22px,5vw,84px);top:calc(var(--hdr) + clamp(28px, 7.5vh, 96px));
-  width:min(44vw, calc(var(--h) * .95));will-change:transform,opacity}
-.copy h1{font:400 clamp(40px, min(4.5vw, calc(var(--h) * .078)), 70px)/1.02 Gloock,Georgia,serif;letter-spacing:-.012em;color:var(--ink)}
-.copy p{margin-top:clamp(14px,2.2vh,24px);max-width:34ch;font-size:clamp(16px,1.25vw,18.5px);color:#2a2725}
+/* tekst: na pustym odcinku sciany po lewej (desktop) */
+.copy{position:absolute;z-index:3;left:var(--gut);top:calc(var(--hdr) + clamp(30px, 8.5vh, 110px));
+  width:min(36vw, 31rem);will-change:transform,opacity}
+.copy h1{font:400 clamp(46px, min(5.3vw, calc((100svh - var(--hdr)) * .095)), 88px)/.98 var(--serif);letter-spacing:-.022em;color:var(--ink)}
+.copy h1 span{display:block}
+.copy p{margin-top:clamp(16px,2.6vh,28px);max-width:33ch;font-size:clamp(16px,1.2vw,18px);color:#24211f}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3vh,30px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 15.5px/1 Karla,sans-serif;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
 .btn-p{background:var(--btn);color:#fff}
 .btn-p:hover{background:var(--btn-h)}
 .btn-p svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.btn-s{border:1px solid rgba(26,25,24,.55);color:var(--ink);background:rgba(251,251,250,.22)}
+.btn-s{border:1px solid rgba(26,25,24,.6);color:var(--ink);background:rgba(251,251,250,.3)}
 .btn-s:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
 
-.hint{position:absolute;z-index:3;left:clamp(22px,5vw,84px);bottom:22px;display:none;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#2a2725}
+.hint{position:absolute;z-index:3;left:var(--gut);bottom:22px;display:none;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#24211f}
 .hint svg{width:30px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3}
 .prog{position:absolute;z-index:4;left:0;right:0;bottom:0;height:3px;background:rgba(251,251,250,.35);display:none}
 .prog i{position:absolute;inset:0;background:var(--g2);transform-origin:0 50%;transform:scaleX(0)}
@@ -110,21 +109,33 @@ img{display:block}
   .js .hint{display:flex}
   .js .prog{display:block}
 }
-/* bez JS albo bez ruchu: sciana przewijana palcem/kolkiem w poziomie */
-html:not(.js) .wall{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+
+/* uklad "tekst nad sciana": telefon, tablet pionowo, bez JS, ograniczony ruch */
+@media (max-width:760px), (max-aspect-ratio:5/4){
+  .stick{display:flex;flex-direction:column;padding-top:var(--hdr)}
+  .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
+  .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px}
+  .copy h1 span{display:inline}
+  .hint{display:none!important}
+}
+html:not(.js) .stick{display:flex;flex-direction:column;padding-top:var(--hdr)}
+html:not(.js) .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
+html:not(.js) .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+html:not(.js) .art{scroll-snap-align:center}
+html:not(.js) .track{left:min(0px, calc(50vw - 100cqh * 1.84437))} /* bez JS: start z pierwszym obrazem na srodku */
 @media (prefers-reduced-motion:reduce){
-  .wall{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
-  .track{position:relative;will-change:auto}
+  .stick{display:flex;flex-direction:column;padding-top:var(--hdr)}
+  .copy{position:relative;left:auto;top:auto;width:auto;flex:none;order:-1;padding:clamp(18px,3vh,34px) var(--gut) clamp(18px,3vh,30px)}
+  .wall{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:300px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .track{will-change:auto}
   .art{scroll-snap-align:center}
   .canvas,.canvas img{transition:none}
 }
-html:not(.js) .track{position:relative}
-html:not(.js) .art{scroll-snap-align:center}
 
 /* ---------- pasek konca ---------- */
 .next{background:var(--g1);color:#e9e6e0}
 .next-in{max-width:1520px;margin:0 auto;padding:30px clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-.next p{font:400 21px/1.3 Gloock,Georgia,serif}
+.next p{font:400 21px/1.3 var(--serif)}
 .next a{color:var(--gold);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(181,159,117,.45);padding-bottom:2px}
 .next a:hover{color:#d4c19a}
 
@@ -139,27 +150,26 @@ html:not(.js) .art{scroll-snap-align:center}
   .mmenu[open] .x{display:block}.mmenu[open] .b{display:none}
   .mpanel{position:fixed;left:0;right:0;top:var(--hdr);background:var(--white);border-bottom:1px solid var(--line);
     padding:8px clamp(18px,4vw,56px) 18px;display:grid;box-shadow:0 18px 30px -18px rgba(0,0,0,.25)}
-  .mpanel a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 21px/1.2 Gloock,Georgia,serif}
+  .mpanel a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 21px/1.2 var(--serif)}
   .mpanel a:last-child{border-bottom:0}
 }
 @media (max-width:760px){
-  :root{--hdr:58px;
-    --h:clamp(330px, calc(100svh - var(--hdr) - 318px), 128vw)}
+  :root{--hdr:58px;--gut:20px}
   .logo img{height:28px}
   .ico{width:40px;height:40px}
-  .wall{top:auto;bottom:0}
-  .copy{left:20px;right:20px;width:auto;top:calc(var(--hdr) + 20px)}
-  .copy h1{font-size:clamp(34px, 9.4vw, 44px);line-height:1.04}
+  .copy{padding:18px 20px 20px}
+  .copy h1{font-size:clamp(34px, 9.6vw, 44px);line-height:1.04;letter-spacing:-.02em}
   .copy p{font-size:15.5px;margin-top:10px;max-width:none}
   .cta{margin-top:16px;gap:8px}
   .btn{min-height:46px;padding:0 17px;font-size:15px}
-  .hint{display:none!important}
-  .cap{font-size:10.5px;padding:.35em .6em .4em}
+  .cap{font-size:12px;padding:6px 10px 7px}
   .btn-p svg{display:none}
   .next p{font-size:18px}
 }
-@media (max-width:360px){
-  .btn{padding:0 15px;font-size:14.5px}
+@media (max-width:374px){
+  .copy p{font-size:15px}
+  .cta{gap:6px}
+  .btn{padding:0 13px;font-size:14px}
 }
 </style>
 </head>
@@ -197,17 +207,14 @@ html:not(.js) .art{scroll-snap-align:center}
   <div class="stick">
     <div class="wall" id="wall">
       <div class="track" id="track">
-        <img class="room r1" src="../pictic/img/salon-1-w.webp" width="2600" height="1075" alt="" fetchpriority="high">
-        <img class="room r2" src="../pictic/img/salon-2-w.webp" width="2600" height="1075" alt="" decoding="async">
-        <img class="room r3" src="../pictic/img/salon-3-w.webp" width="2600" height="1075" alt="" decoding="async">
-        <img class="room r4" src="../pictic/img/salon-4-w.webp" width="2600" height="1075" alt="" decoding="async">
+        <picture class="pano"><source media="(max-width:760px)" srcset="img/sciana-m.webp" width="5647" height="640"><img src="img/sciana.webp" width="9485" height="1075" alt="" fetchpriority="high"></picture>
 
         <!-- pokoj 1: bezowa sciana -->
         <a class="art" style="--x:1.24437;--y:.49085;--s:100" href="https://pictic.pl/obraz-ciemna-elegancja/">
           <span class="canvas"><img src="../pictic/img/PT000045-p.webp" width="720" height="720" alt="Obraz Ciemna Elegancja"></span>
           <span class="cap"><b>Ciemna Elegancja</b><span>100×100 cm · <i>397 zł</i></span></span>
         </a>
-        <a class="art mid" style="--x:2.294;--y:.27;--s:70" href="https://pictic.pl/obraz-sciezka-przez-cisze/">
+        <a class="art mid" style="--x:2.33;--y:.27;--s:70" href="https://pictic.pl/obraz-sciezka-przez-cisze/">
           <span class="canvas"><img src="../pictic/img/PT000085-p-s.webp" width="480" height="480" alt="Obraz Ścieżka Przez Ciszę" decoding="async"></span>
           <span class="cap"><b>Ścieżka Przez Ciszę</b><span>70×70 cm · <i>257 zł</i></span></span>
         </a>
@@ -221,17 +228,17 @@ html:not(.js) .art{scroll-snap-align:center}
           <span class="canvas"><img src="../pictic/img/PT000144-p-s.webp" width="480" height="480" alt="Obraz Nowa Epoka Marilyn" decoding="async"></span>
           <span class="cap"><b>Nowa Epoka Marilyn</b><span>50×50 cm · <i>197 zł</i></span></span>
         </a>
-        <a class="art mid " style="--x:4.229;--y:.27;--s:80" href="https://pictic.pl/obraz-apollo-party/">
+        <a class="art mid" style="--x:4.26;--y:.27;--s:80" href="https://pictic.pl/obraz-apollo-party/">
           <span class="canvas"><img src="../pictic/img/PT000261-p.webp" width="720" height="720" alt="Obraz Apollo Party" decoding="async"></span>
           <span class="cap"><b>Apollo Party</b><span>80×80 cm · <i>297 zł</i></span></span>
         </a>
 
         <!-- pokoj 3: grafit -->
-        <a class="art " style="--x:5.1142;--y:.49085;--s:90" href="https://pictic.pl/obraz-abstrakcyjna-refleksja/">
+        <a class="art" style="--x:5.1142;--y:.49085;--s:90" href="https://pictic.pl/obraz-abstrakcyjna-refleksja/">
           <span class="canvas"><img src="../pictic/img/PT000206-p.webp" width="720" height="720" alt="Obraz Abstrakcyjna Refleksja" decoding="async"></span>
           <span class="cap"><b>Abstrakcyjna Refleksja</b><span>90×90 cm · <i>347 zł</i></span></span>
         </a>
-        <a class="art mid" style="--x:6.164;--y:.27;--s:70" href="https://pictic.pl/obraz-przeplatanie-dusz/">
+        <a class="art mid" style="--x:6.19;--y:.27;--s:70" href="https://pictic.pl/obraz-przeplatanie-dusz/">
           <span class="canvas"><img src="../pictic/img/PT000057-p-s.webp" width="480" height="480" alt="Obraz Przeplatanie Dusz" decoding="async"></span>
           <span class="cap"><b>Przeplatanie Dusz</b><span>70×70 cm · <i>257 zł</i></span></span>
         </a>
@@ -249,7 +256,7 @@ html:not(.js) .art{scroll-snap-align:center}
     </div>
 
     <div class="copy" id="copy">
-      <h1>Obraz, który zmienia cały pokój.</h1>
+      <h1><span>Obraz, który</span> <span>zmienia</span> <span>cały pokój.</span></h1>
       <p>Każde płótno wisi tu w prawdziwej skali, nad sofą o szerokości 220 cm. Przewiń i przejdź wzdłuż ściany.</p>
       <div class="cta">
         <a class="btn btn-p" href="../pictic/#przymierz"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 15l4.5-4.5L13 15l3-3 4 4"/></svg>Przymierz na swojej ścianie</a>
@@ -275,34 +282,51 @@ html:not(.js) .art{scroll-snap-align:center}
   var hero=document.getElementById('hero'), wall=document.getElementById('wall'),
       track=document.getElementById('track'), copy=document.getElementById('copy'),
       hint=document.getElementById('hint'), bar=document.getElementById('bar');
+  var arts=track.querySelectorAll('.art'), first=arts[0], last=arts[arts.length-1];
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var TRACK=8.2233, FIRST=1.24437;
-  var H=0, vw=0, x0=0, x1=0, top0=0, dist=1, mobile=false, cur=0, tgt=0, raf=0, on=false;
+  var PRE=.6, SOFA=.73;   // sofa salonu 1 zaczyna sie .73 H od poczatku salonu
+  var H=0, vw=0, x0=0, x1=0, top0=0, dist=1, stacked=false, cur=0, tgt=0, raf=0, on=false;
 
+  function box(el){ // pozycja elementu (z podpisem) w ukladzie toru
+    var t=track.getBoundingClientRect(), r=el.getBoundingClientRect(), c=el.querySelector('.cap').getBoundingClientRect();
+    return {l:Math.min(r.left,c.left)-t.left, r:Math.max(r.right,c.right)-t.left, c:(r.left+r.right)/2-t.left};
+  }
   function measure(){
     on=!rm.matches;
+    H=wall.clientHeight; vw=document.documentElement.clientWidth;
     if(!on){track.style.transform='';copy.style.transform='';copy.style.opacity='';copy.style.visibility='';
-      if(!wall.dataset.s&&innerWidth<761){wall.scrollLeft=Math.max(0,1.24437*wall.clientHeight-innerWidth/2);wall.dataset.s=1}return}
-    H=wall.clientHeight; vw=document.documentElement.clientWidth; mobile=vw<761;
-    // na telefonie start z pierwszym obrazem na srodku ekranu
-    x0=mobile?Math.min(0, vw/2-FIRST*H):0;
-    x1=Math.min(x0, mobile?vw/2-7.2*H:vw-TRACK*H);
+      if(!wall.dataset.s){wall.scrollLeft=Math.max(0,box(first).c-wall.clientWidth/2);wall.dataset.s=1}return}
+    track.style.transform='';copy.style.transform='';
+    stacked=getComputedStyle(copy).position!=='absolute';
+    var f=box(first), l=box(last), W=track.offsetWidth;
+    if(stacked){
+      // telefon: start z pierwszym obrazem na srodku, koniec z ostatnim obrazem calym w kadrze
+      x0=Math.min(0, vw/2-f.c);
+      x1=Math.min(x0, vw-Math.max(20,vw*.06)-l.r);
+    }else{
+      // desktop: tekst stoi na pustej scianie; sofa i obrazy zaczynaja sie za nim
+      var cr=copy.getBoundingClientRect().right+56;
+      var lead=Math.max(0, cr-SOFA*H);
+      lead=Math.min(lead, Math.max(0, vw-24-(f.r-PRE*H)));
+      x0=lead-PRE*H;
+      x1=Math.min(x0, vw-W);
+    }
     top0=hero.getBoundingClientRect().top+window.scrollY;
     dist=Math.max(1, hero.offsetHeight-window.innerHeight);
     tgt=prog(); cur=tgt; apply(cur);
   }
   function prog(){var p=(window.scrollY-top0)/dist;return p<0?0:p>1?1:p}
   function apply(p){
-    // lekkie wygladzenie poczatku i konca jazdy
     var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, m=p*.35+e*.65;
     var x=x0+(x1-x0)*m;
     track.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
     bar.style.transform='scaleX('+p.toFixed(4)+')';
-    if(mobile){
+    if(stacked){
       copy.style.transform='';copy.style.opacity='';copy.style.visibility='';
     }else{
+      // tekst odjezdza w lewo szybciej niz sciana i gasnie, wiec nigdy nie wchodzi na sofe ani obraz
       var f=Math.min(1,p/.2);
-      copy.style.transform='translate3d('+(x*1.15).toFixed(2)+'px,0,0)';
+      copy.style.transform='translate3d('+((x-x0)*1.25).toFixed(2)+'px,0,0)';
       copy.style.opacity=(1-f).toFixed(3);
       copy.style.visibility=f>=1?'hidden':'';
     }
@@ -325,8 +349,8 @@ html:not(.js) .art{scroll-snap-align:center}
   window.addEventListener('resize',onResize);
   if(rm.addEventListener)rm.addEventListener('change',measure);
   window.addEventListener('load',measure);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
   measure();
-  // menu na telefonie: zamknij po wyborze
   var dm=document.querySelector('.mmenu');
   if(dm)dm.addEventListener('click',function(e){if(e.target.closest('.mpanel a'))dm.removeAttribute('open')});
 })();

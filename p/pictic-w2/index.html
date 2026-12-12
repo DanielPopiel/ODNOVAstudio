@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicTic – nowoczesne obrazy na płótnie | wersja 2: katalog</title>
+<meta name="description" content="Nowoczesne obrazy na płótnie do salonu, sypialni i biura. Każdy w pięciu rozmiarach, od 50 do 100 cm. Przymierz obraz na ścianie, zanim go zamówisz.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="PicTic – odświeżona strona sklepu, wersja katalog">
+<meta property="og:description" content="Obrazy na płótnie pokazane jak w katalogu: kod, wymiary, cena i podgląd na ścianie w skali.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/pictic/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1918'/%3E%3Cpath d='M9 8h14v14' fill='none' stroke='%23cacaca' stroke-width='3'/%3E%3Ccircle cx='13' cy='18' r='5' fill='none' stroke='%23eb2f3e' stroke-width='3.4'/%3E%3C/svg%3E">
+<script>if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="preload" as="image" href="../pictic/img/PT000045-p.webp">
+<style>
+:root{
+  --paper:#f4f3f0;--white:#fbfbfa;--ink:#1a1918;--ink2:#3b3936;--mute:#67635e;--line:#dcd9d4;
+  --gold:#b59f75;--btn:#84704b;--btn-h:#635a42;--graph:#161514;--graph2:#23211f;
+  --on:#efece8;--on2:#a9a49d;--dline:#3a3733;
+  --hdr:64px;--p:clamp(20px,3.2vw,48px);--r:clamp(300px,27vw,400px);
+  --sans:"Familjen Grotesk",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+  --sec:clamp(64px,8vw,112px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hdr)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.ar{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- nagłówek ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--hdr);display:flex;align-items:center;gap:32px;
+  padding:0 var(--p);background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:block;padding:7px 0}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a,.mnav nav a{text-decoration:none;font-size:15px;color:var(--ink2)}
+.nav a:hover,.mnav nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--gold)}
+.icons{display:flex;gap:6px}
+.icon{position:relative;display:grid;place-items:center;width:44px;height:44px;color:var(--ink);border-radius:50%;border:0;background:none;cursor:pointer}
+.icon:hover{background:var(--white)}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.icon .n{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--btn);color:var(--white);font:600 11px/18px var(--sans);text-align:center}
+.icon .n:empty{display:none}
+.mnav{display:none}
+
+/* ---------- hero (z szkicu B) ---------- */
+.hero{position:relative}
+.stage{position:relative;min-height:100vh;min-height:100svh;padding:var(--hdr) var(--p) 0;
+  display:grid;grid-template-columns:1fr var(--r);grid-template-rows:1fr auto;overflow:hidden}
+.lines{position:absolute;inset:0;pointer-events:none}
+.lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.lines i:nth-child(1){left:var(--p)}
+.lines i:nth-child(2){right:var(--p)}
+.lines i:nth-child(3){right:calc(var(--p) + var(--r))}
+.intro{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(28px,5vh,56px) clamp(20px,3vw,44px) clamp(24px,4vh,40px) clamp(20px,2.4vw,36px);transform-origin:0 0}
+.disp{font-weight:500;font-size:clamp(54px,9.2vw,150px);line-height:.94;letter-spacing:-.035em;max-width:9.5em;text-wrap:balance}
+.disp em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--ink2)}
+.below{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.lead{max-width:32em;color:var(--ink2);font-size:17px;line-height:1.5}
+.links{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;
+  font:500 16px/1 var(--sans);text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--white);
+  border-radius:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--btn-h);border-color:var(--btn-h)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink2)}
+.btn.ghost:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.dk .btn.ghost{color:var(--on);border-color:#6f6a63}
+.dk .btn.ghost:hover{background:var(--on);color:var(--ink);border-color:var(--on)}
+.btn:focus-visible,.size:focus-visible,.icon:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.lot{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(24px,4vh,40px)}
+.cell{display:flex;align-items:flex-end;justify-content:space-between;padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+.slot{width:clamp(150px,13vw,200px);aspect-ratio:1}
+.art{width:100%;height:100%;position:relative;background:var(--white)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art img+img{opacity:0}
+.js .art img+img{opacity:1;clip-path:inset(100% 0 0 0)}
+.lotno{font-size:13px;color:var(--mute);text-align:right;line-height:1.3}
+.lotno b{display:block;font-weight:500;font-size:44px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.card{padding:0 24px}
+.card div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.card div:last-child{border-bottom:0}
+.card dt{color:var(--mute)}
+.card dd{text-align:right;color:var(--ink)}
+.card .nm{font-family:var(--serif);font-size:21px;line-height:1.2}
+.card .pr{font-weight:600}
+.side{display:none}
+.bar{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:28px;padding:18px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.bar .id{min-width:0;flex:1 1 auto}
+.bar .id small{display:block;font-size:13px;color:var(--mute)}
+.bar .id strong{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sizes{display:flex;border:1px solid var(--line);background:var(--white)}
+.size{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;min-width:60px;height:48px;padding:0 12px;
+  font:500 15px/1 var(--sans);color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
+.size:first-child{border-left:0}
+.size:hover{color:var(--ink);background:var(--paper)}
+.size[aria-pressed="true"]{background:var(--graph2);color:var(--white)}
+.size span{font-size:12px;color:var(--mute);margin-left:1px}
+.size[aria-pressed="true"] span{color:#cfcac3}
+.price{min-width:92px;text-align:right}
+.price small{display:block;font-size:13px;color:var(--mute)}
+.price b{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.acts{display:flex;gap:10px}
+.js .hero{height:280vh}
+.js .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.js .art{position:absolute;left:0;top:0;width:auto;height:auto;transform-origin:0 0;will-change:transform;z-index:3;
+  box-shadow:0 1px 2px rgba(22,21,20,.06),0 18px 40px -18px rgba(22,21,20,.28)}
+.js .slot{background:rgba(251,251,250,var(--f,1));outline:1px solid rgba(220,217,212,var(--f,1))}
+.js .cell{border-bottom-color:rgba(220,217,212,var(--f,1))}
+.js .bar{position:absolute;left:var(--p);right:var(--p);bottom:0;opacity:0;visibility:hidden;z-index:4}
+.js .bar.on{visibility:visible}
+.js .side{display:block;position:absolute;opacity:0;z-index:2}
+.side-l{left:calc(var(--p) + 36px);bottom:calc(var(--barh,100px) + 32px);max-width:calc(var(--sidew,300px) - var(--p) - 72px)}
+.side-l .n{font-size:clamp(64px,6vw,104px);font-weight:500;line-height:.9;letter-spacing:-.04em}
+.side-l .t{font-family:var(--serif);font-size:clamp(24px,2.1vw,34px);line-height:1.1;margin-top:18px}
+.side-l .s{color:var(--mute);font-size:15px;margin-top:8px}
+.side-r{right:calc(var(--p) + 36px);top:calc(var(--hdr) + 28px);width:calc(var(--sidew,300px) - var(--p) - 72px);list-style:none}
+.side-r li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;transition:color .3s}
+.side-r li:first-child{border-top:1px solid var(--line)}
+.side-r li span{font-family:var(--serif);font-size:19px}
+.side-r li.on{color:var(--ink)}
+.side-r li.on b{color:var(--btn-h)}
+.side-r b{font-weight:500;min-width:22px}
+
+/* ---------- wspólne dla sekcji ---------- */
+.sec{padding:var(--sec) 0}
+.wrap{max-width:1600px;margin:0 auto;padding:0 var(--p)}
+.dk{background:var(--graph);color:var(--on)}
+.dk2{background:var(--graph2);color:var(--on)}
+.wh{background:var(--white)}
+.sh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:clamp(28px,4vw,48px)}
+.dk .sh,.dk2 .sh{border-top-color:var(--on2)}
+.sh h2{font-weight:500;font-size:clamp(36px,4.4vw,66px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.sh p{color:var(--ink2);max-width:34em;font-size:17px}
+.dk .sh p,.dk2 .sh p{color:var(--on2)}
+.sh .tail{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:1px solid var(--gold);transition:gap .2s,color .2s}
+.lnk:hover{gap:12px;color:var(--btn-h)}
+.dk .lnk,.dk2 .lnk{color:var(--on)}
+.dk .lnk:hover,.dk2 .lnk:hover{color:var(--gold)}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:8px}
+.dk .lbl,.dk2 .lbl{color:var(--on2)}
+
+/* ---------- warunki ---------- */
+.terms{background:var(--graph);color:var(--on)}
+.terms ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.terms li{display:flex;align-items:center;gap:12px;padding:20px 24px;border-left:1px solid var(--dline);font-size:15px}
+.terms li:first-child{border-left:0;padding-left:0}
+.terms svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- katalog bestsellerów ---------- */
+.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.lc{display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px 20px;background:var(--paper);transition:background .3s}
+.lc:hover{background:var(--white)}
+.lc-top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.lc-im{position:relative;display:block;aspect-ratio:1;background:#e9e7e3;overflow:hidden}
+.lc-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.lc-im .rm{opacity:0}
+.lc:hover .lc-im .rm,.lc-im:focus-visible .rm{opacity:1}
+.lc:hover .lc-im img:first-child{transform:scale(1.02)}
+.lc h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.15;margin-top:16px}
+.lc h3 a{text-decoration:none}
+.lc h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
+.lc-tech{font-size:14px;color:var(--mute);margin-top:4px}
+.lc-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.lc-buy .pz{font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px;margin-top:14px;flex:1}
+.lc-buy .pz b{color:var(--ink);font-weight:600}
+.lc-row{display:flex;align-items:flex-end;gap:12px;margin-top:auto}
+.lc-row .pz{flex:1;font-size:15px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.lc-row .pz b{color:var(--ink);font-weight:600}
+.tr{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink2);background:transparent;cursor:pointer;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.tr:hover{background:var(--ink);color:var(--white)}
+.tr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.cat-f{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:24px;color:var(--ink2)}
+
+/* ---------- podgląd na ścianie ---------- */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:0;border:1px solid var(--dline)}
+.plate{border-right:1px solid var(--dline);padding:20px}
+.tst{position:relative;aspect-ratio:1.45;overflow:hidden;background:#2a2826;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tst .ph{position:absolute;inset:0}
+.tst .ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .8s ease}
+.tst .ph img.on{opacity:1}
+.tst .up-ph{position:absolute;inset:0;background-size:cover;background-position:center;display:none}
+.tst.photo .ph{display:none}
+.tst.photo .up-ph{display:block}
+.drag{touch-action:none;position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);cursor:grab;background-size:cover;background-position:center;box-shadow:5px 8px 0 -3px rgba(0,0,0,.1),12px 22px 36px rgba(0,0,0,.35)}
+.drag.grab{cursor:grabbing}
+.drag::before{content:"";position:absolute;inset:-6px;border:1px dashed transparent;transition:border-color .3s}
+.tst:hover .drag::before,.drag:focus-visible::before{border-color:rgba(255,255,255,.7)}
+@media (hover:none){.drag::before{border-color:rgba(255,255,255,.55)}}
+.drag:focus-visible{outline:none}
+.plate figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;font-size:14px;color:var(--on2)}
+.plate figcaption b{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--on)}
+.tcard{display:flex;flex-direction:column}
+.spec{border-bottom:1px solid var(--dline)}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:14px 24px;border-top:1px solid var(--dline);font-size:15px}
+.spec div:first-child{border-top:0}
+.spec dt{color:var(--on2)}
+.spec dd{text-align:right}
+.spec .nm{font-family:var(--serif);font-size:24px;line-height:1.15}
+.tpart{padding:18px 24px;border-bottom:1px solid var(--dline)}
+.dk .sizes{background:transparent;border-color:var(--dline)}
+.dk .size{color:var(--on);border-left-color:var(--dline);flex:1 1 0;min-width:0}
+.dk .size:hover{background:var(--graph2);color:#fff}
+.dk .size[aria-pressed="true"]{background:var(--on);color:var(--ink)}
+.dk .size span{color:var(--on2)}
+.dk .size[aria-pressed="true"] span{color:var(--mute)}
+.walls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.walls .sw{width:44px;height:44px;border:1px solid rgba(255,255,255,.18);background:var(--c);cursor:pointer;outline:1px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.walls .sw[aria-pressed="true"]{outline-color:var(--on)}
+.walls .up{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #6f6a63;cursor:pointer;font-size:15px;font-weight:500;transition:border-color .2s}
+.walls .up:hover{border-color:var(--on)}
+.walls .up svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.zoom{display:none;align-items:center;gap:12px;margin-top:14px;color:var(--on2);font-size:14px}
+.zoom.on{display:flex}
+.zoom input{flex:1;accent-color:var(--gold)}
+.tbuy{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;margin-top:auto;flex-wrap:wrap}
+.tbuy .price{text-align:left}
+.tbuy .price small{color:var(--on2)}
+.tbuy .price b{font-size:30px}
+.note{padding:0 24px 18px;font-size:14px;color:var(--on2)}
+.thumbs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:20px}
+.thumbs button{border:0;background:none;cursor:pointer;text-align:left;color:var(--on2);font-size:13px;padding:0}
+.thumbs i{display:block;aspect-ratio:1;background:#2a2826 center/cover;outline:1px solid transparent;outline-offset:3px;margin-bottom:8px;transition:outline-color .2s,opacity .2s;opacity:.78}
+.thumbs button:hover i{opacity:1}
+.thumbs button[aria-pressed="true"]{color:var(--on)}
+.thumbs button[aria-pressed="true"] i{outline-color:var(--gold);opacity:1}
+
+/* ---------- indeks katalogu ---------- */
+.idx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(260px,.85fr);gap:0 clamp(24px,3vw,48px);align-items:start}
+.idx h3{font-size:15px;font-weight:600;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.idx ul{list-style:none}
+.idx li a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,padding .25s}
+.idx li a b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1}
+.idx li a small{grid-column:1;font-size:14px;color:var(--mute)}
+.idx li a .ar{grid-column:2;grid-row:1/span 2;width:22px;height:22px;transition:transform .25s}
+.idx li a img{display:none}
+.idx li a:hover,.idx li a.on{background:var(--paper);padding-left:12px}
+.idx li a:hover .ar,.idx li a.on .ar{transform:translateX(4px)}
+.idx-pv{position:sticky;top:calc(var(--hdr) + 24px);display:block;text-decoration:none}
+.idx-fr{position:relative;aspect-ratio:1;background:#e9e7e3;overflow:hidden}
+.idx-fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.idx-fr img.on{opacity:1}
+.idx-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;font-size:15px}
+.idx-cap b{font-family:var(--serif);font-weight:400;font-size:20px}
+
+/* ---------- na zamówienie ---------- */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.c-lead{font-size:18px;color:var(--on2);max-width:30em}
+.steps{list-style:none;margin-top:28px;border-top:1px solid var(--dline)}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--dline)}
+.steps li span.k{grid-row:1/span 2;font-family:var(--serif);font-size:26px;line-height:1;color:var(--gold)}
+.steps b{font-weight:600}
+.steps p{color:var(--on2);font-size:15px}
+.ideas{margin-top:20px;color:var(--on2);font-size:15px;max-width:34em}
+.ideas b{color:var(--on)}
+.voucher{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--dline)}
+.vc{aspect-ratio:1.6;border:1px solid var(--gold);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--graph)}
+.vc small{font-size:13px;color:var(--on2)}
+.vc b{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;color:var(--on)}
+.vc img{width:64px;height:auto}
+.voucher p{color:var(--on2);font-size:15px}
+.voucher p b{color:var(--on);display:block;font-size:17px;margin-bottom:4px}
+.voucher .lnk{margin-top:8px}
+.form{background:var(--white);color:var(--ink);padding:clamp(22px,3vw,36px);border:1px solid var(--line)}
+.form h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.form .sub{color:var(--mute);font-size:15px;margin:6px 0 8px}
+.form label{display:block;font-size:14px;color:var(--ink2);margin-top:16px}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:0;font-size:16px}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ink2)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.drop{position:relative;display:flex!important;align-items:center;gap:14px;padding:16px;border:1px dashed #b9b4ad;background:var(--paper);cursor:pointer;transition:border-color .2s}
+.drop:hover,.drop.has{border-color:var(--btn)}
+.drop svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--btn-h);stroke-width:1.4}
+.drop span{display:block;color:var(--ink);font-size:15px}
+.drop small{color:var(--mute);font-size:13px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;min-height:0}
+.form .btn{width:100%;margin-top:22px}
+.rodo{font-size:13px;color:var(--mute);margin-top:12px}
+.rodo a{color:var(--ink)}
+
+/* ---------- opinie ---------- */
+.qs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 clamp(32px,5vw,80px);align-items:start}
+.qs figure{margin:0}
+.q-big blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,44px);line-height:1.25;letter-spacing:-.01em;text-wrap:pretty}
+.q-big figcaption{margin-top:20px}
+.q-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.q-list figure{padding:20px 20px 22px 0;border-bottom:1px solid var(--line)}
+.q-list figure:nth-child(even){padding-left:20px;padding-right:0;border-left:1px solid var(--line)}
+.q-list blockquote{font-family:var(--serif);font-size:19px;line-height:1.35}
+figcaption.who{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.stars{width:76px;height:14px;fill:var(--btn)}
+.q-src{margin-top:20px;font-size:14px;color:var(--mute)}
+
+/* ---------- inspiracje ---------- */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.bp{display:block;text-decoration:none;border-top:1px solid var(--dline);padding-top:16px}
+.bp .im{aspect-ratio:768/442;overflow:hidden;background:#2a2826}
+.bp img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bp:hover img{transform:scale(1.03)}
+.bp time{display:block;font-size:14px;color:var(--on2);margin-top:14px}
+.bp h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.2;margin-top:6px}
+.bp:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- o sklepie ---------- */
+.seo-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px);align-items:start}
+.seo h2{font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.seo .s-lead{margin-top:16px;color:var(--ink2)}
+.seo p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);transition:color .2s}
+.seo p a:hover{color:var(--btn-h)}
+.cats{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.cats a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);font-size:15px;text-decoration:none;background:var(--white);transition:border-color .2s}
+.cats a:hover{border-color:var(--ink2)}
+.seo-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
+.seo-c>div{border-top:1px solid var(--line);padding-top:16px}
+.seo-c h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;margin-bottom:6px}
+.seo-c p{font-size:15px;color:var(--ink2)}
+
+/* ---------- stopka ---------- */
+footer{background:var(--graph);color:var(--on2);padding:clamp(56px,6vw,88px) 0 32px;font-size:15px}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--dline)}
+.news h2{color:var(--on);font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.02em;max-width:14em;text-wrap:balance}
+.news form{display:flex;gap:0}
+.news input{flex:1;min-width:0;min-height:50px;padding:0 16px;border:1px solid #57524c;border-right:0;background:transparent;color:var(--on);border-radius:0;font-size:16px}
+.news input::placeholder{color:#9b968f}
+.news .rodo{grid-column:2;margin-top:0;color:var(--on2)}
+.news .rodo a{color:var(--on)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-top:44px}
+.fg img{width:110px;height:auto;margin-bottom:16px}
+footer h3{font-size:15px;font-weight:600;color:var(--on);margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:0}
+footer ul a{display:inline-block;padding:10px 0;text-decoration:none}
+footer ul a:hover{color:var(--on);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--dline);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#9b968f}
+
+/* ---------- karta produktu ---------- */
+.pd{border:0;padding:0;margin:auto;width:min(1180px,100vw);max-height:calc(100dvh - 48px);max-width:100vw;background:var(--white);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.pd::backdrop{background:rgba(18,17,16,.62)}
+.pd[open]{animation:pdin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes pdin{from{opacity:0;transform:translateY(16px)}}
+html:has(.pd[open]){overflow:hidden}
+.pd-x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:5;width:44px;height:44px;border:1px solid var(--line);background:var(--white);cursor:pointer;display:grid;place-items:center}
+.pd-x svg,.cart-h svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pd-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(18px,3vw,36px)}
+.pd-main{position:relative;aspect-ratio:1;overflow:hidden;background:#e4e2de}
+.pd-main>*{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.pd-main>.on{opacity:1}
+.pd-main img{width:100%;height:100%;object-fit:cover}
+.pd-wall{background-size:cover;background-position:50% 100%}
+.pd-wall i{position:absolute;aspect-ratio:1;background-size:cover;box-shadow:5px 8px 0 -2px rgba(0,0,0,.12),12px 20px 30px rgba(0,0,0,.32)}
+.pd-det{background-size:260%;background-position:38% 30%}
+.pd-th{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.pd-th button{position:relative;aspect-ratio:1;border:0;background:#e4e2de center/cover;cursor:pointer;outline:1px solid transparent;outline-offset:3px}
+.pd-th button[aria-pressed="true"]{outline-color:var(--ink)}
+.pd-th button span{position:absolute;left:6px;bottom:6px;font-size:13px;font-weight:500;background:var(--white);padding:3px 8px}
+.pd-code{font-size:14px;color:var(--mute)}
+.pd-r h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.05;margin:6px 0 18px}
+.pd-r .spec{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pd-r .spec div{padding:12px 0;border-top-color:var(--line)}
+.pd-r .spec dt{color:var(--mute)}
+.pd-r .lbl{margin:22px 0 8px}
+.pd-r .sizes{display:flex}
+.pd-r .size{flex:1 1 0;min-width:0}
+.pd-pr{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:20px}
+.pd-pr b{font-weight:600;font-size:32px;letter-spacing:-.01em}
+.pd-pr small{color:var(--mute);font-size:14px}
+.pd-scale{margin-top:10px;color:var(--ink2);font-size:15px}
+.pd-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pd-cta .btn{flex:1 1 200px}
+.pd-acc{margin-top:24px;border-top:1px solid var(--line)}
+.pd-acc details{border-bottom:1px solid var(--line)}
+.pd-acc summary{list-style:none;cursor:pointer;padding:14px 0;min-height:44px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.pd-acc summary::-webkit-details-marker{display:none}
+.pd-acc summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .25s}
+.pd-acc details[open] summary svg{transform:rotate(45deg)}
+.pd-acc p{padding:0 0 16px;color:var(--ink2);font-size:15px}
+.pd-more{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:18px}
+.pd-more h3{font-weight:500;font-size:24px;margin-bottom:16px}
+.pd-more .cat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pd-sticky{display:none}
+
+/* ---------- mini-koszyk ---------- */
+.cart{position:fixed;inset:0 0 0 auto;z-index:60;width:min(420px,100vw);background:var(--white);color:var(--ink);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;display:flex;flex-direction:column;visibility:hidden}
+.cart.on{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cart-bg{position:fixed;inset:0;z-index:59;background:rgba(18,17,16,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-bg.on{opacity:1;pointer-events:auto}
+.cart-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 22px;border-bottom:1px solid var(--line)}
+.cart-h h2{font-weight:500;font-size:24px}
+.cart-h button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cart-ok{margin:16px 22px 0;padding:12px 14px;border:1px solid #b9c9b1;background:#eef3ea;color:#2f5130;font-size:15px;display:none}
+.cart-ok.on{display:block}
+.cart-l{list-style:none;flex:1;overflow:auto;padding:6px 22px}
+.cart-l li{display:grid;grid-template-columns:72px 1fr auto;gap:4px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cart-l img{grid-row:1/span 2;width:72px;height:72px;object-fit:cover}
+.cart-l b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2;display:block}
+.cart-l small{color:var(--mute);font-size:14px}
+.cart-l .pz{font-weight:600;white-space:nowrap}
+.cart-l .rm{grid-column:2;justify-self:start;border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;cursor:pointer;min-height:40px}
+.cart-e{display:block!important;padding:40px 0;color:var(--mute)}
+.cart-f{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px}
+.cart-f .sum{display:flex;justify-content:space-between;font-weight:600;font-size:22px}
+.cart-f .ship{font-size:14px;color:var(--mute);margin-bottom:4px}
+
+/* ---------- odsłanianie ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- tablet ---------- */
+@media (max-width:1180px){
+  .nav{gap:18px}.nav a{font-size:14px}
+  .cat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tgrid{grid-template-columns:1fr}
+  .plate{border-right:0;border-bottom:1px solid var(--dline)}
+  .tcard{display:grid;grid-template-columns:1fr 1fr}
+  .tcard .spec{grid-column:1/-1}
+  .tbuy,.note{grid-column:1/-1}
+  .idx{grid-template-columns:1fr 1fr}
+  .idx-pv{display:none}
+  .seo-c{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  :root{--hdr:58px}
+  .nav{display:none}
+  .icons{margin-left:auto}
+  .top{gap:8px}
+  .logo img{height:26px}
+  .mnav{display:block;position:relative}
+  .mnav summary{list-style:none}
+  .mnav summary::-webkit-details-marker{display:none}
+  .mnav[open] .ic-open{display:none}
+  .mnav:not([open]) .ic-close{display:none}
+  .mnav nav{position:fixed;left:0;right:0;top:var(--hdr);max-height:calc(100dvh - var(--hdr));overflow:auto;background:var(--paper);border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;padding:12px var(--p) 20px;box-shadow:0 20px 40px -20px rgba(22,21,20,.25)}
+  .mnav nav a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .msrch{display:flex;margin-bottom:8px}
+  .msrch input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--line);border-right:0;background:var(--white);border-radius:0;font-size:16px}
+  .sh{grid-template-columns:1fr;gap:12px}
+  .cgrid,.qs,.seo-g{grid-template-columns:1fr}
+  .q-big{margin-bottom:32px}
+  .news{grid-template-columns:1fr}
+  .news .rodo{grid-column:1}
+  .fg{grid-template-columns:1fr 1fr}
+  .terms ul{grid-template-columns:1fr 1fr}
+  .terms li{padding:16px 0 16px 16px}
+  .terms li:nth-child(odd){border-left:0;padding-left:0}
+  .terms li:nth-child(n+3){border-top:1px solid var(--dline)}
+  .pd{height:100dvh;max-height:100dvh;width:100vw}
+  .pd-in{grid-template-columns:1fr;padding:0 0 96px}
+  .pd-th{padding:0 16px}
+  .pd-r{padding:0 16px}
+  .pd-more{margin:0 16px}
+  .pd-more .cat{grid-template-columns:1fr 1fr}
+  .pd-cta .buy{display:none}
+  .pd-sticky{display:flex;position:sticky;bottom:0;z-index:6;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+  .pd-sticky b{font-size:20px;font-weight:600}
+}
+/* ---------- telefon ---------- */
+@media (max-width:760px){
+  :root{--p:16px;--sec:64px}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .lines i:nth-child(3){display:none}
+  .intro{grid-column:1;grid-row:1;padding:24px 16px 0;justify-content:flex-start}
+  .disp{font-size:clamp(40px,12.6vw,64px);line-height:.95}
+  .below{display:block;margin-top:22px;padding-top:16px}
+  .lead{font-size:16px}
+  .links{margin-top:16px}
+  .links .btn{flex:1 1 0;padding:0 12px;font-size:15px}
+  .lot{grid-column:1;grid-row:2;flex-direction:row;align-items:stretch;justify-content:flex-start;padding:22px 16px 20px;gap:16px}
+  .cell{padding:0;border:0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+  .slot{width:136px}
+  .lotno{display:none}
+  .card{padding:0;flex:1;min-width:0;border-top:1px solid var(--line)}
+  .card div{padding:8px 0;font-size:13px;gap:8px}
+  .card dt{white-space:nowrap}
+  .card .nm{font-size:16px}
+  .card .tech{display:none}
+  .bar{grid-row:3;flex-wrap:wrap;gap:12px;padding:14px 16px 16px}
+  .bar .id{flex:1 1 60%}
+  .bar .id strong{font-size:20px}
+  .price{min-width:0}
+  .price b{font-size:22px}
+  .bar .sizes{order:3;flex:1 1 100%}
+  .size{flex:1 1 0;min-width:0;height:44px;padding:0 4px;font-size:14px}
+  .size span{display:none}
+  .acts{order:4;flex:1 1 100%}
+  .acts .btn{flex:1 1 0;padding:0 10px;font-size:15px;min-height:46px}
+  .js .hero{height:210vh}
+  .js .bar .id strong{display:none}
+  .stage{align-content:start}
+  .js .side-l{left:16px;right:16px;bottom:auto;max-width:none;display:flex;align-items:baseline;gap:12px}
+  .side-l .n{font-size:40px}
+  .side-l .t{font-size:22px;margin:0}
+  .side-l .s{display:none}
+  .js .bar{left:0;right:0}
+
+  .sh{padding-top:16px}
+  .sh h2{font-size:clamp(32px,9.6vw,44px)}
+  .sh p{font-size:16px}
+  .cat{grid-template-columns:1fr 1fr}
+  .lc{padding:12px 12px 14px}
+  .lc-top{font-size:13px;margin-bottom:10px}
+  .lc h3{font-size:18px;margin-top:12px}
+  .lc-tech{display:none}
+  .lc-row{flex-direction:column;align-items:stretch;gap:10px}
+  .lc-row .pz{font-size:14px;margin-top:12px;padding-top:10px}
+  .tr{justify-content:center;padding:0 12px}
+  .plate{padding:12px}
+  .tst{aspect-ratio:1.1}
+  .tcard{display:flex}
+  .spec div{padding:12px 16px}
+  .tpart{padding:16px}
+  .tbuy{padding:16px}
+  .tbuy .btn{flex:1 1 100%}
+  .note{padding:0 16px 16px}
+  .thumbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:14px calc(-1*var(--p)) 0;padding:4px var(--p) 8px;scrollbar-width:none}
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumbs button{flex:0 0 76px;scroll-snap-align:start}
+  .idx{grid-template-columns:1fr;gap:36px}
+  .idx li a{grid-template-columns:1fr 64px;padding:12px 0}
+  .idx li a:hover,.idx li a.on{padding-left:0;background:none}
+  .idx li a .ar{display:none}
+  .idx li a img{display:block;grid-column:2;grid-row:1/span 2;width:64px;height:64px;object-fit:cover}
+  .idx li a b{font-size:24px}
+  .voucher{grid-template-columns:1fr}
+  .vc{max-width:240px}
+  .form .two{grid-template-columns:1fr}
+  .q-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:0 calc(-1*var(--p));padding:0 var(--p);scrollbar-width:none;border-top:0}
+  .q-list::-webkit-scrollbar{display:none}
+  .q-list figure,.q-list figure:nth-child(even){flex:0 0 82%;scroll-snap-align:start;padding:18px 18px 20px;border:1px solid var(--line);border-left:0}
+  .q-list figure:first-child{border-left:1px solid var(--line)}
+  .bgrid{grid-template-columns:1fr;gap:28px}
+  .seo-c{grid-template-columns:1fr}
+  .terms li{font-size:14px;gap:10px}
+  .fg{grid-template-columns:1fr 1fr;gap:24px}
+  .fg>div:first-child{grid-column:1/-1}
+  .news form .btn{padding:0 16px}
+}
+@media (max-width:370px){.disp{font-size:38px}.card dt{display:none}.card div{justify-content:flex-start}.card dd{text-align:left}.lc h3{font-size:17px}.terms ul{grid-template-columns:1fr}.terms li,.terms li:nth-child(odd){border-left:0;padding-left:0}.terms li:nth-child(n+2){border-top:1px solid var(--dline)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="PicTic – strona główna"><img src="../pictic/img/logo.png" alt="PicTic" width="592" height="200"></a>
+  <nav class="nav" aria-label="Główne menu">
+    <a href="#katalog">Obrazy</a>
+    <a href="#przymierz">Przymierz na ścianie</a>
+    <a href="#tematy">Tematy</a>
+    <a href="#zamowienie">Na zamówienie</a>
+    <a href="#zamowienie-voucher">Voucher</a>
+    <a href="#inspiracje">Inspiracje</a>
+  </nav>
+  <div class="icons">
+    <a class="icon" href="https://pictic.pl/?s=" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+    <a class="icon" id="cartBtn" href="https://pictic.pl/koszyk/" aria-label="Koszyk"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="n num"></span></a>
+  </div>
+  <details class="mnav">
+    <summary class="icon" aria-label="Menu"><svg class="ic-open" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg><svg class="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></summary>
+    <nav aria-label="Menu na telefonie">
+      <form class="msrch" action="https://pictic.pl/" role="search"><input type="search" name="s" placeholder="Szukaj obrazu, np. kot" aria-label="Szukaj obrazu"><button class="btn" type="submit">Szukaj</button></form>
+      <a href="#katalog">Obrazy</a>
+      <a href="#przymierz">Przymierz na ścianie</a>
+      <a href="#tematy">Tematy i wnętrza</a>
+      <a href="#zamowienie">Obraz na zamówienie</a>
+      <a href="#zamowienie-voucher">Voucher na prezent</a>
+      <a href="#inspiracje">Inspiracje</a>
+    </nav>
+  </details>
+</header>
+
+<main>
+<!-- HERO: katalog aukcyjny (szkic B, zaakceptowany) -->
+<section class="hero" aria-labelledby="h1">
+  <div class="stage">
+    <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="intro">
+      <h1 class="disp" id="h1">Obraz, który zmienia <em>cały pokój.</em></h1>
+      <div class="below">
+        <p class="lead">Nowoczesne obrazy na płótnie, naciągnięte na drewniany blejtram. Każdy w pięciu rozmiarach, od 50 do 100&nbsp;cm.</p>
+        <div class="links">
+          <a class="btn" href="#katalog">Zobacz obrazy</a>
+          <a class="btn ghost" href="#przymierz">Przymierz na ścianie</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lot">
+      <div class="cell">
+        <div class="slot">
+          <div class="art">
+            <img src="../pictic/img/PT000045-p.webp" alt="Obraz Ciemna Elegancja" width="720" height="720" fetchpriority="high">
+            <img src="../pictic/img/PT000261-p.webp" alt="" width="720" height="720" decoding="async">
+            <img src="../pictic/img/PT000085-p.webp" alt="" width="720" height="720" decoding="async">
+          </div>
+        </div>
+        <p class="lotno">Pozycja<b class="num" data-f="lot">01</b></p>
+      </div>
+      <dl class="card">
+        <div><dt>Nr</dt><dd class="num" data-f="code">PT000045</dd></div>
+        <div><dt>Nazwa</dt><dd class="nm" data-f="name">Ciemna Elegancja</dd></div>
+        <div class="tech"><dt>Technika</dt><dd>Płótno na drewnianym blejtramie</dd></div>
+        <div><dt>Wymiary</dt><dd class="num">50–100 cm</dd></div>
+        <div><dt>Cena</dt><dd class="num pr">od 197 zł</dd></div>
+      </dl>
+    </div>
+
+    <div class="side side-l" aria-hidden="true">
+      <div class="n num" data-f="lot">01</div>
+      <div class="t" data-f="name">Ciemna Elegancja</div>
+      <div class="s">Płótno na drewnianym blejtramie</div>
+    </div>
+    <ol class="side side-r" aria-hidden="true">
+      <li class="on"><b class="num">01</b><span>Ciemna Elegancja</span></li>
+      <li><b class="num">02</b><span>Apollo Party</span></li>
+      <li><b class="num">03</b><span>Ścieżka Przez Ciszę</span></li>
+    </ol>
+
+    <div class="bar" role="group" aria-label="Wybór rozmiaru">
+      <div class="id"><small class="num">Nr <span data-f="code">PT000045</span></small><strong data-f="name">Ciemna Elegancja</strong></div>
+      <div class="sizes" role="group" aria-label="Rozmiar w cm">
+        <button class="size num" type="button" aria-pressed="false" data-s="50">50<span>×50</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="70">70<span>×70</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="80">80<span>×80</span></button>
+        <button class="size num" type="button" aria-pressed="true" data-s="90">90<span>×90</span></button>
+        <button class="size num" type="button" aria-pressed="false" data-s="100">100<span>×100</span></button>
+      </div>
+      <div class="price"><small class="num" data-f="dim">90 × 90 cm</small><b class="num" data-f="price">347 zł</b></div>
+      <div class="acts">
+        <a class="btn" id="heroBuy" href="https://pictic.pl/obraz-ciemna-elegancja/">Dodaj do koszyka</a>
+        <a class="btn ghost" id="heroTry" href="#przymierz">Przymierz na ścianie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WARUNKI (z regulaminu pictic.pl) -->
+<div class="terms"><div class="wrap"><ul>
+  <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>Wysyłka w 3–5 dni roboczych</li>
+  <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>14 dni na zwrot</li>
+  <li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Płótno na drewnianym blejtramie</li>
+  <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12"/><path d="M3 10h18M7 15h3"/></svg>Przelew lub HotPay</li>
+</ul></div></div>
+
+<!-- KATALOG: BESTSELLERY -->
+<section class="sec" id="katalog" aria-labelledby="h-kat">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-kat">Bestsellery</h2><div class="tail"><p>Każdy obraz w pięciu rozmiarach: 50, 70, 80, 90 i 100&nbsp;cm. Najedź na zdjęcie, żeby zobaczyć go we wnętrzu.</p></div></div>
+    <div class="cat" id="cat">
+      <article class="lc"><p class="lc-top"><span class="num">PT000045</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-ciemna-elegancja/" data-i="0" aria-label="Karta obrazu Ciemna Elegancja"><img src="../pictic/img/PT000045-p-s.webp" alt="Obraz Ciemna Elegancja" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000045-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-ciemna-elegancja/" data-i="0">Ciemna Elegancja</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="0" aria-label="Przymierz Ciemna Elegancja na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000085</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-sciezka-przez-cisze/" data-i="1" aria-label="Karta obrazu Ścieżka Przez Ciszę"><img src="../pictic/img/PT000085-p-s.webp" alt="Obraz Ścieżka Przez Ciszę" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000085-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-sciezka-przez-cisze/" data-i="1">Ścieżka Przez Ciszę</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="1" aria-label="Przymierz Ścieżka Przez Ciszę na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000261</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-apollo-party/" data-i="2" aria-label="Karta obrazu Apollo Party"><img src="../pictic/img/PT000261-p-s.webp" alt="Obraz Apollo Party" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000261-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-apollo-party/" data-i="2">Apollo Party</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="2" aria-label="Przymierz Apollo Party na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000231</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-wladca-kanapy/" data-i="3" aria-label="Karta obrazu Władca Kanapy"><img src="../pictic/img/PT000231-p-s.webp" alt="Obraz Władca Kanapy" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000231-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-wladca-kanapy/" data-i="3">Władca Kanapy</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="3" aria-label="Przymierz Władca Kanapy na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000082</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-monalisa-tajemnica-usmiechu/" data-i="4" aria-label="Karta obrazu Mona Lisa Tajemnica Uśmiechu"><img src="../pictic/img/PT000082-p-s.webp" alt="Obraz Mona Lisa Tajemnica Uśmiechu" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000082-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-monalisa-tajemnica-usmiechu/" data-i="4">Mona Lisa Tajemnica Uśmiechu</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="4" aria-label="Przymierz Mona Lisa Tajemnica Uśmiechu na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000144</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-nowa-epoka-marilyn/" data-i="5" aria-label="Karta obrazu Nowa Epoka Marilyn"><img src="../pictic/img/PT000144-p-s.webp" alt="Obraz Nowa Epoka Marilyn" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000144-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-nowa-epoka-marilyn/" data-i="5">Nowa Epoka Marilyn</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="5" aria-label="Przymierz Nowa Epoka Marilyn na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000159</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-mlody-elvis/" data-i="6" aria-label="Karta obrazu Młody Elvis"><img src="../pictic/img/PT000159-p-s.webp" alt="Obraz Młody Elvis" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000159-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-mlody-elvis/" data-i="6">Młody Elvis</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="6" aria-label="Przymierz Młody Elvis na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+      <article class="lc"><p class="lc-top"><span class="num">PT000057</span></p>
+        <a class="lc-im" href="https://pictic.pl/obraz-przeplatanie-dusz/" data-i="7" aria-label="Karta obrazu Przeplatanie Dusz"><img src="../pictic/img/PT000057-p-s.webp" alt="Obraz Przeplatanie Dusz" loading="lazy" width="480" height="480"><img class="rm" src="../pictic/img/PT000057-room-s.webp" alt="" loading="lazy" width="480" height="480"></a>
+        <h3><a href="https://pictic.pl/obraz-przeplatanie-dusz/" data-i="7">Przeplatanie Dusz</a></h3><p class="lc-tech">Płótno na drewnianym blejtramie</p>
+        <div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span><button class="tr" type="button" data-i="7" aria-label="Przymierz Przeplatanie Dusz na ścianie"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 15l5-4 4 3 3-2 4 3"/></svg>Przymierz</button></div>
+      </article>
+    </div>
+    <div class="cat-f"><p>Rozmiary i ceny: 50 × 50 cm 197 zł · 70 × 70 cm 257 zł · 80 × 80 cm 297 zł · 90 × 90 cm 347 zł · 100 × 100 cm 397 zł</p><a class="lnk" href="https://pictic.pl/produkty/obrazy/">Wszystkie obrazy <svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- PODGLĄD NA ŚCIANIE (przymierzalnia) -->
+<section class="sec dk" id="przymierz" aria-labelledby="h-try">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-try">Podgląd na ścianie</h2><p>Wybierz obraz i rozmiar, a potem przeciągnij go po ścianie. Sofa ma 220&nbsp;cm, obraz jest w skali. Możesz też wgrać zdjęcie własnego pokoju.</p></div>
+    <div class="tgrid">
+      <figure class="plate">
+        <div class="tst" id="tst">
+          <div class="ph" id="tph"></div>
+          <div class="up-ph" id="uph"></div>
+          <div class="drag" id="drag" role="img" tabindex="0" aria-label="Obraz na ścianie, przesuń strzałkami"></div>
+        </div>
+        <figcaption><span><b id="tCap">Ciemna Elegancja</b>, <span class="num" id="tCapS">90 × 90 cm</span></span><span id="tHint">Sofa 220 cm, obraz w skali. Przeciągnij, żeby przesunąć.</span></figcaption>
+      </figure>
+      <div class="tcard">
+        <dl class="spec">
+          <div><dt>Nr</dt><dd class="num" id="tCode">PT000045</dd></div>
+          <div><dt>Nazwa</dt><dd class="nm" id="tName">Ciemna Elegancja</dd></div>
+          <div><dt>Technika</dt><dd>Płótno na drewnianym blejtramie</dd></div>
+        </dl>
+        <div class="tpart">
+          <p class="lbl">Rozmiar (cm)</p>
+          <div class="sizes" id="tSizes" role="group" aria-label="Rozmiar obrazu"></div>
+        </div>
+        <div class="tpart">
+          <p class="lbl">Ściana</p>
+          <div class="walls" role="group" aria-label="Kolor ściany">
+            <button class="sw" type="button" style="--c:#b3aaa0" data-w="1" aria-pressed="true" aria-label="Ciepły beż" title="Ciepły beż"></button>
+            <button class="sw" type="button" style="--c:#9a6a54" data-w="4" aria-pressed="false" aria-label="Terakota" title="Terakota"></button>
+            <button class="sw" type="button" style="--c:#626d64" data-w="2" aria-pressed="false" aria-label="Szałwia" title="Szałwia"></button>
+            <button class="sw" type="button" style="--c:#404040" data-w="3" aria-pressed="false" aria-label="Grafit" title="Grafit"></button>
+            <label class="up" tabindex="0"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Twoje zdjęcie<input type="file" accept="image/*" id="file" hidden></label>
+          </div>
+          <div class="zoom" id="zoom"><span>Skala</span><input type="range" id="zr" min="0.4" max="2.2" step="0.02" value="1" aria-label="Skala obrazu na zdjęciu"></div>
+        </div>
+        <div class="tbuy">
+          <div class="price"><small>Wysyłka w 3–5 dni roboczych</small><b class="num" id="tPrice">347 zł</b></div>
+          <button class="btn" type="button" id="tBuy">Dodaj do koszyka</button>
+        </div>
+        <p class="note">Twoje zdjęcie zostaje na Twoim urządzeniu. Nic nie wysyłamy na serwer.</p>
+      </div>
+    </div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="Wybierz obraz">
+      <button type="button" data-i="0" aria-pressed="true" aria-label="Ciemna Elegancja"><i style="background-image:url(../pictic/img/PT000045-p-t.webp)"></i><span class="num">PT000045</span></button>
+      <button type="button" data-i="1" aria-pressed="false" aria-label="Ścieżka Przez Ciszę"><i style="background-image:url(../pictic/img/PT000085-p-t.webp)"></i><span class="num">PT000085</span></button>
+      <button type="button" data-i="2" aria-pressed="false" aria-label="Apollo Party"><i style="background-image:url(../pictic/img/PT000261-p-t.webp)"></i><span class="num">PT000261</span></button>
+      <button type="button" data-i="3" aria-pressed="false" aria-label="Władca Kanapy"><i style="background-image:url(../pictic/img/PT000231-p-t.webp)"></i><span class="num">PT000231</span></button>
+      <button type="button" data-i="4" aria-pressed="false" aria-label="Mona Lisa Tajemnica Uśmiechu"><i style="background-image:url(../pictic/img/PT000082-p-t.webp)"></i><span class="num">PT000082</span></button>
+      <button type="button" data-i="5" aria-pressed="false" aria-label="Nowa Epoka Marilyn"><i style="background-image:url(../pictic/img/PT000144-p-t.webp)"></i><span class="num">PT000144</span></button>
+      <button type="button" data-i="6" aria-pressed="false" aria-label="Młody Elvis"><i style="background-image:url(../pictic/img/PT000159-p-t.webp)"></i><span class="num">PT000159</span></button>
+      <button type="button" data-i="7" aria-pressed="false" aria-label="Przeplatanie Dusz"><i style="background-image:url(../pictic/img/PT000057-p-t.webp)"></i><span class="num">PT000057</span></button>
+      <button type="button" data-i="8" aria-pressed="false" aria-label="Abstrakcyjna Refleksja"><i style="background-image:url(../pictic/img/PT000206-p-t.webp)"></i><span class="num">PT000206</span></button>
+      <button type="button" data-i="9" aria-pressed="false" aria-label="Skrzydła Nocy"><i style="background-image:url(../pictic/img/PT000243-p-t.webp)"></i><span class="num">PT000243</span></button>
+      <button type="button" data-i="10" aria-pressed="false" aria-label="Księżniczka Snu"><i style="background-image:url(../pictic/img/PT000265-p-t.webp)"></i><span class="num">PT000265</span></button>
+      <button type="button" data-i="11" aria-pressed="false" aria-label="Droga na Szczyt"><i style="background-image:url(../pictic/img/PT000087-p-t.webp)"></i><span class="num">PT000087</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- INDEKS KATALOGU: TEMATY I WNĘTRZA -->
+<section class="sec wh" id="tematy" aria-labelledby="h-idx">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-idx">Indeks katalogu</h2><p>Zacznij od tematu albo od pokoju, który chcesz urządzić.</p></div>
+    <div class="idx">
+      <div>
+        <h3>Według tematu</h3>
+        <ul>
+          <li><a href="https://pictic.pl/produkty/tematyka/abstrakcja/" data-pv="PT000206-p"><b>Abstrakcja</b><small>refleksy, złoto, faktura</small><img src="../pictic/img/PT000206-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/tematyka/znane-obrazy/" data-pv="PT000082-p"><b>Znane obrazy</b><small>Mona Lisa po nowemu</small><img src="../pictic/img/PT000082-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/tematyka/portrety/" data-pv="PT000144-p"><b>Portrety</b><small>ikony popkultury</small><img src="../pictic/img/PT000144-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/tematyka/zwierzeta/" data-pv="PT000231-p"><b>Zwierzęta</b><small>koty, psy, ptaki</small><img src="../pictic/img/PT000231-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/tematyka/krajobrazy/" data-pv="PT000087-p"><b>Krajobrazy</b><small>droga, góry, światło</small><img src="../pictic/img/PT000087-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/tematyka/natura/" data-pv="PT000057-p"><b>Natura</b><small>spokój i światło</small><img src="../pictic/img/PT000057-p-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Według wnętrza</h3>
+        <ul>
+          <li><a href="https://pictic.pl/produkty/obrazy/do-salonu/" data-pv="PT000057-room"><b>Do salonu</b><small>nad sofą, w centrum domu</small><img src="../pictic/img/PT000057-room-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/obrazy/do-sypialni/" data-pv="PT000085-room"><b>Do sypialni</b><small>spokojne, wyciszone motywy</small><img src="../pictic/img/PT000085-room-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/obrazy/do-gabinetu/" data-pv="PT000082-room"><b>Do gabinetu</b><small>elegancki akcent nad komodą</small><img src="../pictic/img/PT000082-room-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/obrazy/do-jadalni/" data-pv="PT000159-room"><b>Do jadalni</b><small>obraz nad stołem</small><img src="../pictic/img/PT000159-room-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="https://pictic.pl/produkty/obrazy/na-prezent/" data-pv="PT000231-room"><b>Na prezent</b><small>urodziny, parapetówka, rocznica</small><img src="../pictic/img/PT000231-room-s.webp" alt="" loading="lazy" width="480" height="480"><svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+      <a class="idx-pv" href="https://pictic.pl/produkty/tematyka/abstrakcja/" tabindex="-1" aria-hidden="true">
+        <div class="idx-fr" id="idxFr"></div>
+        <div class="idx-cap"><b id="idxCap">Abstrakcja</b><span class="lnk">Zobacz obrazy <svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NA ZAMÓWIENIE + VOUCHER -->
+<section class="sec dk2" id="zamowienie" aria-labelledby="h-zam">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-zam">Obraz na zamówienie</h2><p>Portret, pupil albo zabawny motyw z życia bliskiej osoby. Zanim cokolwiek wydrukujemy, akceptujesz projekt.</p></div>
+    <div class="cgrid">
+      <div>
+        <ol class="steps">
+          <li><span class="k num">1</span><b>Wysyłasz zdjęcie</b><p>Osoby, pupila albo dowolnego motywu, który ma się znaleźć na obrazie.</p></li>
+          <li><span class="k num">2</span><b>Opisujesz pomysł</b><p>Wymiar, styl, detale, pasje, ulubione rzeczy, zabawne akcenty.</p></li>
+          <li><span class="k num">3</span><b>Akceptujesz projekt</b><p>Dostajesz indywidualną wycenę i projekt. Produkcja rusza dopiero po Twoim „tak”.</p></li>
+        </ol>
+        <p class="ideas"><b>Przykład:</b> znajomy uwielbia kebaby, jest bankierem i obchodzi 35. urodziny? Zrobimy z tego obraz, elegancki albo z przymrużeniem oka.</p>
+        <div class="voucher" id="zamowienie-voucher">
+          <div class="vc" aria-hidden="true"><small>Voucher na obraz</small><b class="num">200 zł</b><img src="../pictic/img/logo-jasne.png" alt="" width="592" height="200" loading="lazy"></div>
+          <div><p><b>Nie wiesz, co wybrać?</b>Voucher na prezent od 200 zł, do wykorzystania na dowolny obraz.</p><a class="lnk" href="https://pictic.pl/voucher/">Kup voucher <svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+      <form class="form" id="zform">
+        <h3>Poproś o wycenę</h3>
+        <p class="sub">Odpowiadamy w dni robocze 10–17.</p>
+        <div class="two">
+          <label>Imię<input name="imie" autocomplete="given-name" required></label>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label class="drop"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><span class="dt">Dodaj zdjęcie lub kilka zdjęć</span><small>JPG lub PNG, przeciągnij albo kliknij</small></span><input type="file" accept="image/*" multiple aria-label="Zdjęcia do obrazu"></label>
+        <div class="two">
+          <label>Rozmiar<select name="rozmiar"><option>50 × 50 cm</option><option>70 × 70 cm</option><option selected>80 × 80 cm</option><option>90 × 90 cm</option><option>100 × 100 cm</option><option>Inny, opiszę</option></select></label>
+          <label>Na kiedy?<input name="termin" placeholder="np. na urodziny 20.01"></label>
+        </div>
+        <label>Opisz pomysł<textarea name="opis" placeholder="Kto jest na zdjęciu, co lubi, jaki styl: elegancki czy zabawny?"></textarea></label>
+        <button class="btn" type="submit">Wyślij i poproś o wycenę</button>
+        <p class="rodo">Zdjęć używamy tylko do przygotowania projektu i wyceny. <a href="https://pictic.pl/polityka-prywatnosci/">Polityka prywatności</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section class="sec" id="opinie" aria-labelledby="h-op">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-op">Wygląda lepiej na żywo niż na zdjęciu</h2><p>Opinie klientów z pictic.pl.</p></div>
+    <div class="qs">
+      <figure class="q-big"><blockquote>„Obraz wygląda jeszcze lepiej na żywo! Mój biały kliniczny salon zyskał nowy punkt, na którym wszyscy zawieszają wzrok.”</blockquote><figcaption class="who"><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><path id="st" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2 3.5 14.6l.9-5L.8 6.1l5-.7z"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Ewa M.</figcaption></figure>
+      <div class="q-list">
+        <figure><blockquote>„Obraz idealnie wpasował się w moje wnętrze, a kot robi wrażenie. Już wiem, co kupić siostrze na prezent.”</blockquote><figcaption class="who"><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Krzysiek D.</figcaption></figure>
+        <figure><blockquote>„Jakość wykonania i detale są naprawdę porządne, mimo że to druk, a nie malunek ręczny.”</blockquote><figcaption class="who"><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Karolina R.</figcaption></figure>
+        <figure><blockquote>„Kolory są naprawdę żywe. Obraz wprowadził nową energię do mojego wnętrza.”</blockquote><figcaption class="who"><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Patrycja W.</figcaption></figure>
+        <figure><blockquote>„Dodał tajemniczości i elegancji w salonie. Polecam wszystkim.”</blockquote><figcaption class="who"><svg class="stars" viewBox="0 0 90 16" role="img" aria-label="5 na 5"><use href="#st"/><use href="#st" x="18.5"/><use href="#st" x="37"/><use href="#st" x="55.5"/><use href="#st" x="74"/></svg>Szymon D.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRACJE (blog) -->
+<section class="sec dk" id="inspiracje" aria-labelledby="h-bl">
+  <div class="wrap">
+    <div class="sh"><h2 id="h-bl">Inspiracje do wnętrz</h2><div class="tail"><p>Porady z bloga PicTic: układ obrazów, kolory, styl.</p><a class="lnk" href="https://pictic.pl/blog/">Wszystkie wpisy <svg class="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="bgrid">
+      <a class="bp" href="https://pictic.pl/galeria-scienna-z-fotoobrazow-krok-po-kroku-jak-bezblednie-zaplanowac-uklad-nad-sofa/"><div class="im"><img src="../pictic/img/blog-galeria-scienna-z-fotoobrazow.webp" alt="Galeria ścienna nad sofą" loading="lazy" width="768" height="442"></div><time datetime="2026-12-08">8 grudnia 2026</time><h3>Galeria ścienna krok po kroku: jak zaplanować układ nad sofą</h3></a>
+      <a class="bp" href="https://pictic.pl/monochromatyczne-wnetrza-jak-czarno-biale-i-szare-obrazy-buduja-glebie-nowoczesnego-salonu/"><div class="im"><img src="../pictic/img/blog-monochromatyczne-wnetrza.webp" alt="Monochromatyczny salon z obrazami" loading="lazy" width="768" height="442"></div><time datetime="2026-12-08">8 grudnia 2026</time><h3>Monochromatyczne wnętrza: czarno-białe obrazy w nowoczesnym salonie</h3></a>
+      <a class="bp" href="https://pictic.pl/dopamine-decor-jak-ozywic-przestrzen-i-poprawic-nastroj-za-pomoca-kolorowych-obrazow/"><div class="im"><img src="../pictic/img/blog-dopamine-decor.webp" alt="Kolorowe wnętrze w stylu Dopamine Decor" loading="lazy" width="768" height="442"></div><time datetime="2026-12-09">9 grudnia 2026</time><h3>Dopamine Decor: jak ożywić przestrzeń kolorowymi obrazami</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- O SKLEPIE (SEO) -->
+<section class="sec seo" id="o-sklepie" aria-labelledby="h-seo">
+  <div class="wrap seo-g">
+    <div>
+      <h2 id="h-seo">Nowoczesne obrazy na płótnie do salonu, sypialni i biura</h2>
+      <p class="s-lead">Kolorowe abstrakcje, portrety ikon popkultury i spokojne pejzaże: obrazy, które od razu nadają wnętrzu charakter. Wybierz <a href="https://pictic.pl/produkty/obrazy/do-salonu/">obraz do salonu</a>, który stanie się centralnym punktem domu, albo <a href="https://pictic.pl/produkty/obrazy/do-sypialni/">obraz do sypialni</a>, który wyciszy wieczorem.</p>
+      <nav class="cats" aria-label="Obrazy według pomieszczenia">
+        <a href="https://pictic.pl/produkty/obrazy/do-salonu/">do salonu</a><a href="https://pictic.pl/produkty/obrazy/do-sypialni/">do sypialni</a><a href="https://pictic.pl/produkty/obrazy/do-gabinetu/">do gabinetu</a><a href="https://pictic.pl/produkty/obrazy/do-biura/">do biura</a><a href="https://pictic.pl/produkty/obrazy/do-restauracji/">do restauracji</a><a href="https://pictic.pl/produkty/obrazy/do-hotelu/">do hotelu</a><a href="https://pictic.pl/produkty/obrazy/na-prezent/">na prezent</a>
+      </nav>
+    </div>
+    <div class="seo-c">
+      <div><h3>Sztuka, która wyraża Ciebie</h3><p>Obraz na płótnie to coś więcej niż <a href="https://pictic.pl/produkty/obrazy/">dekoracja ścienna</a>. Elegancki akcent w gabinecie, energia w biurze albo artystyczny chaos w salonie: dobierasz go do siebie, nie odwrotnie.</p></div>
+      <div><h3>Obraz na prezent</h3><p>Urodziny, rocznica, parapetówka: <a href="https://pictic.pl/produkty/obrazy/na-prezent/">obraz na prezent</a> cieszy dłużej niż kwiaty. Możesz też zamówić obraz ze zdjęcia bliskiej osoby albo pupila.</p></div>
+      <div><h3>Płótno zamiast plakatu</h3><p>Matowe płótno z zadrukowanymi bokami nie daje odblasków, nie wymaga dokupowania ramy i jest lekkie, więc zawiesisz je bez wiercenia w ścianie.</p></div>
+      <div><h3>Szybka dostawa, solidne wykonanie</h3><p>Każdy obraz drukujemy na wysokiej jakości płótnie i naciągamy na solidną ramę, więc po rozpakowaniu od razu go wieszasz. Wysyłka w 3–5 dni roboczych i 14 dni na zwrot.</p></div>
+      <div><h3>Do każdego stylu wnętrza</h3><p>Od klasyki przez industrial po boho. Nie wiesz, od czego zacząć? <a href="#przymierz">Przymierz obraz</a> na zdjęciu swojego pokoju.</p></div>
+      <div><h3>Zamień dom w galerię</h3><p>Wybierz ulubiony motyw i pozwól, żeby sztuka wypełniła dom kolorem. <a href="https://pictic.pl/produkty/obrazy/">Obrazy na płótnie</a> PicTic to gotowa dekoracja, bez szukania ramy i bez wiercenia.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="news">
+      <h2>Nowe obrazy i inspiracje raz w miesiącu</h2>
+      <form id="nform"><input type="email" name="email" autocomplete="email" placeholder="Twój e-mail" aria-label="Twój e-mail" required><button class="btn" type="submit">Zapisz się</button></form>
+      <span></span>
+      <p class="rodo">Zapisując się, zgadzasz się na wiadomości od PicTic. <a href="https://pictic.pl/polityka-prywatnosci/">Polityka prywatności</a></p>
+    </div>
+    <div class="fg">
+      <div><img src="../pictic/img/logo-jasne.png" alt="PicTic" width="592" height="200" loading="lazy"><p>Nowoczesne obrazy na płótnie do salonu, sypialni i biura.</p></div>
+      <div><h3>Sklep</h3><ul><li><a href="https://pictic.pl/produkty/obrazy/do-salonu/">Do salonu</a></li><li><a href="https://pictic.pl/produkty/obrazy/do-sypialni/">Do sypialni</a></li><li><a href="https://pictic.pl/produkty/obrazy/do-biura/">Do biura</a></li><li><a href="https://pictic.pl/voucher/">Voucher</a></li></ul></div>
+      <div><h3>Pomoc</h3><ul><li><a href="https://pictic.pl/kontakt/">Kontakt</a></li><li><a href="https://pictic.pl/zwroty-i-reklamacje/">Zwroty i reklamacje</a></li><li><a href="https://pictic.pl/regulamin/">Regulamin</a></li><li><a href="https://pictic.pl/polityka-prywatnosci/">Polityka prywatności</a></li></ul></div>
+      <div><h3>Kontakt</h3><ul><li><a href="tel:+48729911011">729 911 011</a></li><li><a href="mailto:info@pictic.pl">info@pictic.pl</a></li><li><span style="display:inline-block;padding:10px 0">pn–pt 10–17</span></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 PicTic</span><span>Odświeżenie strony: ODNOVA Studio</span></div>
+  </div>
+</footer>
+
+<!-- KARTA PRODUKTU -->
+<dialog class="pd" id="pd" aria-labelledby="pdName">
+  <button class="pd-x" type="button" id="pdX" aria-label="Zamknij kartę obrazu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pd-in">
+    <div class="pd-g">
+      <div class="pd-main" id="pdMain">
+        <div class="pd-wall on" id="pdWall" role="img" aria-label="Obraz nad sofą w salonie, w skali"><i id="pdArt"></i></div>
+        <img id="pdImg" src="../pictic/img/PT000045-p.webp" alt="Obraz Ciemna Elegancja" loading="lazy">
+        <img id="pdRoom" src="../pictic/img/PT000045-room.webp" alt="Obraz Ciemna Elegancja w aranżacji" loading="lazy">
+        <div class="pd-det" id="pdDet" role="img" aria-label="Zbliżenie faktury"></div>
+      </div>
+      <div class="pd-th" id="pdTh" role="group" aria-label="Zdjęcia obrazu">
+        <button type="button" aria-pressed="true" data-v="0"><span>W skali</span></button>
+        <button type="button" aria-pressed="false" data-v="1"><span>Obraz</span></button>
+        <button type="button" aria-pressed="false" data-v="2"><span>Aranżacja</span></button>
+        <button type="button" aria-pressed="false" data-v="3"><span>Detal</span></button>
+      </div>
+    </div>
+    <div class="pd-r">
+      <p class="pd-code num" id="pdCode"></p>
+      <h2 id="pdName" tabindex="-1"></h2>
+      <dl class="spec">
+        <div><dt>Technika</dt><dd>Płótno na drewnianym blejtramie</dd></div>
+        <div><dt>Wymiary</dt><dd class="num" id="pdDim"></dd></div>
+        <div><dt>Wysyłka</dt><dd>3–5 dni roboczych</dd></div>
+        <div><dt>Płatność</dt><dd>Przelew lub HotPay</dd></div>
+        <div><dt>Zwrot</dt><dd>14 dni</dd></div>
+      </dl>
+      <p class="lbl">Rozmiar (cm)</p>
+      <div class="sizes" id="pdSz" role="group" aria-label="Rozmiar obrazu"></div>
+      <p class="pd-scale" id="pdScale"></p>
+      <div class="pd-pr"><b class="num" id="pdPrice"></b><small>Gotowy do powieszenia</small></div>
+      <div class="pd-cta">
+        <button class="btn buy" type="button" id="pdBuy">Dodaj do koszyka</button>
+        <button class="btn ghost" type="button" id="pdTry">Przymierz na ścianie</button>
+      </div>
+      <div class="pd-acc">
+        <details open><summary>Opis<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p id="pdDesc"></p></details>
+        <details><summary>Wykonanie i montaż<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Druk na płótnie naciągniętym na drewnianą ramę. Obraz przychodzi gotowy do powieszenia, wystarczy jeden lub dwa haczyki w ścianie.</p></details>
+        <details><summary>Dostawa i zwroty<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Wysyłka kurierem w 3–5 dni roboczych. Płatność przelewem lub online przez HotPay. 14 dni na zwrot, szczegóły w <a href="https://pictic.pl/zwroty-i-reklamacje/">zwrotach i reklamacjach</a>.</p></details>
+      </div>
+    </div>
+    <div class="pd-more"><h3>Pasuje do tego wnętrza</h3><div class="cat" id="pdMore"></div></div>
+  </div>
+  <div class="pd-sticky"><b class="num" id="pdStP"></b><button class="btn" type="button" id="pdStBuy">Dodaj do koszyka</button></div>
+</dialog>
+
+<!-- MINI-KOSZYK -->
+<div class="cart-bg" id="cartBg"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT" tabindex="-1">
+  <div class="cart-h"><h2 id="cartT">Koszyk</h2><button type="button" id="cartX" aria-label="Zamknij koszyk"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="cart-ok" id="cartOk" role="status"></p>
+  <ul class="cart-l" id="cartL"></ul>
+  <div class="cart-f" id="cartF">
+    <div class="sum"><span>Razem</span><span class="num" id="cartSum"></span></div>
+    <p class="ship">Wysyłka w 3–5 dni roboczych · przelew lub HotPay</p>
+    <a class="btn" href="https://pictic.pl/koszyk/">Przejdź do kasy</a>
+    <button class="btn ghost" type="button" id="cartGo">Kontynuuj zakupy</button>
+  </div>
+</aside>
+
+<script>
+/* ===== SKLEP: dane, przymierzalnia, karta produktu, koszyk ===== */
+(function(){
+var IMG='../pictic/img/';
+var P=[
+ ['PT000045','Ciemna Elegancja','obraz-ciemna-elegancja'],
+ ['PT000085','Ścieżka Przez Ciszę','obraz-sciezka-przez-cisze'],
+ ['PT000261','Apollo Party','obraz-apollo-party'],
+ ['PT000231','Władca Kanapy','obraz-wladca-kanapy'],
+ ['PT000082','Mona Lisa Tajemnica Uśmiechu','obraz-monalisa-tajemnica-usmiechu'],
+ ['PT000144','Nowa Epoka Marilyn','obraz-nowa-epoka-marilyn'],
+ ['PT000159','Młody Elvis','obraz-mlody-elvis'],
+ ['PT000057','Przeplatanie Dusz','obraz-przeplatanie-dusz'],
+ ['PT000206','Abstrakcyjna Refleksja','obraz-abstrakcyjna-refleksja'],
+ ['PT000243','Skrzydła Nocy','obraz-skrzydla-nocy'],
+ ['PT000265','Księżniczka Snu','obraz-ksiezniczka-snu'],
+ ['PT000087','Droga na Szczyt','obraz-droga-na-szczyt']
+];
+var SIZES={50:197,70:257,80:297,90:347,100:397},SZ=[50,70,80,90,100];
+var url=function(s){return 'https://pictic.pl/'+s+'/'};
+var zl=function(n){return n.toLocaleString('pl-PL')+' zł'};
+var $=function(id){return document.getElementById(id)};
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mob=function(){return innerWidth<760};
+// geometria zdjęcia salonu (sofa 220 cm jako miara) – jak w W1
+var AR=1000/689,SC=.508,SW=.683,SY=.60;
+
+function sizeButtons(box,cls,fn){SZ.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='size num';b.dataset.c=c;b.setAttribute('aria-pressed','false');b.innerHTML=c+'<span>×'+c+'</span>';b.onclick=function(){fn(c)};box.appendChild(b)})}
+function press(box,c){[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',+b.dataset.c===c?'true':'false')})}
+
+/* --- PODGLĄD NA ŚCIANIE --- */
+var tst=$('tst'),drag=$('drag'),tph=$('tph'),thumbs=$('thumbs');
+var sel=0,cm=90,k=1,photo=false,moved=false;
+[1,4,2,3].forEach(function(n,i){var im=new Image();im.alt='';im.decoding='async';im.dataset.w=n;if(!i)im.className='on';im.src=IMG+'salon-'+n+(mob()?'-m':'')+'.webp';tph.appendChild(im)});
+function trect(){var W=tst.clientWidth,H=tst.clientHeight,w=W,h=W/AR;if(h<H){h=H;w=H*AR}return{w:w,h:h,l:(W-w)/2,t:H-h,W:W,H:H}}
+function pxcm(){var r=trect();return photo?(r.W*.5/220)*k:SW*r.w/220}
+function sizeDrag(){drag.style.width=drag.style.height=cm*pxcm()+'px'}
+function place(){var r=trect();if(!r.W)return;var px=pxcm(),cx=r.l+SC*r.w,cy=r.t+SY*r.h-24*px-cm*px/2;
+  drag.style.left=cx/r.W*100+'%';drag.style.top=Math.max(8,cy/r.H*100)+'%'}
+function capt(){$('tCapS').textContent=cm+' × '+cm+' cm'}
+function pick(i){sel=i;var p=P[i];drag.style.backgroundImage='url('+IMG+p[0]+'-p.webp),url('+IMG+p[0]+'-p-t.webp)';
+  $('tName').textContent=$('tCap').textContent=p[1];$('tCode').textContent=p[0];
+  [].forEach.call(thumbs.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')})}
+function setSize(c){cm=c;sizeDrag();if(!moved&&!photo)place();$('tPrice').textContent=zl(SIZES[c]);press($('tSizes'),c);capt()}
+[].forEach.call(thumbs.children,function(b){b.onclick=function(){pick(+b.dataset.i)}});
+sizeButtons($('tSizes'),'',setSize);
+pick(0);setSize(90);place();
+(window.requestIdleCallback||setTimeout)(function(){P.forEach(function(p){var im=new Image();im.src=IMG+p[0]+'-p.webp'})},{timeout:2500});
+addEventListener('resize',function(){sizeDrag();if(!moved&&!photo)place()});addEventListener('load',function(){sizeDrag();place()});
+var dx=0,dy=0,dragging=false;
+drag.addEventListener('pointerdown',function(e){dragging=true;moved=true;drag.classList.add('grab');drag.setPointerCapture(e.pointerId);var r=drag.getBoundingClientRect();dx=e.clientX-(r.left+r.width/2);dy=e.clientY-(r.top+r.height/2)});
+drag.addEventListener('pointermove',function(e){if(!dragging)return;var st=tst.getBoundingClientRect();
+  var x=(e.clientX-dx-st.left)/st.width*100,y=(e.clientY-dy-st.top)/st.height*100;drag.style.left=Math.min(96,Math.max(4,x))+'%';drag.style.top=Math.min(96,Math.max(4,y))+'%'});
+drag.addEventListener('keydown',function(e){var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();moved=true;
+  drag.style.left=Math.min(96,Math.max(4,parseFloat(drag.style.left)+d[0]*2))+'%';drag.style.top=Math.min(96,Math.max(4,parseFloat(drag.style.top)+d[1]*2))+'%'});
+var end=function(){dragging=false;drag.classList.remove('grab')};drag.addEventListener('pointerup',end);drag.addEventListener('pointercancel',end);
+var wbtn=[].slice.call(document.querySelectorAll('.walls .sw'));
+wbtn.forEach(function(b){b.onclick=function(){photo=false;k=1;tst.classList.remove('photo');$('zoom').classList.remove('on');
+  [].forEach.call(tph.querySelectorAll('img'),function(im){im.classList.toggle('on',im.dataset.w===b.dataset.w)});sizeDrag();
+  wbtn.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('tHint').textContent='Sofa 220 cm, obraz w skali. Przeciągnij, żeby przesunąć.'}});
+var file=$('file');
+document.querySelector('.walls .up').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+file.onchange=function(){var f=file.files[0];if(!f)return;$('uph').style.backgroundImage='url('+URL.createObjectURL(f)+')';photo=true;
+  tst.classList.add('photo');sizeDrag();wbtn.forEach(function(x){x.setAttribute('aria-pressed','false')});$('zoom').classList.add('on');$('tHint').textContent='Przesuń obraz i dopasuj skalę suwakiem.'};
+$('zr').oninput=function(e){k=+e.target.value;sizeDrag()};
+function tryOn(i,c){pick(i);setSize(c||cm);if(!photo){moved=false;place()}tst.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'})}
+$('tBuy').onclick=function(){addCart(sel,cm)};
+
+/* --- KATALOG --- */
+function catClick(e){var t=e.target.closest('.tr');if(t){e.preventDefault();if(pd.open)pd.close();tryOn(+t.dataset.i,90);return}
+  var a=e.target.closest('a[data-i]');if(a){e.preventDefault();openPD(+a.dataset.i)}}
+$('cat').addEventListener('click',catClick);
+
+/* --- KARTA PRODUKTU --- */
+var pd=$('pd'),pdi=0,pdc=90;
+sizeButtons($('pdSz'),'',function(c){pdSize(c)});
+function pdArt(){var W=$('pdWall').clientWidth;if(!W)return;var w=W*AR,l=(W-w)/2,px=SW*w/220,a=pdc*px,cx=l+SC*w,bot=SY*W-24*px;
+  var s=$('pdArt').style;s.width=a+'px';s.left=(cx-a/2)+'px';s.top=(bot-a)+'px'}
+function pdSize(c){pdc=c;var z=zl(SIZES[c]);$('pdPrice').textContent=z;$('pdStP').textContent=c+' × '+c+' cm · '+z;$('pdDim').textContent=c+' × '+c+' cm';press($('pdSz'),c);
+  $('pdScale').textContent=c<=50?'Dobry do wąskiej ściany albo w parze z drugim obrazem.':c>=90?'Wypełni ścianę nad 3-osobową sofą.':'Dobry nad sofę lub komodę.';pdArt()}
+function pdView(v){[].forEach.call($('pdMain').children,function(x,j){x.classList.toggle('on',j===v)});[].forEach.call($('pdTh').children,function(b,j){b.setAttribute('aria-pressed',j===v?'true':'false')})}
+$('pdTh').onclick=function(e){var b=e.target.closest('button');if(b)pdView(+b.dataset.v)};
+function cardHTML(i){var p=P[i];return '<article class="lc"><p class="lc-top"><span class="num">'+p[0]+'</span></p><a class="lc-im" href="'+url(p[2])+'" data-i="'+i+'" aria-label="Karta obrazu '+p[1]+'"><img src="'+IMG+p[0]+'-p-s.webp" alt="Obraz '+p[1]+'" loading="lazy" width="480" height="480"><img class="rm" src="'+IMG+p[0]+'-room-s.webp" alt="" loading="lazy" width="480" height="480"></a><h3><a href="'+url(p[2])+'" data-i="'+i+'">'+p[1]+'</a></h3><div class="lc-row"><span class="pz num">50–100 cm · od <b>197 zł</b></span></div></article>'}
+function openPD(i,c){pdi=i;var p=P[i];$('pdName').textContent=p[1];$('pdCode').textContent='Nr '+p[0];
+  $('pdImg').src=IMG+p[0]+'-p.webp';$('pdImg').alt='Obraz '+p[1];$('pdRoom').src=IMG+p[0]+'-room.webp';$('pdRoom').alt='Obraz '+p[1]+' w aranżacji';
+  $('pdWall').style.backgroundImage='url('+IMG+'salon-1'+(mob()?'-m':'')+'.webp)';$('pdArt').style.backgroundImage='url('+IMG+p[0]+'-p.webp)';$('pdDet').style.backgroundImage='url('+IMG+p[0]+'-p.webp)';
+  var th=$('pdTh').children;th[0].style.background='url('+IMG+p[0]+'-p-s.webp) 50% 30%/24% no-repeat,url('+IMG+'salon-1-m.webp) 50% 100%/cover';th[1].style.backgroundImage='url('+IMG+p[0]+'-p-s.webp)';th[2].style.backgroundImage='url('+IMG+p[0]+'-room-s.webp)';th[3].style.backgroundImage='url('+IMG+p[0]+'-p-s.webp)';th[3].style.backgroundSize='260%';
+  $('pdDesc').textContent='„'+p[1]+'” to nowoczesny obraz na płótnie, który od razu nadaje wnętrzu charakter. Dobierz rozmiar do ściany: na zdjęciu „W skali” widać go nad sofą o szerokości 220 cm.';
+  var more=[],j=(i+1)%P.length;while(more.length<4){if(j!==i)more.push(cardHTML(j));j=(j+1)%P.length}$('pdMore').innerHTML=more.join('');
+  var was=pd.open;pdView(0);if(!was)pd.showModal();pd.scrollTop=0;pdSize(c||90);$('pdName').focus();
+  if(location.hash!=='#obraz-'+p[0])history[was?'replaceState':'pushState'](null,'','#obraz-'+p[0])}
+$('pdMore').addEventListener('click',catClick);
+$('pdX').onclick=function(){pd.close()};pd.addEventListener('click',function(e){if(e.target===pd)pd.close()});
+pd.addEventListener('close',function(){if(location.hash.indexOf('#obraz-')===0)history.replaceState(null,'',location.pathname+location.search)});
+addEventListener('popstate',function(){if(pd.open&&location.hash.indexOf('#obraz-')!==0)pd.close()});
+$('pdBuy').onclick=$('pdStBuy').onclick=function(){addCart(pdi,pdc)};
+$('pdTry').onclick=function(){pd.close();tryOn(pdi,pdc)};
+addEventListener('resize',function(){if(pd.open)pdArt()});
+function fromHash(){var m=location.hash.match(/^#obraz-(PT\d+)/);if(!m)return;var j=P.map(function(p){return p[0]}).indexOf(m[1]);if(j>=0&&!(pd.open&&pdi===j))openPD(j)}
+fromHash();addEventListener('hashchange',fromHash);
+
+/* --- MINI-KOSZYK (makieta: koszyk w pamięci strony, kasa na pictic.pl) --- */
+var cart=$('cart'),cartBg=$('cartBg'),CART=[],lastF=null;
+function drawCart(){document.querySelector('#cartBtn .n').textContent=CART.length||'';
+  $('cartL').innerHTML=CART.length?CART.map(function(it,j){var p=P[it.i];return '<li><img src="'+IMG+p[0]+'-p-t.webp" alt=""><div><b>'+p[1]+'</b><small class="num">'+p[0]+' · '+it.c+' × '+it.c+' cm</small></div><span class="pz num">'+zl(it.z)+'</span><button class="rm" type="button" data-j="'+j+'">Usuń</button></li>'}).join(''):'<li class="cart-e">Koszyk jest pusty. Wybierz obraz i rozmiar.</li>';
+  $('cartSum').textContent=zl(CART.reduce(function(a,it){return a+it.z},0));$('cartF').style.display=CART.length?'':'none'}
+function openCart(msg){lastF=document.activeElement;$('cartOk').textContent=msg||'';$('cartOk').classList.toggle('on',!!msg);drawCart();cart.classList.add('on');cartBg.classList.add('on');cart.focus()}
+function closeCart(){cart.classList.remove('on');cartBg.classList.remove('on');if(lastF&&lastF.focus)lastF.focus()}
+function addCart(i,c){CART.push({i:i,c:c,z:SIZES[c]});if(pd.open)pd.close();openCart('Dodano do koszyka: '+P[i][1]+', '+c+' × '+c+' cm')}
+$('cartBtn').onclick=function(e){e.preventDefault();openCart()};
+$('cartX').onclick=$('cartGo').onclick=cartBg.onclick=closeCart;
+$('cartL').onclick=function(e){var b=e.target.closest('.rm');if(b){CART.splice(+b.dataset.j,1);drawCart()}};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&cart.classList.contains('on'))closeCart()});
+drawCart();
+
+/* --- formularze (makieta: bez wysyłki) --- */
+$('zform').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.btn').textContent='Dziękujemy! Odezwiemy się z wyceną.'});
+$('nform').addEventListener('submit',function(e){e.preventDefault();this.querySelector('.btn').textContent='Dziękujemy!'});
+document.querySelector('.drop input').onchange=function(e){var d=e.target.closest('.drop'),f=[].slice.call(e.target.files);d.classList.toggle('has',f.length>0);
+  d.querySelector('.dt').textContent=f.length?'Dodano '+(f.length===1?'1 zdjęcie':f.length+(f.length<5?' zdjęcia':' zdjęć'))+': '+f.map(function(x){return x.name}).join(', '):'Dodaj zdjęcie lub kilka zdjęć'};
+
+/* --- menu mobilne --- */
+var mn=document.querySelector('.mnav');[].forEach.call(mn.querySelectorAll('a'),function(a){a.addEventListener('click',function(){mn.open=false})});
+document.addEventListener('click',function(e){if(mn.open&&!mn.contains(e.target))mn.open=false});
+
+/* --- indeks: duży podgląd --- */
+(function(){var L=[].slice.call(document.querySelectorAll('.idx li a')),fr=$('idxFr'),cap=$('idxCap'),pv=document.querySelector('.idx-pv');
+  var I=L.map(function(a){var im=new Image();im.alt='';im.decoding='async';im.loading='lazy';im.src=IMG+a.dataset.pv+'.webp';fr.appendChild(im);return im});
+  function on(k){L.forEach(function(a,j){a.classList.toggle('on',j===k)});I.forEach(function(m,j){m.classList.toggle('on',j===k)});cap.textContent=L[k].querySelector('b').textContent;pv.href=L[k].href}
+  L.forEach(function(a,k){a.addEventListener('mouseenter',function(){on(k)});a.addEventListener('focus',function(){on(k)})});on(0)})();
+
+/* --- odsłanianie: nagłówki sekcji i karty katalogu --- */
+if(document.documentElement.classList.contains('js')&&'IntersectionObserver' in window){
+  var els=[];
+  [].forEach.call(document.querySelectorAll('main .sh'),function(s){[].forEach.call(s.children,function(c,i){c.classList.add('rv');c.style.setProperty('--i',i);els.push(c)})});
+  [].forEach.call(document.querySelectorAll('#cat .lc'),function(c,i){c.classList.add('rv');c.style.setProperty('--i',i%4);els.push(c)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  // zabezpieczenie: nic nie zostaje ukryte (np. skok do kotwicy)
+  setTimeout(function(){addEventListener('scroll',function chk(){els.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},{passive:true})},600);
+}
+
+window.PT={P:P,SIZES:SIZES,addCart:addCart,tryOn:tryOn,idx:function(code){return P.map(function(p){return p[0]}).indexOf(code)}};
+})();
+</script>
+<script>
+/* ===== HERO: katalog aukcyjny (szkic B) ===== */
+(function(){
+  var LOTS=[
+    {lot:'01',code:'PT000045',name:'Ciemna Elegancja',slug:'ciemna-elegancja'},
+    {lot:'02',code:'PT000261',name:'Apollo Party',slug:'apollo-party'},
+    {lot:'03',code:'PT000085',name:'Ścieżka Przez Ciszę',slug:'sciezka-przez-cisze'}
+  ];
+  var PRICES={50:197,70:257,80:297,90:347,100:397};
+  var root=document.documentElement;
+  var bar=document.querySelector('.bar');
+  var cur=0,size=90;
+
+  function fill(i){
+    var L=LOTS[i];cur=i;
+    document.querySelectorAll('[data-f="lot"]').forEach(function(e){e.textContent=L.lot});
+    document.querySelectorAll('[data-f="code"]').forEach(function(e){e.textContent=L.code});
+    document.querySelectorAll('[data-f="name"]').forEach(function(e){e.textContent=L.name});
+    document.getElementById('heroBuy').href='https://pictic.pl/obraz-'+L.slug+'/';
+    document.querySelector('.art img').alt='Obraz '+L.name;
+    document.querySelectorAll('.side-r li').forEach(function(li,k){li.classList.toggle('on',k===i)});
+  }
+  bar.querySelectorAll('.size').forEach(function(b){
+    b.addEventListener('click',function(){
+      size=+b.dataset.s;
+      bar.querySelectorAll('.size').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      bar.querySelector('[data-f="price"]').textContent=PRICES[size]+' zł';
+      bar.querySelector('[data-f="dim"]').textContent=size+' × '+size+' cm';
+    });
+  });
+  // koszyk i przymierzalnia działają zawsze (także bez animacji)
+  document.getElementById('heroBuy').addEventListener('click',function(e){e.preventDefault();PT.addCart(PT.idx(LOTS[cur].code),size)});
+  document.getElementById('heroTry').addEventListener('click',function(e){e.preventDefault();PT.tryOn(PT.idx(LOTS[cur].code),size)});
+
+  if(!root.classList.contains('js'))return;
+
+  var hero=document.querySelector('.hero'),stage=document.querySelector('.stage'),
+      art=document.querySelector('.art'),slot=document.querySelector('.slot'),
+      imgs=art.querySelectorAll('img'),intro=document.querySelector('.intro'),
+      card=document.querySelector('.card'),lotno=document.querySelector('.lotno'),line3=document.querySelector('.lines i:nth-child(3)'),
+      sideL=document.querySelector('.side-l'),sideR=document.querySelector('.side-r'),
+      header=document.querySelector('.top');
+  var G={},target=0,p=-1,raf=0,lastIdx=-1,mobile=false;
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function seg(v,a,b){return clamp((v-a)/(b-a))}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function easeOut(t){return 1-Math.pow(1-t,3)}
+
+  function measure(){
+    mobile=innerWidth<=760;
+    var st=stage.getBoundingClientRect(),sr=slot.getBoundingClientRect();
+    var W=stage.clientWidth,H=stage.clientHeight,hdr=header.offsetHeight;
+    var barH=bar.offsetHeight,gap=mobile?16:24;
+    var S=Math.min(H-hdr-barH-gap*2-(mobile?60:0),W-(mobile?32:96));
+    // pliki mają 720 px: na dużych ekranach nie powiększamy ponad ~1,15×, żeby obraz nie był miękki
+    if(!mobile)S=Math.min(S,W*.56,820);
+    S=Math.round(S);
+    var ey=hdr+gap;
+    if(mobile){
+      sideL.style.display='';
+      var lh=sideL.offsetHeight,blk=lh+14+S,t0=Math.round(hdr+Math.max(gap,(H-hdr-barH-blk)/2));
+      sideL.style.top=t0+'px';ey=t0+lh+14;
+    }else{sideL.style.top='';ey=Math.round(hdr+Math.max(gap,(H-hdr-barH-S)/2))}
+    G={sx:sr.left-st.left,sy:sr.top-st.top,ss:sr.width,ex:Math.round((W-S)/2),ey:ey,es:S};
+    art.style.width=art.style.height=S+'px';
+    stage.style.setProperty('--barh',barH+'px');
+    stage.style.setProperty('--sidew',Math.max(0,(W-S)/2)+'px');
+    var showSides=!mobile&&(W-S)/2>250;
+    sideR.style.display=showSides?'':'none';
+    if(!mobile)sideL.style.display=showSides?'':'none';
+    p=-1;
+  }
+  function progress(){var r=hero.getBoundingClientRect(),span=hero.offsetHeight-stage.offsetHeight;return span>0?clamp(-r.top/span):0}
+  function render(v){
+    var g=ease(seg(v,0,mobile?.62:.7));
+    var x=G.sx+(G.ex-G.sx)*g,y=G.sy+(G.ey-G.sy)*g,s=(G.ss+(G.es-G.ss)*g)/G.es;
+    art.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+s.toFixed(5)+')';
+    var h=easeOut(seg(v,0,mobile?.32:.42));
+    intro.style.transform='translate3d(0,'+(-h*70).toFixed(1)+'px,0) scale('+(1-h*.12).toFixed(4)+')';
+    intro.style.opacity=(1-h).toFixed(3);
+    var c=seg(v,mobile?.18:.3,mobile?.36:.5);
+    card.style.opacity=lotno.style.opacity=line3.style.opacity=(1-c).toFixed(3);
+    card.style.transform='translate3d(0,'+(c*24).toFixed(1)+'px,0)';
+    stage.style.setProperty('--f',(1-c).toFixed(3));
+    var b=easeOut(seg(v,mobile?.58:.66,mobile?.78:.84));
+    bar.style.opacity=b.toFixed(3);
+    bar.style.transform='translate3d(0,'+((1-b)*28).toFixed(1)+'px,0)';
+    bar.classList.toggle('on',b>.02);
+    var sd=easeOut(seg(v,.6,.8));
+    sideL.style.opacity=sideR.style.opacity=sd.toFixed(3);
+    sideL.style.transform='translate3d('+((1-sd)*-24).toFixed(1)+'px,0,0)';
+    sideR.style.transform='translate3d('+((1-sd)*24).toFixed(1)+'px,0,0)';
+    var t1=mobile?.3:.36,t2=mobile?.5:.6,w=.06;
+    var o1=seg(v,t1-w,t1+w),o2=seg(v,t2-w,t2+w);
+    imgs[1].style.clipPath='inset('+((1-ease(o1))*100).toFixed(2)+'% 0 0 0)';
+    imgs[2].style.clipPath='inset('+((1-ease(o2))*100).toFixed(2)+'% 0 0 0)';
+    var idx=v>=t2?2:v>=t1?1:0;
+    if(idx!==lastIdx){lastIdx=idx;fill(idx)}
+  }
+  function tick(){raf=0;var d=target-p;if(p<0||Math.abs(d)<.0004){p=target}else{p+=d*.22}render(p);if(p!==target)raf=requestAnimationFrame(tick)}
+  function onScroll(){target=progress();if(!raf)raf=requestAnimationFrame(tick)}
+  function init(){measure();target=progress();p=-1;tick()}
+  addEventListener('scroll',onScroll,{passive:true});
+  var rt,lw=innerWidth;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
+    // na telefonie pasek adresu zmienia wysokość okna – przeliczamy tylko przy zmianie szerokości
+    if(innerWidth===lw&&innerWidth<=760){return}lw=innerWidth;init()},80)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);
+  addEventListener('load',init);
+  init();
+})();
+</script>
+</body>
+</html>
