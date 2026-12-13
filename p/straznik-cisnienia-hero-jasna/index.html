@@ -170,10 +170,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:760px){
   :root{--hdr:64px}
   .hdr{gap:12px}.hdr .logo img{width:146px}.hdr .tel{display:none}.hdr .btn{margin-left:auto;min-height:42px;padding:0 18px;font-size:14px}
-  .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .frame{order:-1;height:min(55svh,500px);border-radius:0 0 26px 26px}
+  .pin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .frame{order:-1;height:auto;min-height:0;border-radius:0 0 26px 26px}
   .cap{padding:20px 20px 18px}
-  .txw{min-height:0}
+  .txw{min-height:208px}
   .tx{top:0;transform:translateY(14px)}.tx.on{transform:none}
   .tx h1,.tx h2{font-size:clamp(24px,6.89vw,32px)}
   .tx p{font-size:15px;margin-top:10px}
