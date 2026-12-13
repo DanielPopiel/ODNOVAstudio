@@ -62,3 +62,9 @@
 - Hero: przejście losowane przy każdym wejściu w styk scen (kierunek pod dowolnym kątem, poszarpane czoło z szumu, różna wielkość drobin), drobniejsza siatka (szer./150), kolorowe drobiny na czole w kolorach marki.
 - Mapa: sama Polska (bez Niemiec i Słowacji – Daniel: „żeby nie mieszać”).
 - Chmura: mocniejsze rozbijanie (zasięg 1.7 → 2.1, siła .85 → 1.15, ok. 18% drobin wylatuje ponad 3× dalej).
+
+## Runda 8 (13.12.2026)
+- Chmura i mapa: „stop klatka” i przeskoki brały się z pierścienia 8 śladów kursora – przy szybkim ruchu stare, wciąż rozrzucone miejsca były nadpisywane i wracały skokiem, a nowy ślad wchodził od razu na pełną siłę. Teraz każda drobina ma własną energię i kierunek (chmura: liczone na CPU, atrybuty aOff/aF), wychylenie wygładzone, ślad dopełniany między pozycjami kursora; po wyjechaniu poza obraz wszystko wraca płynnie, każda drobina we własnym tempie.
+- Hero: dogrywki Hailuo miały inne tempo niż stare klipy (Plac Nowy po kl. 40 ok. 5× szybciej, Marriott/BMW prawie stały) + nierówne odstępy klatek. Nowa oś `seq.json → tl` liczona z ruchu obrazu (`scratchpad oś.py`, logika: krok ∝ różnica klatek, udział sceny ∝ ruch^0,6). Przejście skanem: obie sceny grają dalej (stara dojeżdża 5 klatek, nowa rusza 5 klatek), wejście i wyjście trafia dokładnie w zwykłą klatkę; maska bez szczelin na końcu.
+- Skan chmury: startuje od zera, gdy model pokaże się na ekranie (top < 82% wys.), najpierw statyw opada na miejsce, potem fala; bez przeskakiwania za przewijaniem.
+- Numer telefonu (kontakt i nagłówek): Geologica 500, ciasny odstęp, w kontakcie gradient marki (Albert Sans był „kichą”).

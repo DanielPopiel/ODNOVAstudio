@@ -65,7 +65,7 @@ p{margin:0 0 1em}
 .hdr nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:.98rem}
 .hdr nav a{text-decoration:none;color:var(--tx2);transition:color .2s}
 .hdr nav a:hover{color:#fff}
-.hdr .tel{font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.hdr .tel{font-family:var(--f-d);font-weight:500;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums}
 .hdr .btn{min-height:42px;padding:.55em 1.1em}
 .mnav{display:none;margin-left:auto}
 .mnav summary{list-style:none;cursor:pointer;min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-weight:600}
@@ -324,7 +324,7 @@ dialog.tour iframe{width:100%;height:calc(100% - 58px);border:0;display:block}
 .kontakt{padding:clamp(80px,11vw,140px) 0}
 .kontakt .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(30px,6vw,80px)}
 .kontakt h2{max-width:11ch;margin-bottom:22px}
-.big-tel{display:inline-block;font-family:var(--f-t);font-weight:600;font-size:clamp(2rem,4vw,3rem);text-decoration:none;margin:10px 0 6px;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.big-tel{display:inline-block;font-family:var(--f-d);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.3rem);text-decoration:none;margin:10px 0 6px;font-variant-numeric:lining-nums;letter-spacing:-.035em;word-spacing:-.06em;background:linear-gradient(90deg,#d3145d,#832483 55%,#0993fb);-webkit-background-clip:text;background-clip:text;color:transparent}
 .adr{margin-top:28px;font-style:normal;color:var(--txd2);line-height:1.7}
 .adr b{color:var(--txd)}
 form.card{background:#fff;border-radius:18px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px -40px rgba(11,11,18,.4)}
@@ -753,10 +753,10 @@ function initFly(){
   const cv=$('#fly'), cx=cv.getContext('2d');
   const small=Math.min(innerWidth,screen.width)*Math.min(devicePixelRatio||1,2)<=1000;
   const dir='seq/'+(small?'s':'b')+'/';
-  let N=0, T=null, G=[0], imgs=[], ready=0, cur=-1;
+  let N=0, T=null, TL=null, G=[0], imgs=[], ready=0, cur=-1;
   fetch('seq/seq.json').then(r=>r.json()).then(j=>{
-    N=j.n; T=(j.tempo&&j.tempo.length===N)?j.tempo:null; G=j.granice;
-    $('#ticks').innerHTML=G.slice(1).map(g=>`<b style="left:${(prog(g)*100).toFixed(2)}%"></b>`).join('');
+    N=j.n; T=(j.tempo&&j.tempo.length===N)?j.tempo:null; G=j.granice; TL=j.tl||null;
+    $('#ticks').innerHTML=(j.ticks||G.slice(1).map(prog)).map(g=>`<b style="left:${(g*100).toFixed(2)}%"></b>`).join('');
     for(let i=0;i<N;i++){const im=new Image(); im.decoding='async'; im.onload=()=>{ready++; $('#load').textContent=ready<N?('Wczytywanie przelotu '+Math.round(ready/N*100)+'%'):''; if(cur<0||i===cur) draw(true)}; im.src=dir+String(i).padStart(3,'0')+'.webp'; imgs[i]=im;}
     loop();
   });
@@ -772,7 +772,7 @@ function initFly(){
   const pin=hero.querySelector('.pin');
   function progress(){ const r=hero.getBoundingClientRect(); const span=hero.offsetHeight-pin.offsetHeight; return Math.min(1,Math.max(0,-r.top/(span*0.94))); }
   /* R5: płynniej – sąsiednie klatki przenikają się; między scenami przejście „skanem” z kropek w kolorach marki */
-  const mc=document.createElement('canvas'), mx2=mc.getContext('2d'), TW=.05, CUTS=[{a:75,b:80},{a:148,b:154}];
+  const mc=document.createElement('canvas'), mx2=mc.getContext('2d'), bc=document.createElement('canvas'), bx=bc.getContext('2d'), WF=5, CUTS=[{a:75,b:80},{a:148,b:154}];
   const hash=(i,j)=>{ const v=Math.sin(i*12.9898+j*78.233)*43758.5453; return v-Math.floor(v); };
   const rdy=i=>{ const im=imgs[i]; return im&&im.complete&&im.naturalWidth?im:null; };
   function cover(im,sc){ const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight, s=Math.max(cw/iw,ch/ih)*(sc||1); const w=iw*s,h=ih*s; return [(cw-w)/2,(ch-h)/2,w,h]; }
@@ -784,27 +784,37 @@ function initFly(){
   function seedWipe(){ const an=Math.random()*6.283; WS={dx:Math.cos(an),dy:Math.sin(an),ox:Math.random()*50,oy:Math.random()*50,ns:2.5+Math.random()*4,sd:Math.random()*99,mix:.25+Math.random()*.2}; }
   function vnoise(x,y){ const xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi, u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
     const a=hash(xi,yi), b=hash(xi+1,yi), c=hash(xi,yi+1), d=hash(xi+1,yi+1); return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
-  function scanWipe(im,k){ const cw=cv.width,ch=cv.height; if(mc.width!==cw||mc.height!==ch){ mc.width=cw; mc.height=ch; } if(!WS) seedWipe();
+  function scanWipe(im,k,im2,fr2){ const cw=cv.width,ch=cv.height; if(mc.width!==cw||mc.height!==ch){ mc.width=cw; mc.height=ch; } if(!WS) seedWipe();
     const cs=Math.max(9,Math.round(cw/150)), cols=Math.ceil(cw/cs), rows=Math.ceil(ch/cs), e0=k*1.25, edge=[], S=WS;
     const ext=Math.abs(cw/2*S.dx)+Math.abs(ch/2*S.dy), asp=ch/cw;
     mx2.globalCompositeOperation='source-over'; mx2.clearRect(0,0,cw,ch); mx2.fillStyle='#fff';
     for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const x=(i+.5)*cs, y=(j+.5)*cs, h=hash(i+S.sd,j-S.sd);
       const pr=(((x-cw/2)*S.dx+(y-ch/2)*S.dy)/ext+1)/2, nz=vnoise(i/cols*S.ns+S.ox,j/rows*S.ns*asp+S.oy);
       const th=pr*(1-S.mix-.08)+nz*S.mix+h*.08, l=Math.min(1,Math.max(0,(e0-th-.03)/.18)); if(l<=0) continue;
-      mx2.beginPath(); mx2.arc(x,y,l*cs*(.68+.16*h),0,6.283); mx2.fill(); if(l<.85) edge.push(x,y,l,h); }
-    mx2.globalCompositeOperation='source-in'; mx2.drawImage(im,...cover(im,1.06-.06*k)); mx2.globalCompositeOperation='source-over';
+      mx2.beginPath(); mx2.arc(x,y,l*cs*(.74+.16*h),0,6.283); mx2.fill(); if(l<.85) edge.push(x,y,l,h); }
+    let src=im; if(im2&&fr2>.02){ if(bc.width!==cw||bc.height!==ch){ bc.width=cw; bc.height=ch; } bx.globalAlpha=1; bx.drawImage(im,...cover(im,1.06-.06*k)); bx.globalAlpha=fr2; bx.drawImage(im2,...cover(im2,1.06-.06*k)); bx.globalAlpha=1; src=bc; }
+    mx2.globalCompositeOperation='source-in'; if(src===bc) mx2.drawImage(bc,0,0); else mx2.drawImage(im,...cover(im,1.06-.06*k)); mx2.globalCompositeOperation='source-over';
     cx.drawImage(mc,0,0);
     for(let q=0;q<edge.length;q+=4){ const l=edge[q+2], h=edge[q+3]; if(h<.35) continue; cx.fillStyle=dotCol(edge[q+1]/ch*.7+h*.3,(.85-l)*1.15); cx.beginPath(); cx.arc(edge[q],edge[q+1],cs*(.08+.22*(1-l)*h),0,6.283); cx.fill(); } }
   let lastSm=-1;
   function draw(force){
     if(!N) return; if(!force&&Math.abs(sm-lastSm)<1e-5) return; lastSm=sm;
     /* klatki źródła na styku scen są zdublowanym przenikaniem („duchy”) – pomijamy je i zastępujemy skanem */
-    let tr=null; for(const c of CUTS){ let p0=prog(c.a), p1=prog(c.b); const m=(p0+p1)/2, h=Math.max(TW,p1-p0)/2; p0=m-h; p1=m+h; if(sm>p0&&sm<p1){ tr={a:c.a,b:c.b,k:(sm-p0)/(p1-p0)}; break; } }
+    /* R8: w trakcie skanu obie sceny grają dalej (stara dojeżdża do końca, nowa już rusza) – nic się nie zatrzymuje, wejście i wyjście z przejścia trafiają dokładnie w zwykłą klatkę */
+    let tr=null, fp0=null;
+    if(TL){ /* R8: oś z seq.json – stałe tempo ruchu obrazu w scenie; w przejściu obie sceny grają dalej */
+      let lo=0,hi=TL.length-2; while(lo<hi){ const m=(lo+hi+1)>>1; if(TL[m][0]<=sm) lo=m; else hi=m-1; }
+      const A=TL[lo], B=TL[lo+1], u=B[0]>A[0]?Math.min(1,Math.max(0,(sm-A[0])/(B[0]-A[0]))):0;
+      if(A[2]>=0){ const kB=B[2]>=0?B[3]:1, fbB=B[2]>=0?B[2]:B[1], c=CUTS.find(c=>A[1]>=c.a-WF-.01&&A[1]<=c.a+.01)||CUTS[0];
+        tr={a:c.a,b:c.b,k:A[3]+(kB-A[3])*u,oa:A[1]+((B[2]>=0?B[1]:c.a)-A[1])*u,ob:A[2]+(fbB-A[2])*u}; }
+      else fp0=A[1]+(B[2]>=0?B[1]-A[1]:B[1]-A[1])*u; }
+    else for(const c of CUTS){ const fa=c.a-WF, fb=c.b+WF, p0=prog(fa), p1=prog(fb); if(sm>p0&&sm<p1){ const k=(sm-p0)/(p1-p0); tr={a:c.a,b:c.b,k,oa:fa+k*WF,ob:c.b+k*WF}; break; } }
     if(!tr) WS=null;
     let f;
-    if(tr){ const out=rdy(tr.a)||nearest(tr.a), inn=rdy(tr.b); if(!out) return; f=tr.k<.5?tr.a:tr.b;
-      paint(cx,out,1+.04*tr.k); if(inn) scanWipe(inn,tr.k); }
-    else { const fp=fpos(sm), a=Math.floor(fp), fr=fp-a; f=Math.round(fp); const im=nearest(a); if(!im) return; paint(cx,im,1);
+    if(tr){ const oa=Math.floor(tr.oa), out=nearest(oa); if(!out) return; f=tr.k<.5?tr.a:tr.b; const kk=tr.k*tr.k*(3-2*tr.k);
+      const zs=1+.04*kk; paint(cx,out,zs); const o2=oa+1<=tr.a?rdy(oa+1):null; if(o2&&tr.oa-oa>.02) paint(cx,o2,zs,tr.oa-oa);
+      const ib=Math.floor(tr.ob), inn=rdy(ib)||nearest(ib); if(inn) scanWipe(inn,kk,rdy(ib+1),tr.ob-ib); }
+    else { const fp=fp0!=null?fp0:fpos(sm), a=Math.floor(fp), fr=fp-a; f=Math.round(fp); const im=nearest(a); if(!im) return; paint(cx,im,1);
       const b=a+1; if(fr>.02&&b<N&&!G.includes(b)){ const im2=rdy(b); if(im2) paint(cx,im2,1,fr); } }
     cur=f; $('.poster').style.opacity=0;
     let wi=0; for(let k=0;k<G.length;k++) if(f>=G[k]) wi=k;
@@ -970,19 +980,16 @@ import * as THREE from './js/three.module.min.js';
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('aCol',new THREE.Float32BufferAttribute(CM,3));
   g.setAttribute('aMat',new THREE.Float32BufferAttribute(MT,3)); g.setAttribute('aSeed',new THREE.Float32BufferAttribute(SD,1)); g.setAttribute('aDist',new THREE.BufferAttribute(dist,1));
+  const OFF=new Float32Array(N*3), FF=new Float32Array(N); g.setAttribute('aOff',new THREE.BufferAttribute(OFF,3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('aF',new THREE.BufferAttribute(FF,1).setUsage(THREE.DynamicDrawUsage));
   g.translate(-5.5,0,-4); SC.x=0; SC.z=0;
   const U={uScan:{value:0},uMat:{value:0},uTime:{value:0},uRayO:{value:new THREE.Vector3()},uRayD:{value:new THREE.Vector3(0,0,-1)},uHover:{value:0},uTO:{value:Array.from({length:8},()=>new THREE.Vector3())},uTD:{value:Array.from({length:8},()=>new THREE.Vector3(0,0,-1))},uTS:{value:new Array(8).fill(0)},uSize:{value:3.6/Math.sqrt(K)},uPx:{value:R.getPixelRatio()}};
   const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
-    vertexShader:`attribute vec3 aCol; attribute vec3 aMat; attribute float aSeed; attribute float aDist;
+    vertexShader:`attribute vec3 aCol; attribute vec3 aMat; attribute float aSeed; attribute float aDist; attribute vec3 aOff; attribute float aF;
       uniform float uScan,uMat,uTime,uHover,uSize,uPx; uniform vec3 uRayO,uRayD; uniform vec3 uTO[8]; uniform vec3 uTD[8]; uniform float uTS[8]; varying vec3 vC; varying float vA;
       void main(){ vec3 p=position;
         float br=(1.-uMat)*.004; p+=br*vec3(sin(uTime*1.3+aSeed*40.),sin(uTime*1.1+aSeed*23.),cos(uTime*1.2+aSeed*31.));
-        /* kursor rozsypuje cząstki jak pył; ślad z 8 ostatnich pozycji powoli wraca na miejsce */
-        vec3 rd=normalize(vec3(fract(aSeed*91.7)-.5,fract(aSeed*53.3)-.35,fract(aSeed*27.1)-.5)+vec3(1e-4));
-        vec3 disp=vec3(0.); float f=0.;
-        for(int i=0;i<8;i++){ vec3 w=p-uTO[i]; vec3 cp=uTO[i]+uTD[i]*dot(w,uTD[i]); vec3 dv=p-cp; float d=length(dv);
-          float k=uTS[i]*smoothstep(2.1*(.4+.9*fract(aSeed*7.31)),0.,d); k=pow(k,1.4+1.6*fract(aSeed*5.17)); vec3 sw=normalize(cross(uTD[i],dv)+vec3(1e-4))*(fract(aSeed*13.7)-.5)*1.8; disp+=(normalize(dv+vec3(1e-4))*.6+rd*2.4+sw*1.3)*k*(1.+2.2*step(.82,fract(aSeed*3.71))); f=max(f,k); }
-        f=min(f,1.); p+=disp*1.15+vec3(sin(uTime*2.1+aSeed*50.),cos(uTime*1.7+aSeed*33.),sin(uTime*2.4+aSeed*17.))*f*0.;
+        /* R8: kursor rozsypuje cząstki jak pył – stan każdej drobiny liczony na CPU, wraca płynnie we własnym tempie */
+        float f=min(aF,1.); p+=aOff;
         float vis=1.-smoothstep(uScan-.4,uScan,aDist);
         float fr=(1.-smoothstep(0.,.45,abs(aDist-uScan)))*(1.-uMat);
         vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
@@ -1011,7 +1018,7 @@ import * as THREE from './js/three.module.min.js';
   cv.addEventListener('pointerleave',()=>{inside=false;}); cv.addEventListener('touchend',()=>{inside=false;});
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, cl=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
   /* bez przewijania: animacja gra sama, gdy model wjedzie w widok (ok. 13 s); etapy na liście są klikalne */
-  let ph=RMq?1:0, playing=false, lastNow=0; const DUR=9;
+  let ph=RMq?1:0, playing=false, lastNow=0; const DUR=10;
   const rp=document.getElementById('cloudReplay');
   let started=RMq, linked=true;
   rp.addEventListener('click',()=>{ setMeas(false); linked=false; ph=0; sp=0; playing=true; rp.classList.remove('on'); });
@@ -1066,23 +1073,50 @@ import * as THREE from './js/three.module.min.js';
   const CAPS=['Skanowanie: kamera obraca się i mierzy wnętrze laserem','Chmura punktów: każdy punkt to jeden pomiar','Model 3D: widok „domku dla lalek”','Gotowe: kliknij znacznik na modelu albo zmierz pokój'];
   let sp=RMq?1:0, lastS=-1, vis=false, t0=performance.now();
   new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'120px'}).observe(box);
+  /* R8: pył pod kursorem – każda drobina pamięta swoją energię i kierunek; nic nie jest nadpisywane, więc nie ma skoków */
+  const SDa=g.attributes.aSeed.array, EN=new Float32Array(N), DR=new Float32Array(N*3), PWa=new Float32Array(N), RDa=new Float32Array(N), DCa=new Float32Array(N), BGa=new Float32Array(N), act=new Uint8Array(N), MS=new Float32Array(N); let actL=[];
+  const fr_=x=>x-Math.floor(x);
+  for(let i=0;i<N;i++){ const a=SDa[i]; PWa[i]=1.4+1.6*fr_(a*5.17); RDa[i]=2.1*(.4+.9*fr_(a*7.31)); DCa[i]=.35+.5*fr_(a*2.93); BGa[i]=1+2.2*(fr_(a*3.71)>.82?1:0); }
+  let dustOn=false, pO=new THREE.Vector3(), pD=new THREE.Vector3(), hasP=false;
+  function pushRay(O,D,amt,up){ const ox=O.x,oy=O.y,oz=O.z,dx=D.x,dy=D.y,dz=D.z;
+    for(let i=0;i<N;i++){ const R=RDa[i]; const wx=PA[i*3]-ox, wy=PA[i*3+1]-oy, wz=PA[i*3+2]-oz, t=wx*dx+wy*dy+wz*dz, vx=wx-dx*t, vy=wy-dy*t, vz=wz-dz*t, d2=vx*vx+vy*vy+vz*vz; if(d2>=R*R) continue;
+      const d=Math.sqrt(d2), u=1-d/R, k=amt*u*u*(3-2*u); if(k<=EN[i]) continue;
+      const a=SDa[i], il=1/(d+1e-4); let rx=fr_(a*91.7)-.5, ry=fr_(a*53.3)-.35, rz=fr_(a*27.1)-.5; const rl=1/Math.hypot(rx,ry,rz); rx*=rl; ry*=rl; rz*=rl;
+      let cx=dy*vz-dz*vy, cy=dz*vx-dx*vz, cz=dx*vy-dy*vx; const cl_=1/(Math.hypot(cx,cy,cz)+1e-4), sw=(fr_(a*13.7)-.5)*1.8*cl_; cx*=sw; cy*=sw; cz*=sw;
+      const b=BGa[i], nx=(vx*il*.6+rx*2.4+cx*1.3)*b, ny=(vy*il*.6+ry*2.4+cy*1.3)*b, nz=(vz*il*.6+rz*2.4+cz*1.3)*b;
+      const e=EN[i], w=e<.02?1:.18*up; DR[i*3]+=(nx-DR[i*3])*w; DR[i*3+1]+=(ny-DR[i*3+1])*w; DR[i*3+2]+=(nz-DR[i*3+2])*w;
+      EN[i]=e+(k-e)*up; if(!act[i]){ act[i]=1; actL.push(i); } } }
+  function dust(dt){ const f60=dt*60;
+    if(inside&&!mOn&&!RMq&&hov>.02){ ray.setFromCamera(mouse,cam); const O=ray.ray.origin, D=ray.ray.direction, up=1-Math.pow(.86,f60);
+      /* gdy kursor skacze szybko, dokładamy pośrednie promienie – ślad jest ciągły */
+      const steps=hasP?Math.min(4,Math.ceil(pD.distanceTo(D)/.016)):1;
+      for(let s=1;s<=steps;s++){ const q=s/steps; const o=hasP?pO.clone().lerp(O,q):O, d=hasP?pD.clone().lerp(D,q).normalize():D; pushRay(o,d,hov,up); }
+      pO.copy(O); pD.copy(D); hasP=true; } else hasP=false;
+    if(!actL.length){ if(dustOn){ dustOn=false; } return; }
+    const keep=[], sa=RMq?1:1-Math.pow(.9,f60);
+    for(const i of actL){ let e=EN[i];
+      /* powrót: każda drobina w swoim tempie; wygładzone wychylenie = łagodny start i koniec ruchu (bez szarpnięcia) */
+      const rate=RMq?1:(.0045+.0065*DCa[i])*f60*(.35+.65*Math.min(1,e*1.6)); e=Math.max(0,e-rate*(e+.04));
+      EN[i]=e; const m=MS[i]+=((e>0?Math.pow(e,PWa[i]):0)-MS[i])*sa;
+      OFF[i*3]=DR[i*3]*m*1.15; OFF[i*3+1]=DR[i*3+1]*m*1.15; OFF[i*3+2]=DR[i*3+2]*m*1.15; FF[i]=m;
+      if(e>.0015||m>.001) keep.push(i); else { act[i]=0; EN[i]=0; MS[i]=0; OFF[i*3]=OFF[i*3+1]=OFF[i*3+2]=0; FF[i]=0; } }
+    actL=keep; dustOn=true; g.attributes.aOff.needsUpdate=true; g.attributes.aF.needsUpdate=true; }
   function frame(now){
     requestAnimationFrame(frame); if(!vis) return;
     const dt=Math.min(.05,(now-(lastNow||now))/1000); lastNow=now;
     /* skan rusza od razu przy przewijaniu (zanim model dojedzie na środek ekranu), a gdy użytkownik się zatrzyma, kończy się sam */
-    if(!RMq&&ph<1){ const r=box.getBoundingClientRect(), vh=innerHeight; const sc=Math.min(.72,Math.max(0,(vh-r.top)/((vh+r.height)*.5))*.72);
-      if(linked&&sc>ph){ ph=sc; } if(!started&&r.top<vh*.6&&r.bottom>vh*.25){ started=true; playing=true; } }
+    /* R8: animacja leci od początku (wstawienie statywu → skan), gdy tylko model pokaże się na ekranie – bez przeskakiwania za przewijaniem */
+    if(!RMq&&!started){ const r=box.getBoundingClientRect(), vh=innerHeight; if(r.top<vh*.82&&r.bottom>vh*.2){ started=true; playing=true; ph=0; sp=0; } }
     if(playing&&!RMq){ ph=Math.min(1,ph+dt/DUR); if(ph>=1){ playing=false; rp.classList.add('on'); } }
-    sp+=(ph-sp)*.08; const t=(now-t0)/1000;
-    const scan=1-Math.pow(1-cl(0,.33,sp),2), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
+    sp+=(ph-sp)*(1-Math.pow(.92,dt*60)); const t=(now-t0)/1000;
+    const drop=ease(cl(0,.07,sp)), scan=1-Math.pow(1-cl(.06,.36,sp),2), orbit=ease(cl(.28,.72,sp)), solid=ease(cl(.62,.88,sp)), done=cl(.88,.98,sp);
     U.uScan.value=scan*maxD; U.uMat.value=solid; U.uTime.value=RMq?0:t;
     hov+=((inside?1:0)-hov)*.1;
-    if(inside&&!mOn){ const mvd=Math.hypot(mouse.x-lmx,mouse.y-lmy); if(mvd>.035){ ti=(ti+1)%8; TS[ti]=0; lmx=mouse.x; lmy=mouse.y; ray.setFromCamera(mouse,cam); TO[ti].copy(ray.ray.origin); TD[ti].copy(ray.ray.direction); } if(hov>TS[ti]) TS[ti]+=(hov-TS[ti])*.12; }
-    for(let i=0;i<8;i++){ if(!(inside&&i===ti)) TS[i]*=RMq?0:.992; } curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside&&!mOn?1:0)-smx)*.06; smy+=(my*(inside&&!mOn?1:0)-smy)*.06;
+    dust(dt); curEl.style.opacity=hov.toFixed(3); curEl.style.transform='translate('+((mx+.5)*box.clientWidth)+'px,'+((my+.5)*box.clientHeight)+'px)'; U.uHover.value=hov; smx+=(mx*(inside&&!mOn?1:0)-smx)*.06; smy+=(my*(inside&&!mOn?1:0)-smy)*.06;
     const yaw=-.5+orbit*1.15, pitch=.2+orbit*.5, dist=fitD*(.9+orbit*.12);
     cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist, tgt.y+Math.sin(pitch)*dist, Math.cos(yaw)*Math.cos(pitch)*dist); cam.lookAt(tgt);
     ray.setFromCamera(mouse,cam); U.uRayO.value.copy(ray.ray.origin); U.uRayD.value.copy(ray.ray.direction);
-    const sa=1-cl(.34,.5,sp); head.material.opacity=sa; ink.opacity=sa*.9; scn.visible=sa>0.01;
+    const sa=(1-cl(.34,.5,sp))*(RMq?1:drop); head.material.opacity=sa; ink.opacity=sa*.9; scn.visible=sa>0.01; scn.position.y=RMq?0:(1-drop)*1.4; head.rotation.y=t*2;
     const rr=scan<1?scan*maxD:0; ring.visible=scan>0.002&&scan<.995; ring.scale.setScalar(Math.max(.01,rr)); ringM.opacity=.65*(1-scan);
     pinM.opacity=done*.95; pins.forEach((m,i)=>{ const k=1+.18*Math.sin(t*3+i); m.scale.setScalar(done*k); });
     box.classList.toggle('done',done>.9);
@@ -1218,8 +1252,9 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   const ALL=CITY.reduce((a,c)=>a+c.t.length,0);
   const KR=CITY[0].c, LAND={};
   const dots=[]; let maxD=0, qa=1e9, qb=0;
-  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch!=='P') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283}); }
-  const TR=Array.from({length:8},()=>({x:-999,y:-999,s:0})); let tri=0, lx=-999, ly=-999;
+  for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch!=='P') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283,e:0,ms:0,ux:0,uy:0,dc:Math.random(),pw:1.4+1.8*Math.random()}); }
+  /* R8: każda kropka pamięta swoją energię – kursor nie nadpisuje starego śladu, więc nic nie wraca skokiem */
+  let lx=-999, ly=-999, lastT=0, dustN=0;
   const grad=x=>{ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,x)); const a=t<.5?A:B, b=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return a.map((v,i)=>Math.round(v+(b[i]-v)*k)); };
   let W=0,H=0,cell=0,dpr=1;
   function size(){ dpr=Math.min(devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cell=Math.min(W/C,H/Rn); kick(); }
@@ -1236,17 +1271,22 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   function kick(){ if(!run){ run=true; requestAnimationFrame(draw); } }
   function draw(now){ run=false; const t=started?(RM?99:(now-t0)/1000):0; ctx.clearRect(0,0,W,H);
     const front=t*26, R0=cell*.3; let busy=started&&front<maxD+8;
-    let trOn=false; for(const p of TR){ if(p.s>.01){ trOn=true; if(!RM) p.s*=.986; else p.s=0; } else p.s=0; } if(trOn) busy=true;
+    const dt=Math.min(.05,(now-(lastT||now))/1000); lastT=now; const f60=dt*60, up=1-Math.pow(.86,f60), sa=1-Math.pow(.9,f60);
+    const pin=mxp>-900&&!RM, segs=[]; if(pin){ const n=lx>-900?Math.min(8,Math.max(1,Math.ceil(Math.hypot(mxp-lx,myp-ly)/(cell*.8)))):1; for(let s=1;s<=n;s++){ const q=s/n; segs.push(lx>-900?lx+(mxp-lx)*q:mxp, lx>-900?ly+(myp-ly)*q:myp); } lx=mxp; ly=myp; } else lx=ly=-999;
+    dustN=0;
     for(const o of dots){ let a=o.d<front?Math.min(1,(front-o.d)/3):0; if(!a) continue; let [x,y]=px(o.q,o.r);
-      let f=0; if(trOn){ let dx=0,dy=0; const rad=cell*(5+6*o.s); for(const p of TR){ if(!p.s) continue; const ex=x-p.x, ey=y-p.y, dd=Math.hypot(ex,ey); if(dd>rad) continue;
-          let k=Math.pow(p.s*(1-dd/rad),1.4+1.8*o.s); const nx=ex/(dd||1), ny=ey/(dd||1); dx+=(nx*.4+Math.cos(o.an)*1.8)*k; dy+=(ny*.4+Math.sin(o.an)*1.8-.2)*k; f=Math.max(f,k); }
-        x+=dx*cell*4.2; y+=dy*cell*4.2; f=Math.min(1,f); }
+      if(segs.length){ const rad=cell*(5+6*o.s); for(let s=0;s<segs.length;s+=2){ const ex=x-segs[s], ey=y-segs[s+1], dd=Math.hypot(ex,ey); if(dd>=rad) continue;
+          const u=1-dd/rad, k=u*u*(3-2*u); if(k<=o.e) continue; const nx=ex/(dd||1), ny=ey/(dd||1), tx=nx*.4+Math.cos(o.an)*1.8, ty=ny*.4+Math.sin(o.an)*1.8-.2, w=o.e<.02?1:.18*up;
+          o.ux+=(tx-o.ux)*w; o.uy+=(ty-o.uy)*w; o.e+=(k-o.e)*up; } }
+      let f=0; if(o.e>0||o.ms>0){ const rate=RM?1:(.006+.008*o.dc)*f60*(.35+.65*Math.min(1,o.e*1.6)); o.e=Math.max(0,o.e-rate*(o.e+.04)); if(o.e<.0015) o.e=0;
+        o.ms+=((o.e>0?Math.pow(o.e,o.pw):0)-o.ms)*sa; if(o.ms<.0008&&!o.e) o.ms=0; f=Math.min(1,o.ms); x+=o.ux*f*cell*4.2; y+=o.uy*f*cell*4.2; if(o.ms) dustN++; }
       const fl=Math.max(0,1-Math.abs(front-o.d)/2.6)*(front<maxD+3?1:0);
       let col, al, rr=R0*(1+fl*.5)*(1-f*.3);
       if(o.ch==='P'){ col=grad((o.q-qa)/(qb-qa)); al=.9; } else { col=[120,150,235]; al=.28; }
       if(f>0){ col=col.map(v=>Math.round(v+(255-v)*f*.35)); al=Math.min(1,al+f*.25); }
       if(fl>0){ col=col.map(v=>Math.round(v+(255-v)*fl*.8)); al=Math.min(1,al+fl*.5); }
       ctx.fillStyle='rgba('+col[0]+','+col[1]+','+col[2]+','+(al*a).toFixed(3)+')'; ctx.beginPath(); ctx.arc(x,y,rr,0,6.283); ctx.fill(); }
+    if(dustN||pin) busy=true;
     // wachlarz spacerów wybranego miasta
     const want=hot&&hot.t.length>1?1:0; if(fanC!==hot){ if(fan<.05||!fanC){ fanC=hot; } }
     const tg=fanC===hot?want:0; if(!RM&&Math.abs(tg-fan)>.003){ fan+=(tg-fan)*.16; busy=true; } else fan=tg;
@@ -1273,7 +1313,6 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   function tipAt(txt,x,y){ tip.textContent=txt; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); }
   const cnt=n=>n+(n<5?' spacery':' spacerów');
   function move(e){ const r=cv.getBoundingClientRect(); mxp=e.clientX-r.left; myp=e.clientY-r.top; const h=hit(mxp,myp);
-    if(Math.hypot(mxp-lx,myp-ly)>cell*1.2){ tri=(tri+1)%8; TR[tri].x=lx=mxp; TR[tri].y=ly=myp; TR[tri].s=1; } else TR[tri].s=1;
     hsat=h&&h.s?h.s.tt:null;
     if(h&&h.s){ tipAt(h.s.tt[0],h.s.x,h.s.y); cv.style.cursor='pointer'; }
     else if(h&&h.c){ show(h.c); const [x,y]=px(h.c.c[0],h.c.c[1]); tipAt(h.c.t.length===1?h.c.t[0][0]:h.c.n+': '+cnt(h.c.t.length),x,y); cv.style.cursor='pointer'; }
