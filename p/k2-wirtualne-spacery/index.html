@@ -772,7 +772,7 @@ function initFly(){
   const pin=hero.querySelector('.pin');
   function progress(){ const r=hero.getBoundingClientRect(); const span=hero.offsetHeight-pin.offsetHeight; return Math.min(1,Math.max(0,-r.top/(span*0.94))); }
   /* R5: płynniej – sąsiednie klatki przenikają się; między scenami przejście „skanem” z kropek w kolorach marki */
-  const mc=document.createElement('canvas'), mx2=mc.getContext('2d'), bc=document.createElement('canvas'), bx=bc.getContext('2d'), WF=20, CUTS=[{a:69,b:70},{a:138,b:144}];
+  const mc=document.createElement('canvas'), mx2=mc.getContext('2d'), bc=document.createElement('canvas'), bx=bc.getContext('2d'), WF=16, CUTS=[{a:69,b:70},{a:139,b:140}];
   const hash=(i,j)=>{ const v=Math.sin(i*12.9898+j*78.233)*43758.5453; return v-Math.floor(v); };
   const rdy=i=>{ const im=imgs[i]; return im&&im.complete&&im.naturalWidth?im:null; };
   function cover(im,sc){ const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight, s=Math.max(cw/iw,ch/ih)*(sc||1); const w=iw*s,h=ih*s; return [(cw-w)/2,(ch-h)/2,w,h]; }
@@ -1258,6 +1258,14 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   const KR=CITY[0].c, LAND={};
   const dots=[]; let maxD=0, qa=1e9, qb=0;
   for(let r=0;r<Rn;r++) for(let q=0;q<C;q++){ const ch=ROWS[r][q]; if(ch!=='P') continue; if(ch==='P'){ qa=Math.min(qa,q); qb=Math.max(qb,q); } const d=Math.hypot(q-KR[0],r-KR[1]); maxD=Math.max(maxD,d); dots.push({q,r,ch,d,s:Math.random(),an:Math.random()*6.283,e:0,ms:0,ux:0,uy:0,dc:Math.random(),pw:1.4+1.8*Math.random()}); }
+  /* R11: wejście mapy – drobiny wlatują nieregularnie z zewnątrz i lądują na swoich miejscach; najpierw środek kraju, brzegi później, każda w swoim tempie */
+  const MCq=dots.reduce((s,o)=>s+o.q,0)/dots.length, MCr=dots.reduce((s,o)=>s+o.r,0)/dots.length; let mR=0, END=0;
+  dots.forEach(o=>{ o.cd=Math.hypot(o.q-MCq,o.r-MCr); mR=Math.max(mR,o.cd); });
+  dots.forEach(o=>{ const an=Math.atan2(o.r-MCr,o.q-MCq)+(Math.random()-.5)*2.2, R=C*(.55+.5*Math.random());
+    o.sx=Math.cos(an)*R; o.sy=Math.sin(an)*R; o.cu=(Math.random()-.5)*C*.35;
+    o.dl=.1+Math.pow(Math.random(),1.3)*1.05+o.cd/mR*.75; o.du=1.05+Math.random()*.75; END=Math.max(END,o.dl+o.du); });
+  CITY.forEach((c,i)=>{ c.at=END*.62+i*.07; });
+  const flyE=p=>{ const u=p-1; return 1+2.1*u*u*u+1.1*u*u; };
   /* R8: każda kropka pamięta swoją energię – kursor nie nadpisuje starego śladu, więc nic nie wraca skokiem */
   let lx=-999, ly=-999, lastT=0, dustN=0;
   const grad=x=>{ const A=[211,20,93],B=[131,36,131],D=[9,147,251]; const t=Math.min(1,Math.max(0,x)); const a=t<.5?A:B, b=t<.5?B:D, k=t<.5?t*2:(t-.5)*2; return a.map((v,i)=>Math.round(v+(b[i]-v)*k)); };
@@ -1275,17 +1283,18 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   let t0=0, started=RM, mxp=-999, myp=-999, hot=null, hsat=null, run=false;
   function kick(){ if(!run){ run=true; requestAnimationFrame(draw); } }
   function draw(now){ run=false; const t=started?(RM?99:(now-t0)/1000):0; ctx.clearRect(0,0,W,H);
-    const front=t*26, R0=cell*.3; let busy=started&&front<maxD+8;
+    const R0=cell*.3; let busy=started&&t<END+3.2;
     const dt=Math.min(.05,(now-(lastT||now))/1000); lastT=now; const f60=dt*60, up=1-Math.pow(.86,f60), sa=1-Math.pow(.9,f60);
     const pin=mxp>-900&&!RM, segs=[]; if(pin){ const n=lx>-900?Math.min(8,Math.max(1,Math.ceil(Math.hypot(mxp-lx,myp-ly)/(cell*.8)))):1; for(let s=1;s<=n;s++){ const q=s/n; segs.push(lx>-900?lx+(mxp-lx)*q:mxp, lx>-900?ly+(myp-ly)*q:myp); } lx=mxp; ly=myp; } else lx=ly=-999;
     dustN=0;
-    for(const o of dots){ let a=o.d<front?Math.min(1,(front-o.d)/3):0; if(!a) continue; let [x,y]=px(o.q,o.r);
+    for(const o of dots){ const fp=RM?1:Math.min(1,Math.max(0,(t-o.dl)/o.du)); if(!fp) continue; const a=Math.min(1,fp*2.6); let [x,y]=px(o.q,o.r);
+      if(fp<1){ const e=flyE(fp), b=Math.sin(Math.PI*fp), dx=o.sx, dy=o.sy, L=Math.hypot(dx,dy)||1; x+=((1-e)*dx-dy/L*o.cu*b)*cell; y+=((1-e)*dy+dx/L*o.cu*b)*cell; }
       if(segs.length){ const rad=cell*(5+6*o.s); for(let s=0;s<segs.length;s+=2){ const ex=x-segs[s], ey=y-segs[s+1], dd=Math.hypot(ex,ey); if(dd>=rad) continue;
           const u=1-dd/rad, k=u*u*(3-2*u); if(k<=o.e) continue; const nx=ex/(dd||1), ny=ey/(dd||1), tx=nx*.4+Math.cos(o.an)*1.8, ty=ny*.4+Math.sin(o.an)*1.8-.2, w=o.e<.02?1:.18*up;
           o.ux+=(tx-o.ux)*w; o.uy+=(ty-o.uy)*w; o.e+=(k-o.e)*up; } }
       let f=0; if(o.e>0||o.ms>0){ const rate=RM?1:(.006+.008*o.dc)*f60*(.35+.65*Math.min(1,o.e*1.6)); o.e=Math.max(0,o.e-rate*(o.e+.04)); if(o.e<.0015) o.e=0;
         o.ms+=((o.e>0?Math.pow(o.e,o.pw):0)-o.ms)*sa; if(o.ms<.0008&&!o.e) o.ms=0; f=Math.min(1,o.ms); x+=o.ux*f*cell*4.2; y+=o.uy*f*cell*4.2; if(o.ms) dustN++; }
-      const fl=Math.max(0,1-Math.abs(front-o.d)/2.6)*(front<maxD+3?1:0);
+      const tl=t-(o.dl+o.du), fl=RM?0:(tl>-.12&&tl<.7?.45*(1-Math.max(0,tl)/.7):0);
       let col, al, rr=R0*(1+fl*.5)*(1-f*.3);
       if(o.ch==='P'){ col=grad((o.q-qa)/(qb-qa)); al=.9; } else { col=[120,150,235]; al=.28; }
       if(f>0){ col=col.map(v=>Math.round(v+(255-v)*f*.35)); al=Math.min(1,al+f*.25); }
@@ -1295,19 +1304,19 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
     // wachlarz spacerów wybranego miasta
     const want=hot&&hot.t.length>1?1:0; if(fanC!==hot){ if(fan<.05||!fanC){ fanC=hot; } }
     const tg=fanC===hot?want:0; if(!RM&&Math.abs(tg-fan)>.003){ fan+=(tg-fan)*.16; busy=true; } else fan=tg;
-    if(fanC&&fanC.t.length>1&&fan>.01){ const d=Math.hypot(fanC.c[0]-KR[0],fanC.c[1]-KR[1]), ka=Math.min(1,Math.max(0,(front-d-2)/4)); const [kx,ky]=px(fanC.c[0],fanC.c[1]);
+    if(fanC&&fanC.t.length>1&&fan>.01){ const ka=RM?1:Math.min(1,Math.max(0,(t-fanC.at)/.5)); const [kx,ky]=px(fanC.c[0],fanC.c[1]);
       if(ka>0) sats(fanC).forEach(s=>{ const on=hsat===s.tt, al=fan*ka;
         ctx.strokeStyle='rgba(255,255,255,'+(.16*al).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(kx,ky); ctx.lineTo(s.x,s.y); ctx.stroke();
         ctx.fillStyle='rgba(255,255,255,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,on?5.5:4,0,6.283); ctx.fill();
         ctx.fillStyle='rgba(211,20,93,'+al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,on?2.6:1.8,0,6.283); ctx.fill(); }); }
     // miasta
-    CITY.forEach(c=>{ const d=Math.hypot(c.c[0]-KR[0],c.c[1]-KR[1]); const a=Math.min(1,Math.max(0,(front-d-2)/4)); if(!a) return; const [x,y]=px(c.c[0],c.c[1]);
+    CITY.forEach(c=>{ const a=RM?1:Math.min(1,Math.max(0,(t-c.at)/.5)); if(!a) return; let [x,y]=px(c.c[0],c.c[1]); const pop=a<1?1+Math.sin(a*Math.PI)*.45:1;
       const on=hot===c, base=c.base?1.25:1;
       if(on&&!RM){ const k=(t*.55)%1; ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-k)*a).toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,(7+k*14)*base,0,6.283); ctx.stroke(); busy=true; }
-      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,(on?7:5.5)*base,0,6.283); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.beginPath(); ctx.arc(x,y,(on?7:5.5)*base*pop,0,6.283); ctx.fill();
       ctx.fillStyle='#d3145d'; ctx.beginPath(); ctx.arc(x,y,2.7*base,0,6.283); ctx.fill();
       if(c.base){ ctx.font='600 13px Geologica,system-ui,sans-serif'; ctx.fillStyle='rgba(255,255,255,'+(a*.92)+')'; ctx.textAlign='center'; ctx.fillText('Kraków',x,y+24); ctx.textAlign='left'; } });
-    if(started&&!RM){ const k=Math.min(1,t/2.2), e=1-Math.pow(1-k,3); nEl.textContent=Math.round(700*e); }
+    if(started&&!RM){ const k=Math.min(1,t/END), e=1-Math.pow(1-k,3); nEl.textContent=Math.round(700*e); }
     if(busy) kick(); }
   function show(c){ if(c===hot) return; hot=c; if(!c) return; const n=c.t.length;
     let h='<h3><i></i>'+c.n+'<small>'+n+(n===1?' spacer':n<5?' spacery':' spacerów')+'</small></h3><p>'+c.d+' Kliknij, żeby wejść do środka.</p>';
@@ -1329,6 +1338,7 @@ const lerpC=(t)=>{ const C=[[211,20,93],[131,36,131],[9,147,251]]; t=Math.max(0,
   cv.addEventListener('pointerleave',()=>{ mxp=myp=-999; hsat=null; tip.classList.remove('on'); kick(); });
   document.getElementById('geoAll').textContent=ALL;
   new ResizeObserver(size).observe(box); size(); show(CITY[0]);
+  if(/[?&]test\b/.test(location.search)) window.__map=s=>{ started=true; const n=performance.now(); t0=n-s*1000; lastT=n; draw(n); };
   if(RM){ nEl.textContent='700'; kick(); }
   else { nEl.textContent='0'; new IntersectionObserver((es,ob)=>{ if(es[0].isIntersecting){ started=true; t0=performance.now(); ob.disconnect(); kick(); } },{threshold:.35}).observe(box); }
 })();

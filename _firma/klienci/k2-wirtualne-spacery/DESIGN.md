@@ -78,3 +78,7 @@
 - Plac Nowy: wycięta dogrywka AI (od ok. połowy kamera skręcała w prawo). Scena 1 = sam oryginalny klip 5,8 s, 12 kl./s (70 czystych klatek, q60). Sekwencja ma teraz 219 klatek, cięcia {69|70} i {138|144}, granice [0,70,142].
 - Przejścia łagodniejsze: WF=20 klatek nakładki, oś (`scratchpad/os2.py`) z SLOW=1.8 i płynnym zwolnieniem ruchu w środku przejścia (bez skoku prędkości na wejściu). Progi kropek skanu wyrównane do rozkładu równomiernego, więc obraz odsłania się równo przez ok. 12% przewijania (wcześniej ok. 3%), miękkie czoło (pasmo .42).
 - `?test` w adresie wystawia `window.__k2(p)` do sprawdzania kadrów skryptem.
+
+## Runda 11 (13.12.2026)
+- Hero: wszystkie 3 sceny tylko z oryginalnych klipów (Plac Nowy, Marriott, BMW po 5,8 s, 12 kl./s, 70 klatek, q60) – dogrywki AI odrzucone, bo zmieniały kierunek kamery (Marriott cofał się zza filaru, BMW skakał kątem). 210 klatek, cięcia {69|70} {139|140}, granice [0,70,140], WF=16, sceny po 1/3 przewijania.
+- Mapa: zamiast fali od Krakowa (wyglądało jak „od dołu”) drobiny wlatują nieregularnie z zewnątrz po lekkim łuku i lądują z delikatnym przestrzałem; najpierw środek kraju, brzegi później, każda w swoim tempie (ok. 3 s); miasta „pykają” po ok. 60% wejścia. `?test` wystawia `window.__map(s)`.
