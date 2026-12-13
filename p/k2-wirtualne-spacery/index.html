@@ -106,6 +106,14 @@ p{margin:0 0 1em}
 .final p{color:#dcdce6;margin:0 auto 26px;max-width:46ch}
 .load{position:absolute;right:clamp(20px,4vw,48px);top:calc(var(--hdr-h) + 18px);z-index:4;font-size:.85rem;color:var(--tx2);font-variant-numeric:tabular-nums}
 
+.hero.alt .poster,.hero.alt #fly,.hero.alt .pano,.hero.alt .pchips,.hero.alt .hint,.hero.alt .gyro{display:none!important}
+.altcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero.alt-skaner .prog,.hero.alt-skaner .final,.hero.alt-skaner .load{display:none}
+.hero.alt-skaner .pin{cursor:crosshair}
+.ahint{display:none;position:absolute;z-index:4;right:clamp(20px,4vw,48px);top:calc(var(--hdr-h) + 18px);font-size:.85rem;color:#e8e8f0;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.ahint i{width:8px;height:8px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(211,20,93,.18)}
+.hero.alt .ahint{display:inline-flex}
+@media (max-width:760px){.hero.alt .scn .cnt,.hero.alt .scn .nm small{display:none}.hero.alt .scn .nm{font-size:.92rem}.hero.alt .ahint{left:20px;right:auto}}
 /* HERO mobile: telefon jako okno */
 .pano{display:none}
 .hero.win .stage,.hero.win .scn,.hero.win .final,.hero.win .prog,.hero.win .load{display:none}
@@ -491,6 +499,7 @@ footer.ft{padding:60px 0 40px;border-top:1px solid rgba(255,255,255,.08);color:v
       </div>
     </div>
     <div class="load" id="load" aria-hidden="true"></div>
+    <span class="ahint" id="ahint" aria-hidden="true"><i></i><span></span></span>
     <div class="prog" aria-hidden="true"><i id="progBar"></i><div class="ticks" id="ticks"></div></div>
   </div>
 </section>
@@ -745,7 +754,9 @@ const W=[
   {nm:'AC Hotel by Marriott',sub:'hotel, Kraków',tour:'iP1iZZmn21o'},
   {nm:'BMW Dobrzański',sub:'salon samochodowy, Kraków',tour:'aNXGJE1RdGW'}];
 
-if(mobile){ hero.classList.remove('fly'); hero.classList.add('win'); initPano(); }
+const HALT=(new URLSearchParams(location.search).get('hero')||'').toLowerCase();
+if(HALT==='skaner'||HALT==='przelot'){ import('./js/hero-alt.js'); }
+else if(mobile){ hero.classList.remove('fly'); hero.classList.add('win'); initPano(); }
 else if(RM){ /* jeden nieruchomy kadr */ }
 else initFly();
 

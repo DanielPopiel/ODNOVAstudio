@@ -82,3 +82,9 @@
 ## Runda 11 (13.12.2026)
 - Hero: wszystkie 3 sceny tylko z oryginalnych klipów (Plac Nowy, Marriott, BMW po 5,8 s, 12 kl./s, 70 klatek, q60) – dogrywki AI odrzucone, bo zmieniały kierunek kamery (Marriott cofał się zza filaru, BMW skakał kątem). 210 klatek, cięcia {69|70} {139|140}, granice [0,70,140], WF=16, sceny po 1/3 przewijania.
 - Mapa: zamiast fali od Krakowa (wyglądało jak „od dołu”) drobiny wlatują nieregularnie z zewnątrz po lekkim łuku i lądują z delikatnym przestrzałem; najpierw środek kraju, brzegi później, każda w swoim tempie (ok. 3 s); miasta „pykają” po ok. 60% wejścia. `?test` wystawia `window.__map(s)`.
+
+## Runda 12 (13.12.2026) – 2 alternatywne hero (propozycja dla klienta)
+- Inspiracje z zakładek X Daniela: „cinematic websites” (Viktor Oddy / motionsites), „szkic → dom 3D, po którym się chodzi”, strony 3D ze scrollem (scrolltide).
+- `?hero=skaner` (js/hero-alt.js, shader na pełny ekran): wnętrze jako raster kropek w gradiencie marki (wielkość kropki = jasność). Co ok. 6 s wiązka skanera przechodzi pod losowym kątem i odsłania ostre zdjęcie, które kropka po kropce (każda w swoim czasie) wraca do rastra. Kursor = soczewka skanera z lekkim powiększeniem i gasnącym śladem (28 pozycji). Co 10 s lub po kliknięciu kropki przeskakują na kolejne wnętrze (Sukiennice, BMW, Vienna, Tauron, Plac Nowy). Na telefonie soczewka sama „spaceruje”, a palec też skanuje.
+- `?hero=przelot` (Three.js, 520vh): Sukiennice → Balice → BMW jako chmury punktów 3D ze zdjęć (głębia z modelu pokoju wokół punktu zbiegu `vp`; z kamery w punkcie 0 obraz = zdjęcie). Przewijanie wlatuje do środka, punkty przy kamerze rozstępują się, wnętrze rozsypuje się w pył, a następne składa się z pyłu. Mysz lekko obraca kamerę.
+- Domyślne hero (film) bez zmian; bez parametru nic się nie zmienia.
