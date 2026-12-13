@@ -64,3 +64,9 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Za tekstem miękkie światło (radial na ::before), bo lewa część ściany ma winietę; wyłączone w układzie „tekst nad ścianą”.
 - Podpis obrazu jak etykieta w galerii (kreska między nazwą a ceną, cyfry tabelaryczne), przyciski z cieniem / matowym tłem.
 - Podłoga (12.12): w salon-N-w boki podłogi były rozciągnięte (smugi). 5 wycinków 1911×1075 z przejściami przemalowane w Gemini (tylko podłoga), wklejony sam pas podłogi z miękkim brzegiem: `Documents\Claude\Pictic\narzedzia\hero_c_podloga.py` (źródła w `gemini\podloga\`). Kolejność przy przebudowie: hero_c_sciany.py → kopia do gemini\podloga\sciana-przed.webp → hero_c_podloga.py.
+
+## W3 „Ściana” + prezentacja (13.12.2026)
+- `p/pictic-w3/` = hero C (klasy z prefiksem hc-, obrazy na ścianie otwierają kartę #obraz-PT…) + sekcje z W2. Budowa: `Claude/Pictic/narzedzia/buduj_w3.py` (składa z p/pictic-hero-c i p/pictic-w2 – po zmianach w nich przebudować), test `w3_test.py`.
+- Różnice wobec W2: kolejność (przymierzalnia zaraz po hero, potem bestsellery, zamówienie, indeks, inspiracje, opinie, o sklepie), ciemne sekcje w kolorach ścian z hero (grafit / terakota / szałwia), pasek warunków jasny, okrągłe przyciski, kropka w kolorze ściany przy nagłówkach sekcji.
+- W1: „Darmowa dostawa” usunięta (regulamin pictic.pl: ceny bez dostawy, darmowa tylko z kodem) → „Wysyłka w 3–5 dni”. Zrzut „nowy” w przed-po odświeżony.
+- Prezentacja dla klienta: `p/pictic-prezentacja/` (3 wersje, zrzuty komputer+telefon, QR, „co wspólne”, „jak dalej”); budowa `prezentacja.py`, zrzuty `prez_zrzuty.py`.

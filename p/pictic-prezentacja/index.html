@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PicTic – trzy propozycje nowej strony | ODNOVA Studio</title>
+<meta name="description" content="Trzy klikalne wersje odświeżonej strony PicTic na prawdziwych obrazach, cenach i opiniach sklepu.">
+<meta property="og:title" content="PicTic – trzy propozycje nowej strony">
+<meta property="og:description" content="Odświeżenie, Katalog i Ściana: trzy klikalne wersje sklepu PicTic.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/pictic-w3/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a1918'/%3E%3Cpath d='M9 8h14v14' fill='none' stroke='%23cacaca' stroke-width='3'/%3E%3Ccircle cx='13' cy='18' r='5' fill='none' stroke='%23eb2f3e' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--paper:#f4f3f0;--white:#fbfbfa;--ink:#1a1918;--ink2:#3b3936;--mute:#67635e;--line:#dcd9d4;--gold:#b59f75;--btn:#84704b;--btn-h:#635a42;--g:#161514;--on:#efece8;--on2:#a9a49d;
+ --p:clamp(20px,4vw,64px);--sans:"Familjen Grotesk",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit} img{display:block;max-width:100%;height:auto}
+.num{font-variant-numeric:tabular-nums lining-nums}
+::selection{background:var(--gold);color:var(--ink)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--p)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--p);max-width:1320px;margin:0 auto}
+header.top img{height:30px;width:auto}
+header.top span{font-size:14px;color:var(--mute)}
+.intro{padding:clamp(40px,8vw,110px) 0 clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
+h1{font-weight:500;font-size:clamp(44px,7vw,108px);line-height:.95;letter-spacing:-.035em;max-width:11em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--ink2)}
+.intro .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;margin-top:clamp(28px,4vw,48px)}
+.intro p{font-size:clamp(17px,1.4vw,20px);color:var(--ink2);max-width:34em}
+.idx{list-style:none;border-top:1px solid var(--ink)}
+.idx a{display:flex;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .25s}
+.idx a:hover{padding-left:10px;color:var(--btn-h)}
+.idx b{font-weight:500;color:var(--mute);min-width:1.4em}
+.idx span{font-family:var(--serif);font-size:24px}
+.v{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(56px,7vw,104px) 0;border-bottom:1px solid var(--line)}
+.v:nth-of-type(even) .shots{order:2}
+.shots{position:relative;padding:0 0 9% 0}
+.desk{display:block;border:1px solid rgba(26,25,24,.12);box-shadow:0 30px 60px -34px rgba(22,21,20,.45);background:var(--white);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.desk:hover{transform:translateY(-4px)}
+.mob{position:absolute;right:-2%;bottom:0;width:23%;border:5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 24px 40px -20px rgba(22,21,20,.6);background:var(--ink)}
+.v:nth-of-type(even) .mob{right:auto;left:-2%}
+.mob img{border-radius:16px}
+.no{font-size:clamp(64px,7vw,104px);font-weight:500;line-height:.9;letter-spacing:-.04em;color:var(--gold)}
+h2{font-weight:500;font-size:clamp(32px,3.4vw,50px);line-height:1;letter-spacing:-.03em;margin-top:14px}
+.lead{margin-top:18px;color:var(--ink2);font-size:18px}
+.v ul{list-style:none;margin-top:20px;border-top:1px solid var(--line)}
+.v li{padding:11px 0 11px 22px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.v li::before{content:"";position:absolute;left:0;top:1.15em;width:10px;height:1px;background:var(--btn)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--btn);color:#fff;text-decoration:none;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--btn-h)}
+.sub{font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold);padding:4px 0}
+.sub:hover{color:var(--btn-h)}
+.qr{display:flex;align-items:center;gap:16px;margin-top:26px}
+.qr svg{width:104px;height:104px;flex:none;border:1px solid var(--line)}
+.qr p{font-weight:500;font-size:15px;line-height:1.35}
+.qr span{font-weight:400;color:var(--mute);font-size:14px}
+.all{background:var(--g);color:var(--on);padding:clamp(64px,8vw,112px) 0}
+.all h2{color:var(--on)} .all h2 em{color:#cfc9c0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px;margin-top:clamp(32px,4vw,56px);border-top:1px solid #3a3733}
+.grid div{padding:22px 0;border-bottom:1px solid #3a3733}
+.grid h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:#fff}
+.grid p{margin-top:8px;color:var(--on2);font-size:16px}
+.next{padding:clamp(64px,8vw,112px) 0}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:clamp(28px,4vw,48px)}
+.steps li{border-top:1px solid var(--ink);padding-top:16px}
+.steps b{display:block;font-size:44px;font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--gold)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:12px}
+.steps p{color:var(--ink2);margin-top:6px;font-size:16px}
+.contact{margin-top:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;border-top:1px solid var(--line);padding-top:24px}
+.contact p{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px)}
+.contact a{font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold)}
+footer{padding:28px var(--p);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+ .intro .row,.v,.grid,.steps{grid-template-columns:1fr}
+ .v:nth-of-type(even) .shots{order:0}
+ .shots{padding-bottom:22%;margin-right:4%}
+ .v:nth-of-type(even) .mob{left:auto;right:-4%}
+ .mob{width:26%;right:-4%;border-width:4px;border-radius:16px}
+ .mob img{border-radius:12px}
+}
+@media (max-width:560px){header.top span{display:none}.qr svg{width:88px;height:88px}.no{font-size:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><img src="../pictic/img/logo.png" width="592" height="200" alt="PicTic"><span>Propozycja ODNOVA Studio · grudzień 2026</span></header>
+<main>
+<section class="intro"><div class="wrap">
+  <h1>Trzy pomysły na <em>nowe PicTic.</em></h1>
+  <div class="row">
+    <p>To nie są szablony ani obrazki. To trzy klikalne strony zbudowane na Państwa obrazach, cenach, opiniach i logo. Najlepiej otworzyć je na telefonie i przewinąć do końca. Każda działa jak sklep: rozmiary, karta obrazu, koszyk, przymierzalnia.</p>
+    <ol class="idx">
+      <li><a href="#wersja-1"><b class="num">1</b><span>Odświeżenie</span></a></li>
+      <li><a href="#wersja-2"><b class="num">2</b><span>Katalog</span></a></li>
+      <li><a href="#wersja-3"><b class="num">3</b><span>Ściana</span></a></li>
+    </ol>
+  </div>
+</div></section>
+<div class="wrap">
+<article class="v" id="wersja-1">
+  <div class="shots">
+    <a class="desk" href="https://www.odnovastudio.com/p/pictic/" aria-label="Otwórz wersję 1 Odświeżenie"><img src="img/w1-d.webp" width="1440" height="900" alt="Wersja 1 „Odświeżenie” na komputerze" loading="lazy"></a>
+    <a class="mob" href="https://www.odnovastudio.com/p/pictic/" tabindex="-1" aria-hidden="true"><img src="img/w1-m.webp" width="520" height="1125" alt="" loading="lazy"></a>
+  </div>
+  <div class="txt">
+    <p class="no num">1</p>
+    <h2>Wersja 1 <em>„Odświeżenie”</em></h2>
+    <p class="lead">Najbliżej obecnej strony. Ten sam układ sklepu, ten sam salon w hero, tylko spokojniej, czytelniej i szybciej na telefonie.</p>
+    <ul><li>Przewijanie zmienia kolor ściany za obrazem: beż, szałwia, grafit, terakota</li><li>Przymierzalnia i pokoje (salon, sypialnia, biuro) na stronie głównej</li><li>Dla porównania suwak: obecna strona i nowa obok siebie</li></ul>
+    <div class="go"><a class="btn" href="https://www.odnovastudio.com/p/pictic/">Otwórz wersję 1</a><a class="sub" href="https://www.odnovastudio.com/p/pictic/przed-po/">Porównanie z obecną stroną</a></div>
+    <div class="qr"><svg role="img" aria-label="Kod QR do https://www.odnovastudio.com/p/pictic/" xmlns="http://www.w3.org/2000/svg" ><g transform="scale(4)"><path fill="#fbfbfa" d="M0 0h33v33h-33z"/><path stroke="#1a1918" d="M2 2.5h7m2 0h1m1 0h1m1 0h2m3 0h1m3 0h7m-29 1h1m5 0h1m1 0h6m2 0h1m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h6m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h3m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m3 0h1m1 0h1m1 0h1m3 0h1m-21 1h1m5 0h1m1 0h2m2 0h1m2 0h4m1 0h3m2 0h3m-28 1h1m2 0h1m3 0h2m1 0h3m1 0h2m1 0h3m3 0h2m1 0h2m-28 1h1m3 0h1m1 0h5m4 0h3m4 0h1m-23 1h1m1 0h2m1 0h1m4 0h1m4 0h1m2 0h1m1 0h4m1 0h1m-26 1h2m4 0h1m1 0h1m3 0h5m2 0h1m2 0h2m4 0h1m-28 1h1m3 0h1m3 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m2 0h2m-29 1h5m1 0h2m5 0h6m1 0h1m2 0h1m1 0h2m-24 1h1m3 0h3m3 0h2m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m-29 1h1m2 0h2m1 0h3m5 0h1m2 0h1m2 0h1m2 0h1m1 0h2m-27 1h3m6 0h1m2 0h1m2 0h6m1 0h3m1 0h3m-29 1h5m1 0h1m1 0h1m1 0h7m2 0h1m5 0h1m2 0h1m-29 1h1m1 0h2m1 0h1m1 0h6m1 0h1m7 0h3m-25 1h1m2 0h1m1 0h3m1 0h1m2 0h1m2 0h3m2 0h5m1 0h3m-21 1h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h2m-26 1h7m3 0h1m1 0h5m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h4m1 0h2m2 0h2m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h2m2 0h1m1 0h8m2 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h7m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h2m2 0h6m1 0h1m2 0h5"/></g></svg>
+<p>Zeskanuj telefonem<br><span>odnovastudio.com/p/pictic/</span></p></div>
+  </div>
+</article>
+<article class="v" id="wersja-2">
+  <div class="shots">
+    <a class="desk" href="https://www.odnovastudio.com/p/pictic-w2/" aria-label="Otwórz wersję 2 Katalog"><img src="img/w2-d.webp" width="1440" height="900" alt="Wersja 2 „Katalog” na komputerze" loading="lazy"></a>
+    <a class="mob" href="https://www.odnovastudio.com/p/pictic-w2/" tabindex="-1" aria-hidden="true"><img src="img/w2-m.webp" width="520" height="1125" alt="" loading="lazy"></a>
+  </div>
+  <div class="txt">
+    <p class="no num">2</p>
+    <h2>Wersja 2 <em>„Katalog”</em></h2>
+    <p class="lead">Język domu aukcyjnego. Każdy obraz ma swój numer, wymiary, technikę i cenę, jak pozycja w katalogu galerii.</p>
+    <ul><li>W hero obraz „zjeżdża” na pasek z rozmiarami i ceną, koszyk jest jedno kliknięcie dalej</li><li>Najbardziej elegancka i najbardziej „premium” z trzech</li><li>Bestsellery, tematy i wnętrza ułożone jak indeks katalogu</li></ul>
+    <div class="go"><a class="btn" href="https://www.odnovastudio.com/p/pictic-w2/">Otwórz wersję 2</a></div>
+    <div class="qr"><svg role="img" aria-label="Kod QR do https://www.odnovastudio.com/p/pictic-w2/" xmlns="http://www.w3.org/2000/svg" ><g transform="scale(4)"><path fill="#fbfbfa" d="M0 0h33v33h-33z"/><path stroke="#1a1918" d="M2 2.5h7m2 0h2m3 0h2m1 0h3m2 0h7m-29 1h1m5 0h1m3 0h4m1 0h1m1 0h1m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m5 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h5m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m4 0h1m1 0h1m1 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h4m1 0h2m1 0h2m1 0h1m-21 1h1m2 0h1m1 0h2m1 0h2m2 0h3m3 0h1m1 0h2m1 0h1m-23 1h4m2 0h4m2 0h2m1 0h1m3 0h3m2 0h1m2 0h1m-29 1h2m2 0h1m1 0h2m8 0h2m1 0h4m2 0h3m-27 1h3m1 0h1m1 0h1m4 0h2m5 0h1m2 0h3m1 0h2m-27 1h2m1 0h1m1 0h2m3 0h4m1 0h2m3 0h2m2 0h1m1 0h2m-29 1h1m1 0h1m11 0h1m2 0h1m1 0h3m1 0h1m-24 1h2m4 0h1m1 0h3m1 0h2m4 0h1m1 0h3m2 0h4m-27 1h2m1 0h1m1 0h2m2 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m-28 1h1m1 0h1m3 0h4m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-27 1h2m1 0h1m3 0h1m1 0h1m3 0h1m1 0h2m3 0h3m1 0h1m2 0h1m-29 1h1m1 0h5m1 0h1m2 0h3m2 0h2m3 0h1m1 0h1m3 0h2m-26 1h2m2 0h2m1 0h1m3 0h5m2 0h1m5 0h2m-29 1h1m3 0h1m1 0h2m1 0h2m1 0h1m7 0h5m1 0h1m-19 1h3m2 0h1m2 0h1m2 0h2m3 0h1m1 0h3m-29 1h7m3 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h3m-27 1h1m1 0h3m1 0h1m4 0h2m1 0h5m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m5 0h2m2 0h1m2 0h1m4 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h7m1 0h1m3 0h2m2 0h2m2 0h5m2 0h1"/></g></svg>
+<p>Zeskanuj telefonem<br><span>odnovastudio.com/p/pictic-w2/</span></p></div>
+  </div>
+</article>
+<article class="v" id="wersja-3">
+  <div class="shots">
+    <a class="desk" href="https://www.odnovastudio.com/p/pictic-w3/" aria-label="Otwórz wersję 3 Ściana"><img src="img/w3-d.webp" width="1440" height="900" alt="Wersja 3 „Ściana” na komputerze" loading="lazy"></a>
+    <a class="mob" href="https://www.odnovastudio.com/p/pictic-w3/" tabindex="-1" aria-hidden="true"><img src="img/w3-m.webp" width="520" height="1125" alt="" loading="lazy"></a>
+  </div>
+  <div class="txt">
+    <p class="no num">3</p>
+    <h2>Wersja 3 <em>„Ściana”</em></h2>
+    <p class="lead">Klient przechodzi wzdłuż ściany salonu. Dziewięć obrazów wisi w prawdziwej skali nad sofą 220 cm, ściana zmienia kolor na narożnikach.</p>
+    <ul><li>Od razu widać, jak duże jest 50, 80 czy 100 cm, bez wyobrażania sobie</li><li>Kliknięcie w obraz na ścianie otwiera jego kartę z rozmiarami i koszykiem</li><li>Ciemne sekcje w kolorach ścian z hero: grafit, terakota, szałwia</li></ul>
+    <div class="go"><a class="btn" href="https://www.odnovastudio.com/p/pictic-w3/">Otwórz wersję 3</a></div>
+    <div class="qr"><svg role="img" aria-label="Kod QR do https://www.odnovastudio.com/p/pictic-w3/" xmlns="http://www.w3.org/2000/svg" ><g transform="scale(4)"><path fill="#fbfbfa" d="M0 0h33v33h-33z"/><path stroke="#1a1918" d="M2 2.5h7m2 0h2m1 0h3m3 0h1m3 0h7m-29 1h1m5 0h1m1 0h6m2 0h1m1 0h1m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h6m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m1 0h1m1 0h1m3 0h1m-21 1h1m5 0h1m1 0h1m1 0h1m1 0h7m1 0h3m2 0h3m-27 1h2m5 0h1m1 0h3m2 0h1m1 0h3m3 0h2m1 0h2m-23 1h3m3 0h1m1 0h5m4 0h1m-23 1h4m1 0h1m4 0h2m2 0h2m2 0h1m1 0h4m1 0h1m-24 1h1m1 0h3m2 0h3m2 0h3m2 0h1m2 0h2m4 0h1m-29 1h2m5 0h1m3 0h2m1 0h3m1 0h3m1 0h1m1 0h1m2 0h2m-29 1h3m2 0h2m1 0h1m1 0h2m1 0h1m1 0h4m1 0h1m2 0h1m1 0h2m-24 1h1m5 0h1m6 0h1m2 0h2m1 0h3m1 0h1m1 0h1m-23 1h3m1 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h2m-27 1h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m1 0h3m1 0h3m-29 1h2m3 0h2m1 0h1m1 0h2m3 0h2m2 0h1m5 0h1m2 0h1m-29 1h1m2 0h2m2 0h1m1 0h4m1 0h1m7 0h3m-25 1h1m2 0h2m1 0h3m6 0h3m2 0h5m1 0h3m-21 1h2m1 0h2m1 0h2m1 0h2m1 0h1m3 0h2m-26 1h7m2 0h4m2 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h1m4 0h2m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h8m1 0h1m-28 1h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m4 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m5 0h1m2 0h2m5 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h3m1 0h4m1 0h1m2 0h5"/></g></svg>
+<p>Zeskanuj telefonem<br><span>odnovastudio.com/p/pictic-w3/</span></p></div>
+  </div>
+</article>
+</div>
+<section class="all"><div class="wrap">
+  <h2>Co mają wszystkie <em>trzy wersje.</em></h2>
+  <div class="grid">
+    <div><h3>Przymierz obraz na ścianie</h3><p>Klient wybiera obraz i rozmiar i widzi go w skali nad sofą albo na zdjęciu własnego pokoju. Zdjęcie zostaje w telefonie, nigdzie się nie wysyła.</p></div>
+    <div><h3>Koszyk bez wychodzenia</h3><p>„Dodaj do koszyka” otwiera mini-koszyk z boku, a „Przejdź do kasy” prowadzi do obecnej kasy WooCommerce.</p></div>
+    <div><h3>Karta obrazu z rozmiarami</h3><p>Pięć rozmiarów od 50 do 100 cm z cenami, zdjęcie we wnętrzu i w skali, przycisk „Przymierz”.</p></div>
+    <div><h3>Konkrety z regulaminu</h3><p>Wysyłka w 3–5 dni roboczych, 14 dni na zwrot, przelew lub HotPay. Tylko to, co jest w Państwa regulaminie.</p></div>
+    <div><h3>Pod Google</h3><p>Nazwy obrazów, ceny i kategorie (do salonu, do sypialni, na prezent) są w treści strony, nie w obrazkach, więc Google je widzi.</p></div>
+    <div><h3>Bez przeprowadzki</h3><p>WordPress, WooCommerce, blog, produkty i zamówienia zostają. Zmienia się wygląd i dochodzi przymierzalnia.</p></div>
+  </div>
+</div></section>
+<section class="next"><div class="wrap">
+  <h2>Jak to <em>dalej wygląda.</em></h2>
+  <ol class="steps">
+    <li><b class="num">1</b><h3>Wybierają Państwo wersję</h3><p>Jedną z trzech albo połączenie, np. hero z wersji 3 i resztę z wersji 2.</p></li>
+    <li><b class="num">2</b><h3>Dopracowuję ją bezpłatnie</h3><p>Według Państwa uwag, w ramach tej samej prezentacji. Płacą Państwo dopiero, gdy strona jest taka, jak chcą.</p></li>
+    <li><b class="num">3</b><h3>Wdrożenie na obecnym sklepie</h3><p>Na Państwa WordPressie, bez przerwy w sprzedaży i bez przenoszenia produktów.</p></li>
+  </ol>
+  <div class="contact"><p>Daniel Popiel, ODNOVA Studio</p><a href="tel:+48503511148">+48 503 511 148</a><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a></div>
+</div></section>
+</main>
+<footer>ODNOVA Studio · odnovastudio.com</footer>
+</body>
+</html>
