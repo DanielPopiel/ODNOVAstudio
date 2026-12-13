@@ -68,3 +68,7 @@
 - Hero: dogrywki Hailuo miały inne tempo niż stare klipy (Plac Nowy po kl. 40 ok. 5× szybciej, Marriott/BMW prawie stały) + nierówne odstępy klatek. Nowa oś `seq.json → tl` liczona z ruchu obrazu (`scratchpad oś.py`, logika: krok ∝ różnica klatek, udział sceny ∝ ruch^0,6). Przejście skanem: obie sceny grają dalej (stara dojeżdża 5 klatek, nowa rusza 5 klatek), wejście i wyjście trafia dokładnie w zwykłą klatkę; maska bez szczelin na końcu.
 - Skan chmury: startuje od zera, gdy model pokaże się na ekranie (top < 82% wys.), najpierw statyw opada na miejsce, potem fala; bez przeskakiwania za przewijaniem.
 - Numer telefonu (kontakt i nagłówek): Geologica 500, ciasny odstęp, w kontakcie gradient marki (Albert Sans był „kichą”).
+
+## Runda 9 (13.12.2026)
+- Przejście między scenami za krótkie („nie widać”) → nakładka 5 → 14 klatek z każdej sceny (ok. 3× dłużej, ok. 9% przewinięcia), obie sceny dalej grają.
+- Jakość: klipy źródłowe to 1080p z AI – ponowny eksport w 1920 px q74 dał minimalną różnicę przy 2× większej wadze (40 MB), więc zostają stare klatki, a miękkość maskują efekty do wyboru: `?fx=ziarno` (domyślny: ziarno filmowe + winieta + lekki kontrast), `?fx=kropki` (obraz przez siatkę kropek 5 px, jak w skanie), `?fx=okno` (kadr w zaokrąglonym oknie na poświacie marki + ziarno). Daniel wybiera.
