@@ -72,9 +72,3 @@
 ## Runda 9 (13.12.2026)
 - Przejście między scenami za krótkie („nie widać”) → nakładka 5 → 14 klatek z każdej sceny (ok. 3× dłużej, ok. 9% przewinięcia), obie sceny dalej grają.
 - Jakość: klipy źródłowe to 1080p z AI – ponowny eksport w 1920 px q74 dał minimalną różnicę przy 2× większej wadze (40 MB), więc zostają stare klatki, a miękkość maskują efekty do wyboru: `?fx=ziarno` (domyślny: ziarno filmowe + winieta + lekki kontrast), `?fx=kropki` (obraz przez siatkę kropek 5 px, jak w skanie), `?fx=okno` (kadr w zaokrąglonym oknie na poświacie marki + ziarno). Daniel wybiera.
-
-## Runda 10 (13.12.2026)
-- Efekty hero (ziarno/kropki/okno) usunięte – Daniel chce oryginalny obraz.
-- Plac Nowy: wycięta dogrywka AI (od ok. połowy kamera skręcała w prawo). Scena 1 = sam oryginalny klip 5,8 s, 12 kl./s (70 czystych klatek, q60). Sekwencja ma teraz 219 klatek, cięcia {69|70} i {138|144}, granice [0,70,142].
-- Przejścia łagodniejsze: WF=20 klatek nakładki, oś (`scratchpad/os2.py`) z SLOW=1.8 i płynnym zwolnieniem ruchu w środku przejścia (bez skoku prędkości na wejściu). Progi kropek skanu wyrównane do rozkładu równomiernego, więc obraz odsłania się równo przez ok. 12% przewijania (wcześniej ok. 3%), miękkie czoło (pasmo .42).
-- `?test` w adresie wystawia `window.__k2(p)` do sprawdzania kadrów skryptem.

@@ -11,11 +11,12 @@
 <meta property="og:image" content="https://www.odnovastudio.com/p/art-tynki/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#161513">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Cpath d='M12 40 Q32 30 52 40 L48 46 Q32 39 16 46Z' fill='%23c79f55'/%3E%3Cpath d='M30 33 L30 20 Q30 16 34 16 L40 16' stroke='%23e9e8e3' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='4' fill='%238d8a83'/%3E%3Cpath d='M23 1 Q13.5 20 23 39 L35 39 Q39 39 39 35 L39 5 Q39 1 35 1Z' fill='%23c79f55'/%3E%3Cpath d='M23 1 Q13.5 20 23 39' stroke='%23f3e6c8' stroke-width='1.6' fill='none'/%3E%3Cpath d='M5 9h9M5 15h6M5 26h8M6 32h5' stroke='%23a8a59e' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
+<noscript><style>.plan .coat{stroke-dashoffset:0}.rooms span{max-height:none;opacity:1;margin-top:8px}</style></noscript>
 <style>
 :root{
   --ink:#161513; --ink-2:#1f1d1a; --lime:#e9e8e3; --lime-2:#dddbd4;
@@ -40,8 +41,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacin
 .hdr.dim{background:rgba(233,232,227,.98)}
 .hdr .wrap{display:flex;align-items:center;gap:30px;height:58px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand svg{width:28px;height:28px;flex:none}
-.brand b{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1}
+.brand .mark{width:30px;height:30px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm small{font-size:.74rem;color:var(--mute-l);margin-top:3px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1;letter-spacing:.01em}
 .nav{display:flex;gap:26px}
 .nav a{text-decoration:none;font-size:.95rem;color:var(--mute-l);transition:color .2s}
 .nav a:hover{color:var(--txt-l)}
@@ -113,15 +116,29 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacin
 .step h3{font-size:1.6rem;margin:18px 0 10px}
 .step p{color:var(--mute-d);font-size:1rem}
 
-/* gdzie */
-.uses{list-style:none;border-top:1px solid rgba(29,27,24,.18)}
-.uses li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:30px 0;border-bottom:1px solid rgba(29,27,24,.18);align-items:baseline;transition:padding-left .4s}
-.uses li:hover{padding-left:12px}
-.uses h3{font-size:clamp(1.7rem,2.8vw,2.5rem)}
-.uses p{color:var(--mute-l);font-size:1.06rem}
-.uses li:hover h3{color:var(--ochre-d)}
-.uses-wrap{display:grid;grid-template-columns:.8fr 1.6fr;gap:clamp(30px,6vw,90px)}
-.uses-wrap h2{position:sticky;top:calc(var(--hdr-h) + 40px);align-self:start}
+/* gdzie: rzut domu */
+.plan-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(30px,5vw,80px);align-items:center}
+.rooms{list-style:none;margin-top:34px}
+.rooms button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:16px 0 16px 18px;border-left:2px solid rgba(29,27,24,.15);transition:border-color .3s,padding .3s}
+.rooms button:focus-visible{outline:2px solid var(--ochre-d);outline-offset:3px}
+.rooms b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.1;color:var(--mute-l);transition:color .3s}
+.rooms span{display:block;color:var(--mute-l);font-size:1rem;max-width:30ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s,opacity .45s,margin .45s}
+.rooms li.on button{border-color:var(--ochre-d);padding-left:24px}
+.rooms li.on b{color:var(--txt-l)}
+.rooms li.on span{max-height:6em;opacity:1;margin-top:8px}
+.no-js .rooms span,.rooms.all span{max-height:none;opacity:1;margin-top:8px}
+.plan{width:100%;height:auto;display:block}
+.plan .wall{stroke:#2b2925;stroke-width:7;fill:none;stroke-linecap:square}
+.plan .thin{stroke:#6a665e;stroke-width:1.4;fill:none}
+.plan .rm{fill:transparent;transition:fill .5s}
+.plan .rm.on{fill:rgba(199,159,85,.16)}
+.plan .coat{stroke:var(--ochre);stroke-width:13;fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1)}
+.plan .coat.on{stroke-dashoffset:0}
+.plan text{font:500 13px var(--sans);fill:#55524b}
+.plan .lbl.on{fill:#1d1b18}
+.plan-note{margin-top:26px;color:var(--mute-l);font-size:1rem;border-top:1px solid rgba(29,27,24,.16);padding-top:18px}
+.plan-note b{font-family:var(--serif);font-weight:400;color:var(--txt-l);font-size:1.25rem}
+@media (max-width:980px){.plan-wrap{grid-template-columns:1fr;gap:26px}.plan-wrap>div{display:contents}.plan-wrap h2{order:1}.plan-fig{order:2}.rooms{order:3;margin-top:0}.plan text{font-size:20px}}
 
 /* kontakt */
 .contact{position:relative;overflow:hidden}
@@ -159,9 +176,7 @@ body.past-hero .mbar{transform:none}
   .steps{grid-template-columns:1fr 1fr}
   .step:nth-child(3){padding-left:0;border-left:0}
   .step:nth-child(n+3){border-top:1px solid rgba(233,232,227,.1);margin-top:20px}
-  .uses-wrap{grid-template-columns:1fr}
-  .uses-wrap h2{position:static}
-  .intro{grid-template-columns:1fr;align-items:start}
+      .intro{grid-template-columns:1fr;align-items:start}
   .contact .strip{width:60%;opacity:.45}
 }
 @media (max-width:760px){
@@ -170,8 +185,7 @@ body.past-hero .mbar{transform:none}
   .tag{font-size:.82rem}
   .hrow{margin-top:18px}
   .lead{font-size:1.02rem}
-  .uses li{grid-template-columns:1fr;gap:8px}
-  .step{padding-right:14px}
+    .step{padding-right:14px}
   .step+.step{padding-left:14px}
   .step .n{font-size:2.8rem}
   footer{padding-bottom:96px}
@@ -201,8 +215,8 @@ body.past-hero .mbar{transform:none}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Art Tynki — na górę strony">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 42 Q32 30 56 42 L51 49 Q32 40 13 49Z" fill="#c79f55"/><path d="M30 34 L30 19 Q30 14 35 14 L43 14" stroke="#1d1b18" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-      <b>Art Tynki</b>
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="4" fill="#8d8a83"/><path d="M23 1 Q13.5 20 23 39 L35 39 Q39 39 39 35 L39 5 Q39 1 35 1Z" fill="#c79f55"/><path d="M23 1 Q13.5 20 23 39" stroke="#f3e6c8" stroke-width="1.6" fill="none"/><path d="M5 9h9M5 15h6M5 26h8M6 32h5" stroke="#a8a59e" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span class="wm"><b>Art Tynki</b><small>tynki dekoracyjne</small></span>
     </a>
     <nav class="nav" aria-label="Główna">
       <a href="#faktury">Faktury</a>
@@ -279,14 +293,41 @@ body.past-hero .mbar{transform:none}
 </section>
 
 <section class="sec light" id="gdzie">
-  <div class="wrap uses-wrap">
-    <h2 class="reveal">Gdzie robi największe wrażenie</h2>
-    <ul class="uses stagger">
-      <li><h3>Salon i ściana TV</h3><p>Jedna ściana w fakturze zmienia cały pokój, bez przebudowy i bez kucia.</p></li>
-      <li><h3>Łazienka</h3><p>Stiuk albo zabezpieczony woskiem tynk zamiast części płytek: jednolita powierzchnia, bez fug.</p></li>
-      <li><h3>Kominek, schody, hol</h3><p>Tam, gdzie światło pada z boku, faktura gra najmocniej.</p></li>
-      <li><h3>Lokale i biura</h3><p>Recepcja, gabinet, restauracja: wykończenie, które klient zapamiętuje.</p></li>
-    </ul>
+  <div class="wrap plan-wrap">
+    <div>
+      <h2 class="reveal">Gdzie robi największe wrażenie</h2>
+      <ul class="rooms" id="rooms">
+        <li class="on"><button type="button" data-r="0" aria-pressed="true"><b>Salon i ściana TV</b><span>Jedna ściana w fakturze zmienia cały pokój, bez przebudowy i bez kucia.</span></button></li>
+        <li><button type="button" data-r="1" aria-pressed="false"><b>Łazienka</b><span>Stiuk albo zabezpieczony woskiem tynk zamiast części płytek: jednolita powierzchnia, bez fug.</span></button></li>
+        <li><button type="button" data-r="2" aria-pressed="false"><b>Hol, schody, kominek</b><span>Tam, gdzie światło pada z boku, faktura gra najmocniej.</span></button></li>
+      </ul>
+    </div>
+    <figure class="plan-fig reveal">
+      <svg class="plan" viewBox="0 0 800 540" role="img" aria-label="Rzut domu z zaznaczonymi ścianami pod tynk dekoracyjny">
+  <rect class="rm" data-r="0" x="44" y="44" width="420" height="452"/>
+  <rect class="rm" data-r="1" x="470" y="44" width="286" height="176"/>
+  <rect class="rm" data-r="2" x="470" y="226" width="286" height="270"/>
+  <!-- meble i detale -->
+  <rect class="thin" x="200" y="300" width="170" height="60" rx="8"/><rect class="thin" x="200" y="300" width="170" height="16" rx="6"/>
+  <rect class="thin" x="230" y="200" width="110" height="60" rx="4"/>
+  <line class="thin" x1="60" y1="210" x2="60" y2="330"/>
+  <rect class="thin" x="600" y="70" width="140" height="60" rx="26"/><circle class="thin" cx="510" cy="180" r="16"/>
+  <g class="thin"><line x1="610" y1="300" x2="740" y2="300"/><line x1="610" y1="330" x2="740" y2="330"/><line x1="610" y1="360" x2="740" y2="360"/><line x1="610" y1="390" x2="740" y2="390"/><line x1="610" y1="420" x2="740" y2="420"/><line x1="610" y1="450" x2="740" y2="450"/><rect x="610" y="270" width="130" height="210"/></g>
+  <rect class="thin" x="490" y="250" width="70" height="34"/>
+  <g class="thin"><line x1="130" y1="36" x2="300" y2="36"/><line x1="130" y1="52" x2="300" y2="52"/><line x1="600" y1="504" x2="700" y2="504"/></g>
+  <!-- ściany -->
+  <path class="wall" d="M44 44 H130 M300 44 H756 V496 H700 M600 496 H44 V44"/>
+  <path class="wall" d="M470 44 V120 M470 170 V496 M470 220 H560 M610 220 H756"/>
+  <!-- ściany pod tynk -->
+  <path class="coat" data-r="0" pathLength="1" d="M44 150 V390"/>
+  <path class="coat" data-r="1" pathLength="1" d="M756 54 V210"/>
+  <path class="coat" data-r="2" pathLength="1" d="M480 236 V486"/>
+  <text class="lbl" data-r="0" x="250" y="440" text-anchor="middle">Salon</text>
+  <text class="lbl" data-r="1" x="600" y="200" text-anchor="middle">Łazienka</text>
+  <text class="lbl" data-r="2" x="535" y="470" text-anchor="middle">Hol</text>
+</svg>
+      <figcaption class="plan-note"><b>Lokale i biura.</b> Recepcja, gabinet, restauracja: wykończenie, które klient zapamiętuje.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -466,6 +507,17 @@ else { /* telefon: przemiana sama, w pętli */
   var t0=performance.now();
   (function loop(now){ var c=((now-t0)/1000)%9; var t = c<1 ? 0 : c<5 ? (c-1)/4 : 1; if(c>8.4) t=0; P=t<1? (1-Math.cos(t*Math.PI))/2 : 1; draw(P); requestAnimationFrame(loop); })(t0);
 }
+
+/* rzut: pomieszczenia */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('#rooms button')), cur=0, auto=null, plan=document.querySelector('.plan');
+  function set(r){ cur=r;
+    btns.forEach(function(b,i){ b.parentElement.classList.toggle('on',i===r); b.setAttribute('aria-pressed',i===r); });
+    plan.querySelectorAll('[data-r]').forEach(function(el){ el.classList.toggle('on', +el.dataset.r===r); }); }
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){ clearInterval(auto); set(i); }); b.addEventListener('mouseenter',function(){ if(matchMedia('(hover:hover)').matches){ clearInterval(auto); set(i);} }); });
+  set(0);
+  if(!RM && 'IntersectionObserver' in window){ var started=false; new IntersectionObserver(function(es){ if(es[0].isIntersecting && !started){ started=true; auto=setInterval(function(){ set((cur+1)%3); },4200); } }).observe(plan); }
+})();
 
 /* pasek mobilny i dociemnienie nagłówka */
 function onScroll(){
