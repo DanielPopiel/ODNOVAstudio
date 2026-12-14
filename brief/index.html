@@ -33,7 +33,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0;font-w
 .top .who{margin-left:auto;font-size:.875rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .top .who b{color:var(--text);font-weight:600}
 .bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
-.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s var(--ease)}
+.bar i{display:block;height:100%;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 
 /* ---------- layout ---------- */
 .shell{display:grid;grid-template-columns:270px 1fr;gap:clamp(28px,5vw,72px);padding:clamp(28px,5vw,64px) 0 120px;align-items:start}
@@ -774,7 +774,7 @@ function go(i,noscroll){
   var c=steps[cur].querySelector('.ctr');
   if(c)c.textContent=cur<SUM?String(cur).padStart(2,'0')+' / '+String(LAST_Q).padStart(2,'0')+' · '+steps[cur].dataset.title:'Ostatni krok';
   railItems.forEach(function(li,k){li.classList.toggle('cur',k===cur);li.classList.toggle('done',k<cur)});
-  fill.style.width=(cur>=SUM?100:cur/(SUM)*100)+'%';
+  fill.style.transform='scaleX('+(cur>=SUM?1:cur/SUM)+')';
   back.style.display=cur===0||cur===DONE?'none':'';
   document.getElementById('nav').style.display=cur===DONE?'none':'';
   next.className='btn '+(cur===SUM?'btn-a':'btn-p');
