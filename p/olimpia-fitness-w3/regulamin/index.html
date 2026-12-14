@@ -726,6 +726,15 @@ body{background:var(--bg)}
 .reg-ol.kroki li::before{content:counter(list-item);top:10px;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:1.2rem;line-height:1}
 .reg-page .wp-block-post-content a,.reg-note a,.faq p a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .reg-page .wp-block-post-content .reg-nav a,.reg-page .wp-block-post-content .btn{text-decoration:none}
+.reg-page .wp-block-post-content .btn.p{color:var(--onacc)}
+.reg-page .wp-block-post-content .btn.g{color:var(--ink)}
+.reg-shot{display:inline-block;position:relative;margin:12px 0 4px;width:min(100%,420px);border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);cursor:zoom-in;vertical-align:top}
+.reg-shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+.reg-shot::after{content:"Powiększ";position:absolute;right:8px;bottom:8px;background:rgba(10,10,10,.85);color:var(--ink);font:600 .8rem/1 var(--sans);padding:6px 9px;border-radius:4px;opacity:.85;transition:background .25s,color .25s}
+.reg-shot:hover img{transform:scale(1.03)}.reg-shot:hover::after{background:var(--acc);color:var(--onacc);opacity:1}
+.reg-lb{position:fixed;inset:0;z-index:300;background:rgba(5,5,5,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out;opacity:0;transition:opacity .3s}
+.reg-lb.on{opacity:1}.reg-lb img{max-width:min(1400px,100%);max-height:calc(100vh - 48px);border-radius:var(--rad);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.reg-lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:28px;line-height:1;cursor:pointer}
 .reg-page .wp-block-post-content .reg-nav a[aria-current]{color:var(--onacc)}
 .reg-uwaga{margin-top:14px;padding:14px 16px 14px 18px;border-radius:var(--rad);background:rgba(242,194,48,.1);border-left:4px solid var(--acc);max-width:74ch}
 .reg-uwaga::before{content:"Uwaga: ";font-weight:700;color:var(--acc)}
@@ -741,7 +750,7 @@ body{background:var(--bg)}
 .reg-cta .acts{margin:0}
 .reg-note{margin-top:6px}
 @media(max-width:760px){.reg-print{display:none}.reg-nav a{flex:1 1 auto}.reg-cta{padding:22px 18px}.reg-cta>.wp-block-buttons,.reg-cta>.acts{width:100%}.reg-cta .btn{flex:1}.reg-ol li{padding-left:3rem}}
-@media print{.fixtop,.foot,.mbar,.mk-wp,.mk-panel,.reg-nav,.reg-cta,.reg-en,.pre,.loader{display:none!important}html,body{background:#fff!important}.wpis{padding:0!important}.reg-page *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important}.reg-ol li{break-inside:avoid}}
+@media print{.fixtop,.foot,.mbar,.mk-wp,.mk-panel,.reg-nav,.reg-cta,.reg-en,.pre,.loader,.reg-shot{display:none!important}html,body{background:#fff!important}.wpis{padding:0!important}.reg-page *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important}.reg-ol li{break-inside:avoid}}
 </style>
 
 
@@ -906,7 +915,9 @@ body{background:var(--bg)}
 !function(e,t){if("function"==typeof define&&define.amd)define("hoverintent",["module"],t);else if("undefined"!=typeof exports)t(module);else{var n={exports:{}};t(n),e.hoverintent=n.exports}}(this,function(e){"use strict";var t=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var o in n)Object.prototype.hasOwnProperty.call(n,o)&&(e[o]=n[o])}return e};e.exports=function(e,n,o){function i(e,t){return y&&(y=clearTimeout(y)),b=0,p?void 0:o.call(e,t)}function r(e){m=e.clientX,d=e.clientY}function u(e,t){if(y&&(y=clearTimeout(y)),Math.abs(h-m)+Math.abs(E-d)<x.sensitivity)return b=1,p?void 0:n.call(e,t);h=m,E=d,y=setTimeout(function(){u(e,t)},x.interval)}function s(t){return L=!0,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1!==b&&(h=t.clientX,E=t.clientY,e.addEventListener("mousemove",r,!1),y=setTimeout(function(){u(e,t)},x.interval)),this}function c(t){return L=!1,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1===b&&(y=setTimeout(function(){i(e,t)},x.timeout)),this}function v(t){L||(p=!0,n.call(e,t))}function a(t){!L&&p&&(p=!1,o.call(e,t))}function f(){e.addEventListener("focus",v,!1),e.addEventListener("blur",a,!1)}function l(){e.removeEventListener("focus",v,!1),e.removeEventListener("blur",a,!1)}var m,d,h,E,L=!1,p=!1,T={},b=0,y=0,x={sensitivity:7,interval:100,timeout:0,handleFocus:!1};return T.options=function(e){var n=e.handleFocus!==x.handleFocus;return x=t({},x,e),n&&(x.handleFocus?f():l()),T},T.remove=function(){e&&(e.removeEventListener("mouseover",s,!1),e.removeEventListener("mouseout",c,!1),l())},e&&(e.addEventListener("mouseover",s,!1),e.addEventListener("mouseout",c,!1)),T}});
 </script>
 
-<script>try{
+<script>try{document.addEventListener('click',function(e){var a=e.target.closest('.reg-shot');if(!a)return;e.preventDefault();var o=document.createElement('div');o.className='reg-lb';o.innerHTML='<img alt=""><button type="button" aria-label="Zamknij">×</button>';o.querySelector('img').src=a.getAttribute('href');o.querySelector('img').alt=a.querySelector('img').alt;document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});function z(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')z()}o.addEventListener('click',z);document.addEventListener('keydown',k);o.querySelector('button').focus()});
+}catch(e){}
+try{
 (function(){
 var d=document;
 /* 1. hero: teksty slajdów do jednej warstwy .ht (jak w statycznej W3), słowa nagłówków do animacji, kropki i strzałki */

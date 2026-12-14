@@ -726,6 +726,15 @@ body{background:var(--bg)}
 .reg-ol.kroki li::before{content:counter(list-item);top:10px;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:1.2rem;line-height:1}
 .reg-page .wp-block-post-content a,.reg-note a,.faq p a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .reg-page .wp-block-post-content .reg-nav a,.reg-page .wp-block-post-content .btn{text-decoration:none}
+.reg-page .wp-block-post-content .btn.p{color:var(--onacc)}
+.reg-page .wp-block-post-content .btn.g{color:var(--ink)}
+.reg-shot{display:inline-block;position:relative;margin:12px 0 4px;width:min(100%,420px);border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);cursor:zoom-in;vertical-align:top}
+.reg-shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+.reg-shot::after{content:"Powiększ";position:absolute;right:8px;bottom:8px;background:rgba(10,10,10,.85);color:var(--ink);font:600 .8rem/1 var(--sans);padding:6px 9px;border-radius:4px;opacity:.85;transition:background .25s,color .25s}
+.reg-shot:hover img{transform:scale(1.03)}.reg-shot:hover::after{background:var(--acc);color:var(--onacc);opacity:1}
+.reg-lb{position:fixed;inset:0;z-index:300;background:rgba(5,5,5,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out;opacity:0;transition:opacity .3s}
+.reg-lb.on{opacity:1}.reg-lb img{max-width:min(1400px,100%);max-height:calc(100vh - 48px);border-radius:var(--rad);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.reg-lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:28px;line-height:1;cursor:pointer}
 .reg-page .wp-block-post-content .reg-nav a[aria-current]{color:var(--onacc)}
 .reg-uwaga{margin-top:14px;padding:14px 16px 14px 18px;border-radius:var(--rad);background:rgba(242,194,48,.1);border-left:4px solid var(--acc);max-width:74ch}
 .reg-uwaga::before{content:"Uwaga: ";font-weight:700;color:var(--acc)}
@@ -741,7 +750,7 @@ body{background:var(--bg)}
 .reg-cta .acts{margin:0}
 .reg-note{margin-top:6px}
 @media(max-width:760px){.reg-print{display:none}.reg-nav a{flex:1 1 auto}.reg-cta{padding:22px 18px}.reg-cta>.wp-block-buttons,.reg-cta>.acts{width:100%}.reg-cta .btn{flex:1}.reg-ol li{padding-left:3rem}}
-@media print{.fixtop,.foot,.mbar,.mk-wp,.mk-panel,.reg-nav,.reg-cta,.reg-en,.pre,.loader{display:none!important}html,body{background:#fff!important}.wpis{padding:0!important}.reg-page *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important}.reg-ol li{break-inside:avoid}}
+@media print{.fixtop,.foot,.mbar,.mk-wp,.mk-panel,.reg-nav,.reg-cta,.reg-en,.pre,.loader,.reg-shot{display:none!important}html,body{background:#fff!important}.wpis{padding:0!important}.reg-page *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important}.reg-ol li{break-inside:avoid}}
 </style>
 
 
@@ -802,19 +811,19 @@ body{background:var(--bg)}
 <div class="wp-block-group reg-sec is-layout-flow wp-block-group-is-layout-flow">
 <h2 class="wp-block-heading reg-h" data-edytuj="tekst">Masz już karnet? Aktywuj konto</h2>
 <ol class="wp-block-list reg-ol kroki" data-edytuj="lista">
-<li>Wejdź do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> i kliknij „Login”.</li>
+<li>Wejdź do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> i kliknij „Login”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-11.jpg"><img alt="Ekran logowania do Strefy klienta" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-11.jpg"/></a></li>
 <li>Loginem jest e-mail podany przy zakładaniu karnetu.</li>
-<li>Zresetuj hasło. Nowe przyjdzie na Twój e-mail, a po zalogowaniu możesz je zmienić.</li>
+<li>Zresetuj hasło. Nowe przyjdzie na Twój e-mail, a po zalogowaniu możesz je zmienić.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-12.jpg"><img alt="Ekran resetowania hasła" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-12.jpg"/></a></li>
 </ol>
 </div>
 <div class="wp-block-group reg-sec is-layout-flow wp-block-group-is-layout-flow">
 <h2 class="wp-block-heading reg-h" data-edytuj="tekst">Nowy klient: załóż konto</h2>
 <ol class="wp-block-list reg-ol kroki" data-edytuj="lista">
 <li>Wejdź do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> i kliknij „Kup karnet”.</li>
-<li>Wybierz datę rozpoczęcia karnetu (od dnia rejestracji) i kliknij „Dalej”.</li>
-<li>Wybierz rodzaj karnetu, który chcesz kupić.</li>
-<li>Wypełnij dane osobowe i kliknij „Kup i zapłać”.</li>
-<li>Zapłać online. Po płatności możesz zapisywać się na zajęcia.</li>
+<li>Wybierz datę rozpoczęcia karnetu (od dnia rejestracji) i kliknij „Dalej”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-19.jpg"><img alt="Wybór daty rozpoczęcia karnetu" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-19.jpg"/></a></li>
+<li>Wybierz rodzaj karnetu, który chcesz kupić.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-23.jpg"><img alt="Wybór rodzaju karnetu" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-23.jpg"/></a></li>
+<li>Wypełnij dane osobowe i kliknij „Kup i zapłać”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-24.jpg"><img alt="Formularz danych osobowych" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-24.jpg"/></a></li>
+<li>Zapłać online. Po płatności możesz zapisywać się na zajęcia.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-28.jpg"><img alt="Podsumowanie i wybór płatności" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-28.jpg"/></a></li>
 </ol>
 <p class="reg-uwaga wp-block-paragraph" data-edytuj="tekst">Wpisz poprawne dane: na ich podstawie weryfikujemy Cię przy wejściu na zajęcia. Potwierdzenie założenia konta z hasłem przyjdzie e-mailem; hasło zmienisz po zalogowaniu.</p>
 </div>
@@ -823,26 +832,26 @@ body{background:var(--bg)}
 <p class="reg-wst wp-block-paragraph" data-edytuj="tekst">Dla posiadaczy kart Multisport, FitProfit, FitSport i OK System.</p>
 <ol class="wp-block-list reg-ol kroki" data-edytuj="lista">
 <li>Wejdź do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> i kliknij „Kup karnet”.</li>
-<li>Wybierz datę rozpoczęcia karnetu (od dnia rejestracji) i kliknij „Dalej”.</li>
-<li>Wybierz opcję „Partner”.</li>
-<li>Kliknij „Dalej”.</li>
-<li>Wypełnij dane osobowe i kliknij „Dalej”. Teraz możesz zapisywać się na zajęcia.</li>
+<li>Wybierz datę rozpoczęcia karnetu (od dnia rejestracji) i kliknij „Dalej”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-19.jpg"><img alt="Wybór daty rozpoczęcia karnetu" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-19.jpg"/></a></li>
+<li>Wybierz opcję „Partner”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-35.jpg"><img alt="Wybór opcji Partner" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-35.jpg"/></a></li>
+<li>Kliknij „Dalej”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-36.jpg"><img alt="Przejście dalej z kartą partnerską" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-36.jpg"/></a></li>
+<li>Wypełnij dane osobowe i kliknij „Dalej”. Teraz możesz zapisywać się na zajęcia.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-24.jpg"><img alt="Formularz danych osobowych" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-24.jpg"/></a></li>
 </ol>
 <p class="reg-uwaga wp-block-paragraph" data-edytuj="tekst">Wpisz poprawne dane: na ich podstawie weryfikujemy Cię przy wejściu na zajęcia. Potwierdzenie założenia konta z hasłem przyjdzie e-mailem; hasło zmienisz po zalogowaniu.</p>
 </div>
 <div class="wp-block-group reg-sec is-layout-flow wp-block-group-is-layout-flow">
 <h2 class="wp-block-heading reg-h" data-edytuj="tekst">Zapis na zajęcia</h2>
 <ol class="wp-block-list reg-ol kroki" data-edytuj="lista">
-<li>Wpłać kaucję 20 zł: gotówką lub kartą w recepcji albo online. Online: po zalogowaniu kliknij „Doładuj portfel”, a system przekieruje Cię do płatności.</li>
-<li>Wybierz kalendarz zajęć.</li>
-<li>Kliknij zajęcia w dniu, w którym chcesz ćwiczyć.</li>
-<li>Kliknij „Zapisz się”. Zarezerwowane miejsce będzie na Ciebie czekać 😉</li>
+<li>Wpłać kaucję 20 zł: gotówką lub kartą w recepcji albo online. Online: po zalogowaniu kliknij „Doładuj portfel”, a system przekieruje Cię do płatności.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-44.jpg"><img alt="Doładowanie portfela w Strefie klienta" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-44.jpg"/></a></li>
+<li>Wybierz kalendarz zajęć.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-49.jpg"><img alt="Menu Strefy klienta z kalendarzem zajęć" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-49.jpg"/></a></li>
+<li>Kliknij zajęcia w dniu, w którym chcesz ćwiczyć.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-50.jpg"><img alt="Kalendarz zajęć fitness" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-50.jpg"/></a></li>
+<li>Kliknij „Zapisz się”. Zarezerwowane miejsce będzie na Ciebie czekać 😉<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-56.jpg"><img alt="Okno zajęć z przyciskiem Zapisz się" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-56.jpg"/></a></li>
 </ol>
 <p class="reg-uwaga wp-block-paragraph" data-edytuj="tekst">Po wpłacie kaucji możesz zapisać się na 1 zajęcia. Przy najbliższej wizycie powiedz w recepcji o wpłaconej kaucji, a odblokujemy zapisy na 10 zajęć do przodu.</p>
 </div>
 <div class="wp-block-group reg-sec is-layout-flow wp-block-group-is-layout-flow">
 <h2 class="wp-block-heading reg-h" data-edytuj="tekst">Odwołanie rezerwacji</h2>
-<p class="wp-block-paragraph" data-edytuj="tekst">Jeśli nie możesz przyjść, odwołaj rezerwację: zwolnisz miejsce dla innego Klubowicza. Po zalogowaniu do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> zobaczysz listę zajęć, na które jesteś zapisany. Aby zrezygnować, kliknij „Odwołaj rezerwację”.</p>
+<p class="wp-block-paragraph" data-edytuj="tekst">Jeśli nie możesz przyjść, odwołaj rezerwację: zwolnisz miejsce dla innego Klubowicza. Po zalogowaniu do <a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefy klienta</a> zobaczysz listę zajęć, na które jesteś zapisany. Aby zrezygnować, kliknij „Odwołaj rezerwację”.<br/><a class="reg-shot" href="../assets/demo/regulamin/zapisy-60.jpg"><img alt="Lista rezerwacji z opcją odwołania" decoding="async" loading="lazy" src="../assets/demo/regulamin/zapisy-60.jpg"/></a></p>
 <ol class="wp-block-list reg-ol" data-edytuj="lista">
 <li>Rezygnację można zgłosić najpóźniej 3 godziny przed rozpoczęciem zajęć.</li>
 <li>Jeśli nie odwołasz zajęć, przepada kaucja w wysokości 20 zł.</li>
@@ -918,7 +927,9 @@ body{background:var(--bg)}
 !function(e,t){if("function"==typeof define&&define.amd)define("hoverintent",["module"],t);else if("undefined"!=typeof exports)t(module);else{var n={exports:{}};t(n),e.hoverintent=n.exports}}(this,function(e){"use strict";var t=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var o in n)Object.prototype.hasOwnProperty.call(n,o)&&(e[o]=n[o])}return e};e.exports=function(e,n,o){function i(e,t){return y&&(y=clearTimeout(y)),b=0,p?void 0:o.call(e,t)}function r(e){m=e.clientX,d=e.clientY}function u(e,t){if(y&&(y=clearTimeout(y)),Math.abs(h-m)+Math.abs(E-d)<x.sensitivity)return b=1,p?void 0:n.call(e,t);h=m,E=d,y=setTimeout(function(){u(e,t)},x.interval)}function s(t){return L=!0,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1!==b&&(h=t.clientX,E=t.clientY,e.addEventListener("mousemove",r,!1),y=setTimeout(function(){u(e,t)},x.interval)),this}function c(t){return L=!1,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1===b&&(y=setTimeout(function(){i(e,t)},x.timeout)),this}function v(t){L||(p=!0,n.call(e,t))}function a(t){!L&&p&&(p=!1,o.call(e,t))}function f(){e.addEventListener("focus",v,!1),e.addEventListener("blur",a,!1)}function l(){e.removeEventListener("focus",v,!1),e.removeEventListener("blur",a,!1)}var m,d,h,E,L=!1,p=!1,T={},b=0,y=0,x={sensitivity:7,interval:100,timeout:0,handleFocus:!1};return T.options=function(e){var n=e.handleFocus!==x.handleFocus;return x=t({},x,e),n&&(x.handleFocus?f():l()),T},T.remove=function(){e&&(e.removeEventListener("mouseover",s,!1),e.removeEventListener("mouseout",c,!1),l())},e&&(e.addEventListener("mouseover",s,!1),e.addEventListener("mouseout",c,!1)),T}});
 </script>
 
-<script>try{
+<script>try{document.addEventListener('click',function(e){var a=e.target.closest('.reg-shot');if(!a)return;e.preventDefault();var o=document.createElement('div');o.className='reg-lb';o.innerHTML='<img alt=""><button type="button" aria-label="Zamknij">×</button>';o.querySelector('img').src=a.getAttribute('href');o.querySelector('img').alt=a.querySelector('img').alt;document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on')});function z(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')z()}o.addEventListener('click',z);document.addEventListener('keydown',k);o.querySelector('button').focus()});
+}catch(e){}
+try{
 (function(){
 var d=document;
 /* 1. hero: teksty slajdów do jednej warstwy .ht (jak w statycznej W3), słowa nagłówków do animacji, kropki i strzałki */
