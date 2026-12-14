@@ -1,0 +1,27 @@
+# FB ODNOVAstudio – ciekawostki i rolki (Windsor.ai)
+
+Konto: `facebook_organic`, strona 1522960887556560. Posty z linkiem robi osobny automat (7:30) – ten plik ich nie dotyczy.
+
+## Ciekawostki ze zdjęciem – wtorek 12:30 (11:30 UTC zimą, 10:30 UTC latem)
+- Teksty: `Documents\Claude\ODNOVA FB\ciekawostki\teksty-postow.md` (#02 poprawiony 14.12: „darmowy projekt”, nie „3 projekty”).
+- Grafiki publicznie: `https://www.odnovastudio.com/media/fb/ciekawostki/<plik>.png` (repo: `media/fb/ciekawostki/`).
+- Akcja: `create_photo_post` z `image_url`, `caption`, `scheduled_publish_time`. Facebook przyjmuje 10 min – 29 dni naprzód.
+- Każdy post najpierw do „ok” Daniela.
+
+| # | Plik | Data | Status |
+|---|---|---|---|
+| 01 | 01_lorem_ipsum.png | 2026-12-15 | czeka na „ok” |
+| 02 | 02_50ms.png | 2026-12-22 | czeka na „ok” |
+| 03 | 03_pierwsza_strona.png | 2026-12-29 | czeka na „ok” |
+| 04 | 04_przycisk_300mln.png | 2027-01-05 | czeka na „ok” |
+| 05 | 05_404.png | 2027-01-12 | czeka na „ok” |
+| 06 | 06_hamburger.png | 2027-01-19 | czeka na „ok” (planować po 21.12 – limit 29 dni) |
+
+Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym stylu (1080x1350).
+
+## Rolki – raz w tygodniu
+- Generator: `python -X utf8 _firma/narzedzia/rolka_scroll.py <strona> <wyjście.mp4> --hak "Linia|kursywa" [--muzyka house_soft] [--sek 19] [--ukryj "selektor"]`
+  (Playwright, widok telefonu 1080x1920, czas strony zatrzymany i przesuwany co klatkę → płynne animacje; hak, plansza końcowa ODNOVA, muzyka Pixabay).
+- Pokazujemy tylko realizacje (opłaceni klienci) albo makiety bez nazw firm (`--ukryj` na logo i nazwy).
+- Facebook nie planuje rolek przez API: `create_reel` publikuje od razu, więc wysyłka musi ruszyć o godzinie publikacji.
+- 14.12: próba `Documents\Claude\ODNOVA FB\rolki\proba-01.mp4` (realizacja Meble Świerkosz r11, 24 s) – czeka na akceptację.
