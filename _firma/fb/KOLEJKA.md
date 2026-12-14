@@ -6,15 +6,15 @@ Konto: `facebook_organic`, strona 1522960887556560. Posty z linkiem robi osobny 
 - Teksty: `Documents\Claude\ODNOVA FB\ciekawostki\teksty-postow.md` (#02 poprawiony 14.12: „darmowy projekt”, nie „3 projekty”).
 - Grafiki publicznie: `https://www.odnovastudio.com/media/fb/ciekawostki/<plik>.png` (repo: `media/fb/ciekawostki/`).
 - Akcja: `create_photo_post` z `image_url`, `caption`, `scheduled_publish_time`. Facebook przyjmuje 10 min – 29 dni naprzód.
-- Każdy post najpierw do „ok” Daniela.
+- Każdy post najpierw do „ok” Daniela. #01–#05 zaplanowane 14.12 po „tak” (sprawdzisz: `list_scheduled_posts`).
 
 | # | Plik | Data | Status |
 |---|---|---|---|
-| 01 | 01_lorem_ipsum.png | 2026-12-15 | czeka na „ok” |
-| 02 | 02_50ms.png | 2026-12-22 | czeka na „ok” |
-| 03 | 03_pierwsza_strona.png | 2026-12-29 | czeka na „ok” |
-| 04 | 04_przycisk_300mln.png | 2027-01-05 | czeka na „ok” |
-| 05 | 05_404.png | 2027-01-12 | czeka na „ok” |
+| 01 | 01_lorem_ipsum.png | 2026-12-15 | zaplanowany 14.12 |
+| 02 | 02_50ms.png | 2026-12-22 | zaplanowany 14.12 |
+| 03 | 03_pierwsza_strona.png | 2026-12-29 | zaplanowany 14.12 |
+| 04 | 04_przycisk_300mln.png | 2027-01-05 | zaplanowany 14.12 |
+| 05 | 05_404.png | 2027-01-12 | zaplanowany 14.12 |
 | 06 | 06_hamburger.png | 2027-01-19 | czeka na „ok” (planować po 21.12 – limit 29 dni) |
 
 Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym stylu (1080x1350).
