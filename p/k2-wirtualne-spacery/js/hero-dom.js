@@ -11,10 +11,13 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOB = matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)').matches;
 const HOVER = matchMedia('(hover:hover)').matches;
 const TEST = new URLSearchParams(location.search).has('test');
+/* warianty: dom = A „Skan” (prawdziwe kolory), dom2 = B „Hologram” (świecące punkty w kolorach marki), dom3 = C „Z rzutu w 3D” (rzut, z którego rosną ściany) */
+const V = (new URLSearchParams(location.search).get('hero') || 'dom').toLowerCase();
+const HOLO = V === 'dom2', RISE = V === 'dom3';
 
-hero.classList.remove('fly', 'win'); hero.classList.add('alt', 'alt-dom', 'fly');
+hero.classList.remove('fly', 'win'); hero.classList.add('alt', 'alt-dom', 'alt-' + V, 'fly');
 hero.style.height = (MOB ? 430 : 480) + 'vh';
-stage.style.background = 'radial-gradient(120% 90% at 60% 45%,#14141f 0%,#09090f 55%,#050508 100%)';
+stage.style.background = HOLO ? 'radial-gradient(110% 90% at 62% 48%,#151230 0%,#08071a 55%,#030308 100%)' : 'radial-gradient(120% 90% at 60% 45%,#14141f 0%,#09090f 55%,#050508 100%)';
 
 /* ───────── geometria mieszkania (metry; 11 × 8 m, wys. 2,7 m) ───────── */
 const H = 2.7, CX = 5.5, CZ = 4;
@@ -185,15 +188,15 @@ const dpr = Math.min(devicePixelRatio || 1, MOB ? 2 : 1.75); R.setPixelRatio(dpr
 const scene = new THREE.Scene(), FOV = MOB ? 52 : 40, cam = new THREE.PerspectiveCamera(FOV, 1, .05, 120);
 const TR = 24;
 const U = {
-  uRev: { value: [0, 0, 0, 0, 0] }, uT: { value: 0 }, uF: { value: 1 }, uW: { value: MOB ? .072 : .046 }, uMaxPx: { value: 14 },
-  uPlan: { value: 0 }, uDust: { value: 0 }, uCam: { value: new THREE.Vector3() },
+  uRev: { value: [0, 0, 0, 0, 0] }, uT: { value: 0 }, uF: { value: 1 }, uW: { value: HOLO ? (MOB ? .05 : .03) : (MOB ? .072 : .046) }, uMaxPx: { value: 14 },
+  uPlan: { value: 0 }, uDust: { value: 0 }, uHolo: { value: HOLO ? 1 : 0 }, uRise: { value: RISE ? 0 : 9 }, uDrop: { value: RISE ? 0 : 9 }, uCam: { value: new THREE.Vector3() },
   uTO: { value: Array.from({ length: TR }, () => new THREE.Vector4(0, 0, 0, -99)) }, uTD: { value: Array.from({ length: TR }, () => new THREE.Vector3(0, 0, -1)) },
 };
 const mat = new THREE.ShaderMaterial({
   uniforms: U,
   vertexShader: `
 attribute vec3 aCol; attribute vec3 aN; attribute vec4 aS;
-uniform float uRev[5]; uniform float uT, uF, uW, uMaxPx, uPlan, uDust; uniform vec3 uCam;
+uniform float uRev[5]; uniform float uT, uF, uW, uMaxPx, uPlan, uDust, uHolo, uRise, uDrop; uniform vec3 uCam;
 uniform vec4 uTO[${TR}]; uniform vec3 uTD[${TR}];
 varying vec3 vC; varying float vA; varying float vPx;
 vec3 brand(float x){ vec3 a=vec3(.827,.078,.365), b=vec3(.514,.141,.514), c=vec3(.035,.576,.984); return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.); }
@@ -204,6 +207,13 @@ void main(){
   float e=rev-d, vis=step(0.,e), fr=vis*(1.-smoothstep(0.,.75,e));
   /* punkt „wpada” na miejsce z lekkim opóźnieniem za czołem fali */
   p.y+=fr*fr*(.06+.1*r);
+  /* C: ściany rosną z linii rzutu, meble spadają na miejsce (każdy punkt z małym opóźnieniem) */
+  float drop=1.;
+  if(uRise<8.){
+    float del=r*.18+(position.x+5.5)/11.*.32+(position.z+4.)/8.*.1;
+    if((kind>.5&&kind<1.5)||(kind>2.5&&kind<3.5)){ float k=clamp((uRise-del)/.5,0.,1.); k=1.-pow(1.-k,3.); p.y*=k; }
+    if(kind>1.5&&kind<2.5||kind>4.5){ float k=clamp((uDrop-del*1.4)/.45,0.,1.); drop=k; k=1.-pow(1.-k,4.); p.y+=(1.-k)*(3.5+r*2.5); }
+  }
   /* domek dla lalek: ściana zewnętrzna między kamerą a wnętrzem znika */
   float cut=1.; if(dot(aN,aN)>.1){ cut=1.-smoothstep(-.3,1.1,dot(aN,uCam-p)); }
   /* pył pod kursorem: ślad z ostatniej sekundy-dwóch, każdy punkt wraca w swoim tempie */
@@ -227,14 +237,23 @@ void main(){
   vec3 pc=pk<0.?vec3(1.):c*pk; c=mix(c,pc,uPlan);
   c=mix(c,brand(aS.x/4.),fr*.85)+fr*fr*.25;
   c=mix(c,brand(r)*1.15,best*.65);
-  vC=c; vA=vis*cut;
+  if(uHolo>.5){
+    float lu=dot(aCol,vec3(.3,.59,.11)); vec3 g=brand(clamp((position.x+5.5)/11.*.75+(position.z+4.)/8.*.25,0.,1.));
+    float band=exp(-pow((p.y-mod(uT*.9,4.2)+.6)*5.,2.));
+    c=mix(g*(.35+1.05*lu+(kind<.5?.18:0.)),vec3(1.),pk<0.?uPlan:0.)*(1.+band*.9)+fr*.3+best*g*.6;
+  }
+  vC=c; vA=vis*cut*drop;
   if(vA<.004) gl_Position=vec4(2.,2.,2.,1.);
 }`,
   fragmentShader: `
 varying vec3 vC; varying float vA; varying float vPx;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
-void main(){ vec2 q=gl_PointCoord-.5; if(vPx>3.5&&dot(q,q)>.25) discard; if(vA<.999&&hash(gl_FragCoord.xy)>vA) discard; gl_FragColor=vec4(vC,1.); }`,
+uniform float uHolo;
+void main(){ vec2 q=gl_PointCoord-.5;
+  if(uHolo>.5){ float rr=length(q); if(rr>.5) discard; gl_FragColor=vec4(vC*smoothstep(.5,.05,rr)*vA*.5,1.); return; }
+  if(vPx>3.5&&dot(q,q)>.25) discard; if(vA<.999&&hash(gl_FragCoord.xy)>vA) discard; gl_FragColor=vec4(vC,1.); }`,
 });
+if (HOLO) { mat.transparent = true; mat.depthWrite = false; mat.blending = THREE.AdditiveBlending; }
 const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
 
 /* podłoga studia: delikatna siatka z kropek, gaśnie z odległością */
@@ -281,7 +300,14 @@ const hud = document.createElement('div'); hud.className = 'dhud'; hud.setAttrib
 /* ───────── kamera: klatki kluczowe (cel, odchylenie, nachylenie, odległość ×D) ───────── */
 let D = 16;
 const QY = MOB ? Math.PI / 2 : 0; // na telefonie model obrócony dłuższym bokiem w pion
-const KF = [
+const KF = RISE ? [
+  { s: 0, t: [0, 0, .05], yaw: QY, pit: 1.53, d: MOB ? 1.3 : 1.02 },
+  { s: .07, t: [0, 0, .05], yaw: QY, pit: 1.53, d: MOB ? 1.25 : 1.02 },
+  { s: .34, t: [0, .4, 0], yaw: MOB ? .95 : -.3, pit: .68, d: MOB ? .82 : 1 },
+  { s: .62, t: [0, .4, 0], yaw: MOB ? 1.9 : .55, pit: .6, d: MOB ? .8 : .96 },
+  { s: .8, t: [-1.2, .5, -.6], yaw: MOB ? 1.2 : .2, pit: .5, d: MOB ? .62 : .7 },
+  { s: 1, t: [-2.3, 1.0, -1.3], yaw: -.18, pit: .08, abs: 3.6 },
+] : [
   { s: 0, t: [-2.2, .5, -1.0], yaw: -.62, pit: .6, d: MOB ? .5 : .62 },
   { s: .34, t: [0, .4, 0], yaw: MOB ? .95 : -.3, pit: .68, d: MOB ? .82 : 1 },
   { s: .56, t: [0, .4, 0], yaw: MOB ? 1.9 : .55, pit: .6, d: MOB ? .8 : .96 },
@@ -328,19 +354,24 @@ function pushTrail(t) {
 }
 
 /* ───────── teksty etapów ───────── */
-const STG = [
+const STG = RISE ? [
+  ['Rzut z wymiarami', () => '85,7 m² · 4 pomieszczenia'],
+  ['Ściany rosną', () => 'z rzutu powstaje bryła'],
+  ['Model 3D', () => 'widok „domku dla lalek”'],
+  ['Spacer 3D', () => 'klient wchodzi do środka'],
+] : [
   ['Skan kamerą Matterport', i => 'pozycja ' + (i + 1) + ' z 5 · ' + SPOTN[i]],
   ['Model 3D', () => 'widok „domku dla lalek”'],
   ['Rzut z wymiarami', () => '85,7 m² · 4 pomieszczenia'],
   ['Spacer 3D', () => 'klient wchodzi do środka'],
 ];
-$('#ticks').innerHTML = [.34, .58, .82].map(g => `<b style="left:${g * 100}%"></b>`).join('');
+$('#ticks').innerHTML = (RISE ? [.08, .34, .82] : [.34, .58, .82]).map(g => `<b style="left:${g * 100}%"></b>`).join('');
 const fin = $('#final');
-fin.querySelector('h2').textContent = 'To był skan. Twoje wnętrze może być następne.';
+fin.querySelector('h2').textContent = RISE ? 'Z rzutu do spaceru. Twoje wnętrze może być następne.' : 'To był skan. Twoje wnętrze może być następne.';
 fin.querySelector('p').textContent = 'Spacer 3D, widok „domku dla lalek” i rzut z wymiarami powstają z jednego skanu kamerą Matterport.';
 const fb = fin.querySelector('.btn'); fb.textContent = 'Zobacz prawdziwy spacer 3D'; fb.dataset.tour = 'qr1H7UVVqhH'; fb.dataset.name = 'Vienna House Amber Baltic';
 const go = $('#scnGo'); go.dataset.tour = 'qr1H7UVVqhH'; go.dataset.name = 'Vienna House Amber Baltic';
-const ah = $('#ahint span'); if (ah) ah.textContent = MOB ? 'Przewijaj – skan, model, rzut' : 'Przewijaj – skan, model, rzut · ruszaj myszą';
+const ah = $('#ahint span'); if (ah) ah.textContent = (RISE ? 'Przewijaj – rzut, model, spacer' : 'Przewijaj – skan, model, rzut') + (MOB ? '' : ' · ruszaj myszą');
 let lastTxt = '';
 function setTxt(i, sub) {
   const k = i + '|' + sub; if (k === lastTxt) return; lastTxt = k;
@@ -355,20 +386,22 @@ const pv = new THREE.Vector3();
 const scrollP = () => { const r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight; return Math.max(0, Math.min(1, -r.top / Math.max(1, span))); };
 const SCN = [0, 0, 0, 0, 0];
 function scanProg(s) {
+  if (RISE) { SCN.fill(intro); return SCN; }
   SCN[0] = intro;
   for (let k = 1; k < 5; k++) { const a = .035 + (k - 1) * .075; SCN[k] = RM ? 1 : cl(a, a + .066, s); }
   return SCN;
 }
 function render(s, t) {
   const sc = scanProg(s);
-  for (let k = 0; k < 5; k++) U.uRev.value[k] = (1 - Math.pow(1 - sc[k], 1.6)) * (MAXR[k] + .2);
-  const plan = sm5(cl(.585, .645, s)) * (1 - sm5(cl(.8, .87, s)));
+  for (let k = 0; k < 5; k++) U.uRev.value[k] = (1 - Math.pow(1 - sc[k], 1.6)) * (MAXR[k] + 1.1); // zapas: po skanie żaden punkt nie zostaje na czole fali
+  const plan = RISE ? 1 - sm5(cl(.06, .2, s)) : sm5(cl(.585, .645, s)) * (1 - sm5(cl(.8, .87, s)));
+  if (RISE) { U.uRise.value = RM ? 2 : cl(.07, .32, s) * 1.6; U.uDrop.value = RM ? 2 : cl(.2, .46, s) * 1.6; }
   U.uPlan.value = plan; U.uT.value = t;
   smx += ((inside ? mx : Math.sin(t * .23) * .12) - smx) * .05; smy += ((inside ? my : 0) - smy) * .05;
   camAt(s, smx, smy);
   // przesunięcie kadru: na starcie model po prawej (tekst po lewej); na telefonie wyżej (tekst na dole)
   const intoText = 1 - sm5(cl(.02, .16, s));
-  if (MOB) cam.setViewOffset(W, Hh, 0, Hh * .2 * intoText, W, Hh); else cam.setViewOffset(W, Hh, -W * .17 * intoText, 0, W, Hh);
+  if (MOB) cam.setViewOffset(W, Hh, 0, Hh * (RISE ? .25 : .2) * intoText, W, Hh); else cam.setViewOffset(W, Hh, -W * .17 * intoText, 0, W, Hh);
   cam.updateMatrixWorld(); U.uCam.value.copy(cam.position);
   U.uDust.value += (((inside && s < .97) ? 1 : 0) - U.uDust.value) * .08; if (inside) pushTrail(t);
   // statyw: stoi w punkcie aktualnego skanu, przeskakuje łukiem do następnego
@@ -376,7 +409,7 @@ function render(s, t) {
   const hop = cur > 0 ? sm5(cl(0, .22, sc[cur])) : 1, A = SPOT[Math.max(0, cur - 1)], B = SPOT[cur];
   const tx = (A[0] + (B[0] - A[0]) * hop) - CX, tz = (A[1] + (B[1] - A[1]) * hop) - CZ;
   trip.position.set(tx, Math.sin(hop * Math.PI) * .5, tz);
-  const tripA = 1 - sm5(cl(.34, .4, s)); trip.visible = tripA > .01; trip.scale.setScalar(Math.max(.001, tripA)); headM.opacity = lensM.opacity = ink.opacity = tripA;
+  const tripA = RISE ? 0 : 1 - sm5(cl(.34, .4, s)); trip.visible = tripA > .01; trip.scale.setScalar(Math.max(.001, tripA)); headM.opacity = lensM.opacity = ink.opacity = tripA;
   head.rotation.y = t * 1.6;
   const pr = sc[cur], front = U.uRev.value[cur], scanning = pr > .002 && pr < .998 && hop >= 1;
   ring.visible = beam.visible = scanning && tripA > .01;
@@ -391,18 +424,18 @@ function render(s, t) {
   // etykiety rzutu
   LAB.forEach(o => {
     pv.copy(o.v).project(cam); const x = (pv.x * .5 + .5) * W, y = (-pv.y * .5 + .5) * Hh;
-    o.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)'; o.el.style.opacity = plan.toFixed(3);
+    o.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)'; o.el.style.opacity = (plan * (MOB ? 1 - intoText : 1)).toFixed(3); // na telefonie etykiety dopiero po zjechaniu tekstu
   });
   // licznik punktów
   let n = 0; for (let k = 0; k < 5; k++) { const a = SORT[k], r = U.uRev.value[k]; let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < r) lo = m + 1; else hi = m; } n += lo; }
-  hud.innerHTML = '<b>' + n.toLocaleString('pl-PL') + '</b> punktów' + (plan > .5 ? ' · <b>85,7 m²</b>' : '');
+  hud.innerHTML = '<b>' + n.toLocaleString('pl-PL') + '</b> punktów' + (plan > .5 || RISE ? ' · <b>85,7 m²</b>' : '');
   hud.style.opacity = s > .9 ? 0 : 1;
   // UI
   const hc = $('.hcopy'), fa = Math.max(0, 1 - s / .07); hc.style.opacity = fa; hc.style.transform = 'translateY(' + (-(1 - fa) * 30) + 'px)'; hc.style.pointerEvents = fa < .2 ? 'none' : 'auto';
   $('#scn').style.opacity = s > .03 && s < .95 ? 1 : 0;
   $('#progBar').style.width = (s * 100).toFixed(2) + '%';
   fin.classList.toggle('on', s > .965);
-  const stg = s < .37 ? 0 : s < .6 ? 1 : s < .83 ? 2 : 3; setTxt(stg, STG[stg][1](cur));
+  const stg = RISE ? (s < .08 ? 0 : s < .35 ? 1 : s < .83 ? 2 : 3) : (s < .37 ? 0 : s < .6 ? 1 : s < .83 ? 2 : 3); setTxt(stg, STG[stg][1](cur));
 }
 function frame(now) {
   requestAnimationFrame(frame);

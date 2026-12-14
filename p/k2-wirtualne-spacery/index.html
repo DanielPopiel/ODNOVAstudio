@@ -764,7 +764,7 @@ const W=[
 
 const HALT=(new URLSearchParams(location.search).get('hero')||'').toLowerCase();
 if(HALT==='skaner'||HALT==='przelot'){ import('./js/hero-alt.js'); }
-else if(HALT==='dom'){ import('./js/hero-dom.js'); }
+else if(HALT==='dom'||HALT==='dom2'||HALT==='dom3'){ import('./js/hero-dom.js'); }
 else if(mobile){ hero.classList.remove('fly'); hero.classList.add('win'); initPano(); }
 else if(RM){ /* jeden nieruchomy kadr */ }
 else initFly();

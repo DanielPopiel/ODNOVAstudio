@@ -103,3 +103,4 @@
 - Przewijanie: skan → „domek dla lalek” (zewnętrzne ściany od strony kamery same się chowają) → rzut z góry z metrażem pomieszczeń i wymiarami 11,00 × 8,00 m → zejście do salonu na wysokość oczu → napis końcowy.
 - Kursor rozsypuje punkty, wracają powoli każdy w swoim tempie (ślad 24 pozycji w shaderze). Telefon: mniej punktów, większe, model obrócony dłuższym bokiem w pion.
 - Test: `?hero=dom&test` → `__dom(p)`. Przelot i skaner zostają pod swoimi parametrami.
+- R14b (14.12): dwa warianty do porównania w tym samym pliku: B `?hero=dom2` „Hologram” – ten sam skan, ale świecące punkty w gradiencie marki (blending addytywny, przesuwający się pas światła), ciemnofioletowe tło; C `?hero=dom3` „Z rzutu w 3D” – start od rzutu z metrażem, przy przewijaniu ściany rosną z linii planu, meble spadają na miejsce, potem domek dla lalek i wejście do salonu (bez statywu). Na telefonie w C etykiety rzutu pokazują się dopiero po zjechaniu tekstu.
