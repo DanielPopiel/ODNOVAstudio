@@ -25,3 +25,4 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 - Pokazujemy tylko realizacje (opłaceni klienci) albo makiety bez nazw firm (`--ukryj` na logo i nazwy).
 - Facebook nie planuje rolek przez API: `create_reel` publikuje od razu, więc wysyłka musi ruszyć o godzinie publikacji.
 - 14.12: rolka zaakceptowana; plansza końcowa: wariant B „Portfolio” (`_firma/narzedzia/rolka_plansza.html?v=b`, Daniel wybrał). Gotowa: `Documents\Claude\ODNOVA FB\rolki\proba-02.mp4` (Meble Świerkosz r11, 25 s).
+- 14.12 ok. 23:50: rolka #1 OPUBLIKOWANA na FB (Reel, post 1522960887556560_122111470179564263; plik media/fb/rolki/2026-12-14-realizacja-stolarnia.mp4). Następna: czeka na ustalenie dnia/godziny automatu.
