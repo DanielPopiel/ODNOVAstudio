@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hc-hero{--gut:clamp(22px,5vw,84px)}
 /* ---------- hero ---------- */
 .hc-hero{position:relative}
-.hc-stick{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
+.hc-stick{position:relative;height:100svh;height:100dvh;overflow:hidden;background:var(--paper)}
 /* sciana: wysokosc kontenera = H; wszystko w srodku liczone w cqh (1 cm = .4548 cqh, sofa 220 cm) */
 .hc-wall{position:absolute;left:0;right:0;top:var(--hdr);bottom:0;overflow:hidden;background:#9a9086;container-type:size}
 .hc-track{--h:100cqh;--cm:calc(100cqh * .004548);--pre:.6;
@@ -169,6 +169,27 @@ html:not(.js) .hc-track{left:min(0px, calc(50vw - 100cqh * 1.84437))} /* bez JS:
   .hc-cta{gap:6px}
   .hc-btn{padding:0 13px;font-size:14px}
 }
+/* ---------- wspólne z W2: przyciski, rozmiary, cena ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;
+  font:500 16px/1 var(--sans);text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--white);
+  border-radius:0;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--btn-h);border-color:var(--btn-h)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink2)}
+.btn.ghost:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.dk .btn.ghost{color:var(--on);border-color:#6f6a63}
+.dk .btn.ghost:hover{background:var(--on);color:var(--ink);border-color:var(--on)}
+.btn:focus-visible,.size:focus-visible,.icon:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sizes{display:flex;border:1px solid var(--line);background:var(--white)}
+.size{appearance:none;border:0;border-left:1px solid var(--line);background:transparent;min-width:60px;height:48px;padding:0 12px;
+  font:500 15px/1 var(--sans);color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
+.size:first-child{border-left:0}
+.size:hover{color:var(--ink);background:var(--paper)}
+.size[aria-pressed="true"]{background:var(--graph2);color:var(--white)}
+.size span{font-size:12px;color:var(--mute);margin-left:1px}
+.size[aria-pressed="true"] span{color:#cfcac3}
+.price{min-width:92px;text-align:right}
+.price small{display:block;font-size:13px;color:var(--mute)}
+.price b{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.01em}
 
 /* ---------- W3: kolory ścian w ciemnych sekcjach, okrągłe przyciski ---------- */
 .btn{border-radius:999px}
