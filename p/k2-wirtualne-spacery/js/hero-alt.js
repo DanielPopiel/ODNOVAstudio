@@ -134,119 +134,181 @@ void main(){
   $('#ahint span').textContent = MOB ? 'Dotknij i przesuń palcem – skanujesz wnętrze' : 'Prowadź kursorem – skanujesz wnętrze · kliknij, by zmienić';
 }
 
-/* ───────────── B: PRZELOT ─────────────
-   Każde wnętrze to chmura punktów 3D zbudowana ze zdjęcia (głębia z perspektywy pokoju). Mysz lekko obraca kamerę,
-   przewijanie wlatuje do środka: punkty rozstępują się przy kamerze, wnętrze rozsypuje się w pył i składa w kolejne. */
+/* ───────────── B: PRZELOT (R13) ─────────────
+   Każde wnętrze to chmura punktów 3D: kolor ze zdjęcia, głębia z mapy policzonej modelem Depth Anything V2 (img/depth/*-d.png,
+   8-bit log-głębia 1…far). Z punktu, w którym stał aparat, chmura wygląda dokładnie jak zdjęcie; ruch kamery pokazuje, że to przestrzeń.
+   Przewijanie = jeden ciągły lot po krzywej przez kolejne wnętrza: poprzednie rozwiewa się w pył mijający kamerę,
+   następne zlatuje się po promieniach widzenia (od dalekich ścian do bliskich), a po wejściu przez wnętrze przechodzi fala skanu. */
 function przelot() {
-  const list = ['sukiennice', 'balice', 'bmw'].map(k => VEN[k]);
-  hero.classList.add('fly'); hero.style.height = '520vh';
-  stage.style.background = '#0b0b12 url(' + list[0].img + ') center/cover';
-  const cv = document.createElement('canvas'); cv.className = 'altcv'; cv.style.opacity = 0; cv.style.transition = 'opacity .6s'; stage.appendChild(cv);
+  const CFG = { sukiennice: { far: 12, T: 2.6, aim: [.5, .47] }, balice: { far: 14, T: 2.8, aim: [.4, .47] }, bmw: { far: 11, T: 1.35, aim: [.44, .43] } }; // aim: dokąd leci kamera (omija auto i motocykl)
+  const keys = ['sukiennice', 'balice', 'bmw'], list = keys.map(k => VEN[k]), n = list.length;
+  hero.classList.add('fly'); hero.style.height = (MOB ? 460 : 520) + 'vh';
+  const OVR = 1.08; // lekki zapas kadru, żeby ruch myszy nie odsłaniał krawędzi chmury
+  stage.style.background = '#0b0b12 url(' + list[0].img + ') center/cover no-repeat';
+  const cv = document.createElement('canvas'); cv.className = 'altcv'; cv.style.opacity = 0; cv.style.transition = 'opacity .9s ease'; stage.appendChild(cv);
   let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { return; }
-  const dpr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(dpr); R.setClearColor(0x0b0b12, 1);
-  const scene = new THREE.Scene(); const FOV = 50; const cam = new THREE.PerspectiveCamera(FOV, 16 / 9, .01, 100);
-  const GW = MOB ? 320 : 520, GH = Math.round(GW * 9 / 16);
-  const tanH = Math.tan(FOV / 2 * Math.PI / 180);
-  const common = {
-    uSize: { value: 1 }, uK: { value: 0 }, uOut: { value: 0 }, uT: { value: 0 }, uCam: { value: new THREE.Vector3() }, uPx: { value: 1 },
-  };
+  const dpr = Math.min(devicePixelRatio || 1, MOB ? 2 : 1.75); R.setPixelRatio(dpr); R.setClearColor(0x0b0b12, 1);
+  const scene = new THREE.Scene(); const FOV = 50; const cam = new THREE.PerspectiveCamera(FOV, 16 / 9, .02, 80);
+  const tanH = Math.tan(FOV / 2 * Math.PI / 180), AS = 16 / 9;
+  // siatka punktów tylko na widocznym fragmencie zdjęcia (na pionowym telefonie to wąski środek kadru)
+  const A0 = pin.clientWidth / pin.clientHeight, FX = Math.min(1, A0 / (16 / 9) * 1.04), FY = Math.min(1, (16 / 9) / A0 * 1.04);
+  const U0 = .5 - FX / 2, V0 = .5 - FY / 2;
+  const GW = MOB ? Math.round(Math.min(560, 300 * Math.max(1, A0 / .55))) : 800, GH = Math.round(GW * (FY * 9) / (FX * 16));
+  const gu = xx => U0 + FX * xx / GW, gv = y => V0 + FY * y / GH, CELL = 2 * tanH * FY / GH;
+  const common = { uF: { value: 1 }, uSize: { value: 1 }, uK: { value: 1 }, uOut: { value: 0 }, uWave: { value: -9 }, uCam: { value: new THREE.Vector3() }, uMaxPx: { value: 12 }, uFar: { value: 12 } };
   const vs = `
-attribute vec3 aCol; attribute vec4 aRnd; attribute float aD;
-uniform float uSize, uK, uOut, uT, uPx; uniform vec3 uCam;
-varying vec3 vC; varying float vA;
+attribute vec3 aCol; attribute vec4 aRnd; attribute float aD; attribute float aS;
+uniform float uF; uniform float uSize, uK, uOut, uWave, uMaxPx, uFar; uniform vec3 uCam;
+varying vec3 vC; varying float vS;
 vec3 brand(float x){ vec3 a=vec3(.827,.078,.365), b=vec3(.514,.141,.514), c=vec3(.035,.576,.984); return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.); }
+float h1(float x){ return fract(sin(x*91.345)*47453.5453); }
 void main(){
-  vec3 p=position;
-  /* składanie: każdy punkt przylatuje z pyłu w swoim czasie */
-  float k=clamp((uK-aRnd.w*.55)/.45,0.,1.); k=1.-pow(1.-k,3.);
-  float o=clamp((uOut-aRnd.w*.5)/.5,0.,1.); o=o*o;
-  vec3 scat=aRnd.xyz*vec3(5.,3.,6.);
-  p=mix(p+scat,p,k);
-  p+=aRnd.xyz*o*7.+vec3(0.,0.,o*2.5);
-  /* punkty blisko kamery rozstępują się na boki */
+  vec3 p=position; float r=aRnd.w, r2=h1(r+aD), dn=log(aD)/log(uFar); // 0 blisko … 1 daleko
+  /* zlatywanie: punkt nadlatuje z głębi po swoim promieniu widzenia (obraz z miejsca aparatu jest od razu „na swoim miejscu”), daleko najpierw */
+  float dl=.62*((1.-dn)*.7+r*.3);
+  float k=clamp((uK-dl)/.38,0.,1.); k=1.-pow(1.-k,3.);
+  p=p*(1.+(1.-k)*(1.4+r2*2.2))+aRnd.xyz*(1.-k)*(1.-k)*.9;
+  /* rozwiewanie: bliskie punkty pierwsze, pył mija kamerę */
+  float od=.55*(dn*.75+r*.25);
+  float o=clamp((uOut-od)/.45,0.,1.); o=o*o;
+  p+=vec3(aRnd.xy*2.2,6.5+r2*5.)*o+aRnd.xyz*o*o*1.5;
+  /* przy samej kamerze punkty rozstępują się na boki */
   vec3 rel=p-uCam; float dz=-rel.z;
-  float near=1.-smoothstep(.15,1.6,dz);
-  p.xy+=normalize(rel.xy+vec2(1e-4))*near*near*1.4;
+  float nr=1.-smoothstep(.05,.55,dz);
+  p.xy+=normalize(rel.xy+vec2(1e-4))*nr*nr*.35;
   vec4 mv=modelViewMatrix*vec4(p,1.);
+  float dist=max(.04,-mv.z);
+  /* widoczność: rozpuszczanie „ziarnem” zamiast przezroczystości (zgodne z buforem głębi) */
+  float vis=k*(1.-o)*smoothstep(.04,.22,dz);
+  float sz=clamp(max(uSize*aD,aS*uF)/dist,1.,uMaxPx*(1.-o*.75))*mix(.55,1.,vis); // aS: odstęp do sąsiadów w przestrzeni – skośne ściany i podłoga bez dziur
+  /* fala skanu przechodzi przez głębię: kolorowa krawędź jak w skanerze */
+  float e=(aD-uWave)/(.045*aD+.03); float w=exp(-e*e)*step(-8.,uWave); // cienkie czoło fali
+  float tr=uWave>aD&&uWave>-8.?exp(-(uWave-aD)*1.1):0.; // krótki ślad za falą
+  float g=clamp(position.x/(aD*1.6)*.5+.5+(r-.5)*.12,0.,1.);
+  vec3 tint=brand(g);
+  float L=dot(aCol,vec3(.3,.59,.11));
+  float dust=clamp((1.-k)*1.3+o*1.2,0.,1.);
+  vC=mix(aCol,tint*(.45+1.1*L),dust*.85);
+  vC=mix(vC,tint*1.6+.18,w*(.3+.7*step(.42,r2))); vC+=tint*tr*.16;
+  sz*=1.+w*.5;
+  gl_PointSize=sz; vS=sz;
   gl_Position=projectionMatrix*mv;
-  float dist=max(.05,-mv.z);
-  gl_PointSize=clamp(uSize*aD/dist,1.,uPx*11.);
-  float t=1.-k*(1.-o*.6);
-  float g=clamp(position.x*.12+.5+aRnd.x*.1,0.,1.);
-  vC=mix(aCol,brand(g)*(.55+.9*dot(aCol,vec3(.3,.59,.11))),clamp(t*1.1,0.,1.));
-  vA=min(k*1.2,1.)*(1.-o)*smoothstep(.02,.25,dz);
+  if(vis<r2*.98+.01) gl_Position=vec4(2.,2.,2.,1.);
 }`;
-  const fs = `
-precision highp float; varying vec3 vC; varying float vA;
-void main(){ vec2 q=gl_PointCoord-.5; float d=length(q); if(d>.5) discard; float a=vA*smoothstep(.5,.32,d); gl_FragColor=vec4(vC,a); }`;
+  const fs = `precision highp float; varying vec3 vC; varying float vS; void main(){ vec2 q=gl_PointCoord-.5; if(vS>7. && dot(q,q)>.25) discard; gl_FragColor=vec4(vC,1.); }`; // małe punkty jako kwadraty – bez dziur między nimi
 
-  function build(im, v) {
-    const c = document.createElement('canvas'); c.width = GW; c.height = GH; const x = c.getContext('2d'); x.drawImage(im, 0, 0, GW, GH);
-    const d = x.getImageData(0, 0, GW, GH).data, N = GW * GH;
-    const P = new Float32Array(N * 3), C = new Float32Array(N * 3), Rn = new Float32Array(N * 4), D = new Float32Array(N);
-    const [vx, vy] = v.vp; let i = 0;
-    for (let y = 0; y < GH; y++) for (let xx = 0; xx < GW; xx++, i++) {
-      const u = (xx + .5) / GW, w = (y + .5) / GH;
-      const dx = (u - vx) / (u < vx ? vx : 1 - vx), dy = (w - vy) / (w < vy ? vy : 1 - vy);
-      const m = Math.max(Math.abs(dx), Math.abs(dy) * 1.05);
-      const L = (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 255;
-      const dep = Math.min(9, Math.max(1.1, 1.25 / (m + .13))) * (1 + (Math.random() - .5) * .025) + L * .06;
-      const nx = (u * 2 - 1) * tanH * (16 / 9), ny = (1 - w * 2) * tanH;
-      P[i * 3] = nx * dep; P[i * 3 + 1] = ny * dep; P[i * 3 + 2] = -dep; D[i] = dep;
-      C[i * 3] = d[i * 4] / 255; C[i * 3 + 1] = d[i * 4 + 1] / 255; C[i * 3 + 2] = d[i * 4 + 2] / 255;
+  const clouds = new Array(n), O = [new THREE.Vector3()];
+  // ścieżka lotu: każde wnętrze zaczyna się tam, gdzie stał aparat; kamera leci w stronę punktu zbiegu
+  const DIR = keys.map(k => { const a = CFG[k].aim; return new THREE.Vector3((a[0] * 2 - 1) * tanH * AS * .45, (1 - a[1] * 2) * tanH * .3, -1).normalize(); });
+  const TM = MOB ? .78 : 1; // na wąskim ekranie bliskie przedmioty wypełniają kadr – krótszy lot
+  for (let k = 0; k < n; k++) O.push(O[k].clone().addScaledVector(DIR[k], CFG[keys[k]].T * TM));
+  const TG = O.map((_, k) => { const a = DIR[Math.max(0, k - 1)], b = DIR[Math.min(n - 1, k)], T = CFG[keys[Math.min(n - 1, k)]].T * TM; return a.clone().add(b).normalize().multiplyScalar(T); });
+  function path(i, s, out) { // Hermite między O[i] a O[i+1]
+    const s2 = s * s, s3 = s2 * s, h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + s, h01 = -2 * s3 + 3 * s2, h11 = s3 - s2;
+    return out.set(0, 0, 0).addScaledVector(O[i], h00).addScaledVector(TG[i], h10).addScaledVector(O[i + 1], h01).addScaledVector(TG[i + 1], h11);
+  }
+
+  function build(k, im, dm) {
+    const v = list[k], far = CFG[keys[k]].far, lf = Math.log(far);
+    const c = document.createElement('canvas'); c.width = GW; c.height = GH; const x = c.getContext('2d', { willReadFrequently: true });
+    x.imageSmoothingQuality = 'high'; const iw = im.naturalWidth, ih = im.naturalHeight; x.drawImage(im, U0 * iw, V0 * ih, FX * iw, FY * ih, 0, 0, GW, GH); const col = x.getImageData(0, 0, GW, GH).data;
+    const DW = dm.naturalWidth, DH = dm.naturalHeight; const c2 = document.createElement('canvas'); c2.width = DW; c2.height = DH;
+    const x2 = c2.getContext('2d', { willReadFrequently: true }); x2.drawImage(dm, 0, 0); const dd = x2.getImageData(0, 0, DW, DH).data;
+    const N = GW * GH, P = new Float32Array(N * 3), C = new Float32Array(N * 3), Rn = new Float32Array(N * 4), D = new Float32Array(N), S = new Float32Array(N);
+    // głębia w środku każdej komórki: interpolacja dwuliniowa log-głębi (bez schodków 8-bit)
+    const dAt = (u, w) => { const fx = Math.min(DW - 1.001, Math.max(0, u * DW - .5)), fy = Math.min(DH - 1.001, Math.max(0, w * DH - .5));
+      const x0 = fx | 0, y0 = fy | 0, ax = fx - x0, ay = fy - y0, I = (X, Y) => { const o = (Y * DW + X) * 4; return dd[o] * 256 + dd[o + 1]; };
+      const q = (I(x0, y0) * (1 - ax) + I(x0 + 1, y0) * ax) * (1 - ay) + (I(x0, y0 + 1) * (1 - ax) + I(x0 + 1, y0 + 1) * ax) * ay;
+      return Math.exp(q / 65535 * lf); };
+    const ray = (u, w, d, o) => { o[0] = (u * 2 - 1) * tanH * AS * d; o[1] = (1 - w * 2) * tanH * d; o[2] = -d; return o; };
+    for (let y = 0, i = 0; y < GH; y++) for (let xx = 0; xx < GW; xx++, i++) D[i] = dAt(gu(xx + .5), gv(y + .5));
+    // odstęp do sąsiada w prawo/w dół w 3D (z pominięciem krawędzi obiektów) – żeby skośne ściany i podłoga nie miały dziur
+    const A = [0, 0, 0], B = [0, 0, 0];
+    for (let y = 0, j = 0; y < GH; y++) for (let xx = 0; xx < GW; xx++, j++) {
+      let m = 0; ray(gu(xx + .5), gv(y + .5), D[j], A);
+      for (const [ox, oy] of [[xx < GW - 1 ? 1 : -1, 0], [0, y < GH - 1 ? 1 : -1]]) {
+        const q = j + ox + oy * GW, rr = D[q] / D[j]; if (rr > 1.1 || rr < 1 / 1.1) continue;
+        ray(gu(xx + ox + .5), gv(y + oy + .5), D[q], B); m = Math.max(m, Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]));
+      }
+      S[j] = Math.min(m, CELL * D[j] * 3.5) * 1.12;
+    }
+    for (let y = 0, i = 0; y < GH; y++) for (let xx = 0; xx < GW; xx++, i++) {
+      const u = gu(xx + .5 + (Math.random() - .5) * .7), w = gv(y + .5 + (Math.random() - .5) * .7);
+      ray(u, w, D[i], A); P[i * 3] = A[0]; P[i * 3 + 1] = A[1]; P[i * 3 + 2] = A[2];
+      C[i * 3] = col[i * 4] / 255; C[i * 3 + 1] = col[i * 4 + 1] / 255; C[i * 3 + 2] = col[i * 4 + 2] / 255;
       const a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1);
       Rn[i * 4] = Math.sin(b) * Math.cos(a); Rn[i * 4 + 1] = Math.sin(b) * Math.sin(a); Rn[i * 4 + 2] = Math.cos(b); Rn[i * 4 + 3] = Math.random();
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('aCol', new THREE.BufferAttribute(C, 3));
-    g.setAttribute('aRnd', new THREE.BufferAttribute(Rn, 4)); g.setAttribute('aD', new THREE.BufferAttribute(D, 1));
-    const U = THREE.UniformsUtils.clone(common);
-    const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, transparent: true, depthWrite: false, blending: THREE.NormalBlending });
-    const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.visible = false; scene.add(pts); return pts;
+    g.setAttribute('aRnd', new THREE.BufferAttribute(Rn, 4)); g.setAttribute('aD', new THREE.BufferAttribute(D, 1)); g.setAttribute('aS', new THREE.BufferAttribute(S, 1));
+    const U = THREE.UniformsUtils.clone(common); U.uFar.value = far;
+    const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: vs, fragmentShader: fs, depthTest: true, depthWrite: true });
+    const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.visible = false; pts.position.copy(O[k]); scene.add(pts);
+    clouds[k] = pts; size();
   }
-  const clouds = [];
-  Promise.all(list.map(v => loadImg(v.img))).then(ims => { ims.forEach((im, k) => clouds[k] = build(im, list[k])); size(); });
-  setScene(0, list.length, list[0]);
+  const load = k => Promise.all([loadImg(list[k].img), loadImg('img/depth/' + keys[k] + '-d.png')]).then(([a, b]) => build(k, a, b));
+  // pierwsze wnętrze od razu, kolejne w wolnej chwili
+  load(0).then(() => { let k = 1; const next = () => { if (k < n) load(k++).then(() => setTimeout(next, 60)); }; setTimeout(next, 300); });
+  setScene(0, n, list[0]);
+  $('#final h2').textContent = 'To był przelot. Spacer 3D jest prawdziwy.';
   $('#ahint span').textContent = MOB ? 'Przewijaj – wlatujesz do środka' : 'Przewijaj – wlatujesz do środka · ruszaj myszą';
 
-  function size() { const w = pin.clientWidth, h = pin.clientHeight; R.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px';
-    cam.aspect = w / h;
-    // kadr „cover” jak zdjęcie 16:9
-    const a = w / h; cam.fov = a >= 16 / 9 ? 2 * Math.atan(tanH * (16 / 9) / a) * 180 / Math.PI : FOV; cam.updateProjectionMatrix();
-    const pxPer = Math.max(w / 16, h / 9) * dpr * 16 / GW;
-    clouds.forEach(c => { c.material.uniforms.uSize.value = pxPer * 1.32; c.material.uniforms.uPx.value = dpr; });
+  function size() {
+    const w = pin.clientWidth, h = pin.clientHeight; R.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    const a = w / h; cam.aspect = a;
+    // kadr „cover” jak zdjęcie 16:9, z lekkim zapasem
+    const th = (a >= AS ? tanH * AS / a : tanH) / OVR; cam.fov = 2 * Math.atan(th) * 180 / Math.PI; cam.updateProjectionMatrix();
+    const bw = (a >= AS ? w : h * AS) * OVR, bh = bw / AS; stage.style.backgroundSize = bw + 'px ' + bh + 'px';
+    const pxPer = (h * dpr / 2) / th * CELL; // pikseli ekranu na komórkę siatki z miejsca aparatu
+    clouds.forEach(c => { if (!c) return; c.material.uniforms.uF.value = h * dpr / 2 / th; c.material.uniforms.uSize.value = pxPer * 1.6; c.material.uniforms.uMaxPx.value = 14 * dpr; });
   }
   addEventListener('resize', size); size();
 
-  let mx = 0, my = 0, smx = 0, smy = 0, sp = 0, built0 = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+  let mx = 0, my = 0, smx = 0, smy = 0, sp = 0, world = -1, vis = true, shown = false, waveT0 = -99, waveK = 0, last = performance.now();
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } });
   function prog() { const r = hero.getBoundingClientRect(); const span = hero.offsetHeight - pin.offsetHeight; return Math.min(1, Math.max(0, -r.top / (span * .96))); }
-  const t0 = performance.now(); let world = 0, vis = true;
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(pin);
-  const ease = x => x * x * (3 - 2 * x);
-  function loop() {
-    requestAnimationFrame(loop); if (!vis || !clouds.length) return;
-    const t = (performance.now() - t0) / 1000; const tg = prog(); sp += (tg - sp) * (RM ? 1 : .085);
-    smx += (mx - smx) * .05; smy += (my - smy) * .05;
-    built0 = Math.min(1, built0 + (RM ? 1 : 1 / 60 / 2.4));
-    const n = list.length, seg = sp * n, wi = Math.min(n - 1, Math.floor(seg)), s = seg - wi;
-    if (wi !== world) { world = wi; setScene(wi, n, list[wi]); }
-    let camZ = 0;
+  const ease = x => x * x * (3 - 2 * x), cl = x => Math.min(1, Math.max(0, x));
+  const pos = new THREE.Vector3(), look = new THREE.Vector3(), ahead = new THREE.Vector3(), hc = hero.querySelector('.hcopy');
+  const OUT0 = .7, IN0 = .66; // od którego miejsca sceny zaczyna się przejście
+  let tv = 0;
+  function frame(force) {
+    const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; tv += dt;
+    const tg = prog(); sp = RM || force || !shown ? tg : sp + (tg - sp) * (1 - Math.exp(-dt * 5.5));
+    smx += (mx - smx) * (1 - Math.exp(-dt * 2.6)); smy += (my - smy) * (1 - Math.exp(-dt * 2.6));
+    const seg = sp * n, wi = Math.min(n - 1, Math.floor(seg)), s = Math.min(1, seg - wi);
+    if (!clouds[wi]) return;
+    // fala skanu: przy pierwszym pokazaniu i po wejściu do każdego wnętrza
+    const wsc = s > .985 && wi < n - 1 ? wi + 1 : wi;
+    if (wsc !== world) { world = wsc; setScene(wsc, n, list[wsc]); waveT0 = tv + (shown ? .1 : .5); waveK = wsc; }
+    // kamera: ciągły lot po krzywej, ostatnie wnętrze kończy się w połowie drogi
+    const sc = wi === n - 1 ? s - .38 * s * s : s;
+    path(wi, sc, pos);
+    path(wi, Math.min(1, sc + .08), ahead).sub(pos).normalize();
+    const idle = RM ? 0 : 1;
+    const ox = smx * .07 + Math.sin(tv * .21) * .018 * idle, oy = -smy * .045 + Math.sin(tv * .17 + 1) * .012 * idle;
+    cam.position.set(pos.x + ox, pos.y + oy, pos.z);
+    look.copy(pos).addScaledVector(ahead, 4).add({ x: ox * -.9 + smx * .1, y: oy * -.9 - smy * .06, z: 0 });
+    cam.lookAt(look);
     clouds.forEach((c, k) => {
-      const U = c.material.uniforms; let K = 0, O = 0, on = false;
-      if (k === wi) { on = true; K = k === 0 ? ease(built0) : ease(Math.min(1, s / .22)); O = ease(Math.max(0, (s - .8) / .2)); camZ = -ease(Math.min(1, s / .92)) * 1.55; if (k === n - 1) O = 0; }
-      else if (k === wi + 1 && s > .82) { on = true; K = ease((s - .82) / .18) * .35; }
-      c.visible = on; U.uK.value = K; U.uOut.value = O; U.uT.value = t; U.uCam.value.set(cam.position.x, cam.position.y, cam.position.z);
+      if (!c) return; const U = c.material.uniforms; let K = 0, Ou = 0, on = false;
+      if (k === wi) { on = true; K = 1; Ou = k < n - 1 ? ease(cl((s - OUT0) / (1 - OUT0))) : 0; }
+      else if (k === wi + 1 && s > IN0) { on = true; K = cl((s - IN0) / (1 - IN0 - .02)); }
+      c.visible = on; U.uK.value = K; U.uOut.value = Ou;
+      U.uCam.value.copy(cam.position).sub(c.position);
+      U.uWave.value = k === waveK && !RM ? (tv - waveT0) * 5.2 - .5 : -9;
+      if (U.uWave.value > CFG[keys[k]].far + 2) U.uWave.value = -9;
     });
-    const v = list[wi];
-    const lx = (v.vp[0] * 2 - 1) * tanH * (16 / 9) * 6, ly = (1 - v.vp[1] * 2) * tanH * 6;
-    cam.position.set(smx * .32 + Math.sin(t * .23) * .05, -smy * .2 + Math.sin(t * .31) * .03, camZ);
-    cam.lookAt(lx * .25 + smx * .2, ly * .25 - smy * .12, camZ - 6);
-    R.render(scene, cam); if (cv.style.opacity !== '1') cv.style.opacity = 1;
-    const hc = hero.querySelector('.hcopy'); const fa = Math.max(0, 1 - sp / .08); hc.style.opacity = fa; hc.style.pointerEvents = fa < .2 ? 'none' : 'auto';
+    R.render(scene, cam);
+    if (!shown) { shown = true; cv.style.opacity = 1; }
+    const fa = Math.max(0, 1 - sp / .07); hc.style.opacity = fa; hc.style.pointerEvents = fa < .2 ? 'none' : 'auto';
     $('#scn').style.opacity = sp > .03 ? 1 : 0;
     $('#progBar').style.width = (sp * 100).toFixed(2) + '%';
     $('#final').classList.toggle('on', sp > .975);
   }
+  function loop() { requestAnimationFrame(loop); if (vis) frame(); else last = performance.now(); }
   loop();
+  if (/[?&]test\b/.test(location.search)) window.__wave = t => { last = performance.now(); waveT0 = tv - t; frame(true); };
+  if (/[?&]test\b/.test(location.search)) window.__prz = p => { document.documentElement.style.scrollBehavior = 'auto'; const span = hero.offsetHeight - pin.offsetHeight; scrollTo(0, hero.offsetTop + p * span * .96); last = performance.now(); frame(true); return !!clouds[Math.min(n - 1, Math.floor(p * n))]; };
 }

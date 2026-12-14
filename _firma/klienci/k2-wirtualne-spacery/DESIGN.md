@@ -88,3 +88,10 @@
 - `?hero=skaner` (js/hero-alt.js, shader na pełny ekran): wnętrze jako raster kropek w gradiencie marki (wielkość kropki = jasność). Co ok. 6 s wiązka skanera przechodzi pod losowym kątem i odsłania ostre zdjęcie, które kropka po kropce (każda w swoim czasie) wraca do rastra. Kursor = soczewka skanera z lekkim powiększeniem i gasnącym śladem (28 pozycji). Co 10 s lub po kliknięciu kropki przeskakują na kolejne wnętrze (Sukiennice, BMW, Vienna, Tauron, Plac Nowy). Na telefonie soczewka sama „spaceruje”, a palec też skanuje.
 - `?hero=przelot` (Three.js, 520vh): Sukiennice → Balice → BMW jako chmury punktów 3D ze zdjęć (głębia z modelu pokoju wokół punktu zbiegu `vp`; z kamery w punkcie 0 obraz = zdjęcie). Przewijanie wlatuje do środka, punkty przy kamerze rozstępują się, wnętrze rozsypuje się w pył, a następne składa się z pyłu. Mysz lekko obraca kamerę.
 - Domyślne hero (film) bez zmian; bez parametru nic się nie zmienia.
+
+## Runda 13 (14.12.2026) – Daniel wybrał koncept B „Przelot”, dopracowanie
+- Prawdziwa głębia: mapy z Depth Anything V2 Small (ONNX, lokalnie; model w scratchpadzie, nie w repo) → `img/depth/<scena>-d.png` (16-bit log-głębia w R/G, krawędzie obiektów „przyciągnięte”, żeby nie wisiały welony). Wcześniej głębia była zgadywana z perspektywy pokoju.
+- Punkty: 800×450 na desktopie; na telefonie siatka tylko na widocznym środku kadru (ok. 300×625), żeby nie było grubych klocków. Wielkość punktu = max(perspektywa, odstęp do sąsiada w 3D) → skośne ściany i podłoga bez dziur. Bufor głębi + znikanie „ziarnem” (nie przezroczystością).
+- Ruch: jeden ciągły lot po krzywej Hermite'a; każde wnętrze zaczyna się dokładnie w miejscu aparatu. Wyjście: pył mija kamerę (bliskie punkty pierwsze); wejście: punkty zlatują po promieniach widzenia od dalekich ścian. Po wejściu cienka fala skanu przechodzi przez głębię (kolory marki).
+- Kamera omija auto i motocykl w BMW (aim, krótszy lot, na telefonie loty ×0,78); mysz = lekka paralaksa, zapas kadru 8%.
+- Final w tym wariancie: „To był przelot. Spacer 3D jest prawdziwy.” Test: `?hero=przelot&test` → `__prz(p)`, `__wave(t)`.
