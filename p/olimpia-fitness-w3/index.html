@@ -688,8 +688,9 @@ body{background:var(--bg)}
 .fh{font-size:1.6rem;margin-bottom:16px}
 /* nagłówek: logo, menu blokowe, telefon, przycisk */
 .hdr .logo{margin-right:auto}
-.hdr .logo img{height:66px!important;width:auto!important}
-.stuck .hdr .logo img{height:66px!important}
+.hdr .logo img{height:76px!important;width:auto!important}
+.stuck .hdr .logo img{height:76px!important}
+.stuck .hdr{animation:none!important}.stuck .hdr .wrap{min-height:68px}  /* menu nie znika i nie skacze przy przewijaniu */
 .hdr .wrap>nav{display:flex}
 .hdr nav ul{display:flex;gap:4px 24px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:500}
 .hdr nav a{text-decoration:none;padding:8px 0}
@@ -697,7 +698,7 @@ body{background:var(--bg)}
 .hdr p.tel{margin:0}.hdr p.tel a{text-decoration:none;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 @media(max-width:1180px){.hdr p.tel{display:none}}
 @media(max-width:1020px){.hdr .wrap>nav{display:none}}
-@media(max-width:760px){.hdr .logo img{height:50px!important}}
+@media(max-width:760px){.hdr .logo img,.stuck .hdr .logo img{height:56px!important}}
 /* stopka */
 .foot ul{padding:0;list-style:none}
 .foot .wrap{grid-template-columns:1.5fr 1fr 1fr}
@@ -808,7 +809,7 @@ body{background:var(--bg)}
 <div class="wp-block-group fixtop is-layout-flow wp-block-group-is-layout-flow" id="top">
 <header class="wp-block-group hdr is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group wrap is-layout-flow wp-block-group-is-layout-flow">
-<div class="logo wp-block-site-logo"><a aria-current="page" class="custom-logo-link" href="#start" rel="home"><img srcset="assets/img/logo-100.png 100w, assets/img/logo-122.png 122w, assets/img/logo-131.png 131w, assets/img/logo-164.png 164w, assets/img/logo-197.png 197w, assets/img/logo-262.png 262w, assets/img/logo-jasne.png 364w" sizes="(max-width: 760px) 100px, 131px" alt="Olimpia Fitness Club — logo" class="custom-logo" decoding="async" height="55" src="assets/img/logo-jasne.png" width="110"/></a></div>
+<div class="logo wp-block-site-logo"><a aria-current="page" class="custom-logo-link" href="#start" rel="home"><img srcset="assets/img/logo-111.png 111w, assets/img/logo-122.png 122w, assets/img/logo-151.png 151w, assets/img/logo-189.png 189w, assets/img/logo-227.png 227w, assets/img/logo-302.png 302w, assets/img/logo-jasne.png 364w" sizes="(max-width: 760px) 111px, 151px" alt="Olimpia Fitness Club — logo" class="custom-logo" decoding="async" height="55" src="assets/img/logo-jasne.png" width="110"/></a></div>
 <nav class="items-justified-center menu wp-block-navigation is-content-justification-center is-layout-flex wp-container-core-navigation-is-layout-d9a36c2f wp-block-navigation-is-layout-flex"><ul class="wp-block-navigation__container items-justified-center menu wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#uslugi"><span class="wp-block-navigation-item__label">Usługi</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#historia"><span class="wp-block-navigation-item__label">O klubie</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#cennik"><span class="wp-block-navigation-item__label">Cennik</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#zespol"><span class="wp-block-navigation-item__label">Zespół</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#kontakt"><span class="wp-block-navigation-item__label">Kontakt</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank"><span class="wp-block-navigation-item__label">Grafik zajęć</span></a></li></ul></nav>
 <p class="tel wp-block-paragraph" data-edytuj="tekst"><a href="tel:+48226738734">(+48) 22 673 87 34</a></p>
 <a class="btn p cta" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup karnet</a>
@@ -1287,7 +1288,7 @@ body{background:var(--bg)}
 <footer class="wp-block-group foot is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group wrap is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group is-layout-flow wp-block-group-is-layout-flow">
-<figure class="wp-block-image size-full is-resized logo" data-edytuj="zdjęcie"><a href="#top"><img srcset="assets/img/logo-100.png 100w, assets/img/logo-122.png 122w, assets/img/logo-131.png 131w, assets/img/logo-164.png 164w, assets/img/logo-197.png 197w, assets/img/logo-262.png 262w, assets/img/logo-jasne.png 364w" sizes="122px" alt="Olimpia Fitness Club" decoding="async" src="assets/demo/logo-jasne.png" style="width:122px"/></a></figure>
+<figure class="wp-block-image size-full is-resized logo" data-edytuj="zdjęcie"><a href="#top"><img srcset="assets/img/logo-111.png 111w, assets/img/logo-122.png 122w, assets/img/logo-151.png 151w, assets/img/logo-189.png 189w, assets/img/logo-227.png 227w, assets/img/logo-302.png 302w, assets/img/logo-jasne.png 364w" sizes="122px" alt="Olimpia Fitness Club" decoding="async" src="assets/demo/logo-jasne.png" style="width:122px"/></a></figure>
 <p class="wp-block-paragraph" data-edytuj="tekst">Olimpia Fitness Club<br/>Al. Stanów Zjednoczonych 26A (dojazd od ul. Afrykańskiej)<br/>03-964 Warszawa, Praga Południe (Saska Kępa)</p>
 <p class="wp-block-paragraph" data-edytuj="tekst"><a href="tel:+48226738734">(+48) 22 673 87 34</a> · <a href="mailto:info@olimpiafitness.pl">info@olimpiafitness.pl</a></p>
 <p class="fobs wp-block-paragraph" data-edytuj="tekst">Obserwuj nas i bądź na bieżąco!</p>

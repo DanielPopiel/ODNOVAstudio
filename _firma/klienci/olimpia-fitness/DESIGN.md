@@ -111,3 +111,4 @@
 - 14.12 (r3): logo przerobione (narzedzia/logo_kolor.py): margines przed obrysem, bo obrys był ucięty na końcach sztangi i dole napisu; pełne kolory zamiast 256-kolorowej palety, 738 px szer. (ostre na ekranach 2x–3x).
 - 14.12 r4: logo ostrzejsze (cieńszy obrys 3 px przy 720, plik 364 px zmniejszany raz Lanczosem), nagłówek 66 px; „25 lat” → „27 lat” (hero, historia, usługi, opisy) na prośbę Daniela.
 - 14.12 r5: logo w nagłówku nie zmniejsza się przy przewijaniu (zawsze 66 px), pliki logo w gotowych rozmiarach 100–262 px (srcset), przeglądarka nie skaluje. Warianty widoczności do wyboru: A obecne, B poświata, C kremowa plakietka, D jasna wersja.
+- 14.12 r6: Daniel wybrał logo w oryginalnych kolorach (bez poświaty/plakietki/jasnej wersji). Obrys wygładzony (zaokrąglone narożniki, miękka krawędź), logo 76 px (telefon 56), menu bez animacji wjazdu przy przewijaniu – nie znika i nie skacze.
