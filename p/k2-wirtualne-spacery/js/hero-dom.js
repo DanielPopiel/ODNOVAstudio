@@ -322,9 +322,12 @@ void main(){ vec3 o=texture2D(tOff,vUv).xyz+texture2D(tVel,vUv).xyz*uDt; float l
   let ci = 0;
   [off[0], off[1], vel[0], vel[1]].forEach(rt => { R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); }); R.setRenderTarget(null);
   SIM = {
-    SU, step(dt) {
-      const n = dt > .02 ? 2 : 1, h = dt / n; SU.uDt.value = h;
+    SU, step(dt, o0, d0, o1, d1) {
+      /* mysz między klatkami: promień kursora przechodzi płynnie przez pośrednie położenia (do 8 kroków),
+         więc szybki ruch rozbija drobinki ciągłym śladem, a nie dziurami co klatkę */
+      const n = Math.max(dt > .02 ? 2 : 1, Math.min(8, Math.ceil(d0.distanceTo(d1) / .006))), h = dt / n; SU.uDt.value = h;
       for (let k = 0; k < n; k++) {
+        const q = (k + 1) / n; SU.uRO.value.lerpVectors(o0, o1, q); SU.uRD.value.lerpVectors(d0, d1, q).normalize();
         SU.tOff.value = off[ci].texture; SU.tVel.value = vel[ci].texture; R.setRenderTarget(vel[1 - ci]); R.render(velS, quadCam);
         SU.tVel.value = vel[1 - ci].texture; R.setRenderTarget(off[1 - ci]); R.render(posS, quadCam);
         ci = 1 - ci;
@@ -395,12 +398,52 @@ if (HOLO) {
 
 /* statyw z kamerą Matterport + fala skanu na podłodze + wiązka */
 const trip = new THREE.Group(); scene.add(trip);
-const ink = new THREE.LineBasicMaterial({ color: 0xbfc0d6, transparent: true, opacity: .9 });
-trip.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([0, 1, 2].flatMap(i => { const a = i * 2.094 + .4; return [new THREE.Vector3(0, 1.05, 0), new THREE.Vector3(Math.cos(a) * .32, 0, Math.sin(a) * .32)]; })), ink));
-const headM = new THREE.MeshBasicMaterial({ color: 0xd3145d, transparent: true });
-const head = new THREE.Mesh(new THREE.BoxGeometry(.2, .22, .2), headM); head.position.y = 1.18; trip.add(head);
-const lensM = new THREE.MeshBasicMaterial({ color: 0x0993fb, transparent: true });
-[0, 1, 2, 3].forEach(i => { const l = new THREE.Mesh(new THREE.CircleGeometry(.035, 16), lensM); const a = i * Math.PI / 2; l.position.set(Math.sin(a) * .101, 0, Math.cos(a) * .101); l.rotation.y = a; head.add(l); });
+/* kamera 3D na statywie (R14d): zaokrąglony korpus z 3 obiektywami z przodu, kopułka lidaru na górze, płytka montażowa,
+   statyw z kolumną, trzema zwężanymi nogami, zastrzałami i stopkami. Krawędzie świecą jak hologram; głowica obraca się skokami
+   co 60° i przy każdym postoju „robi zdjęcie” (błysk obiektywów) – tak pracuje prawdziwy skaner. */
+const TM_ = [];
+const mm = (o) => { const m = new THREE.MeshBasicMaterial(Object.assign({ transparent: true }, o)); m.userData.op = o.opacity ?? 1; TM_.push(m); return m; };
+const lm = (c, op) => { const m = new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: op }); m.userData.op = op; TM_.push(m); return m; };
+/* materiał „hologram”: ciemny środek, świecąca obwódka zależna od kąta patrzenia + delikatne linie skanowania */
+const rim = (base, glow, k = 1) => { const m = new THREE.ShaderMaterial({ transparent: true, uniforms: { uOp: { value: 1 }, uB: { value: new THREE.Color(base) }, uG: { value: new THREE.Color(glow) }, uK: { value: k } },
+  vertexShader: 'varying vec3 vN, vV; varying float vY; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); vY=(modelMatrix*vec4(position,1.)).y; gl_Position=projectionMatrix*mv; }',
+  fragmentShader: 'uniform float uOp,uK; uniform vec3 uB,uG; varying vec3 vN, vV; varying float vY; void main(){ float f=pow(1.-abs(dot(normalize(vN),vV)),2.4); float ln=smoothstep(.35,.5,abs(fract(vY*90.)-.5))*.18; gl_FragColor=vec4(uB+uG*(f*1.9+ln)*uK, uOp*(.9+f*.1)); }' });
+  m.userData.op = 1; m.userData.rim = 1; TM_.push(m); return m; };
+const bodyM = rim(0x0f0e22, 0xb07bff), edgeM = lm(0xe6e2ff, .5), legM = rim(0x15142c, 0x8f8cff, .8), legE = lm(0xb9b6e8, .35);
+const glassM = mm({ color: 0x0b1a33, opacity: 1 }), lensR = mm({ color: 0x0993fb, opacity: 1 }), ledM = mm({ color: 0xd3145d, opacity: 1 }), flashM = mm({ color: 0xffffff, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+const withEdges = (geo, m, e, th = 28) => { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, m)); g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, th), e)); return g; };
+// statyw
+const TRIP_H = 1.02;
+trip.add(withEdges(new THREE.CylinderGeometry(.018, .022, .5, 12), legM, legE).translateY(TRIP_H - .25));           // kolumna
+trip.add(withEdges(new THREE.CylinderGeometry(.045, .05, .05, 20), legM, legE).translateY(TRIP_H - .47));         // głowica nóg
+[0, 1, 2].forEach(i => {
+  const a = i * 2.094 + .5, fx = Math.cos(a) * .46, fz = Math.sin(a) * .46, hy = TRIP_H - .47;
+  const v0 = new THREE.Vector3(Math.cos(a) * .04, hy, Math.sin(a) * .04), v1 = new THREE.Vector3(fx, 0.02, fz), len = v0.distanceTo(v1);
+  const leg = withEdges(new THREE.CylinderGeometry(.016, .009, len, 8), legM, legE, 40);
+  leg.position.copy(v0).add(v1).multiplyScalar(.5); leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v1.clone().sub(v0).normalize()); trip.add(leg);
+  const ft = new THREE.Mesh(new THREE.SphereGeometry(.022, 10, 8), legM); ft.position.copy(v1); trip.add(ft);
+  const b0 = new THREE.Vector3(0, TRIP_H - .72, 0), b1 = v0.clone().lerp(v1, .42), bl = b0.distanceTo(b1);      // zastrzał
+  const br = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, bl, 6), legM); br.position.copy(b0).add(b1).multiplyScalar(.5); br.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b1.clone().sub(b0).normalize()); trip.add(br);
+});
+// głowica (obraca się)
+const head = new THREE.Group(); head.position.y = TRIP_H; trip.add(head);
+head.add(withEdges(new THREE.CylinderGeometry(.06, .06, .018, 24), legM, legE).translateY(.009));               // płytka
+const prof = []; const BH = .27, BR = .085;
+for (let i = 0; i <= 16; i++) { const k = i / 16, lo = Math.min(1, k * 7), hi = Math.min(1, (1 - k) * 6), rd = Math.sqrt(1 - (1 - lo) ** 2) * Math.sqrt(1 - (1 - hi) ** 2); prof.push(new THREE.Vector2(Math.max(.012, BR * (1 - .1 * k) * (.35 + .65 * rd)), k * BH)); }
+const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), bodyM); body.position.y = .02; head.add(body);
+const frontG = new THREE.Group(); frontG.position.set(0, .02, 0); head.add(frontG);
+[.205, .135, .065].forEach((y, i) => {                                                                          // 3 obiektywy (RGB + 2 głębia)
+  const r = i === 0 ? .03 : .022, z = BR * (1 - .12 * y / BH) - .004;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .006, 8, 28), lensR); ring.position.set(0, y, z + .004); frontG.add(ring);
+  const gl = new THREE.Mesh(new THREE.CircleGeometry(r, 28), glassM); gl.position.set(0, y, z + .003); frontG.add(gl);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(r * 2.4, 24), flashM); fl.position.set(0, y, z + .02); frontG.add(fl);
+});
+const led = new THREE.Mesh(new THREE.BoxGeometry(.04, .006, .004), ledM); led.position.set(0, .245, BR * .88 + .004); frontG.add(led);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(.04, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), bodyM); dome.position.y = .02 + BH; head.add(dome);
+const lidar = new THREE.Mesh(new THREE.TorusGeometry(.042, .004, 6, 32), lensR); lidar.rotation.x = Math.PI / 2; lidar.position.y = .02 + BH + .012; head.add(lidar);
+const seamM = mm({ color: 0xe9e4ff, opacity: .9 });
+[.03, .02 + BH - .03].forEach(y => { const sr = new THREE.Mesh(new THREE.TorusGeometry(BR * (1 - .1 * y / BH) * .985, .0025, 6, 48), seamM); sr.rotation.x = Math.PI / 2; sr.position.y = y; head.add(sr); });
+const headM = { set opacity(v) { TM_.forEach(m => { if (m.userData.rim) m.uniforms.uOp.value = v; else m.opacity = m.userData.op * v; }); } }, lensM = {}, ink = {};
 const ringM = new THREE.MeshBasicMaterial({ color: 0xd3145d, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
 const ring = new THREE.Mesh(new THREE.RingGeometry(.985, 1, 128), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; scene.add(ring);
 const beamG = new THREE.BufferGeometry(); beamG.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
@@ -536,24 +579,27 @@ function render(s, t) {
     ray.setFromCamera(inside ? mouse : new THREE.Vector2(9, 9), cam);
     const dd = cam.position.distanceTo(tg), mp = ray.ray.origin.clone().addScaledVector(ray.ray.direction, dd);
     if (sdt > 0) { if (!render.mp) render.mp = mp.clone(); const v = mp.clone().sub(render.mp).divideScalar(sdt); if (v.length() > 14) v.setLength(14); su.uRV.value.lerp(v, .5); render.mp.copy(mp); }
-    su.uRO.value.copy(ray.ray.origin); su.uRD.value.copy(ray.ray.direction); su.uRad.value = .55 * Math.max(.6, Math.min(1.6, dd / 12));
+    const o1 = ray.ray.origin.clone(), d1 = ray.ray.direction.clone(); if (!render.o0) { render.o0 = o1.clone(); render.d0 = d1.clone(); }
+    su.uRad.value = .55 * Math.max(.6, Math.min(1.6, dd / 12)) * (1 + Math.min(.6, su.uRV.value.length() / 9)); // szybki ruch = szerszy ślad
     su.uIn.value += (((inside && s < .97) ? 1 : 0) - su.uIn.value) * .12;
     su.uWind.value += (Math.min(1, Math.abs(s - (render.ls ?? s)) / Math.max(sdt, .001) * 4) - su.uWind.value) * .1; render.ls = s;
-    su.uT.value = t; if (sdt > 0 && !RM) SIM.step(sdt);
+    su.uT.value = t; if (sdt > 0 && !RM) SIM.step(sdt, render.o0, render.d0, o1, d1); render.o0.copy(o1); render.d0.copy(d1); if (!inside) render.o0 = null; // po powrocie kursora ślad zaczyna się od nowa, bez przeciągnięcia przez ekran
   } else { U.uDust.value += (((inside && s < .97) ? 1 : 0) - U.uDust.value) * .08; if (inside) pushTrail(t); }
   // statyw: stoi w punkcie aktualnego skanu, przeskakuje łukiem do następnego
   let cur = 0; for (let k = 1; k < 5; k++) if (sc[k] > 0) cur = k;
   const hop = cur > 0 ? sm5(cl(0, .22, sc[cur])) : 1, A = SPOT[Math.max(0, cur - 1)], B = SPOT[cur];
   const tx = (A[0] + (B[0] - A[0]) * hop) - CX, tz = (A[1] + (B[1] - A[1]) * hop) - CZ;
   trip.position.set(tx, Math.sin(hop * Math.PI) * .5, tz);
-  const tripA = RISE ? 0 : 1 - sm5(cl(.34, .4, s)); trip.visible = tripA > .01; trip.scale.setScalar(Math.max(.001, tripA)); headM.opacity = lensM.opacity = ink.opacity = tripA;
-  head.rotation.y = t * 1.6;
+  const tripA = RISE ? 0 : 1 - sm5(cl(.34, .4, s)); trip.visible = tripA > .01; trip.scale.setScalar(Math.max(.001, tripA)); headM.opacity = tripA;
+  { const st = t * .9, k = st - Math.floor(st), e = sm5(Math.min(1, k / .45));       // obrót skokami po 60°, potem postój i zdjęcie
+    head.rotation.y = (Math.floor(st) + e) * Math.PI / 3;
+    const fl = k > .55 ? Math.exp(-(k - .55) * 18) : 0; flashM.opacity = fl * .9 * tripA; ledM.opacity = tripA * (.55 + .45 * Math.sin(t * 6)); lidar.rotation.z = t * 9; }
   const pr = sc[cur], front = U.uRev.value[cur], scanning = pr > .002 && pr < .998 && hop >= 1;
   ring.visible = beam.visible = scanning && tripA > .01;
   if (ring.visible) {
     ring.position.set(B[0] - CX, .02, B[1] - CZ); ring.scale.setScalar(Math.max(.01, front)); ringM.opacity = .75 * (1 - pr);
     const a0 = t * 3.2, bp = beamG.attributes.position, hx = B[0] - CX, hz = B[1] - CZ;
-    bp.setXYZ(0, hx, 1.18, hz); bp.setXYZ(1, hx + Math.sin(a0) * front, 0, hz + Math.cos(a0) * front); bp.setXYZ(2, hx + Math.sin(a0) * front, H, hz + Math.cos(a0) * front); bp.needsUpdate = true;
+    bp.setXYZ(0, hx, TRIP_H + .175, hz); bp.setXYZ(1, hx + Math.sin(a0) * front, 0, hz + Math.cos(a0) * front); bp.setXYZ(2, hx + Math.sin(a0) * front, H, hz + Math.cos(a0) * front); bp.needsUpdate = true;
     beamM.opacity = .2 * (1 - pr * .6);
   }
   dimM.opacity = plan * .55;
@@ -575,7 +621,7 @@ function render(s, t) {
   const stg = RISE ? (s < .08 ? 0 : s < .35 ? 1 : s < .83 ? 2 : 3) : (s < .37 ? 0 : s < .6 ? 1 : s < .83 ? 2 : 3); setTxt(stg, STG[stg][1](cur));
 }
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); if (window.__hold) return;
   const dt = Math.min(.05, (now - last) / 1000); last = now; if (!vis) return;
   const t = (now - t0) / 1000;
   if (!RM && intro < 1 && t > .5) intro = Math.min(1, intro + dt / 2.8);
@@ -587,4 +633,5 @@ requestAnimationFrame(frame);
 if (TEST) {
   window.__dom = (s, t = 9) => { document.documentElement.style.scrollBehavior = 'auto'; intro = 1; scrollTo(0, hero.offsetTop + s * (hero.offsetHeight - innerHeight)); sp = s; render(s, t); return N; };
   window.__domN = N;
+  window.__look = (tx, tz, d = 1.4, h = 1.2) => { window.__hold = 1; trip.position.set(tx, 0, tz); trip.visible = true; trip.scale.setScalar(1); headM.opacity = 1; cam.clearViewOffset(); cam.position.set(tx + d * .8, h, tz + d); cam.lookAt(tx, h * .75, tz); cam.updateMatrixWorld(); if (BLOOM) BLOOM.render(); else R.render(scene, cam); };
 }
