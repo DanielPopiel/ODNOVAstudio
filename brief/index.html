@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brief startowy — ODNOVA°studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Kilka pytań przed projektem strony. Około 8 minut, a pierwsze warianty będą o Twojej firmie, nie o szablonie.">
+<meta name="theme-color" content="#F7F7F4">
+<meta property="og:title" content="Brief startowy — ODNOVA°studio">
+<meta property="og:description" content="Kilka pytań przed projektem Twojej strony. Około 8 minut.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='.5' stop-color='%233f9fd8'/%3E%3Cstop offset='1' stop-color='%2300e5b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='38' cy='42' r='8' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Gloock&family=Brygada+1918:wght@600&family=Anton&family=Marcellus&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F7F4;--panel:#FFFFFF;--text:#0E0F14;--muted:#4A4C5C;--soft:#6A6C7A;--line:#E4E4DE;--line-2:#D9D9D2;--accent:#6A4DF6;--accent-d:#4B39E0;--accent-bg:#EFEBFF;--mint:#0E8A66;--g1:#7C5CFF;--g2:#3F9FD8;--g3:#00E5B0;--grad:linear-gradient(90deg,var(--g1),var(--g2) 55%,var(--g3));--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+input,textarea,select,button{font:inherit;color:inherit}
+a{color:var(--accent-d)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.wrap{width:min(1180px,100% - 2*clamp(18px,4vw,48px));margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:700 1.02rem/1 Sora,sans-serif;letter-spacing:.02em}
+.logo .sfx{font-weight:500;color:var(--soft);letter-spacing:0}
+.top .who{margin-left:auto;font-size:.875rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.top .who b{color:var(--text);font-weight:600}
+.bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s var(--ease)}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:270px 1fr;gap:clamp(28px,5vw,72px);padding:clamp(28px,5vw,64px) 0 120px;align-items:start}
+.rail{position:sticky;top:96px}
+.rail ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.rail li{position:relative}
+.rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;width:100%;box-sizing:border-box;color:var(--soft);font-size:.9375rem;transition:background .2s,color .2s}
+.rail button:hover{background:#EFEFEA;color:var(--text)}
+.rail button:focus-visible{outline:2px solid var(--accent)}
+.rail .n{font:600 .75rem/1 Sora,sans-serif;letter-spacing:.04em;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel);transition:all .25s}
+.rail li.done .n{background:var(--text);border-color:var(--text);color:#fff}
+.rail li.cur button{color:var(--text);background:var(--panel);box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(14,15,20,.25)}
+.rail li.cur .n{border-color:transparent;background:var(--grad);color:#fff}
+.rail .time{margin:22px 10px 0;font-size:.8125rem;color:var(--soft);line-height:1.5}
+.rail .time b{color:var(--text);font-weight:600}
+
+/* ---------- steps ---------- */
+.step{display:none}
+.step input,.step textarea{scroll-margin:84px 0 110px}
+.step.on{display:block;animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kick{font:600 .8125rem/1 Sora,sans-serif;color:var(--soft);letter-spacing:.06em;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.kick .dot{width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.step h2{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.12;max-width:20ch}
+.step .lead{color:var(--muted);font-size:1.0625rem;max-width:56ch;margin:14px 0 0}
+.qs{margin-top:clamp(28px,4vw,44px);display:grid;gap:clamp(26px,3.4vw,36px)}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q>legend,.q>.lbl{display:block;font:600 1.0625rem/1.35 Sora,sans-serif;letter-spacing:-.01em;margin:0 0 4px;padding:0}
+.q .hint{font-size:.875rem;color:var(--soft);margin:0 0 12px}
+.q .req{color:var(--accent-d);font-weight:500;font-size:.8125rem;margin-left:6px;font-family:Inter,sans-serif}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.f{display:block}
+.f span{display:block;font-size:.875rem;font-weight:500;color:var(--muted);margin-bottom:6px}
+.inp{width:100%;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;font-size:1rem;line-height:1.4;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+textarea.inp{min-height:110px;resize:vertical}
+.inp::placeholder{color:#9A9CA8}
+.inp:hover{border-color:#C9C9C1}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #E2DCFD}
+.inp.bad{border-color:#D4483B;box-shadow:0 0 0 3px #F6DCD9}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line-2);font-size:.9375rem;font-weight:500;transition:all .2s var(--ease);user-select:none}
+.chip span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #B9BAC2;transition:all .2s;flex:none}
+.chip input[type=checkbox]+span::before{border-radius:4px}
+.chip:hover span{border-color:#B9BAC2}
+.chip input:checked+span{background:var(--text);border-color:var(--text);color:#fff}
+.chip input:checked+span::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--text)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chip input:disabled+span{opacity:.4;cursor:not-allowed}
+
+/* option tiles (bigger choices) */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{position:relative;cursor:pointer}
+.tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.tile .in{display:block;height:100%;padding:16px 16px 15px;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);transition:all .2s var(--ease)}
+.tile b{display:block;font:600 .98rem/1.3 Sora,sans-serif;margin-bottom:3px}
+.tile small{display:block;font-size:.85rem;color:var(--soft);line-height:1.45}
+.tile:hover .in{border-color:#B9BAC2;transform:translateY(-1px)}
+.tile input:checked+.in{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 24px -18px rgba(14,15,20,.35)}
+.tile input:checked+.in b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-left:8px;vertical-align:middle}
+.tile input:focus-visible+.in{outline:2px solid var(--accent);outline-offset:2px}
+.tile input:disabled+.in{opacity:.45;cursor:not-allowed}
+
+/* style previews */
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sty{position:relative;cursor:pointer}
+.sty input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:2}
+.sty .card{display:block;border-radius:16px;border:1px solid var(--line-2);background:var(--panel);overflow:hidden;transition:all .25s var(--ease)}
+.sty:hover .card{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(14,15,20,.35)}
+.sty input:checked+.card{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 14px 30px -20px rgba(14,15,20,.35)}
+.sty input:focus-visible+.card{outline:2px solid var(--accent);outline-offset:3px}
+.sty input:disabled+.card{opacity:.5;filter:grayscale(.6)}
+.mini{aspect-ratio:16/10.5;padding:10px 12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.mini .nv{display:flex;align-items:center;gap:6px;font-size:7px;opacity:.85}
+.mini .nv i{display:block;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.9}
+.mini .nv s{display:block;height:3px;width:16px;border-radius:2px;background:currentColor;opacity:.35;margin-left:auto}
+.mini .nv s+s{margin-left:4px}
+.mini .h{position:relative;z-index:1;margin-top:auto;font-size:clamp(15px,1.7vw,21px);line-height:1.02;max-width:80%;word-break:break-word}
+.mini .p{display:block;height:3px;border-radius:2px;background:currentColor;opacity:.3;margin-top:7px;width:56%}
+.mini .p+.p{width:40%;margin-top:4px}
+.mini .b{display:inline-block;margin-top:9px;font-size:7.5px;padding:4px 8px;font-family:Inter,sans-serif;font-weight:600;align-self:flex-start}
+.mini .art{position:absolute;right:-10%;top:18%;width:48%;aspect-ratio:1;border-radius:50%;opacity:.9}
+.sty .cap{display:block;padding:11px 14px 13px;border-top:1px solid var(--line)}
+.sty .cap b{display:block;font:600 .9375rem/1.3 Sora,sans-serif}
+.sty .cap small{display:block;font-size:.8125rem;color:var(--soft)}
+.sty input:checked+.card .cap b::after{content:"✓";margin-left:8px;color:var(--accent);font-weight:700}
+
+.s-ele .mini{background:#F3EFE8;color:#1E2433}.s-ele .h{font-family:Gloock,serif;font-weight:400}.s-ele .b{background:#1E2433;color:#F3EFE8;border-radius:2px}.s-ele .art{background:radial-gradient(circle at 35% 35%,#D9CBB4,#B49C7B);border-radius:46% 46% 6px 6px;width:34%;right:8%;top:14%;aspect-ratio:3/4}
+.s-cie .mini{background:#F6E6D4;color:#5A2A17}.s-cie .h{font-family:"Brygada 1918",serif;font-weight:600}.s-cie .b{background:#C2562F;color:#fff;border-radius:20px}.s-cie .art{background:#E7B48A;width:38%;right:6%;top:16%;border-radius:22px}
+.s-now .mini{background:#0D1424;color:#E7F1FF}.s-now .h{font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.03em}.s-now .b{background:linear-gradient(90deg,#3F9FD8,#00E5B0);color:#04111F;border-radius:6px}.s-now .art{background:radial-gradient(circle,rgba(63,159,216,.55),transparent 66%)}
+.s-odw .mini{background:#F4E030;color:#111}.s-odw .h{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(17px,2vw,25px);letter-spacing:.01em}.s-odw .b{background:#111;color:#F4E030;border-radius:0}.s-odw .art{background:#111;width:24%;border-radius:0;transform:rotate(12deg);right:6%;top:20%}
+.s-nat .mini{background:#E6EBDD;color:#2D3A2A}.s-nat .h{font-family:Marcellus,serif}.s-nat .b{background:#56704A;color:#fff;border-radius:20px}.s-nat .art{background:radial-gradient(circle at 40% 40%,#A9BC93,#7D9668);border-radius:60% 40% 55% 45%/50% 55% 45% 50%;width:36%;right:7%}
+.s-pre .mini{background:#121110;color:#E6D3A3}.s-pre .h{font-family:Cinzel,serif;font-weight:600;letter-spacing:.04em;font-size:clamp(13px,1.45vw,18px)}.s-pre .b{background:transparent;color:#E6D3A3;border:1px solid #E6D3A3;border-radius:0}.s-pre .art{background:none;border:1px solid rgba(230,211,163,.45);width:30%;right:9%}
+
+/* sliders */
+.sliders{display:grid;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.sl{display:grid;grid-template-columns:110px 1fr 110px;gap:14px;align-items:center;font-size:.9375rem}
+.sl span:last-child{text-align:right}
+.sl span{color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--line-2),var(--line-2))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--text);margin-top:-9px;box-shadow:0 2px 8px rgba(14,15,20,.18);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--panel);border:2px solid var(--text)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range].touched::-webkit-slider-thumb{border-color:var(--accent);background:var(--accent)}
+input[type=range].touched::-moz-range-thumb{border-color:var(--accent);background:var(--accent)}
+
+/* colours */
+.cols{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.cols[hidden],.sub[hidden]{display:none}
+.sub{display:grid;gap:clamp(22px,3vw,30px);padding:20px 0 4px 20px;border-left:2px solid var(--line-2);margin-top:-6px;animation:in .4s var(--ease) both}
+.sw{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:6px 12px 6px 6px;font-size:.875rem;color:var(--muted)}
+.sw input[type=color]{width:34px;height:34px;border:0;border-radius:8px;padding:0;background:none;cursor:pointer}
+.sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.sw input[type=color]::-webkit-color-swatch{border:1px solid rgba(0,0,0,.12);border-radius:8px}
+
+/* nav */
+.nav{display:flex;align-items:center;gap:12px;margin-top:clamp(36px,5vw,56px);padding-top:24px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:600 .98rem/1 Sora,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--text);color:#fff}
+.btn-p:hover{background:#23252E;box-shadow:0 10px 24px -14px rgba(14,15,20,.6)}
+.btn-a{background:var(--accent);color:#fff}
+.btn-a:hover{background:var(--accent-d)}
+.btn-g{background:transparent;border-color:var(--line-2);color:var(--text)}
+.btn-g:hover{background:var(--panel)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.nav .skip{margin-left:auto;font-size:.875rem;color:var(--soft)}
+.nav .kbd{font:500 .75rem/1 Inter;color:var(--soft);border:1px solid var(--line-2);border-radius:6px;padding:3px 6px;margin-left:2px}
+.saved{font-size:.8125rem;color:var(--mint);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+
+/* intro */
+.intro h1{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.06;max-width:16ch}
+.intro h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .lead{font-size:1.125rem;margin-top:18px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;list-style:none;padding:0}
+.how li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.how .k{font:600 .75rem/1 Sora,sans-serif;color:var(--soft);letter-spacing:.06em}
+.how b{display:block;font:600 1rem/1.3 Sora,sans-serif;margin:10px 0 4px}
+.how p{margin:0;font-size:.875rem;color:var(--muted);line-height:1.5}
+.note{font-size:.875rem;color:var(--soft);margin-top:18px;max-width:60ch}
+
+/* summary */
+.sum{margin-top:30px;display:grid;gap:14px}
+.sum section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.sum h3{font-size:.98rem;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.sum h3 button{all:unset;cursor:pointer;font:500 .8125rem/1 Inter;color:var(--accent-d);padding:6px 0}
+.sum h3 button:hover{text-decoration:underline}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:6px 16px;font-size:.9rem}
+.sum dt{color:var(--soft)}
+.sum dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.sum .empty{font-size:.875rem;color:var(--soft);margin:0}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:.875rem;color:var(--muted);max-width:64ch}
+.consent input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:none}
+.err{color:#B4362B;font-size:.875rem;margin-top:12px;min-height:1.2em}
+
+/* done */
+.done{text-align:left}
+.done .seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:26px}
+.steps-next{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px;max-width:620px}
+.steps-next li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.steps-next .k{font:600 .8125rem/1 Sora,sans-serif;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2)}
+.steps-next b{font:600 .98rem/1.3 Sora,sans-serif;display:block}
+.steps-next p{margin:3px 0 0;font-size:.9rem;color:var(--muted)}
+
+.hp{position:absolute;left:-9999px}
+
+/* ---------- mobile ---------- */
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;padding-top:26px}
+  .rail{display:none}
+  .styles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .row,.row.three,.how{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .sl{grid-template-columns:1fr 1fr;row-gap:2px}
+  .sl input{grid-column:1/-1;grid-row:2}
+  .sliders{padding:16px}
+  .sub{padding-left:14px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;padding:12px clamp(18px,4vw,48px) calc(12px + env(safe-area-inset-bottom));background:rgba(247,247,244,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .nav .btn{flex:1;min-height:48px;padding:0 16px}
+  .nav .btn-g{flex:0 0 auto}
+  .nav .skip,.nav .kbd,.saved{display:none}
+  .sum dl{grid-template-columns:1fr;gap:0}
+  .sum dd{margin-bottom:8px}
+  .top .who{max-width:52vw}
+  .styles{gap:10px}
+  .sty .cap{padding:9px 11px 11px}
+  .sty .cap small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .top,.rail,.nav,.consent,.err,.sum h3 button,.done .act{display:none!important}
+  body{background:#fff}.shell{display:block;padding:0}.step{display:none!important}.step.print{display:block!important}
+  .sum section{break-inside:avoid;border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://odnovastudio.com/" aria-label="ODNOVA studio — strona główna"><svg width="24" height="26" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="#D9D9D2" stroke-width="6" stroke-linejoin="round"/><path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="42" r="7" fill="url(#lg)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span></a>
+    <div class="who" id="who" aria-live="polite">Brief startowy</div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+</header>
+
+<main class="wrap shell">
+  <aside class="rail" aria-label="Etapy">
+    <ol id="railList"></ol>
+    <p class="time">Zajmie to około <b>8 minut</b>. Odpowiedzi zapisują się na tym urządzeniu, więc można przerwać i wrócić.</p>
+  </aside>
+
+  <form id="brief" novalidate autocomplete="on">
+  <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+
+  <!-- 0 -->
+  <section class="step intro" data-title="Start" data-skipsum>
+    <div class="kick"><span class="dot"></span><span id="introKick">Brief startowy</span></div>
+    <h1 id="introH">Zanim zaprojektuję stronę, chcę poznać <em>Państwa firmę</em>.</h1>
+    <p class="lead">Kilka pytań o to, dla kogo jest strona, co ma robić i jak ma wyglądać. Na tej podstawie przygotuję pierwsze warianty, zrobione pod Państwa firmę, nie pod gotowy szablon.</p>
+    <ol class="how">
+      <li><span class="k">01</span><b>Około 8 minut</b><p>Większość pytań to kliknięcie. Każde można pominąć, dopytam przez telefon.</p></li>
+      <li><span class="k">02</span><b>Bez fachowego języka</b><p>Nie trzeba znać się na stronach. Wystarczy wiedzieć, czego chcą Państwa klienci.</p></li>
+      <li><span class="k">03</span><b>Warianty w 2–3 dni</b><p>Po wysłaniu odezwę się i pokażę pierwsze propozycje wyglądu strony.</p></li>
+    </ol>
+    <p class="note">Odpowiedzi zapisują się w tej przeglądarce na bieżąco. Można zamknąć kartę i wrócić później pod ten sam link.</p>
+  </section>
+
+  <!-- 1 -->
+  <section class="step" data-title="Firma">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Kim Państwo są?</h2>
+    <p class="lead">Podstawy, żebym wiedział, do kogo piszę i co sprawdzić przed pierwszym projektem.</p>
+    <div class="qs">
+      <div class="row">
+        <label class="f"><span>Nazwa firmy <em class="req">wymagane</em></span><input class="inp" name="firma" data-k="Nazwa firmy" required autocomplete="organization" placeholder="np. Biuro Rachunkowe Nowak"></label>
+        <label class="f"><span>Branża, czym się zajmujecie</span><input class="inp" name="branza" data-k="Branża" placeholder="np. kancelaria, gabinet, budowa domów"></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Miasto lub obszar działania</span><input class="inp" name="obszar" data-k="Obszar działania" placeholder="np. Warszawa i 30 km wokół"></label>
+        <label class="f"><span>Obecna strona (jeśli jest)</span><input class="inp" name="www" data-k="Obecna strona" inputmode="url" placeholder="np. mojafirma.pl"></label>
+      </div>
+      <div class="row three">
+        <label class="f"><span>Imię i nazwisko</span><input class="inp" name="osoba" data-k="Osoba kontaktowa" autocomplete="name"></label>
+        <label class="f"><span>E-mail <em class="req">wymagane</em></span><input class="inp" type="email" name="email" data-k="E-mail" required autocomplete="email"></label>
+        <label class="f"><span>Telefon</span><input class="inp" type="tel" name="tel" data-k="Telefon" autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <fieldset class="q" data-k="Od kiedy działa firma">
+        <legend>Od jak dawna działa firma?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="staz" value="Dopiero startujemy"><span>Dopiero startujemy</span></label>
+          <label class="chip"><input type="radio" name="staz" value="1–3 lata"><span>1–3 lata</span></label>
+          <label class="chip"><input type="radio" name="staz" value="4–10 lat"><span>4–10 lat</span></label>
+          <label class="chip"><input type="radio" name="staz" value="Ponad 10 lat"><span>Ponad 10 lat</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-title="Cel strony">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Co strona ma dla Państwa robić?</h2>
+    <p class="lead">Strona, która „ładnie wygląda”, to za mało. Wybierzmy jedną lub dwie rzeczy, które mają się dziać dzięki niej.</p>
+    <div class="qs">
+      <fieldset class="q" data-k="Główny cel strony" data-max="2">
+        <legend>Najważniejszy efekt</legend>
+        <p class="hint">Najwyżej dwa.</p>
+        <div class="tiles">
+          <label class="tile"><input type="checkbox" name="cel" value="Więcej telefonów"><span class="in"><b>Więcej telefonów</b><small>Klient ma od razu zadzwonić.</small></span></label>
+          <label class="tile"><input type="checkbox" name="cel" value="Zapytania ofertowe / wyceny"><span class="in"><b>Zapytania i wyceny</b><small>Formularz z opisem zlecenia.</small></span></label>
+          <label class="tile"><input type="checkbox" name="cel" value="Rezerwacje / zapisy online"><span class="in"><b>Rezerwacje online</b><small>Wizyty, stoliki, zajęcia, terminy.</small></span></label>
+          <label class="tile"><input type="checkbox" name="cel" value="Sprzedaż online"><span class="in"><b>Sprzedaż</b><small>Sklep albo płatność na stronie.</small></span></label>
+          <label class="tile"><input type="checkbox" name="cel" value="Zaufanie i wizerunek"><span class="in"><b>Zaufanie i wizerunek</b><small>Klient sprawdza nas, zanim zadzwoni.</small></span></label>
+          <label class="tile"><input type="checkbox" name="cel" value="Rekrutacja"><span class="in"><b>Rekrutacja</b><small>Szukamy pracowników.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Co nie działa w obecnej stronie" data-hide-if-nowww>
+        <legend>Co nie działa w obecnej stronie?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="problem" value="Wygląda na przestarzałą"><span>Wygląda na przestarzałą</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Źle działa na telefonie"><span>Źle na telefonie</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Nie widać jej w Google"><span>Nie widać jej w Google</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Nie przynosi zapytań"><span>Nie przynosi zapytań</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Trudno ją zmieniać"><span>Trudno ją zmieniać</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Treści są nieaktualne"><span>Nieaktualne treści</span></label>
+          <label class="chip"><input type="checkbox" name="problem" value="Nie mamy strony"><span>Nie mamy strony</span></label>
+        </div>
+      </fieldset>
+      <label class="f q"><span class="lbl">Po czym poznamy za pół roku, że strona się udała?</span><span class="hint" style="display:block">Jednym zdaniem, własnymi słowami.</span><textarea class="inp" name="sukces" data-k="Miara sukcesu" rows="3" placeholder="np. dwa nowe zlecenia tygodniowo z formularza"></textarea></label>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-title="Klienci">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Kto jest Państwa klientem?</h2>
+    <p class="lead">Strona mówi do konkretnych ludzi. Im lepiej ich opiszemy, tym trafniejsze będą nagłówki i zdjęcia.</p>
+    <div class="qs">
+      <label class="f q"><span class="lbl">Opisz typowego klienta</span><span class="hint" style="display:block">Kto to jest, w jakiej jest sytuacji, gdy Was szuka?</span><textarea class="inp" name="klient" data-k="Typowy klient" rows="3" placeholder="np. właściciel małej firmy budowlanej, ma zaległości w papierach i boi się kontroli"></textarea></label>
+      <fieldset class="q" data-k="Skąd przychodzą klienci">
+        <legend>Skąd dziś przychodzą klienci?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="zrodla" value="Polecenia"><span>Polecenia</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Google (wyszukiwarka)"><span>Google</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Mapy Google / wizytówka"><span>Mapy Google</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Facebook / Instagram"><span>Facebook / Instagram</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Portale branżowe"><span>Portale branżowe</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Z ulicy / szyld"><span>Z ulicy</span></label>
+          <label class="chip"><input type="checkbox" name="zrodla" value="Stali klienci"><span>Stali klienci</span></label>
+        </div>
+      </fieldset>
+      <label class="f q"><span class="lbl">O co klienci najczęściej pytają, zanim się zdecydują?</span><span class="hint" style="display:block">Te pytania często trafiają na stronę jako odpowiedzi.</span><textarea class="inp" name="pytania" data-k="Pytania klientów" rows="3" placeholder="np. ile to kosztuje, jak długo trwa, czy dojedziecie do nas"></textarea></label>
+      <label class="f q"><span class="lbl">Konkurencja albo firmy, które Państwo podziwiają</span><span class="hint" style="display:block">Adresy stron albo nazwy. Mogą być z innej branży.</span><textarea class="inp" name="konkurencja" data-k="Konkurencja / wzory" rows="2" placeholder="np. firma-x.pl (dobra strona), firma-y.pl (główny konkurent)"></textarea></label>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-title="Oferta">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Co Państwo oferują i dlaczego warto wybrać właśnie Was?</h2>
+    <p class="lead">Najlepsze strony mówią konkretnie: liczby, lata, gwarancje. Każdy fakt podany tutaj przyda się na stronie.</p>
+    <div class="qs">
+      <label class="f q"><span class="lbl">Główne usługi lub produkty</span><span class="hint" style="display:block">Każdą w osobnej linii, najważniejsze na górze. Ceny, jeśli chcecie je pokazać.</span><textarea class="inp" name="uslugi" data-k="Usługi / produkty" rows="5" placeholder="np.&#10;Księgowość JDG — od 250 zł&#10;Kadry i płace&#10;Zakładanie firm"></textarea></label>
+      <fieldset class="q" data-k="Wyróżniki" data-max="3">
+        <legend>Czym Państwo wygrywają z konkurencją?</legend>
+        <p class="hint">Najwyżej trzy, te naprawdę prawdziwe.</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Doświadczenie"><span>Doświadczenie</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Jakość wykonania"><span>Jakość</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Szybkie terminy"><span>Szybkie terminy</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Uczciwe ceny"><span>Uczciwe ceny</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Indywidualne podejście"><span>Indywidualne podejście</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Gwarancja"><span>Gwarancja</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Lokalność / dojazd"><span>Lokalnie, dojeżdżamy</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Specjalizacja w niszy"><span>Wąska specjalizacja</span></label>
+          <label class="chip"><input type="checkbox" name="wyroznik" value="Nowoczesny sprzęt / technologia"><span>Nowoczesny sprzęt</span></label>
+        </div>
+      </fieldset>
+      <label class="f q"><span class="lbl">Konkretne fakty, którymi możemy się pochwalić</span><span class="hint" style="display:block">Rok założenia, liczba klientów lub realizacji, certyfikaty, nagrody, ocena w Google, znani klienci.</span><textarea class="inp" name="fakty" data-k="Fakty i liczby" rows="3" placeholder="np. od 2004 r., 380 domów, ocena 4,9 w Google (120 opinii), certyfikat ISO"></textarea></label>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-title="Charakter">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Jak strona ma się „czuć”?</h2>
+    <p class="lead">Proszę wybrać jeden lub dwa kierunki, które najbardziej pasują do firmy. To szkice nastroju, a nie gotowe projekty: kolory i układ dopasuję do Państwa.</p>
+    <div class="qs">
+      <fieldset class="q" data-k="Kierunek stylu" data-max="2">
+        <legend class="sr">Kierunek stylu (najwyżej dwa)</legend>
+        <div class="styles">
+          <label class="sty s-ele"><input type="checkbox" name="styl" value="Spokojna i elegancka"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Umów się</span></span><span class="cap"><b>Spokojna i elegancka</b><small>Dużo powietrza, klasa, zaufanie</small></span></span></label>
+          <label class="sty s-cie"><input type="checkbox" name="styl" value="Ciepła i rodzinna"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Zadzwoń</span></span><span class="cap"><b>Ciepła i rodzinna</b><small>Lokalnie, po sąsiedzku, z twarzą</small></span></span></label>
+          <label class="sty s-now"><input type="checkbox" name="styl" value="Nowoczesna i techniczna"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Wycena</span></span><span class="cap"><b>Nowoczesna i techniczna</b><small>Precyzja, technologia, konkret</small></span></span></label>
+          <label class="sty s-odw"><input type="checkbox" name="styl" value="Odważna i wyrazista"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Sprawdź</span></span><span class="cap"><b>Odważna i wyrazista</b><small>Duże litery, mocne kolory, energia</small></span></span></label>
+          <label class="sty s-nat"><input type="checkbox" name="styl" value="Naturalna i spokojna"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Zapisz się</span></span><span class="cap"><b>Naturalna i spokojna</b><small>Zieleń, miękkie kształty, oddech</small></span></span></label>
+          <label class="sty s-pre"><input type="checkbox" name="styl" value="Prestiżowa i klasyczna"><span class="card"><span class="mini" aria-hidden="true"><span class="nv"><i></i><s></s><s></s><s></s></span><span class="art"></span><span class="h fname">Twoja firma</span><span class="p"></span><span class="p"></span><span class="b">Rezerwacja</span></span><span class="cap"><b>Prestiżowa i klasyczna</b><small>Ciemno, złoto, tradycja</small></span></span></label>
+        </div>
+      </fieldset>
+      <div class="q">
+        <span class="lbl">Dopasujmy to dokładniej</span>
+        <p class="hint">Proszę przesunąć suwaki, jeśli coś jest ważne. Te nieruszone uznam za „obojętne”.</p>
+        <div class="sliders">
+          <label class="sl"><span>Jasna</span><input type="range" name="s_jasnosc" min="0" max="100" value="50" data-k="Jasna ↔ ciemna" data-l="jasna" data-r="ciemna" aria-label="Jasna czy ciemna"><span>Ciemna</span></label>
+          <label class="sl"><span>Minimalna</span><input type="range" name="s_bogactwo" min="0" max="100" value="50" data-k="Minimalna ↔ bogata" data-l="minimalna" data-r="bogata w treść i efekty" aria-label="Minimalna czy bogata"><span>Bogata</span></label>
+          <label class="sl"><span>Poważna</span><input type="range" name="s_ton" min="0" max="100" value="50" data-k="Poważna ↔ swobodna" data-l="poważna" data-r="swobodna" aria-label="Poważna czy swobodna"><span>Swobodna</span></label>
+          <label class="sl"><span>Spokojna</span><input type="range" name="s_ruch" min="0" max="100" value="50" data-k="Statyczna ↔ z ruchem" data-l="spokojna, bez animacji" data-r="z ruchem i efektami" aria-label="Spokojna czy z ruchem"><span>Z ruchem</span></label>
+        </div>
+      </div>
+      <fieldset class="q" data-k="Kolory">
+        <legend>Kolory</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="kolory" value="Mamy kolory firmowe" data-toggle="#colsBox"><span>Mamy kolory firmowe</span></label>
+          <label class="chip"><input type="radio" name="kolory" value="Kolory z logo, do dopracowania"><span>Wziąć z logo</span></label>
+          <label class="chip"><input type="radio" name="kolory" value="Dobierzcie sami"><span>Proszę dobrać</span></label>
+        </div>
+        <div class="cols" id="colsBox" hidden>
+          <label class="sw"><input type="color" name="kolor1" value="#1E2433" data-k="Kolor 1">Główny</label>
+          <label class="sw"><input type="color" name="kolor2" value="#C2562F" data-k="Kolor 2">Akcent</label>
+          <label class="sw"><input type="color" name="kolor3" value="#F3EFE8" data-k="Kolor 3">Tło</label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label class="f q"><span class="lbl">Strony, które się Państwu podobają</span><span class="hint" style="display:block">Dowolna branża. Co w nich dobre?</span><textarea class="inp" name="podobaja" data-k="Strony, które się podobają" rows="3"></textarea></label>
+        <label class="f q"><span class="lbl">Czego na pewno nie chcecie?</span><span class="hint" style="display:block">Kolor, styl, zdjęcia ze stocka…</span><textarea class="inp" name="nie" data-k="Czego nie chcą" rows="3" placeholder="np. żadnego różu, zdjęć uśmiechniętych ludzi w garniturach"></textarea></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-title="Zawartość">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Co ma się znaleźć na stronie?</h2>
+    <p class="lead">Proszę zaznaczyć, co jest potrzebne. Nie trzeba mieć wszystkiego gotowego, sprawdzamy tylko zakres.</p>
+    <div class="qs">
+      <fieldset class="q" data-k="Sekcje / podstrony">
+        <legend>Sekcje i podstrony</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="sekcje" value="O nas / historia" checked><span>O nas</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Oferta" checked><span>Oferta</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Cennik"><span>Cennik</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Realizacje / galeria"><span>Realizacje, galeria</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Opinie klientów"><span>Opinie</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Zespół"><span>Zespół</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Pytania i odpowiedzi (FAQ)"><span>Pytania i odpowiedzi</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Blog / aktualności"><span>Blog, aktualności</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Kariera"><span>Kariera</span></label>
+          <label class="chip"><input type="checkbox" name="sekcje" value="Kontakt z mapą" checked><span>Kontakt z mapą</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Funkcje">
+        <legend>Funkcje</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="funkcje" value="Formularz kontaktowy"><span>Formularz kontaktowy</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Rezerwacja terminów online"><span>Rezerwacja terminów</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Kalkulator / wycena online"><span>Kalkulator ceny</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Sklep internetowy"><span>Sklep</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="WhatsApp / czat"><span>WhatsApp, czat</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Newsletter"><span>Newsletter</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Strefa klienta / logowanie"><span>Strefa klienta</span></label>
+          <label class="chip"><input type="checkbox" name="funkcje" value="Opinie z Google na stronie"><span>Opinie z Google</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Języki">
+        <legend>Języki strony</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="jezyki" value="Polski" checked><span>Polski</span></label>
+          <label class="chip"><input type="checkbox" name="jezyki" value="Angielski"><span>Angielski</span></label>
+          <label class="chip"><input type="checkbox" name="jezyki" value="Niemiecki"><span>Niemiecki</span></label>
+          <label class="chip"><input type="checkbox" name="jezyki" value="Ukraiński"><span>Ukraiński</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Kto będzie zmieniał treści">
+        <legend>Kto będzie później zmieniał treści?</legend>
+        <div class="tiles">
+          <label class="tile"><input type="radio" name="edycja" value="Sami, w prostym panelu"><span class="in"><b>Sami</b><small>Prosty panel do zmiany tekstów i zdjęć.</small></span></label>
+          <label class="tile"><input type="radio" name="edycja" value="ODNOVA, w ramach opieki"><span class="in"><b>Wy, na nasze zgłoszenie</b><small>Wysyłamy prośbę, zmiana robi się sama.</small></span></label>
+          <label class="tile"><input type="radio" name="edycja" value="Strona raczej stała"><span class="in"><b>Rzadko coś zmieniamy</b><small>Strona raczej stała.</small></span></label>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" data-title="Materiały">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Co już Państwo mają?</h2>
+    <p class="lead">Dzięki temu będę wiedział, co wykorzystać, a co przygotować. Brak czegoś to żaden problem.</p>
+    <div class="qs">
+      <fieldset class="q" data-k="Logo">
+        <legend>Logo</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="logo" value="Mamy w dobrej jakości (wektor / PDF / SVG)"><span>Mamy w dobrej jakości</span></label>
+          <label class="chip"><input type="radio" name="logo" value="Mamy tylko obrazek (JPG / PNG)"><span>Tylko obrazek</span></label>
+          <label class="chip"><input type="radio" name="logo" value="Mamy, ale chcemy odświeżyć" data-toggle="#logoBox"><span>Mamy, ale do odświeżenia</span></label>
+          <label class="chip"><input type="radio" name="logo" value="Nie mamy / chcemy nowe" data-toggle="#logoBox"><span>Nie mamy, chcemy nowe</span></label>
+        </div>
+      </fieldset>
+      <div class="sub" id="logoBox" hidden>
+        <fieldset class="q" data-k="Pomysł na logo">
+          <legend>Czy jest już jakiś pomysł na logo?</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="logo_pomysl" value="Mamy konkretny pomysł (opis niżej)"><span class="in"><b>Mamy konkretny pomysł</b><small>Wiemy, co ma być w znaku.</small></span></label>
+            <label class="tile"><input type="radio" name="logo_pomysl" value="Mamy luźny kierunek"><span class="in"><b>Mamy luźny kierunek</b><small>Np. kolor, symbol albo klimat.</small></span></label>
+            <label class="tile"><input type="radio" name="logo_pomysl" value="Brak pomysłu — proszę zaproponować kilka wersji"><span class="in"><b>Proszę zaproponować</b><small>Dostaniemy kilka wersji do wyboru.</small></span></label>
+          </div>
+        </fieldset>
+        <label class="f q"><span class="lbl">Opis pomysłu</span><span class="hint" style="display:block">Co ma się kojarzyć, symbol, kolory, logo, które się podobają. Szkic można dołączyć w linku do materiałów.</span><textarea class="inp" name="logo_opis" data-k="Opis pomysłu na logo" rows="3" placeholder="np. coś z liściem, prosto, w zieleni; nie chcemy zęba w logo"></textarea></label>
+      </div>
+      <fieldset class="q" data-k="Zdjęcia">
+        <legend>Zdjęcia</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="zdjecia" value="Profesjonalne zdjęcia firmy"><span>Profesjonalne</span></label>
+          <label class="chip"><input type="radio" name="zdjecia" value="Własne zdjęcia z telefonu"><span>Z telefonu</span></label>
+          <label class="chip"><input type="radio" name="zdjecia" value="Brak — do przygotowania"><span>Brak, do przygotowania</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Teksty">
+        <legend>Teksty</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="teksty" value="Mamy gotowe teksty"><span>Mamy gotowe</span></label>
+          <label class="chip"><input type="radio" name="teksty" value="Wziąć z obecnej strony i poprawić"><span>Z obecnej strony, do poprawy</span></label>
+          <label class="chip"><input type="radio" name="teksty" value="Proszę napisać"><span>Proszę napisać</span></label>
+        </div>
+      </fieldset>
+      <label class="f q"><span class="lbl">Link do materiałów</span><span class="hint" style="display:block">Dysk Google, WeTransfer, Dropbox… Można też dosłać mailem na kontakt@odnovastudio.com.</span><input class="inp" name="materialy" data-k="Link do materiałów" inputmode="url" placeholder="https://"></label>
+      <div class="row">
+        <fieldset class="q" data-k="Domena">
+          <legend>Domena (adres strony)</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="domena" value="Mamy domenę"><span>Mamy</span></label>
+            <label class="chip"><input type="radio" name="domena" value="Brak — do kupienia"><span>Nie mamy</span></label>
+            <label class="chip"><input type="radio" name="domena" value="Nie wiem"><span>Nie wiem</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q" data-k="Wizytówka Google">
+          <legend>Wizytówka w Mapach Google</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="wizytowka" value="Jest"><span>Jest</span></label>
+            <label class="chip"><input type="radio" name="wizytowka" value="Brak"><span>Nie ma</span></label>
+            <label class="chip"><input type="radio" name="wizytowka" value="Nie wiem"><span>Nie wiem</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <label class="f q"><span class="lbl">Gdzie jest obecna strona i poczta?</span><span class="hint" style="display:block">Np. home.pl, OVH, nazwa.pl, informatyk znajomego. Wystarczy „nie wiem”.</span><input class="inp" name="hosting" data-k="Hosting / dostęp" placeholder="np. OVH, dostęp ma syn"></label>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step" data-title="Termin i budżet">
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Termin i budżet</h2>
+    <p class="lead">To pomaga mi zaproponować sensowny zakres, bez przepłacania za rzeczy, których nie potrzebujecie.</p>
+    <div class="qs">
+      <fieldset class="q" data-k="Kiedy strona ma działać">
+        <legend>Kiedy strona ma działać?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="termin" value="Jak najszybciej"><span>Jak najszybciej</span></label>
+          <label class="chip"><input type="radio" name="termin" value="W ciągu miesiąca"><span>W ciągu miesiąca</span></label>
+          <label class="chip"><input type="radio" name="termin" value="W ciągu 2–3 miesięcy"><span>2–3 miesiące</span></label>
+          <label class="chip"><input type="radio" name="termin" value="Bez pośpiechu"><span>Bez pośpiechu</span></label>
+        </div>
+        <label class="f" style="margin-top:14px"><span>Ważna data? (otwarcie, sezon, targi)</span><input class="inp" name="data" data-k="Ważna data" placeholder="np. otwarcie drugiego lokalu w marcu"></label>
+      </fieldset>
+      <fieldset class="q" data-k="Budżet">
+        <legend>Orientacyjny budżet na stronę</legend>
+        <p class="hint">Netto. Przedział wystarczy, nic nie jest wiążące.</p>
+        <div class="tiles">
+          <label class="tile"><input type="radio" name="budzet" value="do 2 000 zł"><span class="in"><b>do 2 000 zł</b><small>Prosta, jedna strona</small></span></label>
+          <label class="tile"><input type="radio" name="budzet" value="2 000 – 4 000 zł"><span class="in"><b>2–4 tys. zł</b><small>Kilka podstron, formularze</small></span></label>
+          <label class="tile"><input type="radio" name="budzet" value="4 000 – 8 000 zł"><span class="in"><b>4–8 tys. zł</b><small>Rozbudowana, z funkcjami</small></span></label>
+          <label class="tile"><input type="radio" name="budzet" value="powyżej 8 000 zł"><span class="in"><b>powyżej 8 tys. zł</b><small>Sklep, systemy, integracje</small></span></label>
+          <label class="tile"><input type="radio" name="budzet" value="Nie wiem — proszę o propozycję"><span class="in"><b>Nie wiem</b><small>Proszę o propozycję</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" data-k="Zainteresowanie dodatkowo">
+        <legend>Co jeszcze może się przydać?</legend>
+        <p class="hint">Bez zobowiązań, tylko żebym wiedział, o czym opowiedzieć.</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="dodatki" value="Pozycjonowanie w Google (SEO)"><span>Pozycjonowanie w Google</span></label>
+          <label class="chip"><input type="checkbox" name="dodatki" value="Wizytówka Google"><span>Wizytówka Google</span></label>
+          <label class="chip"><input type="checkbox" name="dodatki" value="Reklamy Facebook / Google"><span>Reklamy</span></label>
+          <label class="chip"><input type="checkbox" name="dodatki" value="Automatyzacje (np. przypomnienia, odpowiedzi)"><span>Automatyzacje</span></label>
+          <label class="chip"><input type="checkbox" name="dodatki" value="Opieka techniczna i zmiany"><span>Stała opieka nad stroną</span></label>
+          <label class="chip"><input type="checkbox" name="dodatki" value="Logo / identyfikacja"><span>Logo i identyfikacja</span></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label class="f q"><span class="lbl">Kto podejmuje decyzję?</span><input class="inp" name="decyzja" data-k="Decyduje" placeholder="np. ja, razem ze wspólnikiem" style="margin-top:8px"></label>
+        <fieldset class="q" data-k="Preferowany kontakt">
+          <legend>Jak najlepiej się kontaktować?</legend>
+          <div class="chips" style="margin-top:8px">
+            <label class="chip"><input type="radio" name="kontakt" value="Telefon"><span>Telefon</span></label>
+            <label class="chip"><input type="radio" name="kontakt" value="E-mail"><span>E-mail</span></label>
+            <label class="chip"><input type="radio" name="kontakt" value="WhatsApp / SMS"><span>WhatsApp, SMS</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <label class="f q"><span class="lbl">Coś jeszcze, o czym powinienem wiedzieć?</span><textarea class="inp" name="uwagi" data-k="Uwagi" rows="3"></textarea></label>
+    </div>
+  </section>
+
+  <!-- 9 summary -->
+  <section class="step print" data-title="Podsumowanie" data-skipsum>
+    <div class="kick"><span class="dot"></span><span class="ctr"></span></div>
+    <h2>Proszę sprawdzić i wysłać</h2>
+    <p class="lead">Tak widzę Państwa firmę. Każdy fragment można jeszcze poprawić.</p>
+    <div class="sum" id="sum"></div>
+    <label class="consent"><input type="checkbox" id="zgoda"><span>Zgadzam się na wykorzystanie tych informacji do przygotowania propozycji strony i kontaktu w tej sprawie. Dane nie trafią do nikogo innego.</span></label>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <!-- 10 done -->
+  <section class="step done print" data-title="Wysłane" data-skipsum>
+    <div class="seal" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="doneH">Dziękuję, mam wszystko.</h2>
+    <p class="lead">Brief dotarł do mnie. Teraz go przeczytam i zabiorę się do pierwszych wariantów.</p>
+    <ol class="steps-next">
+      <li><span class="k">1</span><div><b>Przeczytam i dopytam</b><p>Jeśli czegoś zabraknie, odezwę się krótko telefonicznie lub mailowo.</p></div></li>
+      <li><span class="k">2</span><div><b>Warianty w 2–3 dni</b><p>Dostaną Państwo link do kilku propozycji wyglądu strony, do obejrzenia także na telefonie.</p></div></li>
+      <li><span class="k">3</span><div><b>Wybór i dopracowanie</b><p>Wybraną wersję dopracowujemy razem, aż będzie dokładnie taka, jak trzeba.</p></div></li>
+    </ol>
+    <p class="act" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-g" id="printBtn">Zapisz kopię (PDF)</button><a class="btn btn-g" href="https://odnovastudio.com/">Wróć na odnovastudio.com</a></p>
+  </section>
+
+  <div class="nav" id="nav">
+    <button type="button" class="btn btn-g" id="back">Wstecz</button>
+    <button type="button" class="btn btn-p" id="next">Zaczynamy</button>
+    <span class="saved" id="saved">Zapisano</span>
+    <span class="skip" id="hintKey">lub naciśnij <span class="kbd">Enter ↵</span></span>
+  </div>
+  </form>
+</main>
+
+<script>
+(function(){
+'use strict';
+var KEY='9b2c5f6e-3d1a-4c7e-8f0b-odnova-brief';
+var ACCESS='52e84326-d565-42aa-bfd0-5bc5b4a4d2c3';
+var form=document.getElementById('brief');
+var steps=[].slice.call(form.querySelectorAll('.step'));
+var LAST_Q=steps.length-3, SUM=steps.length-2, DONE=steps.length-1;
+var cur=0;
+var qp=new URLSearchParams(location.search);
+var store={get:function(){try{return JSON.parse(localStorage.getItem(sk())||'null')}catch(e){return null}},set:function(v){try{localStorage.setItem(sk(),JSON.stringify(v))}catch(e){}},del:function(){try{localStorage.removeItem(sk())}catch(e){}}};
+function sk(){return 'odnova-brief:'+(qp.get('firma')||qp.get('www')||'ogolny')}
+
+/* rail */
+var rail=document.getElementById('railList');
+steps.forEach(function(s,i){if(i>=DONE)return;var li=document.createElement('li');var b=document.createElement('button');b.type='button';b.innerHTML='<span class="n">'+(i===0?'—':String(i).padStart(2,'0'))+'</span><span>'+s.dataset.title+'</span>';b.addEventListener('click',function(){go(i)});li.appendChild(b);rail.appendChild(li)});
+var railItems=[].slice.call(rail.children);
+
+/* firm name in previews and header */
+function syncName(){
+  var n=(form.firma.value||'').trim();
+  document.querySelectorAll('.fname').forEach(function(e){e.textContent=n||'Twoja firma'});
+  document.getElementById('who').innerHTML=n?'Brief: <b></b>':'Brief startowy';
+  if(n)document.querySelector('#who b').textContent=n;
+}
+
+/* restore + prefill */
+function restore(){
+  var d=store.get();
+  if(d){Object.keys(d).forEach(function(k){
+    var els=form.querySelectorAll('[name="'+k+'"]');if(!els.length)return;
+    var v=d[k];
+    els.forEach(function(el){
+      if(el.type==='checkbox'||el.type==='radio'){el.checked=Array.isArray(v)?v.indexOf(el.value)>-1:v===el.value}
+      else{el.value=v;if(el.type==='range'&&d['_t_'+k])el.classList.add('touched')}
+    });
+  });if(typeof d._step==='number')cur=Math.min(d._step,LAST_Q+1)}
+  var map={firma:'firma',www:'www',imie:'osoba',email:'email',tel:'tel',branza:'branza',miasto:'obszar'};
+  Object.keys(map).forEach(function(p){var v=qp.get(p);if(v&&!form[map[p]].value)form[map[p]].value=v});
+  var f=qp.get('firma');
+  if(f){document.getElementById('introKick').textContent='Brief startowy · '+f;
+    document.getElementById('introH').innerHTML='Zanim zaprojektuję stronę dla <em></em>, chcę dobrze poznać firmę.';
+    document.querySelector('#introH em').textContent=f;}
+  var im=qp.get('imie');if(im){document.querySelector('.intro .lead').textContent='Dzień dobry'+(im?', ':'')+im.split(' ')[0]+'! Kilka pytań o to, dla kogo jest strona, co ma robić i jak ma wyglądać. Na tej podstawie przygotuję pierwsze warianty, zrobione pod Państwa firmę, nie pod gotowy szablon.'}
+  toggles();syncName();limits();
+}
+
+/* collect */
+function data(){
+  var o={};
+  [].forEach.call(form.elements,function(el){
+    if(!el.name||el.name==='botcheck')return;
+    if(el.type==='checkbox'){if(!(el.name in o))o[el.name]=[];if(el.checked)o[el.name].push(el.value)}
+    else if(el.type==='radio'){if(el.checked)o[el.name]=el.value;else if(!(el.name in o))o[el.name]=''}
+    else{o[el.name]=el.value;if(el.type==='range'&&el.classList.contains('touched'))o['_t_'+el.name]=1}
+  });
+  return o;
+}
+var savedEl=document.getElementById('saved'),st;
+function save(){var d=data();d._step=cur;store.set(d);savedEl.classList.add('on');clearTimeout(st);st=setTimeout(function(){savedEl.classList.remove('on')},1200)}
+
+/* max selections */
+function limits(){
+  form.querySelectorAll('[data-max]').forEach(function(fs){
+    var max=+fs.dataset.max,boxes=[].slice.call(fs.querySelectorAll('input[type=checkbox]'));
+    var n=boxes.filter(function(b){return b.checked}).length;
+    boxes.forEach(function(b){b.disabled=!b.checked&&n>=max});
+  });
+}
+function toggles(){
+  var on={};form.querySelectorAll('[data-toggle]').forEach(function(r){on[r.dataset.toggle]=on[r.dataset.toggle]||r.checked});Object.keys(on).forEach(function(sel){var t=document.querySelector(sel);if(t)t.hidden=!on[sel]});
+}
+form.addEventListener('change',function(e){
+  if(e.target.type==='range')e.target.classList.add('touched');
+  limits();toggles();save();
+});
+form.addEventListener('input',function(e){if(e.target.name==='firma')syncName();if(e.target.type==='range')e.target.classList.add('touched');e.target.classList.remove('bad');clearTimeout(form._t);form._t=setTimeout(save,400)});
+
+/* summary */
+function describeRange(el){var v=+el.value;if(!el.classList.contains('touched'))return '';var s=v<=20?'zdecydowanie '+el.dataset.l:v<45?'raczej '+el.dataset.l:v<=55?'pośrodku':v<80?'raczej '+el.dataset.r:'zdecydowanie '+el.dataset.r;return s+' ('+v+'/100)'}
+function items(step){
+  var out=[],seen={};
+  step.querySelectorAll('[data-k]').forEach(function(q){
+    if(q.closest('[hidden]'))return;
+    var k=q.dataset.k,val='';
+    if(q.matches('input,textarea,select')){
+      if(q.type==='range')val=describeRange(q);
+      else if(q.type==='color'){var r=form.querySelector('input[name=kolory]:checked');val=(r&&r.dataset.toggle)?q.value.toUpperCase():''}
+      else val=q.value.trim();
+    }else{
+      if(q.querySelector('[data-k]')){ /* fieldset with inner text field, take only choices */ }
+      var ch=[].slice.call(q.querySelectorAll(':scope input[type=checkbox]:checked,:scope input[type=radio]:checked')).filter(function(i){return !i.closest('[data-k]')||i.closest('[data-k]')===q}).map(function(i){return i.value});
+      val=ch.join(', ');
+    }
+    if(val&&!seen[k]){seen[k]=1;out.push([k,val])}
+  });
+  return out;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function buildSummary(){
+  var box=document.getElementById('sum');box.innerHTML='';
+  steps.forEach(function(s,i){
+    if(s.hasAttribute('data-skipsum'))return;
+    var it=items(s),sec=document.createElement('section');
+    sec.innerHTML='<h3><span>'+String(i).padStart(2,'0')+' · '+esc(s.dataset.title)+'</span><button type="button" data-go="'+i+'">Popraw</button></h3>'+(it.length?'<dl>'+it.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'}).join('')+'</dl>':'<p class="empty">Pominięte — dopytam przy rozmowie.</p>');
+    box.appendChild(sec);
+  });
+  box.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+}
+function briefText(){
+  var t=[],firma=form.firma.value.trim();
+  t.push('BRIEF STARTOWY — '+firma);
+  t.push('Wypełniono: '+new Date().toLocaleString('pl-PL'));
+  steps.forEach(function(s,i){if(s.hasAttribute('data-skipsum'))return;var it=items(s);t.push('');t.push('## '+i+'. '+s.dataset.title.toUpperCase());if(!it.length)t.push('(pominięte)');it.forEach(function(p){t.push('- '+p[0]+': '+p[1].replace(/\n+/g,' / '))})});
+  return t.join('\n');
+}
+
+/* validation */
+function valid(i){
+  var s=steps[i],bad=null;
+  s.querySelectorAll('[required]').forEach(function(el){
+    var ok=el.value.trim()&&(el.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    el.classList.toggle('bad',!ok);if(!ok&&!bad)bad=el;
+  });
+  if(bad){bad.focus();return false}return true;
+}
+
+/* navigation */
+var next=document.getElementById('next'),back=document.getElementById('back'),fill=document.getElementById('barFill'),hint=document.getElementById('hintKey');
+function go(i,noscroll){
+  if(i>cur){for(var j=cur;j<Math.min(i,SUM);j++){if(!valid(j)){i=j;break}}}
+  cur=Math.max(0,Math.min(i,DONE));
+  steps.forEach(function(s,k){s.classList.toggle('on',k===cur)});
+  var c=steps[cur].querySelector('.ctr');
+  if(c)c.textContent=cur<SUM?String(cur).padStart(2,'0')+' / '+String(LAST_Q).padStart(2,'0')+' · '+steps[cur].dataset.title:'Ostatni krok';
+  railItems.forEach(function(li,k){li.classList.toggle('cur',k===cur);li.classList.toggle('done',k<cur)});
+  fill.style.width=(cur>=SUM?100:cur/(SUM)*100)+'%';
+  back.style.display=cur===0||cur===DONE?'none':'';
+  document.getElementById('nav').style.display=cur===DONE?'none':'';
+  next.className='btn '+(cur===SUM?'btn-a':'btn-p');
+  next.textContent=cur===0?'Zaczynamy':cur===SUM?'Wyślij brief':cur===LAST_Q?'Podsumowanie':'Dalej';
+  hint.style.display=cur===SUM?'none':'';
+  if(cur===SUM)buildSummary();
+  if(cur<DONE)save();
+  if(!noscroll)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  var h=steps[cur].querySelector('h1,h2');if(h&&!noscroll){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+}
+next.addEventListener('click',function(){if(cur===SUM)send();else go(cur+1)});
+back.addEventListener('click',function(){go(cur-1)});
+form.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='BUTTON'){e.preventDefault();next.click()}});
+form.addEventListener('submit',function(e){e.preventDefault()});
+document.getElementById('printBtn').addEventListener('click',function(){window.print()});
+
+/* send */
+function send(){
+  var err=document.getElementById('err');err.textContent='';
+  if(!document.getElementById('zgoda').checked){err.textContent='Proszę zaznaczyć zgodę powyżej.';return}
+  if(form.botcheck.checked)return;
+  var d=data(),firma=form.firma.value.trim(),txt=briefText();
+  next.disabled=true;next.textContent='Wysyłam…';
+  var payload={access_key:ACCESS,subject:'Brief startowy: '+firma,from_name:'ODNOVA°studio — brief startowy',replyto:d.email,email:d.email,firma:firma,telefon:d.tel,strona:d.www,message:txt,formularz:'brief'};
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j.success)throw 0;
+    store.del();
+    var im=(d.osoba||'').trim().split(' ')[0];
+    document.getElementById('doneH').textContent='Dziękuję'+(im?', '+im:'')+'. Mam wszystko.';
+    go(DONE);
+  }).catch(function(){
+    next.disabled=false;next.textContent='Wyślij brief';
+    err.innerHTML='Nie udało się wysłać. Odpowiedzi są zapisane. Proszę spróbować za chwilę albo <a id="mailFallback" href="#">wysłać je mailem</a>.';
+    document.getElementById('mailFallback').href='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Brief startowy: '+firma)+'&body='+encodeURIComponent(txt.slice(0,1800));
+  }).finally(function(){next.disabled=false});
+}
+
+restore();go(cur,true);
+})();
+</script>
+</body>
+</html>
