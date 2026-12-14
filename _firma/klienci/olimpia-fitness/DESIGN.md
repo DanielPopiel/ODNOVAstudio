@@ -110,3 +110,4 @@
 - 14.12 (r2): przy krokach zapisów zrzuty ekranu eFitness z PDF klubu (13 kadrów, miniatura ≤420 px + „Powiększ” = pełny ekran, Esc zamyka); krok „wejdź na stronę” bez zrzutu (pokazywał starą stronę). Przycisk „Kup karnet” w bloku pytań miał żółty tekst na żółtym (reguła linków) – poprawione.
 - 14.12 (r3): logo przerobione (narzedzia/logo_kolor.py): margines przed obrysem, bo obrys był ucięty na końcach sztangi i dole napisu; pełne kolory zamiast 256-kolorowej palety, 738 px szer. (ostre na ekranach 2x–3x).
 - 14.12 r4: logo ostrzejsze (cieńszy obrys 3 px przy 720, plik 364 px zmniejszany raz Lanczosem), nagłówek 66 px; „25 lat” → „27 lat” (hero, historia, usługi, opisy) na prośbę Daniela.
+- 14.12 r5: logo w nagłówku nie zmniejsza się przy przewijaniu (zawsze 66 px), pliki logo w gotowych rozmiarach 100–262 px (srcset), przeglądarka nie skaluje. Warianty widoczności do wyboru: A obecne, B poświata, C kremowa plakietka, D jasna wersja.
