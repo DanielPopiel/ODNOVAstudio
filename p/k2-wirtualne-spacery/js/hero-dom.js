@@ -22,7 +22,7 @@ stage.style.background = HOLO ? 'radial-gradient(110% 90% at 62% 48%,#151230 0%,
 /* ───────── geometria mieszkania (metry; 11 × 8 m, wys. 2,7 m) ───────── */
 const H = 2.7, CX = 5.5, CZ = 4;
 const DEN = MOB ? 330 : 760;
-const P = [], C = [], NN = [], S = [];
+const P = [], C = [], NN = [], S = [], NR = [];
 const L = new THREE.Vector3(.42, .8, .38).normalize();
 const SPOT = [[2.6, 2.3], [2.9, 6.3], [7.55, 6.45], [8.7, 2.4], [9.95, 6.55]];
 const SPOTN = ['salon', 'kuchnia i jadalnia', 'przedpokój', 'sypialnia', 'łazienka'];
@@ -40,7 +40,7 @@ function pt(x, y, z, col, n, kind, cut) {
   if (kind === 1) sh *= .74 + .26 * Math.min(1, y / .4);          // cień przy podłodze
   const j = .94 + Math.random() * .1;
   C.push(Math.min(1, col[0] * sh * j), Math.min(1, col[1] * sh * j), Math.min(1, col[2] * sh * j));
-  NN.push(cut ? cut[0] : 0, 0, cut ? cut[1] : 0);
+  NN.push(cut ? cut[0] : 0, 0, cut ? cut[1] : 0); NR.push(n[0], n[1], n[2]);
   S.push(sc, Math.hypot(x - sp[0], y - 1.2, z - sp[1]) + Math.random() * .12, Math.random(), kind);
 }
 const cnt = a => Math.max(1, Math.round(a * DEN));
@@ -177,6 +177,13 @@ geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
 geo.setAttribute('aCol', new THREE.Float32BufferAttribute(C, 3));
 geo.setAttribute('aN', new THREE.Float32BufferAttribute(NN, 3));
 geo.setAttribute('aS', new THREE.Float32BufferAttribute(S, 4));
+/* B: normalne (poświata na krawędziach jak w hologramie) i adres punktu w teksturze symulacji */
+const SIM_S = Math.ceil(Math.sqrt(P.length / 3));
+if (HOLO) {
+  geo.setAttribute('aNrm', new THREE.Float32BufferAttribute(NR, 3));
+  const uv = new Float32Array(P.length / 3 * 2); for (let i = 0; i < P.length / 3; i++) { uv[i * 2] = (i % SIM_S + .5) / SIM_S; uv[i * 2 + 1] = (Math.floor(i / SIM_S) + .5) / SIM_S; }
+  geo.setAttribute('aUv', new THREE.BufferAttribute(uv, 2));
+}
 const MAXR = [0, 0, 0, 0, 0], DS = [[], [], [], [], []];
 for (let i = 0; i < N; i++) { const k = S[i * 4], d = S[i * 4 + 1]; DS[k].push(d); if (d > MAXR[k]) MAXR[k] = d; }
 const SORT = DS.map(a => Float32Array.from(a).sort());
@@ -188,14 +195,17 @@ const dpr = Math.min(devicePixelRatio || 1, MOB ? 2 : 1.75); R.setPixelRatio(dpr
 const scene = new THREE.Scene(), FOV = MOB ? 52 : 40, cam = new THREE.PerspectiveCamera(FOV, 1, .05, 120);
 const TR = 24;
 const U = {
-  uRev: { value: [0, 0, 0, 0, 0] }, uT: { value: 0 }, uF: { value: 1 }, uW: { value: HOLO ? (MOB ? .05 : .03) : (MOB ? .072 : .046) }, uMaxPx: { value: 14 },
-  uPlan: { value: 0 }, uDust: { value: 0 }, uHolo: { value: HOLO ? 1 : 0 }, uRise: { value: RISE ? 0 : 9 }, uDrop: { value: RISE ? 0 : 9 }, uCam: { value: new THREE.Vector3() },
+  uRev: { value: [0, 0, 0, 0, 0] }, uT: { value: 0 }, uF: { value: 1 }, uW: { value: HOLO ? (MOB ? .056 : .036) : (MOB ? .072 : .046) }, uMaxPx: { value: 14 },
+  uPlan: { value: 0 }, uDust: { value: 0 }, uHolo: { value: HOLO ? 1 : 0 }, uRise: { value: RISE ? 0 : 9 }, tOff: { value: null }, tVel: { value: null }, uSim: { value: 0 }, uGain: { value: 1 }, uFogN: { value: 8 }, uFogF: { value: 30 }, uDrop: { value: RISE ? 0 : 9 }, uCam: { value: new THREE.Vector3() },
   uTO: { value: Array.from({ length: TR }, () => new THREE.Vector4(0, 0, 0, -99)) }, uTD: { value: Array.from({ length: TR }, () => new THREE.Vector3(0, 0, -1)) },
 };
 const mat = new THREE.ShaderMaterial({
   uniforms: U,
   vertexShader: `
 attribute vec3 aCol; attribute vec3 aN; attribute vec4 aS;
+uniform sampler2D tOff, tVel; uniform float uSim, uFogN, uFogF;
+attribute vec2 aUv; attribute vec3 aNrm;
+varying float vSpd;
 uniform float uRev[5]; uniform float uT, uF, uW, uMaxPx, uPlan, uDust, uHolo, uRise, uDrop; uniform vec3 uCam;
 uniform vec4 uTO[${TR}]; uniform vec3 uTD[${TR}];
 varying vec3 vC; varying float vA; varying float vPx;
@@ -217,6 +227,10 @@ void main(){
   /* domek dla lalek: ściana zewnętrzna między kamerą a wnętrzem znika */
   float cut=1.; if(dot(aN,aN)>.1){ cut=1.-smoothstep(-.3,1.1,dot(aN,uCam-p)); }
   /* pył pod kursorem: ślad z ostatniej sekundy-dwóch, każdy punkt wraca w swoim tempie */
+  /* B: przesunięcie i prędkość z symulacji fizyki (GPU) */
+  float spd=0.;
+  if(uSim>.5){ p+=texture2D(tOff,aUv).xyz; spd=length(texture2D(tVel,aUv).xyz); }
+  vSpd=spd;
   vec3 off=vec3(0.); float best=0.;
   if(uDust>0.){
     for(int i=0;i<${TR};i++){
@@ -229,7 +243,7 @@ void main(){
   }
   best*=uDust; p+=off*best*.42;
   vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
-  float px=uW*(1.+fr*1.5)*(1.+best*.5)*uF/max(.05,-mv.z);
+  float px=uW*(1.+fr*1.5)*(1.+best*.5)*(1.+min(spd,3.)*.35)*uF/max(.05,-mv.z);
   gl_PointSize=clamp(px,1.,uMaxPx); vPx=gl_PointSize;
   vec3 c=aCol;
   /* rzut: wszystko przygasa, korony ścian robią się białe jak linie planu */
@@ -240,21 +254,133 @@ void main(){
   if(uHolo>.5){
     float lu=dot(aCol,vec3(.3,.59,.11)); vec3 g=brand(clamp((position.x+5.5)/11.*.75+(position.z+4.)/8.*.25,0.,1.));
     float band=exp(-pow((p.y-mod(uT*.9,4.2)+.6)*5.,2.));
-    c=mix(g*(.35+1.05*lu+(kind<.5?.18:0.)),vec3(1.),pk<0.?uPlan:0.)*(1.+band*.9)+fr*.3+best*g*.6;
+    /* krawędzie widziane z boku świecą mocniej (fresnel), dalekie punkty gasną (mgła), każdy lekko migocze */
+    float fres=1.; if(uSim>.5){ vec3 vd=normalize(uCam-p); fres=1.-abs(dot(normalize(aNrm),vd)); fres=.78+.85*fres*fres; }
+    float fog=1.-.62*smoothstep(uFogN,uFogF,-mv.z);
+    float tw=.82+.18*sin(uT*(1.7+3.1*r)+r*61.);
+    c=mix(g*(.35+1.05*lu+(kind<.5?.18:0.))*fres,vec3(1.),pk<0.?uPlan:0.)*(1.+band*.9)*fog*tw+fr*g*.35+best*g*.6;
+    float hot=clamp(spd*.45,0.,1.); c=mix(c,mix(g,vec3(1.),.55)*1.6,hot*.8);
   }
   vC=c; vA=vis*cut*drop;
   if(vA<.004) gl_Position=vec4(2.,2.,2.,1.);
 }`,
   fragmentShader: `
-varying vec3 vC; varying float vA; varying float vPx;
+varying vec3 vC; varying float vA; varying float vPx; varying float vSpd;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
-uniform float uHolo;
+uniform float uHolo, uGain;
 void main(){ vec2 q=gl_PointCoord-.5;
-  if(uHolo>.5){ float rr=length(q); if(rr>.5) discard; gl_FragColor=vec4(vC*smoothstep(.5,.05,rr)*vA*.5,1.); return; }
+  if(uHolo>.5){ float rr=length(q); if(rr>.5) discard; float a=pow(1.-smoothstep(0.,.5,rr),1.6); gl_FragColor=vec4(vC*a*vA*.95*uGain,1.); return; }
   if(vPx>3.5&&dot(q,q)>.25) discard; if(vA<.999&&hash(gl_FragCoord.xy)>vA) discard; gl_FragColor=vec4(vC,1.); }`,
 });
 if (HOLO) { mat.transparent = true; mat.depthWrite = false; mat.blending = THREE.AdditiveBlending; }
 const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
+
+/* ───────── B: fizyka cząsteczek na GPU + poświata (bloom) ─────────
+   Każdy punkt ma sprężynę do swojego miejsca (sztywność i tłumienie różne dla każdego), kursor odpycha go od promienia
+   i ciągnie w kierunku ruchu myszy, a energia zamienia się w wir (pole curl – bez „zlewów”). Wraca z lekkim przestrzeleniem. */
+const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), quadGeo = new THREE.PlaneGeometry(2, 2);
+const QV = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
+const quad = m => { const sc = new THREE.Scene(); sc.add(new THREE.Mesh(quadGeo, m)); return sc; };
+const canFloat = HOLO && !!R.extensions.get('EXT_color_buffer_float');
+let SIM = null, BLOOM = null;
+if (canFloat) {
+  const NP = P.length / 3, SS = SIM_S, rest = new Float32Array(SS * SS * 4);
+  for (let i = 0; i < NP; i++) { rest[i * 4] = P[i * 3]; rest[i * 4 + 1] = P[i * 3 + 1]; rest[i * 4 + 2] = P[i * 3 + 2]; rest[i * 4 + 3] = S[i * 4 + 2]; }
+  const tRest = new THREE.DataTexture(rest, SS, SS, THREE.RGBAFormat, THREE.FloatType); tRest.needsUpdate = true;
+  const mk = () => new THREE.WebGLRenderTarget(SS, SS, { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false });
+  const off = [mk(), mk()], vel = [mk(), mk()];
+  const CURL = `
+vec3 cA(vec3 p,float t){
+  return vec3(sin(1.5*p.x+t)*-1.6*sin(1.6*p.y) - 1.9*cos(1.9*p.z+t)*cos(1.1*p.x),
+              sin(1.7*p.y+t)*-1.3*sin(1.3*p.z) - 1.5*cos(1.5*p.x+t)*cos(1.6*p.y),
+              sin(1.9*p.z+t)*-1.1*sin(1.1*p.x) - 1.7*cos(1.7*p.y+t)*cos(1.3*p.z)); }
+vec3 curl(vec3 p,float t){ return cA(p,t)+.5*cA(p*2.3+7.,t*1.3); }`;
+  const SU = { tRest: { value: tRest }, tOff: { value: null }, tVel: { value: null }, uDt: { value: 0 }, uT: { value: 0 }, uIn: { value: 0 },
+    uRO: { value: new THREE.Vector3() }, uRD: { value: new THREE.Vector3(0, 0, -1) }, uRV: { value: new THREE.Vector3() }, uWind: { value: 0 }, uRad: { value: .6 } };
+  const velM = new THREE.ShaderMaterial({ uniforms: SU, vertexShader: QV, fragmentShader: `
+precision highp float; varying vec2 vUv;
+uniform sampler2D tRest,tOff,tVel; uniform float uDt,uT,uIn,uWind,uRad; uniform vec3 uRO,uRD,uRV;${CURL}
+void main(){
+  vec4 R0=texture2D(tRest,vUv); float r=R0.w; vec3 o=texture2D(tOff,vUv).xyz, v=texture2D(tVel,vUv).xyz, p=R0.xyz+o;
+  vec3 F=-o*(9.*(.45+1.1*r));                                   // sprężyna do miejsca
+  if(uIn>.001){ vec3 w=p-uRO; float t=dot(w,uRD);
+    if(t>0.){ vec3 rad=w-uRD*t; float l=length(rad), RR=uRad*(.8+.4*fract(r*13.7));
+      if(l<RR){ float u=1.-l/RR, f=u*u*(3.-2.*u)*uIn;
+        F+=normalize(rad+vec3(1e-4,0.,0.))*f*(30.+22.*r)+uRV*f*(4.5+3.*r)+vec3(0.,f*(3.+5.*fract(r*7.3)),0.); } } }
+  vec3 cu=curl(p*.85,uT*.35);
+  F+=cu*(.05+uWind*.35);                                         // delikatny oddech + wiatr od przewijania
+  v+=F*uDt;
+  /* wir: kierunek ruchu skręca wzdłuż pola curl, prędkość się nie zwiększa (bez niekontrolowanej energii) */
+  float sv=length(v); if(sv>1e-4){ vec3 cd=normalize(cu+vec3(1e-4)); v=mix(v,cd*sv,clamp(uDt*(1.6+2.*r),0.,1.)); }
+  v*=exp(-(2.2+2.4*r)*uDt);
+  gl_FragColor=vec4(v,1.);
+}` });
+  const posM = new THREE.ShaderMaterial({ uniforms: SU, vertexShader: QV, fragmentShader: `
+precision highp float; varying vec2 vUv; uniform sampler2D tOff,tVel; uniform float uDt;
+void main(){ vec3 o=texture2D(tOff,vUv).xyz+texture2D(tVel,vUv).xyz*uDt; float l=length(o); if(l>3.) o*=3./l; gl_FragColor=vec4(o,1.); }` });
+  const velS = quad(velM), posS = quad(posM);
+  let ci = 0;
+  [off[0], off[1], vel[0], vel[1]].forEach(rt => { R.setRenderTarget(rt); R.setClearColor(0, 0); R.clear(); }); R.setRenderTarget(null);
+  SIM = {
+    SU, step(dt) {
+      const n = dt > .02 ? 2 : 1, h = dt / n; SU.uDt.value = h;
+      for (let k = 0; k < n; k++) {
+        SU.tOff.value = off[ci].texture; SU.tVel.value = vel[ci].texture; R.setRenderTarget(vel[1 - ci]); R.render(velS, quadCam);
+        SU.tVel.value = vel[1 - ci].texture; R.setRenderTarget(off[1 - ci]); R.render(posS, quadCam);
+        ci = 1 - ci;
+      }
+      R.setRenderTarget(null); U.tOff.value = off[ci].texture; U.tVel.value = vel[ci].texture;
+    }
+  };
+  U.uSim.value = 1;
+  /* poświata: scena w HDR → jasne części w 1/3 i 1/7 rozdzielczości → rozmycie → złożenie z łagodnym tone-mappingiem */
+  const hdr = (w, h, d) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: d, stencilBuffer: false });
+  const main = hdr(4, 4, true), L = [[hdr(4, 4), hdr(4, 4)], [hdr(4, 4), hdr(4, 4)]];
+  const BU = { tSrc: { value: null }, uDir: { value: new THREE.Vector2() }, uThr: { value: 0 } };
+  const brightM = new THREE.ShaderMaterial({ uniforms: BU, vertexShader: QV, fragmentShader: `varying vec2 vUv; uniform sampler2D tSrc; uniform float uThr;
+    void main(){ vec3 c=texture2D(tSrc,vUv).rgb; float m=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(uThr,uThr+.35,m),1.); }` });
+  const blurM = new THREE.ShaderMaterial({ uniforms: BU, vertexShader: QV, fragmentShader: `varying vec2 vUv; uniform sampler2D tSrc; uniform vec2 uDir;
+    void main(){ vec3 c=texture2D(tSrc,vUv).rgb*.227; c+=(texture2D(tSrc,vUv+uDir*1.38).rgb+texture2D(tSrc,vUv-uDir*1.38).rgb)*.316; c+=(texture2D(tSrc,vUv+uDir*3.23).rgb+texture2D(tSrc,vUv-uDir*3.23).rgb)*.07; gl_FragColor=vec4(c,1.); }` });
+  const CU = { tS: { value: main.texture }, tB1: { value: L[0][0].texture }, tB2: { value: L[1][0].texture }, uK: { value: 1 } };
+  const compM = new THREE.ShaderMaterial({ uniforms: CU, vertexShader: QV, transparent: true, blending: THREE.NoBlending, fragmentShader: `varying vec2 vUv; uniform sampler2D tS,tB1,tB2; uniform float uK;
+    void main(){ vec3 c=texture2D(tS,vUv).rgb+texture2D(tB1,vUv).rgb*.75*uK+texture2D(tB2,vUv).rgb*.9*uK;
+      c=1.-exp(-c*1.45); float a=clamp(max(c.r,max(c.g,c.b))*1.05,0.,1.); gl_FragColor=vec4(c,a); }` });
+  const brS = quad(brightM), blS = quad(blurM), coS = quad(compM);
+  BLOOM = {
+    CU, size(w, h) { main.setSize(w, h); L[0].forEach(t => t.setSize(Math.max(1, w / 3 | 0), Math.max(1, h / 3 | 0))); L[1].forEach(t => t.setSize(Math.max(1, w / 7 | 0), Math.max(1, h / 7 | 0))); },
+    render() {
+      R.setRenderTarget(main); R.setClearColor(0, 0); R.clear(); R.render(scene, cam);
+      let src = main.texture;
+      L.forEach((lv, i) => {
+        const w = lv[0].width, h = lv[0].height;
+        BU.tSrc.value = src; BU.uThr.value = i ? 0 : .22; R.setRenderTarget(lv[0]); R.render(brS, quadCam);
+        for (let k = 0; k < 2; k++) {
+          BU.tSrc.value = lv[0].texture; BU.uDir.value.set(1 / w * (1 + k), 0); R.setRenderTarget(lv[1]); R.render(blS, quadCam);
+          BU.tSrc.value = lv[1].texture; BU.uDir.value.set(0, 1 / h * (1 + k)); R.setRenderTarget(lv[0]); R.render(blS, quadCam);
+        }
+        src = lv[0].texture;
+      });
+      R.setRenderTarget(null); R.setClearColor(0, 0); R.clear(); R.render(coS, quadCam);
+    }
+  };
+}
+
+/* B: drobinki kurzu unoszące się wokół modelu (miękkie, rozmyte, bardzo powolne) */
+if (HOLO) {
+  const n = MOB ? 500 : 1400, a = new Float32Array(n * 3), rr = new Float32Array(n);
+  for (let i = 0; i < n; i++) { a[i * 3] = (Math.random() - .5) * 18; a[i * 3 + 1] = Math.random() * 5.3; a[i * 3 + 2] = (Math.random() - .5) * 14; rr[i] = Math.random(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.setAttribute('aR', new THREE.BufferAttribute(rr, 1));
+  const m = new THREE.ShaderMaterial({ uniforms: { uT: U.uT, uF: U.uF }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uT,uF; varying float vA; varying vec3 vC;
+      vec3 brand(float x){ vec3 a=vec3(.827,.078,.365), b=vec3(.514,.141,.514), c=vec3(.035,.576,.984); return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.); }
+      attribute float aR;
+      void main(){ float r=aR; vec3 p=position+vec3(sin(uT*.13+r*40.)*.6, 0., cos(uT*.11+r*23.)*.6);
+        p.y=mod(position.y+uT*(.05+.09*r),5.3)-.3;
+        vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+        gl_PointSize=clamp((.05+.09*r)*uF/max(.1,-mv.z),1.,40.); vA=smoothstep(-.3,.4,p.y)*(1.-smoothstep(4.,5.,p.y))*(.25+.45*fract(r*7.1))*(.6+.4*sin(uT*(.8+r)+r*30.)); vC=brand(fract(r*3.3)); }`,
+    fragmentShader: `varying float vA; varying vec3 vC; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; gl_FragColor=vec4(vC*pow(1.-d*2.,2.)*vA*.5,1.); }` });
+  const motes = new THREE.Points(g, m); motes.frustumCulled = false; scene.add(motes);
+}
 
 /* podłoga studia: delikatna siatka z kropek, gaśnie z odległością */
 {
@@ -334,7 +460,8 @@ function size() {
   W = pin.clientWidth; Hh = pin.clientHeight; R.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix();
   const vf = FOV * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
   D = 6.9 / Math.sin(Math.min(vf, hf * (MOB ? 1.12 : 1)) / 2);
-  U.uF.value = Hh * dpr / 2 / Math.tan(vf / 2); U.uMaxPx.value = 16 * dpr;
+  U.uF.value = Hh * dpr / 2 / Math.tan(vf / 2); U.uMaxPx.value = 16 * dpr; U.uFogN.value = D * .75; U.uFogF.value = D * 1.6;
+  if (BLOOM) BLOOM.size(Math.round(W * dpr), Math.round(Hh * dpr));
 }
 new ResizeObserver(size).observe(pin); size();
 
@@ -396,14 +523,24 @@ function render(s, t) {
   for (let k = 0; k < 5; k++) U.uRev.value[k] = (1 - Math.pow(1 - sc[k], 1.6)) * (MAXR[k] + 1.1); // zapas: po skanie żaden punkt nie zostaje na czole fali
   const plan = RISE ? 1 - sm5(cl(.06, .2, s)) : sm5(cl(.585, .645, s)) * (1 - sm5(cl(.8, .87, s)));
   if (RISE) { U.uRise.value = RM ? 2 : cl(.07, .32, s) * 1.6; U.uDrop.value = RM ? 2 : cl(.2, .46, s) * 1.6; }
-  U.uPlan.value = plan; U.uT.value = t;
+  U.uPlan.value = plan; U.uT.value = t; U.uGain.value = 1 - .5 * sm5(cl(.8, .97, s)); // przy wejściu do środka mniej nakładających się warstw światła
   smx += ((inside ? mx : Math.sin(t * .23) * .12) - smx) * .05; smy += ((inside ? my : 0) - smy) * .05;
   camAt(s, smx, smy);
   // przesunięcie kadru: na starcie model po prawej (tekst po lewej); na telefonie wyżej (tekst na dole)
   const intoText = 1 - sm5(cl(.02, .16, s));
   if (MOB) cam.setViewOffset(W, Hh, 0, Hh * (RISE ? .25 : .2) * intoText, W, Hh); else cam.setViewOffset(W, Hh, -W * .17 * intoText, 0, W, Hh);
   cam.updateMatrixWorld(); U.uCam.value.copy(cam.position);
-  U.uDust.value += (((inside && s < .97) ? 1 : 0) - U.uDust.value) * .08; if (inside) pushTrail(t);
+  const sdt = Math.min(.05, Math.max(0, t - (render.lt ?? t))); render.lt = t;
+  if (SIM) {
+    const su = SIM.SU;
+    ray.setFromCamera(inside ? mouse : new THREE.Vector2(9, 9), cam);
+    const dd = cam.position.distanceTo(tg), mp = ray.ray.origin.clone().addScaledVector(ray.ray.direction, dd);
+    if (sdt > 0) { if (!render.mp) render.mp = mp.clone(); const v = mp.clone().sub(render.mp).divideScalar(sdt); if (v.length() > 14) v.setLength(14); su.uRV.value.lerp(v, .5); render.mp.copy(mp); }
+    su.uRO.value.copy(ray.ray.origin); su.uRD.value.copy(ray.ray.direction); su.uRad.value = .55 * Math.max(.6, Math.min(1.6, dd / 12));
+    su.uIn.value += (((inside && s < .97) ? 1 : 0) - su.uIn.value) * .12;
+    su.uWind.value += (Math.min(1, Math.abs(s - (render.ls ?? s)) / Math.max(sdt, .001) * 4) - su.uWind.value) * .1; render.ls = s;
+    su.uT.value = t; if (sdt > 0 && !RM) SIM.step(sdt);
+  } else { U.uDust.value += (((inside && s < .97) ? 1 : 0) - U.uDust.value) * .08; if (inside) pushTrail(t); }
   // statyw: stoi w punkcie aktualnego skanu, przeskakuje łukiem do następnego
   let cur = 0; for (let k = 1; k < 5; k++) if (sc[k] > 0) cur = k;
   const hop = cur > 0 ? sm5(cl(0, .22, sc[cur])) : 1, A = SPOT[Math.max(0, cur - 1)], B = SPOT[cur];
@@ -420,7 +557,7 @@ function render(s, t) {
     beamM.opacity = .2 * (1 - pr * .6);
   }
   dimM.opacity = plan * .55;
-  R.render(scene, cam);
+  if (BLOOM) BLOOM.render(); else R.render(scene, cam);
   // etykiety rzutu
   LAB.forEach(o => {
     pv.copy(o.v).project(cam); const x = (pv.x * .5 + .5) * W, y = (-pv.y * .5 + .5) * Hh;
