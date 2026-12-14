@@ -720,6 +720,49 @@ body{background:var(--bg)}
 .wpis .wp-block-post-content{max-width:72ch;font-size:1.08rem}
 .wpis .wp-block-post-content>*+*{margin-top:1em}
 .wpis .wp-block-query-pagination{margin-top:30px}
+/* regulaminy: /regulamin/ i /regulamin-zajec/ */
+.reg-page .wrap{max-width:980px}
+.reg-page .kat{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem}
+.reg-page .wrap>.wp-block-post-title{margin-top:8px}
+.reg-page .wp-block-post-content{max-width:none}
+.reg-page .wp-block-post-content>.reg-intro{margin-top:26px}
+.reg-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.reg-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;transition:border-color .25s,background .25s,color .25s}
+.reg-nav a:hover{border-color:var(--acc)}
+.reg-nav a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.reg-print{margin-left:auto;min-height:44px;padding:8px 6px;background:none;border:0;color:var(--mute);font:600 1rem var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.reg-print:hover{color:var(--acc)}
+.reg-intro{font-size:1.15rem;color:var(--mute);max-width:66ch}
+.reg-skrot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.reg-skrot .sk{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);padding:18px 18px 16px}
+.reg-skrot .sk-n{font:400 clamp(1.9rem,3vw,2.4rem)/1 var(--disp);color:var(--acc);text-transform:uppercase;margin:0}
+.reg-skrot .sk-t{color:var(--ink);font-size:.98rem;line-height:1.4;margin:8px 0 0}
+.wpis .wp-block-post-content>.reg-sec{padding-top:34px;margin-top:38px;border-top:1px solid var(--line)}
+.reg-h{font:400 clamp(1.6rem,3vw,2.2rem)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+.reg-wst{color:var(--mute);margin:0 0 10px}
+.reg-ol{list-style:none;padding:0;margin:0;max-width:74ch}
+.reg-ol li{position:relative;padding:13px 0 13px 3.6rem;line-height:1.55}
+.reg-ol li+li{border-top:1px dashed var(--line)}
+.reg-ol li::before{content:counter(list-item,decimal-leading-zero);position:absolute;left:0;top:12px;font:400 1.5rem/1.1 var(--disp);color:var(--acc)}
+.reg-ol.kroki li::before{content:counter(list-item);top:10px;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:1.2rem;line-height:1}
+.reg-page .wp-block-post-content a,.reg-note a,.faq p a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.reg-page .wp-block-post-content .reg-nav a,.reg-page .wp-block-post-content .btn{text-decoration:none}
+.reg-page .wp-block-post-content .reg-nav a[aria-current]{color:var(--onacc)}
+.reg-uwaga{margin-top:14px;padding:14px 16px 14px 18px;border-radius:var(--rad);background:rgba(242,194,48,.1);border-left:4px solid var(--acc);max-width:74ch}
+.reg-uwaga::before{content:"Uwaga: ";font-weight:700;color:var(--acc)}
+.reg-sec>p:not([class]){max-width:74ch;color:var(--mute)}
+.reg-rodo p{font-size:1rem}
+.reg-sec>p+p{margin-top:12px}
+.reg-sec>p+.reg-ol{margin-top:10px}
+.reg-en{margin-top:34px!important;color:var(--mute)}
+.reg-cta{margin-top:48px!important;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:26px 28px;border-radius:var(--rad);background:var(--bg2);border:1px solid var(--line)}
+.reg-cta h3{font:400 1.6rem/1.05 var(--disp);text-transform:uppercase;margin:0 0 6px}
+.reg-cta p{color:var(--mute);margin:0}
+.reg-page .wp-block-post-content .reg-cta p a{color:var(--ink)}
+.reg-cta .acts{margin:0}
+.reg-note{margin-top:6px}
+@media(max-width:760px){.reg-print{display:none}.reg-nav a{flex:1 1 auto}.reg-cta{padding:22px 18px}.reg-cta>.wp-block-buttons,.reg-cta>.acts{width:100%}.reg-cta .btn{flex:1}.reg-ol li{padding-left:3rem}}
+@media print{.fixtop,.foot,.mbar,.mk-wp,.mk-panel,.reg-nav,.reg-cta,.reg-en,.pre,.loader{display:none!important}html,body{background:#fff!important}.wpis{padding:0!important}.reg-page *{color:#000!important;background:none!important;border-color:#bbb!important;box-shadow:none!important}.reg-ol li{break-inside:avoid}}
 </style>
 
 
@@ -741,14 +784,14 @@ body{background:var(--bg)}
 
 
 <style>.mk-wp{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:99px;border:0;background:#0b0b0b;color:#fff;font:700 14px/1 var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:background .3s}
-.mk-wp:hover{background:var(--acc);color:#0b0b0b}.mk-wp svg{width:24px;height:24px}
-.mk-panel{position:fixed;left:16px;bottom:72px;z-index:91;width:min(380px,calc(100vw - 32px));background:#fff;color:#0b0b0b;border-radius:16px;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:15px;line-height:1.5}
-.mk-panel h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.4rem;letter-spacing:.01em;margin:0 30px 10px 0}
-.mk-panel ul{padding-left:18px;margin:0 0 12px}.mk-panel li{margin:6px 0}
-.mk-x{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;background:none;font-size:26px;cursor:pointer}
-.mk-sw{display:flex;gap:8px;align-items:center;font-weight:700;margin:10px 0 14px;cursor:pointer}
-.mk-pg{display:block;text-align:center;background:var(--acc);color:#0b0b0b;border-radius:99px;padding:12px 16px;font-weight:700;text-decoration:none}
-@media(max-width:760px){.mk-wp{bottom:84px;left:12px;padding:10px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.past-hero .mk-wp{opacity:1;visibility:visible;bottom:calc(12px + env(safe-area-inset-bottom));z-index:57}.past-hero .mbar{padding-left:68px}.mk-wp span{display:none}.mk-panel{bottom:140px}}</style><meta content="noindex,nofollow" name="robots"/><meta content="Projekt strony Olimpia Fitness Club — wersja W3 „Ciężar”: siłownia na Saskiej Kępie od 2000 roku, zajęcia fitness, treningi personalne i fizjoterapia. Motyw WordPress." name="description"/><meta content="Olimpia Fitness Club — projekt strony, W3 „Ciężar”" property="og:title"/><meta content="Projekt strony Olimpia Fitness Club — wersja W3 „Ciężar”: siłownia na Saskiej Kępie od 2000 roku, zajęcia fitness, treningi personalne i fizjoterapia. Motyw WordPress." property="og:description"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/assets/og.jpg" property="og:image"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/" property="og:url"/><meta content="website" property="og:type"/><meta content="pl_PL" property="og:locale"/><link href="data:image/png;base64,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" rel="icon" type="image/png"/></head>
+        .mk-wp:hover{background:var(--acc);color:#0b0b0b}.mk-wp svg{width:24px;height:24px}
+        .mk-panel{position:fixed;left:16px;bottom:72px;z-index:91;width:min(380px,calc(100vw - 32px));background:#fff;color:#0b0b0b;border-radius:16px;padding:22px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-size:15px;line-height:1.5}
+        .mk-panel h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.4rem;letter-spacing:.01em;margin:0 30px 10px 0}
+        .mk-panel ul{padding-left:18px;margin:0 0 12px}.mk-panel li{margin:6px 0}
+        .mk-x{position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;background:none;font-size:26px;cursor:pointer}
+        .mk-sw{display:flex;gap:8px;align-items:center;font-weight:700;margin:10px 0 14px;cursor:pointer}
+        .mk-pg{display:block;text-align:center;background:var(--acc);color:#0b0b0b;border-radius:99px;padding:12px 16px;font-weight:700;text-decoration:none}
+        @media(max-width:760px){.mk-wp{bottom:84px;left:12px;padding:10px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.past-hero .mk-wp{opacity:1;visibility:visible;bottom:calc(12px + env(safe-area-inset-bottom));z-index:57}.past-hero .mbar{padding-left:68px}.mk-wp span{display:none}.mk-panel{bottom:140px}}</style><meta content="noindex,nofollow" name="robots"/><meta content="Projekt strony Olimpia Fitness Club — wersja W3 „Ciężar”: siłownia na Saskiej Kępie od 2000 roku, zajęcia fitness, treningi personalne i fizjoterapia. Motyw WordPress." name="description"/><meta content="Olimpia Fitness Club — projekt strony, W3 „Ciężar”" property="og:title"/><meta content="Projekt strony Olimpia Fitness Club — wersja W3 „Ciężar”: siłownia na Saskiej Kępie od 2000 roku, zajęcia fitness, treningi personalne i fizjoterapia. Motyw WordPress." property="og:description"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/assets/og.jpg" property="og:image"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/" property="og:url"/><meta content="website" property="og:type"/><meta content="pl_PL" property="og:locale"/><link href="data:image/png;base64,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" rel="icon" type="image/png"/></head>
 <body class="home wp-singular page-template-default page page-id-32 wp-custom-logo wp-embed-responsive wp-theme-olimpia-w3">
 
 <div aria-hidden="true" class="pre"><div class="sq"><i></i><i></i></div></div>
@@ -1045,6 +1088,7 @@ body{background:var(--bg)}
 </article>
 </div>
 <p class="note wp-block-paragraph" data-edytuj="tekst">Akceptujemy wszystkie rodzaje kart i systemów partnerskich: Multisport, Fit Profit, Medicover Sport, a także popularne karty płatnicze.</p>
+<p class="note reg-note wp-block-paragraph" data-edytuj="tekst">Kupując karnet, akceptujesz <a href="regulamin/">Regulamin klubu</a>. Na zajęcia fitness obowiązują zapisy online i kaucja 20 zł: <a href="regulamin-zajec/">jak się zapisać</a>.</p>
 </div>
 </section>
 <section class="wp-block-group sec is-layout-flow wp-block-group-is-layout-flow" id="zespol">
@@ -1198,6 +1242,9 @@ body{background:var(--bg)}
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow" data-edytuj="pytanie"><summary>Jakie są rodzaje karnetów?</summary>
 <p class="wp-block-paragraph" data-edytuj="tekst">Wszystkie opcje znajdziesz w cenniku wyżej: Flex, Open, Month, Open Student, Open Senior i Day Pass. Dbamy o elastyczność, dlatego mamy coś dla studentów i seniorów, jak i dla tych, którzy nie chcą wiązać się długimi umowami.</p>
 </details>
+<details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow" data-edytuj="pytanie"><summary>Jak zapisać się na zajęcia fitness?</summary>
+<p class="wp-block-paragraph" data-edytuj="tekst">Przez Strefę klienta: logujesz się, wpłacasz kaucję 20 zł i wybierasz zajęcia z kalendarza. Rezerwację odwołasz najpóźniej 3 godziny przed zajęciami. Wszystko krok po kroku opisujemy w <a href="regulamin-zajec/">regulaminie zapisów na zajęcia fitness</a>.</p>
+</details>
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow" data-edytuj="pytanie"><summary>Co czeka na mnie w ramach członkostwa?</summary>
 <p class="wp-block-paragraph" data-edytuj="tekst">Strefa maszyn, bogata oferta zajęć grupowych, sauna i konsultacje trenerskie. Do tego opieka fizjoterapeutyczna, pomiary składu ciała na preferencyjnych warunkach i świetnie wyposażony barek: proteinowe shake’i, ciepły posiłek albo szybka przekąska na drogę. A jeśli jesteś zapominalski… gumkę do włosów, ręcznik i żel pod prysznic też ogarniemy 😉</p>
 </details>
@@ -1253,8 +1300,8 @@ body{background:var(--bg)}
 <li><a href="#aktualnosci">Aktualności</a></li>
 <li><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" rel="noopener" target="_blank">Grafik zajęć</a></li>
 <li><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefa klienta</a></li>
-<li><a href="https://olimpiafitness.pl/regulamin/" rel="noopener" target="_blank">Regulamin klubu</a></li>
-<li><a href="https://olimpiafitness.pl/rodo/" rel="noopener" target="_blank">RODO</a></li>
+<li><a href="regulamin/">Regulamin klubu</a></li>
+<li><a href="regulamin-zajec/">Zapisy na zajęcia</a></li>
 </ul>
 </div>
 <div class="wp-block-group legal is-layout-flow wp-block-group-is-layout-flow">
@@ -1277,7 +1324,7 @@ body{background:var(--bg)}
 !function(e,t){if("function"==typeof define&&define.amd)define("hoverintent",["module"],t);else if("undefined"!=typeof exports)t(module);else{var n={exports:{}};t(n),e.hoverintent=n.exports}}(this,function(e){"use strict";var t=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var n=arguments[t];for(var o in n)Object.prototype.hasOwnProperty.call(n,o)&&(e[o]=n[o])}return e};e.exports=function(e,n,o){function i(e,t){return y&&(y=clearTimeout(y)),b=0,p?void 0:o.call(e,t)}function r(e){m=e.clientX,d=e.clientY}function u(e,t){if(y&&(y=clearTimeout(y)),Math.abs(h-m)+Math.abs(E-d)<x.sensitivity)return b=1,p?void 0:n.call(e,t);h=m,E=d,y=setTimeout(function(){u(e,t)},x.interval)}function s(t){return L=!0,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1!==b&&(h=t.clientX,E=t.clientY,e.addEventListener("mousemove",r,!1),y=setTimeout(function(){u(e,t)},x.interval)),this}function c(t){return L=!1,y&&(y=clearTimeout(y)),e.removeEventListener("mousemove",r,!1),1===b&&(y=setTimeout(function(){i(e,t)},x.timeout)),this}function v(t){L||(p=!0,n.call(e,t))}function a(t){!L&&p&&(p=!1,o.call(e,t))}function f(){e.addEventListener("focus",v,!1),e.addEventListener("blur",a,!1)}function l(){e.removeEventListener("focus",v,!1),e.removeEventListener("blur",a,!1)}var m,d,h,E,L=!1,p=!1,T={},b=0,y=0,x={sensitivity:7,interval:100,timeout:0,handleFocus:!1};return T.options=function(e){var n=e.handleFocus!==x.handleFocus;return x=t({},x,e),n&&(x.handleFocus?f():l()),T},T.remove=function(){e&&(e.removeEventListener("mouseover",s,!1),e.removeEventListener("mouseout",c,!1),l())},e&&(e.addEventListener("mouseover",s,!1),e.addEventListener("mouseout",c,!1)),T}});
 </script>
 
-<script>
+<script>try{
 (function(){
 var d=document;
 /* 1. hero: teksty slajdów do jednej warstwy .ht (jak w statycznej W3), słowa nagłówków do animacji, kropki i strzałki */
@@ -1329,6 +1376,8 @@ d.querySelectorAll('.godz li, .fgodz li').forEach(function(li){var t=li.textCont
   li.dataset.days=t.indexOf('sobota')>-1?'6':t.indexOf('niedziela')>-1?'0':'1,2,3,4,5'});
 })();
 
+}catch(e){}
+try{
 (function(){
 var d=document,hdr=d.getElementById('top');
 function m(){d.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
@@ -1355,6 +1404,8 @@ var tt;function sweep(){els.forEach(function(e){var r=e.getBoundingClientRect();
 addEventListener('scroll',function(){clearTimeout(tt);tt=setTimeout(sweep,160)},{passive:true});}else{els.forEach(function(e){e.classList.add('in')})}
 })();
 
+}catch(e){}
+if(document.querySelector('.hero')){
 (function(){
 var d=document,hero=d.querySelector('.hero'),B=[].slice.call(hero.querySelectorAll('.hs')),T=[].slice.call(hero.querySelectorAll('.ht>div')),D=[].slice.call(hero.querySelectorAll('.hdots button')),hi=0,ht;
 function show(n){n=(n+B.length)%B.length;if(n===hi)return;[B,T,D].forEach(function(L){L[hi].classList.remove('on')});hi=n;
@@ -1378,6 +1429,8 @@ d.addEventListener('click',function(e){var b=e.target.closest('[data-gmap]');if(
 var tb=[].slice.call(d.querySelectorAll('.tog button'));
 tb.forEach(function(b){b.addEventListener('click',function(){tb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.querySelectorAll('.plans').forEach(function(s){s.hidden=s.dataset.set!==b.dataset.plans})})});
 })();
+
+}
 
 (function(){
 var d=document,b=d.body,rm=false;
@@ -1409,7 +1462,7 @@ var S=[].slice.call(d.querySelectorAll('.qt .slide')),qi=0,qc=d.querySelector('.
 function go(n){S[qi].classList.remove('on');qi=(qi+n+S.length)%S.length;void S[qi].offsetWidth;S[qi].classList.add('on');qc.textContent=('0'+(qi+1)).slice(-2);auto()}
 function auto(){clearTimeout(qt);if(!rm&&!hov)qt=setTimeout(function(){go(1)},7000)}
 d.querySelectorAll('[data-q]').forEach(function(x){x.addEventListener('click',function(){go(+x.dataset.q)})});
-qbox.addEventListener('mouseenter',function(){hov=true;clearTimeout(qt)});qbox.addEventListener('mouseleave',function(){hov=false;auto()});auto();
+if(qbox){qbox.addEventListener('mouseenter',function(){hov=true;clearTimeout(qt)});qbox.addEventListener('mouseleave',function(){hov=false;auto()});auto();}
 /* cennik: animacja przy przełączeniu */
 d.querySelectorAll('.tog button').forEach(function(x){x.addEventListener('click',function(){d.querySelectorAll('.plans').forEach(function(p){p.classList.remove('swap');if(!p.hidden){p.querySelectorAll('.plan').forEach(function(c){c.classList.add('in')});void p.offsetWidth;p.classList.add('swap')}})})});
 })();
@@ -1425,6 +1478,6 @@ d.querySelectorAll('.tog button').forEach(function(x){x.addEventListener('click'
 <label class="mk-sw"><input type="checkbox"/> Pokaż na stronie, co można edytować</label>
 <a class="mk-pg" href="https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fwww.odnovastudio.com%2Fp%2Folimpia-fitness-w3%2Fwordpress%2Fblueprint.json" rel="noopener" target="_blank">Wypróbuj edycję w prawdziwym WordPressie →</a>
 </aside><script>(function(){var b=document.querySelector('.mk-wp'),p=document.querySelector('.mk-panel');if(!b)return;
-function t(o){p.hidden=!o;b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){t(p.hidden)});p.querySelector('.mk-x').addEventListener('click',function(){t(false)});
-p.querySelector('input').addEventListener('change',function(e){document.body.classList.toggle('pokaz-edycje',e.target.checked)})})();</script></body>
+        function t(o){p.hidden=!o;b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){t(p.hidden)});p.querySelector('.mk-x').addEventListener('click',function(){t(false)});
+        p.querySelector('input').addEventListener('change',function(e){document.body.classList.toggle('pokaz-edycje',e.target.checked)})})();</script></body>
 </html>
