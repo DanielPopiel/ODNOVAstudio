@@ -2,6 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<script>/* hero 3D: od razu chowamy zdjęcie startowe, żeby nie mignęło przed animacją */(function(){var h=(new URLSearchParams(location.search).get('hero')||'').toLowerCase();if(/^(dom2?|dom3|skaner|przelot)$/.test(h))document.documentElement.classList.add('halt');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K2 Wirtualne Spacery — spacery 3D Matterport, Kraków i cała Polska</title>
 <meta name="description" content="Wirtualne spacery 3D Matterport dla restauracji, hoteli, biur i nieruchomości. Kraków, cała Polska i zagranica. Zadzwoń: 505 222 123.">
@@ -115,6 +116,7 @@ p{margin:0 0 1em}
 .hero.alt .ahint{display:inline-flex}
 @media (max-width:760px){.hero.alt .scn .cnt,.hero.alt .scn .nm small{display:none}.hero.alt .scn .nm{font-size:.92rem}.hero.alt .ahint{left:20px;right:auto}}
 .hero.alt-dom .load{display:none}
+html.halt .hero .poster,html.halt .hero #fly,html.halt .hero .pano,html.halt .hero .pchips{display:none!important}
 .dlab{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;text-align:center;white-space:nowrap;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .dlab b{display:block;font-family:var(--f-d);font-weight:500;font-size:clamp(.82rem,1.15vw,1.02rem);letter-spacing:.01em}
 .dlab span{display:block;font-size:.8rem;color:#c9c9d8;font-variant-numeric:tabular-nums;margin-top:2px}
