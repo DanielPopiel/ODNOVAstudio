@@ -803,8 +803,8 @@ function send(){
   .then(function(r){return r.json()}).then(function(j){
     if(!j.success)throw 0;
     store.del();
-    var im=(d.osoba||'').trim().split(' ')[0];
-    document.getElementById('doneH').textContent='Dziękuję'+(im?', '+im:'')+'. Mam wszystko.';
+    var zw=(qp.get('zwrot')||'').trim();
+    document.getElementById('doneH').textContent=zw?'Dziękuję, '+zw+'. Mam wszystko.':'Dziękuję, mam wszystko.';
     go(DONE);
   }).catch(function(){
     next.disabled=false;next.textContent='Wyślij brief';
