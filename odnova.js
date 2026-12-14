@@ -3,7 +3,7 @@
    strona odsyłająca i parametry UTM) trafia tylko do treści zgłoszenia.
    Analityka: jeśli na stronie jest gtag / plausible / goatcounter, zdarzenia trafią też tam. */
 (function () {
-  var KEY = '52e84326-d565-42aa-bfd0-5bc5b4a4d2c3';
+  var KEY = '6e18ef03-ca35-41f0-bdea-045a2fa3e894';
   var ENDPOINT = 'https://api.web3forms.com/submit';
 
   function src() {
