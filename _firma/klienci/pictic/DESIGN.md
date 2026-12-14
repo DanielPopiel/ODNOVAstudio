@@ -70,3 +70,4 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - Różnice wobec W2: kolejność (przymierzalnia zaraz po hero, potem bestsellery, zamówienie, indeks, inspiracje, opinie, o sklepie), ciemne sekcje w kolorach ścian z hero (grafit / terakota / szałwia), pasek warunków jasny, okrągłe przyciski, kropka w kolorze ściany przy nagłówkach sekcji.
 - W1: „Darmowa dostawa” usunięta (regulamin pictic.pl: ceny bez dostawy, darmowa tylko z kodem) → „Wysyłka w 3–5 dni”. Zrzut „nowy” w przed-po odświeżony.
 - Prezentacja dla klienta: `p/pictic-prezentacja/` (3 wersje, zrzuty komputer+telefon, QR, „co wspólne”, „jak dalej”); budowa `prezentacja.py`, zrzuty `prez_zrzuty.py`.
+- 14.12: QR w prezentacji były ucięte (segno bez viewBox po usunięciu width/height) → `omitsize=True`. PDF: `Claude\Pictic\narzedzia\prezentacja_pdf.py`. Gmail: sama podmiana załącznika się nie zapisuje – trzeba zmienić treść (spacja+Backspace) i zamknąć okno szkicu.
