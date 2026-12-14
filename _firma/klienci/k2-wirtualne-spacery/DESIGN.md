@@ -95,3 +95,11 @@
 - Ruch: jeden ciągły lot po krzywej Hermite'a; każde wnętrze zaczyna się dokładnie w miejscu aparatu. Wyjście: pył mija kamerę (bliskie punkty pierwsze); wejście: punkty zlatują po promieniach widzenia od dalekich ścian. Po wejściu cienka fala skanu przechodzi przez głębię (kolory marki).
 - Kamera omija auto i motocykl w BMW (aim, krótszy lot, na telefonie loty ×0,78); mysz = lekka paralaksa, zapas kadru 8%.
 - Final w tym wariancie: „To był przelot. Spacer 3D jest prawdziwy.” Test: `?hero=przelot&test` → `__prz(p)`, `__wave(t)`.
+
+## Runda 14 (14.12.2026) – hero „dom” (?hero=dom)
+- Daniel: przelot „nie podoba mi się za bardzo”; chce hero w stylu chmury-domku z sekcji „Jak to robimy”, ale bardziej dopracowane.
+- Nowe hero `js/hero-dom.js`: ciemna scena z siatką z kropek; statyw Matterport skanuje mieszkanie 11 × 8 m z 5 pozycji (pierwszy skan sam po wejściu, kolejne przy przewijaniu; fala na podłodze + obracająca się wiązka, czoło skanu w kolorach marki).
+- Punkty w prawdziwych kolorach materiałów (deski, płytki, tkaniny) z wypalonym światłem i cieniem przy ścianach; próbkowanie warstwowe = równa gęstość bez dziur.
+- Przewijanie: skan → „domek dla lalek” (zewnętrzne ściany od strony kamery same się chowają) → rzut z góry z metrażem pomieszczeń i wymiarami 11,00 × 8,00 m → zejście do salonu na wysokość oczu → napis końcowy.
+- Kursor rozsypuje punkty, wracają powoli każdy w swoim tempie (ślad 24 pozycji w shaderze). Telefon: mniej punktów, większe, model obrócony dłuższym bokiem w pion.
+- Test: `?hero=dom&test` → `__dom(p)`. Przelot i skaner zostają pod swoimi parametrami.

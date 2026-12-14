@@ -1,0 +1,420 @@
+/* K2 – hero R14: ?hero=dom  „Od skanu do spaceru”
+   Ciemna scena. Kamera Matterport na statywie skanuje mieszkanie z 5 pozycji (pierwszy skan sam po wejściu, kolejne przy przewijaniu).
+   Z punktów w prawdziwych kolorach powstaje model: widok „domku dla lalek” (ściany od strony kamery same się chowają),
+   potem rzut z góry z wymiarami i metrażem, a na końcu kamera schodzi na wysokość oczu i wchodzi do salonu.
+   Kursor rozsypuje punkty, które wracają powoli, każdy w swoim tempie. */
+import * as THREE from './three.module.min.js';
+
+const $ = s => document.querySelector(s);
+const hero = $('#start'), pin = hero.querySelector('.pin'), stage = hero.querySelector('.stage');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOB = matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)').matches;
+const HOVER = matchMedia('(hover:hover)').matches;
+const TEST = new URLSearchParams(location.search).has('test');
+
+hero.classList.remove('fly', 'win'); hero.classList.add('alt', 'alt-dom', 'fly');
+hero.style.height = (MOB ? 430 : 480) + 'vh';
+stage.style.background = 'radial-gradient(120% 90% at 60% 45%,#14141f 0%,#09090f 55%,#050508 100%)';
+
+/* ───────── geometria mieszkania (metry; 11 × 8 m, wys. 2,7 m) ───────── */
+const H = 2.7, CX = 5.5, CZ = 4;
+const DEN = MOB ? 330 : 760;
+const P = [], C = [], NN = [], S = [];
+const L = new THREE.Vector3(.42, .8, .38).normalize();
+const SPOT = [[2.6, 2.3], [2.9, 6.3], [7.55, 6.45], [8.7, 2.4], [9.95, 6.55]];
+const SPOTN = ['salon', 'kuchnia i jadalnia', 'przedpokój', 'sypialnia', 'łazienka'];
+const hexc = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+function scanOf(x, z) {
+  if (x < 6.27) return z < 4.9 ? 0 : 1;
+  if (z < 4.47) return 3;
+  return x < 8.87 ? 2 : 4;
+}
+/* kind: 0 podłoga, 1 ściana, 2 mebel, 3 korona ściany (rzut), 5 światło */
+function pt(x, y, z, col, n, kind, cut) {
+  const sc = scanOf(x, z), sp = SPOT[sc];
+  P.push(x - CX, y, z - CZ);
+  let sh = kind === 5 ? 1.25 : .6 + .4 * Math.max(0, n[0] * L.x + n[1] * L.y + n[2] * L.z) + .06;
+  if (kind === 1) sh *= .74 + .26 * Math.min(1, y / .4);          // cień przy podłodze
+  const j = .94 + Math.random() * .1;
+  C.push(Math.min(1, col[0] * sh * j), Math.min(1, col[1] * sh * j), Math.min(1, col[2] * sh * j));
+  NN.push(cut ? cut[0] : 0, 0, cut ? cut[1] : 0);
+  S.push(sc, Math.hypot(x - sp[0], y - 1.2, z - sp[1]) + Math.random() * .12, Math.random(), kind);
+}
+const cnt = a => Math.max(1, Math.round(a * DEN));
+/* prostokąt: o + u*s + v*t; n = normalna (do światła); fc(x,y,z) może zwrócić kolor albo null (dziura) */
+function rect(o, u, v, dens, col, n, kind, fc, cut) {
+  const lu = Math.hypot(...u), lv = Math.hypot(...v), m = cnt(lu * lv * dens);
+  const base = typeof col === 'string' ? hexc(col) : col;
+  /* próbkowanie warstwowe (siatka z losowym przesunięciem): równa gęstość bez skupisk i dziur */
+  const nu = Math.max(1, Math.round(Math.sqrt(m * lu / lv))), nv = Math.max(1, Math.round(m / nu));
+  for (let i = 0; i < nu * nv; i++) {
+    const s = ((i % nu) + Math.random()) / nu, t = (Math.floor(i / nu) + Math.random()) / nv;
+    const x = o[0] + u[0] * s + v[0] * t, y = o[1] + u[1] * s + v[1] * t, z = o[2] + u[2] * s + v[2] * t;
+    let c = base; if (fc) { c = fc(x, y, z, s, t, base); if (!c) continue; }
+    pt(x, y, z, c, n, kind, cut);
+  }
+}
+function box(x0, y0, z0, x1, y1, z1, col, d = 1.3, kind = 2, fc) {
+  const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+  rect([x0, y1, z0], [dx, 0, 0], [0, 0, dz], d, col, [0, 1, 0], kind, fc);
+  rect([x0, y0, z0], [dx, 0, 0], [0, dy, 0], d, col, [0, 0, -1], kind, fc);
+  rect([x0, y0, z1], [dx, 0, 0], [0, dy, 0], d, col, [0, 0, 1], kind, fc);
+  rect([x0, y0, z0], [0, 0, dz], [0, dy, 0], d, col, [-1, 0, 0], kind, fc);
+  rect([x1, y0, z0], [0, 0, dz], [0, dy, 0], d, col, [1, 0, 0], kind, fc);
+}
+function cyl(cx, cz, r, y0, y1, col, d = 1.3, kind = 2, top = true) {
+  const c = hexc(col), m = cnt(2 * Math.PI * r * (y1 - y0) * d);
+  for (let i = 0; i < m; i++) { const a = Math.random() * 6.2832; pt(cx + Math.cos(a) * r, y0 + Math.random() * (y1 - y0), cz + Math.sin(a) * r, c, [Math.cos(a), 0, Math.sin(a)], kind); }
+  if (top) { const k = cnt(Math.PI * r * r * d); for (let i = 0; i < k; i++) { const a = Math.random() * 6.2832, q = r * Math.sqrt(Math.random()); pt(cx + Math.cos(a) * q, y1, cz + Math.sin(a) * q, c, [0, 1, 0], kind); } }
+}
+function blob(cx, cy, cz, rx, ry, rz, col, d = 1.3, kind = 2, cf) {
+  const c = hexc(col), m = cnt(4 * Math.PI * Math.pow((rx * ry + ry * rz + rx * rz) / 3, 1) * d);
+  for (let i = 0; i < m; i++) {
+    const u = Math.random() * 2 - 1, a = Math.random() * 6.2832, k = Math.sqrt(1 - u * u), nx = k * Math.cos(a), nz = k * Math.sin(a);
+    const y = cy + u * ry; if (y < 0) continue;
+    pt(cx + nx * rx, y, cz + nz * rz, cf ? cf(u) : c, [nx, u, nz], kind);
+  }
+}
+/* ściana od (x0,z0) do (x1,z1); dziury [s0,s1,y0,y1] w metrach wzdłuż ściany; outer = normalna na zewnątrz (chowanie od strony kamery) */
+function wall(x0, z0, x1, z1, holes, outer, col = '#e9e5dd') {
+  const lx = x1 - x0, lz = z1 - z0, len = Math.hypot(lx, lz), ux = lx / len, uz = lz / len, T = .12;
+  const hole = (s, y) => holes.some(h => s > h[0] && s < h[1] && y > h[2] && y < h[3]);
+  const fc = (x, y, z, s, t, b) => hole(s * len, t * H) ? null : b;
+  if (outer) {
+    const nin = [-outer[0], 0, -outer[1]];
+    rect([x0, 0, z0], [lx, 0, lz], [0, H, 0], 1, col, nin, 1, fc, outer);
+    rect([x0, H, z0], [lx, 0, lz], [outer[0] * T, 0, outer[1] * T], 2.2, '#cfc9bf', [0, 1, 0], 3, null, outer);
+    // szyby: rzadkie, chłodne punkty w otworach okien
+    holes.filter(h => h[2] > .3).forEach(h => {
+      rect([x0 + ux * h[0], h[2], z0 + uz * h[0]], [ux * (h[1] - h[0]), 0, uz * (h[1] - h[0])], [0, h[3] - h[2], 0], .1, '#7fb2e6', nin, 2, null, outer);
+      rect([x0 + ux * h[0] - outer[0] * .02, h[2] - .04, z0 + uz * h[0] - outer[1] * .02], [ux * (h[1] - h[0]), 0, uz * (h[1] - h[0])], [-outer[0] * .2, 0, -outer[1] * .2], 1.6, '#f4f1ea', [0, 1, 0], 2, null, outer);
+    });
+  } else {
+    const nx = -uz, nz = ux;
+    rect([x0 + nx * T / 2, 0, z0 + nz * T / 2], [lx, 0, lz], [0, H, 0], 1, col, [nx, 0, nz], 1, fc);
+    rect([x0 - nx * T / 2, 0, z0 - nz * T / 2], [lx, 0, lz], [0, H, 0], 1, col, [-nx, 0, -nz], 1, fc);
+    rect([x0 - nx * T / 2, H, z0 - nz * T / 2], [lx, 0, lz], [nx * T, 0, nz * T], 2.2, '#cfc9bf', [0, 1, 0], 3, (x, y, z, s) => hole(s * len, H - .01) ? null : hexc('#cfc9bf'));
+  }
+}
+function floor(x0, z0, x1, z1, fc) {
+  rect([x0, 0, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0], .9, '#000000', [0, 1, 0], 0, (x, y, z) => {
+    const c = fc(x, z), e = Math.min(x - x0, x1 - x, z - z0, z1 - z), ao = .72 + .28 * Math.min(1, e / .35);
+    return [c[0] * ao, c[1] * ao, c[2] * ao];
+  });
+}
+const tone = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+const OAK = hexc('#b98b5f'), OAK2 = hexc('#c7a27a'), TILE = hexc('#d7dbe0');
+const plank = (base, w) => (x, z) => { const i = Math.floor(z / w), f = z / w - i, sx = Math.floor(x / 1.4 + (i % 3) * .37); const k = .9 + .16 * ((Math.sin(i * 12.9898 + sx * 78.233) * 43758.5453) % 1 + 1) % 1; return tone(base, f < .05 ? k * .72 : k); };
+
+// podłogi
+floor(0, 0, 6.21, 8, plank(OAK, .19));
+floor(6.33, 0, 11, 4.41, plank(OAK2, .19));
+floor(6.33, 4.53, 8.81, 8, plank(OAK, .19));
+floor(8.93, 4.53, 11, 8, (x, z) => { const fx = (x / .3) % 1, fz = (z / .3) % 1; return (fx < .05 || fz < .05) ? tone(TILE, .78) : TILE; });
+// ściany zewnętrzne (okna i drzwi wejściowe)
+wall(0, 0, 11, 0, [[.9, 2.9, .85, 2.3], [3.5, 5.5, .85, 2.3], [7.4, 9.9, .85, 2.3]], [0, -1]);
+wall(0, 8, 11, 8, [[1.2, 3.4, .85, 2.3], [7.1, 8.0, 0, 2.08]], [0, 1]);
+wall(0, 0, 0, 8, [[1.6, 3.4, .85, 2.3], [5.9, 7.4, 1.15, 2.05]], [-1, 0]);
+wall(11, 0, 11, 8, [[1.1, 3.3, .85, 2.3], [6.2, 7.0, 1.45, 2.1]], [1, 0]);
+// ściany działowe z przejściami
+wall(6.27, 0, 6.27, 8, [[5.9, 6.8, 0, 2.08]], null);
+wall(6.27, 4.47, 11, 4.47, [[.85, 1.7, 0, 2.08]], null);
+wall(8.87, 4.47, 8.87, 8, [[.55, 1.35, 0, 2.08]], null);
+
+// SALON: dywan, sofa narożna, fotel, stolik, szafka RTV + TV, regał, roślina, lampa
+rect([1.1, .012, .9], [3.8, 0, 0], [0, 0, 2.7], 1.1, '#cbbba6', [0, 1, 0], 2, (x, y, z, s, t, b) => (s < .03 || s > .97 || t < .04 || t > .96) ? tone(b, .82) : b);
+const SOFA = '#6d7189', CUSH = '#8a8ea6';
+box(1.2, 0, .45, 4.5, .44, 1.4, SOFA); box(1.2, .44, .45, 4.5, .92, .7, SOFA); box(1.2, .44, .45, 1.45, .66, 1.4, SOFA); box(4.25, .44, .45, 4.5, .66, 1.4, SOFA);
+box(1.2, 0, 1.4, 2.15, .44, 2.6, SOFA); box(1.2, .44, 1.4, 1.45, .66, 2.6, SOFA);
+[1.95, 2.85, 3.75].forEach(x => blob(x, .62, .82, .38, .2, .14, CUSH, 1.4));
+blob(1.7, .58, 2.15, .3, .14, .3, '#d3145d', 1.4);
+box(4.9, 0, 2.3, 5.65, .42, 3.05, '#4b4f64'); box(4.9, .42, 2.85, 5.65, .85, 3.05, '#4b4f64');
+cyl(3.0, 2.25, .5, .36, .4, '#5e412b', 1.6); cyl(3.0, 2.25, .05, 0, .36, '#1c1c22', 2, 2, false);
+blob(3.1, .46, 2.15, .12, .06, .09, '#f0ede6', 1.6);
+box(.05, 0, 1.4, .45, .5, 3.6, '#ded8cd'); box(.05, 1.0, 1.85, .08, 1.68, 3.15, '#15151b', 1.4);
+box(.08, 0, .25, .45, 2.1, 1.1, '#c8b79f'); [.45, .9, 1.35, 1.8].forEach(y => box(.08, y, .25, .45, y + .03, 1.1, '#a68c6a', 1.6));
+[[.15, .5, .4, '#d3145d'], [.15, .95, .6, '#0993fb'], [.15, 1.4, .5, '#832483']].forEach(([x, y, z, c]) => box(x, y + .03, z, x + .22, y + .3, z + .14, c, 1.5));
+cyl(5.75, .55, .2, 0, .4, '#b6643f', 1.6); blob(5.75, .95, .55, .42, .45, .42, '#4c8a57', 1.3, 2, u => tone(hexc('#4c8a57'), .8 + .35 * (u * .5 + .5))); blob(5.7, 1.4, .5, .28, .3, .28, '#5c9c63', 1.3);
+cyl(4.75, .7, .015, 0, 1.55, '#1c1c22', 3, 2, false); blob(4.75, 1.6, .7, .2, .14, .2, '#ffd58a', 1.6, 5);
+// KUCHNIA: zabudowa w L, wyspa, lodówka, szafki górne, jadalnia, lampy wiszące
+const FRONT = '#2c3240', TOP = '#e9e3d8';
+box(0, 0, 5.4, .62, .88, 7.92, FRONT); box(0, .88, 5.38, .64, .93, 7.92, TOP);
+box(.62, 0, 7.3, 2.6, .88, 7.92, FRONT); box(.62, .88, 7.28, 2.62, .93, 7.92, TOP);
+box(0, 1.55, 5.4, .36, 2.25, 5.85, FRONT); box(.62, 1.55, 7.56, 2.6, 2.25, 7.92, FRONT);
+box(2.65, 0, 7.25, 3.4, 2.05, 7.92, '#c6cbd1');
+box(1.6, 0, 5.6, 3.6, .9, 6.5, FRONT); box(1.55, .9, 5.55, 3.65, .95, 6.55, TOP);
+[1.95, 2.6, 3.25].forEach(x => { cyl(x, 5.25, .19, .7, .74, '#1c1c22', 1.6); cyl(x, 5.25, .03, 0, .7, '#1c1c22', 3, 2, false); });
+[2.1, 3.1].forEach(x => { blob(x, 1.95, 6.05, .16, .12, .16, '#ffd58a', 1.6, 5); cyl(x, 6.05, .008, 2.07, H, '#1c1c22', 4, 2, false); });
+box(4.1, .73, 4.0, 5.7, .78, 5.0, '#9a7350'); [[4.15, 4.05], [5.65, 4.05], [4.15, 4.95], [5.65, 4.95]].forEach(([x, z]) => box(x - .03, 0, z - .03, x + .03, .73, z + .03, '#1c1c22', 3));
+[[4.5, 3.6, 1], [5.3, 3.6, 1], [4.5, 5.4, -1], [5.3, 5.4, -1]].forEach(([x, z, d]) => { box(x - .21, .42, z - .21, x + .21, .47, z + .21, '#d3145d', 1.5); const bz = d > 0 ? z - .21 : z + .17; box(x - .21, .47, bz, x + .21, .92, bz + .04, '#d3145d', 1.5); });
+blob(4.9, 1.85, 4.5, .26, .1, .26, '#ffd58a', 1.6, 5); cyl(4.9, 4.5, .008, 1.95, H, '#1c1c22', 4, 2, false);
+// PRZEDPOKÓJ: szafa, ławka, lustro, wycieraczka
+box(6.4, 0, 4.6, 8.75, 2.3, 5.2, '#d2cabd'); [7.2, 7.98].forEach(x => box(x, .05, 5.2, x + .02, 2.25, 5.22, '#9b9184', 2));
+box(8.2, 0, 7.0, 8.78, .45, 7.9, '#8a6a4d'); box(8.8, .9, 6.0, 8.83, 2.0, 6.7, '#a9c3d9', 1.6);
+rect([7.05, .012, 7.2], [1.0, 0, 0], [0, 0, .6], 1.3, '#4a4458', [0, 1, 0], 2);
+// SYPIALNIA: łóżko, szafki nocne, lampki, szafa, biurko, krzesło
+box(7.4, 0, .25, 9.6, .35, 2.45, '#8a6a4d'); box(7.35, .35, .2, 9.65, 1.15, .32, '#8a6a4d');
+box(7.45, .35, .35, 9.55, .55, 2.4, '#ece8ef'); rect([7.45, .56, 1.55], [2.1, 0, 0], [0, 0, .85], 1.6, '#832483', [0, 1, 0], 2);
+blob(7.95, .66, .7, .4, .1, .2, '#f7f6f8', 1.5); blob(9.05, .66, .7, .4, .1, .2, '#f7f6f8', 1.5);
+[[6.85, 7.3], [9.7, 10.15]].forEach(([a, b]) => { box(a, 0, .25, b, .5, .7, '#d8d0c3'); blob((a + b) / 2, .72, .45, .12, .1, .12, '#ffd58a', 1.6, 5); });
+box(10.3, 0, 2.6, 10.95, 2.2, 4.35, '#dcd5c9'); box(10.28, .05, 3.47, 10.3, 2.15, 3.49, '#9b9184', 2);
+box(6.45, .72, 3.6, 7.85, .76, 4.3, '#efe9df'); box(6.5, 0, 3.65, 6.55, .72, 4.25, '#d8d0c3'); box(7.75, 0, 3.65, 7.8, .72, 4.25, '#d8d0c3');
+box(6.95, .44, 2.95, 7.4, .49, 3.4, '#0993fb', 1.5); box(6.95, .49, 2.95, 7.4, .9, 2.99, '#0993fb', 1.5);
+rect([7.6, .012, 2.6], [1.6, 0, 0], [0, 0, 1.2], 1.2, '#b9b2c6', [0, 1, 0], 2);
+// ŁAZIENKA: wanna, umywalka z szafką, lustro, WC, prysznic (szkło)
+box(9.0, 0, 7.15, 10.95, .58, 7.92, '#f1f3f5', 1.4, 2, (x, y, z, s, t, b) => (y > .57 && x > 9.12 && x < 10.83 && z > 7.25 && z < 7.82) ? tone(b, .82) : b);
+box(10.45, 0, 4.6, 10.95, .55, 5.6, '#7a5a40'); box(10.42, .55, 4.58, 10.97, .6, 5.62, '#f1f3f5'); box(10.93, 1.0, 4.7, 10.96, 1.85, 5.5, '#a9c3d9', 1.6);
+box(9.15, 0, 4.62, 9.55, .42, 5.1, '#f1f3f5'); box(9.15, .42, 4.58, 9.55, .8, 4.68, '#f1f3f5');
+rect([9.0, 0, 6.2], [1.1, 0, 0], [0, 2.05, 0], .12, '#a9d0f0', [0, 0, 1], 2);
+
+/* dane do shaderów */
+const N = P.length / 3;
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+geo.setAttribute('aCol', new THREE.Float32BufferAttribute(C, 3));
+geo.setAttribute('aN', new THREE.Float32BufferAttribute(NN, 3));
+geo.setAttribute('aS', new THREE.Float32BufferAttribute(S, 4));
+const MAXR = [0, 0, 0, 0, 0], DS = [[], [], [], [], []];
+for (let i = 0; i < N; i++) { const k = S[i * 4], d = S[i * 4 + 1]; DS[k].push(d); if (d > MAXR[k]) MAXR[k] = d; }
+const SORT = DS.map(a => Float32Array.from(a).sort());
+
+/* ───────── render ───────── */
+const cv = document.createElement('canvas'); cv.className = 'altcv'; stage.appendChild(cv);
+let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: true, powerPreference: 'high-performance' }); } catch (e) { throw e; }
+const dpr = Math.min(devicePixelRatio || 1, MOB ? 2 : 1.75); R.setPixelRatio(dpr); R.setClearColor(0x000000, 0);
+const scene = new THREE.Scene(), FOV = MOB ? 52 : 40, cam = new THREE.PerspectiveCamera(FOV, 1, .05, 120);
+const TR = 24;
+const U = {
+  uRev: { value: [0, 0, 0, 0, 0] }, uT: { value: 0 }, uF: { value: 1 }, uW: { value: MOB ? .072 : .046 }, uMaxPx: { value: 14 },
+  uPlan: { value: 0 }, uDust: { value: 0 }, uCam: { value: new THREE.Vector3() },
+  uTO: { value: Array.from({ length: TR }, () => new THREE.Vector4(0, 0, 0, -99)) }, uTD: { value: Array.from({ length: TR }, () => new THREE.Vector3(0, 0, -1)) },
+};
+const mat = new THREE.ShaderMaterial({
+  uniforms: U,
+  vertexShader: `
+attribute vec3 aCol; attribute vec3 aN; attribute vec4 aS;
+uniform float uRev[5]; uniform float uT, uF, uW, uMaxPx, uPlan, uDust; uniform vec3 uCam;
+uniform vec4 uTO[${TR}]; uniform vec3 uTD[${TR}];
+varying vec3 vC; varying float vA; varying float vPx;
+vec3 brand(float x){ vec3 a=vec3(.827,.078,.365), b=vec3(.514,.141,.514), c=vec3(.035,.576,.984); return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.); }
+float h1(float x){ return fract(sin(x*91.345)*47453.5453); }
+void main(){
+  vec3 p=position; int sc=int(aS.x+.5); float d=aS.y, r=aS.z, kind=aS.w;
+  float rev=uRev[0]; if(sc==1) rev=uRev[1]; else if(sc==2) rev=uRev[2]; else if(sc==3) rev=uRev[3]; else if(sc==4) rev=uRev[4];
+  float e=rev-d, vis=step(0.,e), fr=vis*(1.-smoothstep(0.,.75,e));
+  /* punkt „wpada” na miejsce z lekkim opóźnieniem za czołem fali */
+  p.y+=fr*fr*(.06+.1*r);
+  /* domek dla lalek: ściana zewnętrzna między kamerą a wnętrzem znika */
+  float cut=1.; if(dot(aN,aN)>.1){ cut=1.-smoothstep(-.3,1.1,dot(aN,uCam-p)); }
+  /* pył pod kursorem: ślad z ostatniej sekundy-dwóch, każdy punkt wraca w swoim tempie */
+  vec3 off=vec3(0.); float best=0.;
+  if(uDust>0.){
+    for(int i=0;i<${TR};i++){
+      vec4 o=uTO[i]; float age=uT-o.w, life=1.1+1.5*r; if(age<0.||age>life) continue;
+      vec3 w=p-o.xyz, dd=uTD[i]; float t=dot(w,dd); if(t<0.) continue;
+      vec3 v=w-dd*t; float l=length(v), RR=.38+.34*h1(r*7.1); if(l>RR) continue;
+      float u=1.-l/RR, k=u*u*(3.-2.*u)*(1.-smoothstep(0.,life,age))*smoothstep(-.02,.12,age);
+      if(k>best){ best=k; off=normalize(v+vec3(1e-4))*.55+vec3(h1(r*3.1)-.5,h1(r*5.3)-.25,h1(r*9.7)-.5)*1.25; }
+    }
+  }
+  best*=uDust; p+=off*best*.42;
+  vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
+  float px=uW*(1.+fr*1.5)*(1.+best*.5)*uF/max(.05,-mv.z);
+  gl_PointSize=clamp(px,1.,uMaxPx); vPx=gl_PointSize;
+  vec3 c=aCol;
+  /* rzut: wszystko przygasa, korony ścian robią się białe jak linie planu */
+  float pk=kind<.5?.42:(kind<1.5?.3:(kind<2.5?.22:(kind<3.5?-1.:.6)));
+  vec3 pc=pk<0.?vec3(1.):c*pk; c=mix(c,pc,uPlan);
+  c=mix(c,brand(aS.x/4.),fr*.85)+fr*fr*.25;
+  c=mix(c,brand(r)*1.15,best*.65);
+  vC=c; vA=vis*cut;
+  if(vA<.004) gl_Position=vec4(2.,2.,2.,1.);
+}`,
+  fragmentShader: `
+varying vec3 vC; varying float vA; varying float vPx;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+void main(){ vec2 q=gl_PointCoord-.5; if(vPx>3.5&&dot(q,q)>.25) discard; if(vA<.999&&hash(gl_FragCoord.xy)>vA) discard; gl_FragColor=vec4(vC,1.); }`,
+});
+const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; scene.add(pts);
+
+/* podłoga studia: delikatna siatka z kropek, gaśnie z odległością */
+{
+  const g = [], c = [];
+  for (let a = -16; a <= 16; a += 1) for (let b = -16; b <= 16; b += .1) {
+    [[a, b], [b, a]].forEach(([x, z]) => { const rr = Math.hypot(x, z * 1.2); if (rr > 16) return; const f = Math.max(0, 1 - rr / 16); const inside = Math.abs(x) < 5.6 && Math.abs(z) < 4.1; if (inside) return; g.push(x, -.005, z); c.push(.18 * f + .02, .18 * f + .02, .26 * f + .03); });
+  }
+  const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(g, 3)); gg.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  const gm = new THREE.PointsMaterial({ size: MOB ? 2.2 : 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const gp = new THREE.Points(gg, gm); gp.renderOrder = -1; scene.add(gp);
+}
+
+/* statyw z kamerą Matterport + fala skanu na podłodze + wiązka */
+const trip = new THREE.Group(); scene.add(trip);
+const ink = new THREE.LineBasicMaterial({ color: 0xbfc0d6, transparent: true, opacity: .9 });
+trip.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([0, 1, 2].flatMap(i => { const a = i * 2.094 + .4; return [new THREE.Vector3(0, 1.05, 0), new THREE.Vector3(Math.cos(a) * .32, 0, Math.sin(a) * .32)]; })), ink));
+const headM = new THREE.MeshBasicMaterial({ color: 0xd3145d, transparent: true });
+const head = new THREE.Mesh(new THREE.BoxGeometry(.2, .22, .2), headM); head.position.y = 1.18; trip.add(head);
+const lensM = new THREE.MeshBasicMaterial({ color: 0x0993fb, transparent: true });
+[0, 1, 2, 3].forEach(i => { const l = new THREE.Mesh(new THREE.CircleGeometry(.035, 16), lensM); const a = i * Math.PI / 2; l.position.set(Math.sin(a) * .101, 0, Math.cos(a) * .101); l.rotation.y = a; head.add(l); });
+const ringM = new THREE.MeshBasicMaterial({ color: 0xd3145d, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+const ring = new THREE.Mesh(new THREE.RingGeometry(.985, 1, 128), ringM); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; scene.add(ring);
+const beamG = new THREE.BufferGeometry(); beamG.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
+const beamM = new THREE.MeshBasicMaterial({ color: 0xff3f8f, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+const beam = new THREE.Mesh(beamG, beamM); scene.add(beam);
+
+/* wymiary na rzucie */
+const dimM = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+const dv = [];
+const seg = (a, b) => dv.push(new THREE.Vector3(...a), new THREE.Vector3(...b));
+seg([-5.5, .02, 4.55], [5.5, .02, 4.55]); seg([-5.5, .02, 4.4], [-5.5, .02, 4.7]); seg([5.5, .02, 4.4], [5.5, .02, 4.7]);
+seg([-6.05, .02, -4], [-6.05, .02, 4]); seg([-6.2, .02, -4], [-5.9, .02, -4]); seg([-6.2, .02, 4], [-5.9, .02, 4]);
+const dims = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(dv), dimM); scene.add(dims);
+
+/* etykiety HTML */
+const LAB = [
+  { p: [-2.4, 0, -1.2], h: 'Salon z aneksem', v: '49,6 m²' }, { p: [3.2, 0, -1.8], h: 'Sypialnia', v: '20,5 m²' },
+  { p: [2.05, 0, 1.4], h: 'Przedpokój', v: '8,5 m²' }, { p: [4.45, 0, 2.6], h: 'Łazienka', v: '7,1 m²' },
+  { p: [0, 0, 4.9], h: '', v: '11,00 m', dim: 1 }, { p: [-6.5, 0, 0], h: '', v: '8,00 m', dim: 1 },
+].map(o => { const el = document.createElement('div'); el.className = 'dlab' + (o.dim ? ' dim' : ''); el.innerHTML = (o.h ? '<b>' + o.h + '</b>' : '') + '<span>' + o.v + '</span>'; pin.appendChild(el); return { el, v: new THREE.Vector3(...o.p) }; });
+const hud = document.createElement('div'); hud.className = 'dhud'; hud.setAttribute('aria-hidden', 'true'); pin.appendChild(hud);
+
+/* ───────── kamera: klatki kluczowe (cel, odchylenie, nachylenie, odległość ×D) ───────── */
+let D = 16;
+const QY = MOB ? Math.PI / 2 : 0; // na telefonie model obrócony dłuższym bokiem w pion
+const KF = [
+  { s: 0, t: [-2.2, .5, -1.0], yaw: -.62, pit: .6, d: MOB ? .5 : .62 },
+  { s: .34, t: [0, .4, 0], yaw: MOB ? .95 : -.3, pit: .68, d: MOB ? .82 : 1 },
+  { s: .56, t: [0, .4, 0], yaw: MOB ? 1.9 : .55, pit: .6, d: MOB ? .8 : .96 },
+  { s: .64, t: [0, 0, .05], yaw: QY, pit: 1.53, d: MOB ? .95 : 1.02 },
+  { s: .8, t: [0, 0, .05], yaw: QY, pit: 1.53, d: MOB ? .95 : 1.02 },
+  { s: 1, t: [-2.3, 1.0, -1.3], yaw: -.18, pit: .08, abs: 3.6 },
+];
+const sm5 = x => x * x * x * (x * (x * 6 - 15) + 10), cl = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+const tg = new THREE.Vector3();
+function camAt(s, mx, my) {
+  let i = 0; while (i < KF.length - 2 && s > KF[i + 1].s) i++;
+  const a = KF[i], b = KF[i + 1], k = sm5(cl(a.s, b.s, s));
+  const yaw = a.yaw + (b.yaw - a.yaw) * k + mx * .22 * (1 - U.uPlan.value * .85), pit = Math.min(1.54, a.pit + (b.pit - a.pit) * k + my * .08 * (1 - U.uPlan.value));
+  const d0 = a.d * D, d1 = b.abs ? b.abs : b.d * D;
+  const rd = b.abs ? d0 * Math.pow(d1 / d0, k) : d0 + (d1 - d0) * k; // ostatni odcinek: zbliżenie wykładnicze (stałe tempo)
+  tg.set(a.t[0] + (b.t[0] - a.t[0]) * k, a.t[1] + (b.t[1] - a.t[1]) * k, a.t[2] + (b.t[2] - a.t[2]) * k);
+  cam.position.set(tg.x + Math.sin(yaw) * Math.cos(pit) * rd, tg.y + Math.sin(pit) * rd, tg.z + Math.cos(yaw) * Math.cos(pit) * rd);
+  cam.lookAt(tg);
+}
+
+/* ───────── rozmiar ───────── */
+let W = 1, Hh = 1;
+function size() {
+  W = pin.clientWidth; Hh = pin.clientHeight; R.setSize(W, Hh, false); cam.aspect = W / Hh; cam.updateProjectionMatrix();
+  const vf = FOV * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
+  D = 6.9 / Math.sin(Math.min(vf, hf * (MOB ? 1.12 : 1)) / 2);
+  U.uF.value = Hh * dpr / 2 / Math.tan(vf / 2); U.uMaxPx.value = 16 * dpr;
+}
+new ResizeObserver(size).observe(pin); size();
+
+/* ───────── wejście, mysz ───────── */
+let inside = false, mx = 0, my = 0, smx = 0, smy = 0, idleX = 0;
+const mouse = new THREE.Vector2(9, 9), ray = new THREE.Raycaster();
+if (HOVER && !RM) {
+  pin.addEventListener('pointermove', e => { const r = pin.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; mouse.set(x * 2 - 1, -(y * 2 - 1)); mx = x - .5; my = y - .5; inside = true; });
+  pin.addEventListener('pointerleave', () => { inside = false; });
+}
+let ti = 0, lastPush = -9; const lastD = new THREE.Vector3();
+function pushTrail(t) {
+  ray.setFromCamera(mouse, cam); const d = ray.ray.direction;
+  if (t - lastPush < .045 || (d.distanceTo(lastD) < .004 && t - lastPush < .22)) return;
+  lastPush = t; lastD.copy(d);
+  U.uTO.value[ti].set(ray.ray.origin.x, ray.ray.origin.y, ray.ray.origin.z, t); U.uTD.value[ti].copy(d); ti = (ti + 1) % TR;
+}
+
+/* ───────── teksty etapów ───────── */
+const STG = [
+  ['Skan kamerą Matterport', i => 'pozycja ' + (i + 1) + ' z 5 · ' + SPOTN[i]],
+  ['Model 3D', () => 'widok „domku dla lalek”'],
+  ['Rzut z wymiarami', () => '85,7 m² · 4 pomieszczenia'],
+  ['Spacer 3D', () => 'klient wchodzi do środka'],
+];
+$('#ticks').innerHTML = [.34, .58, .82].map(g => `<b style="left:${g * 100}%"></b>`).join('');
+const fin = $('#final');
+fin.querySelector('h2').textContent = 'To był skan. Twoje wnętrze może być następne.';
+fin.querySelector('p').textContent = 'Spacer 3D, widok „domku dla lalek” i rzut z wymiarami powstają z jednego skanu kamerą Matterport.';
+const fb = fin.querySelector('.btn'); fb.textContent = 'Zobacz prawdziwy spacer 3D'; fb.dataset.tour = 'qr1H7UVVqhH'; fb.dataset.name = 'Vienna House Amber Baltic';
+const go = $('#scnGo'); go.dataset.tour = 'qr1H7UVVqhH'; go.dataset.name = 'Vienna House Amber Baltic';
+const ah = $('#ahint span'); if (ah) ah.textContent = MOB ? 'Przewijaj – skan, model, rzut' : 'Przewijaj – skan, model, rzut · ruszaj myszą';
+let lastTxt = '';
+function setTxt(i, sub) {
+  const k = i + '|' + sub; if (k === lastTxt) return; lastTxt = k;
+  $('#scnCnt').textContent = '0' + (i + 1) + ' / 04';
+  $('#scnNm').innerHTML = STG[i][0] + ' <small>' + sub + '</small>';
+}
+
+/* ───────── pętla ───────── */
+let sp = -1, t0 = performance.now(), last = t0, vis = true, intro = RM ? 1 : 0;
+new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(pin);
+const pv = new THREE.Vector3();
+const scrollP = () => { const r = hero.getBoundingClientRect(), span = hero.offsetHeight - innerHeight; return Math.max(0, Math.min(1, -r.top / Math.max(1, span))); };
+const SCN = [0, 0, 0, 0, 0];
+function scanProg(s) {
+  SCN[0] = intro;
+  for (let k = 1; k < 5; k++) { const a = .035 + (k - 1) * .075; SCN[k] = RM ? 1 : cl(a, a + .066, s); }
+  return SCN;
+}
+function render(s, t) {
+  const sc = scanProg(s);
+  for (let k = 0; k < 5; k++) U.uRev.value[k] = (1 - Math.pow(1 - sc[k], 1.6)) * (MAXR[k] + .2);
+  const plan = sm5(cl(.585, .645, s)) * (1 - sm5(cl(.8, .87, s)));
+  U.uPlan.value = plan; U.uT.value = t;
+  smx += ((inside ? mx : Math.sin(t * .23) * .12) - smx) * .05; smy += ((inside ? my : 0) - smy) * .05;
+  camAt(s, smx, smy);
+  // przesunięcie kadru: na starcie model po prawej (tekst po lewej); na telefonie wyżej (tekst na dole)
+  const intoText = 1 - sm5(cl(.02, .16, s));
+  if (MOB) cam.setViewOffset(W, Hh, 0, Hh * .2 * intoText, W, Hh); else cam.setViewOffset(W, Hh, -W * .17 * intoText, 0, W, Hh);
+  cam.updateMatrixWorld(); U.uCam.value.copy(cam.position);
+  U.uDust.value += (((inside && s < .97) ? 1 : 0) - U.uDust.value) * .08; if (inside) pushTrail(t);
+  // statyw: stoi w punkcie aktualnego skanu, przeskakuje łukiem do następnego
+  let cur = 0; for (let k = 1; k < 5; k++) if (sc[k] > 0) cur = k;
+  const hop = cur > 0 ? sm5(cl(0, .22, sc[cur])) : 1, A = SPOT[Math.max(0, cur - 1)], B = SPOT[cur];
+  const tx = (A[0] + (B[0] - A[0]) * hop) - CX, tz = (A[1] + (B[1] - A[1]) * hop) - CZ;
+  trip.position.set(tx, Math.sin(hop * Math.PI) * .5, tz);
+  const tripA = 1 - sm5(cl(.34, .4, s)); trip.visible = tripA > .01; trip.scale.setScalar(Math.max(.001, tripA)); headM.opacity = lensM.opacity = ink.opacity = tripA;
+  head.rotation.y = t * 1.6;
+  const pr = sc[cur], front = U.uRev.value[cur], scanning = pr > .002 && pr < .998 && hop >= 1;
+  ring.visible = beam.visible = scanning && tripA > .01;
+  if (ring.visible) {
+    ring.position.set(B[0] - CX, .02, B[1] - CZ); ring.scale.setScalar(Math.max(.01, front)); ringM.opacity = .75 * (1 - pr);
+    const a0 = t * 3.2, bp = beamG.attributes.position, hx = B[0] - CX, hz = B[1] - CZ;
+    bp.setXYZ(0, hx, 1.18, hz); bp.setXYZ(1, hx + Math.sin(a0) * front, 0, hz + Math.cos(a0) * front); bp.setXYZ(2, hx + Math.sin(a0) * front, H, hz + Math.cos(a0) * front); bp.needsUpdate = true;
+    beamM.opacity = .2 * (1 - pr * .6);
+  }
+  dimM.opacity = plan * .55;
+  R.render(scene, cam);
+  // etykiety rzutu
+  LAB.forEach(o => {
+    pv.copy(o.v).project(cam); const x = (pv.x * .5 + .5) * W, y = (-pv.y * .5 + .5) * Hh;
+    o.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)'; o.el.style.opacity = plan.toFixed(3);
+  });
+  // licznik punktów
+  let n = 0; for (let k = 0; k < 5; k++) { const a = SORT[k], r = U.uRev.value[k]; let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < r) lo = m + 1; else hi = m; } n += lo; }
+  hud.innerHTML = '<b>' + n.toLocaleString('pl-PL') + '</b> punktów' + (plan > .5 ? ' · <b>85,7 m²</b>' : '');
+  hud.style.opacity = s > .9 ? 0 : 1;
+  // UI
+  const hc = $('.hcopy'), fa = Math.max(0, 1 - s / .07); hc.style.opacity = fa; hc.style.transform = 'translateY(' + (-(1 - fa) * 30) + 'px)'; hc.style.pointerEvents = fa < .2 ? 'none' : 'auto';
+  $('#scn').style.opacity = s > .03 && s < .95 ? 1 : 0;
+  $('#progBar').style.width = (s * 100).toFixed(2) + '%';
+  fin.classList.toggle('on', s > .965);
+  const stg = s < .37 ? 0 : s < .6 ? 1 : s < .83 ? 2 : 3; setTxt(stg, STG[stg][1](cur));
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now; if (!vis) return;
+  const t = (now - t0) / 1000;
+  if (!RM && intro < 1 && t > .5) intro = Math.min(1, intro + dt / 2.8);
+  const tgv = scrollP(); if (sp < 0) sp = tgv; sp += (tgv - sp) * (1 - Math.exp(-dt * 5.5));
+  render(sp, t);
+}
+requestAnimationFrame(frame);
+
+if (TEST) {
+  window.__dom = (s, t = 9) => { document.documentElement.style.scrollBehavior = 'auto'; intro = 1; scrollTo(0, hero.offsetTop + s * (hero.offsetHeight - innerHeight)); sp = s; render(s, t); return N; };
+  window.__domN = N;
+}
