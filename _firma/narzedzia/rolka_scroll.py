@@ -3,7 +3,7 @@
 Nagrywa stronę klatka po klatce w widoku telefonu (360x640 @3x = 1080x1920).
 Czas strony jest zatrzymany i przesuwany o 1/30 s na klatkę (zegar JS + animacje CSS),
 więc wjazdy i efekty wychodzą płynnie, niezależnie od szybkości komputera.
-Na wierzch: hak na starcie (prosty krój + kursywa), plansza końcowa ODNOVA, muzyka z Pixabay.
+Na wierzch: hak na starcie (prosty krój + kursywa), plansza końcowa ODNOVA (rolka_plansza.html, warianty a/b/c), muzyka z Pixabay.
 
 Użycie:
   python -X utf8 _firma/narzedzia/rolka_scroll.py <url_lub_ścieżka> <wyjście.mp4>
@@ -71,33 +71,6 @@ def warstwa_haka(linie, t):
     return im
 
 
-def plansza_koncowa(t):
-    """Ciemna plansza: ODNOVA°studio + zaproszenie. t = sekundy od wejścia."""
-    im = Image.new("RGB", (W, H), (12, 11, 18))
-    d = ImageDraw.Draw(im)
-    # gradientowa linia
-    for x in range(84, W - 84):
-        k = (x - 84) / (W - 168)
-        c = tuple(int(FIOLET[j] * (1 - k) + MORSKI[j] * k) for j in range(3))
-        d.line([(x, 760), (x, 766)], fill=c)
-    a1, a2, a3 = ease_out(t / 0.5), ease_out((t - 0.35) / 0.5), ease_out((t - 0.8) / 0.5)
-
-    def tekst(xy, s, f, kol, a):
-        if a <= 0:
-            return
-        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        ImageDraw.Draw(lay).text((xy[0], xy[1] + int((1 - a) * 30)), s, font=f, fill=kol + (int(255 * a),))
-        im.paste(lay, (0, 0), lay)
-
-    tekst((84, 560), "Twoja strona też", font(INTER, 80, 800), (255, 255, 255), a1)
-    tekst((84, 660), "może tak wyglądać.", font(KURS, 84), (196, 180, 255), a1)
-    tekst((84, 830), "Darmowy projekt nowej strony", font(INTER, 50, 500), (220, 220, 230), a2)
-    tekst((84, 900), "w 2–3 dni, bez zobowiązań.", font(INTER, 50, 500), (220, 220, 230), a2)
-    tekst((84, 1080), "ODNOVA°studio", font(INTER, 64, 800), (255, 255, 255), a3)
-    tekst((84, 1165), "odnovastudio.com", font(INTER, 50, 500), MORSKI, a3)
-    return im
-
-
 # ---------- nagranie ----------
 JS_KROK = """(dt) => {
   for (const a of document.getAnimations()) {
@@ -107,9 +80,9 @@ JS_KROK = """(dt) => {
 }"""
 
 
-def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka):
+def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b"):
     kl_start, kl_scroll = int(2.2 * FPS), int(sek_scroll * FPS)
-    sek_konc = 3.0
+    sek_konc = 3.5
     ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -160,6 +133,9 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka):
             pg.clock.run_for(dt)
             pg.evaluate(JS_KROK, dt)
 
+        hero = wyjscie + ".hero.jpg"
+        pg.screenshot(path=hero, type="jpeg", quality=90)
+        hero_url = "file:///" + hero.replace("\\", "/")
         # 1) hero z hakiem
         for i in range(kl_start):
             krok()
@@ -183,13 +159,25 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka):
                 im.paste(lay, (0, 0), lay)
             ff.stdin.write(im.tobytes())
         ostatnia = im
+        # 3) plansza końcowa (HTML w krojach marki), nagrywana tak samo: czas zatrzymany, krok 1/30 s
+        R = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
+        n = "file:///" + os.path.abspath(os.path.join(R, "..", "..", "nowa", "img")).replace("\\", "/") + "/"
+        pl = ctx.new_page()
+        pl.set_viewport_size({"width": 360, "height": 640})
+        pl.goto(f"file:///{R}/rolka_plansza.html?v={plansza}&img={hero_url}"
+                f"&i1={n}dream-tel.jpg&i2={n}fundacja-tel.jpg&i3={n}dzwig-tel.jpg", wait_until="networkidle")
+        pl.evaluate("document.fonts.ready")
+        c2 = ctx.new_cdp_session(pl)
+        c2.send("Animation.enable")
+        c2.send("Animation.setPlaybackRate", {"playbackRate": 0})
+        pl.evaluate("() => document.getAnimations().forEach(a => { a.currentTime = 0; })")
+        for i in range(int(sek_konc * FPS)):
+            pl.evaluate(JS_KROK, dt)
+            im = Image.open(io.BytesIO(pl.screenshot(type="jpeg", quality=95))).convert("RGB")
+            if i < 9:
+                im = Image.blend(ostatnia, im, i / 9)
+            ff.stdin.write(im.tobytes())
         br.close()
-    # 3) plansza końcowa z przenikaniem
-    for i in range(int(sek_konc * FPS)):
-        pl = plansza_koncowa(i / FPS)
-        if i < 9:
-            pl = Image.blend(ostatnia, pl, i / 9)
-        ff.stdin.write(pl.tobytes())
     ff.stdin.close()
     ff.wait()
     dl = 2.2 + sek_scroll + sek_konc
@@ -206,6 +194,7 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka):
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                     "-shortest", "-movflags", "+faststart", wyjscie], check=True)
     os.remove(wyjscie + ".bez_audio.mp4")
+    os.remove(wyjscie + ".hero.jpg")
     print("gotowe:", wyjscie, f"{dl:.1f} s")
 
 
@@ -213,10 +202,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
     ap.add_argument("wyjscie")
-    ap.add_argument("--hak", default="Nowa strona|w 7 dni.")
+    ap.add_argument("--hak", default="Nowa strona stolarni.|Przewiń ze mną.")
     ap.add_argument("--muzyka", default="house_soft")
     ap.add_argument("--sek", type=float, default=17)
     ap.add_argument("--ukryj", default="")
+    ap.add_argument("--plansza", default="b", help="a telefon, b portfolio (domyślna), c jasna")
     a = ap.parse_args()
     url = a.url if a.url.startswith("http") else "file:///" + os.path.abspath(a.url).replace("\\", "/")
-    nagraj(url, a.sek, a.hak.split("|"), a.ukryj, os.path.abspath(a.wyjscie), a.muzyka)
+    nagraj(url, a.sek, a.hak.split("|"), a.ukryj, os.path.abspath(a.wyjscie), a.muzyka, a.plansza)

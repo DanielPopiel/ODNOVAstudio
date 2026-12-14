@@ -24,4 +24,4 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
   (Playwright, widok telefonu 1080x1920, czas strony zatrzymany i przesuwany co klatkę → płynne animacje; hak, plansza końcowa ODNOVA, muzyka Pixabay).
 - Pokazujemy tylko realizacje (opłaceni klienci) albo makiety bez nazw firm (`--ukryj` na logo i nazwy).
 - Facebook nie planuje rolek przez API: `create_reel` publikuje od razu, więc wysyłka musi ruszyć o godzinie publikacji.
-- 14.12: próba `Documents\Claude\ODNOVA FB\rolki\proba-01.mp4` (realizacja Meble Świerkosz r11, 24 s) – czeka na akceptację.
+- 14.12: rolka zaakceptowana; plansza końcowa: wariant B „Portfolio” (`_firma/narzedzia/rolka_plansza.html?v=b`, Daniel wybrał). Gotowa: `Documents\Claude\ODNOVA FB\rolki\proba-02.mp4` (Meble Świerkosz r11, 25 s).

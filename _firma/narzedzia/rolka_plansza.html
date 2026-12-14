@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=360">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700;800&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* Plansza końcowa rolek ODNOVA. Warianty: ?v=a (telefon), b (portfolio), c (jasna). ?img=<adres zrzutu strony> dla wariantu a. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:360px;height:640px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#0b0a11;color:#fff;position:relative;-webkit-font-smoothing:antialiased}
+.grad{background:linear-gradient(100deg,#8b6cff 0%,#4aa3e0 55%,#00e5b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600}
+.sora{font-family:Sora,sans-serif}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glow{from{transform:translate(0,0) scale(1)}to{transform:translate(14px,-10px) scale(1.08)}}
+.a1{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.3s}.d3{animation-delay:.55s}.d4{animation-delay:.8s}.d5{animation-delay:1.05s}
+
+/* tło: poświaty + delikatna siatka */
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:glow 4s ease-in-out both alternate}
+.bg .g1{width:300px;height:300px;left:-120px;top:-80px;background:#6d4dff}
+.bg .g2{width:280px;height:280px;right:-130px;bottom:40px;background:#00c49a;opacity:.35;animation-delay:.4s}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)}
+
+/* logo */
+.logo{position:absolute;left:28px;top:34px;display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:800;font-size:17px;letter-spacing:.01em}
+.logo .sfx{font-weight:300;opacity:.75}
+.url{font-family:Inter;font-weight:500;font-size:12.5px;letter-spacing:.02em;opacity:.7}
+
+h1{font-family:Sora;font-weight:700;letter-spacing:-.02em}
+.cta{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 22px;border-radius:999px;font-family:Sora;font-weight:600;font-size:14px;color:#0b0a11;background:linear-gradient(100deg,#a58cff,#5fc0ee 55%,#2ef0c2);box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.cta b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0b0a11;color:#fff;font-size:13px}
+
+/* A: telefon */
+.va h1{position:absolute;left:28px;right:28px;top:84px;font-size:29px;line-height:1.08}
+.va h1 .it{display:block;font-size:37px;line-height:1.05;letter-spacing:0;margin-top:2px}
+.phone{position:absolute;left:50%;top:200px;width:158px;height:300px;margin-left:-79px;border-radius:28px;padding:6px;background:linear-gradient(150deg,#2a2836,#121119);box-shadow:0 30px 60px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08) inset;transform:perspective(700px) rotateY(-16deg) rotateX(7deg) rotateZ(2deg);animation:phoneIn 1s cubic-bezier(.2,.7,.2,1) .2s both}
+.phone .scr{width:100%;height:100%;border-radius:22px;background:#eee center top/cover no-repeat}
+.phone:after{content:"";position:absolute;left:50%;top:12px;width:44px;height:12px;margin-left:-22px;border-radius:9px;background:#0b0a11}
+@keyframes phoneIn{from{opacity:0;transform:perspective(700px) rotateY(-30deg) rotateX(14deg) rotateZ(4deg) translateY(40px) scale(.9)}}
+.va .row{position:absolute;left:28px;right:28px;top:520px;display:flex;justify-content:space-between;align-items:center}
+
+/* B: portfolio */
+.vb h1{position:absolute;left:28px;right:28px;top:84px;font-size:29px;line-height:1.08}
+.vb h1 .it{display:block;font-size:37px;line-height:1.05;letter-spacing:0;margin-top:2px}
+.fan{position:absolute;left:0;right:0;top:215px;height:270px}
+.fan div{position:absolute;top:0;left:50%;width:122px;height:250px;margin-left:-61px;border-radius:18px;border:4px solid #1c1b25;background:#ddd center top/100% auto no-repeat;box-shadow:0 22px 40px -14px rgba(0,0,0,.9);animation:fanIn .9s cubic-bezier(.2,.7,.2,1) both}
+.fan .f1{--r:-11deg;--x:-98px;--y:22px;animation-delay:.25s}
+.fan .f2{--r:0deg;--x:0px;--y:0px;z-index:2;animation-delay:.4s}
+.fan .f3{--r:11deg;--x:98px;--y:22px;animation-delay:.55s}
+.fan div{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+@keyframes fanIn{from{opacity:0;transform:translate(0,60px) rotate(0) scale(.85)}}
+.vb .row{position:absolute;left:28px;right:28px;top:505px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+
+/* C: jasna */
+.vc{background:#f6f5f1;color:#121119}
+.vc .bg i{opacity:.22}
+.vc .bg:after{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px)}
+.vc .logo{color:#121119}
+.vc .kick{position:absolute;left:28px;top:118px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6b5cff;font-weight:600}
+.vc h1{position:absolute;left:26px;right:10px;top:142px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.035em}
+.vc h1 .it{display:block;font-size:43px;white-space:nowrap;line-height:1.02;letter-spacing:-.01em;font-weight:600;margin-top:4px}
+.vc .ln{position:absolute;left:28px;width:120px;top:252px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7c5cff,#00e5b0);transform-origin:left;animation:line .8s cubic-bezier(.2,.7,.2,1) .7s both}
+.vc ul{position:absolute;left:28px;right:28px;top:282px;list-style:none}
+.vc li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(0,0,0,.1);font-size:15px;font-weight:500}
+.vc li span{font-family:Sora;font-size:11px;color:#7c5cff;font-weight:600;width:18px}
+.vc .cta{position:absolute;left:28px;top:440px;color:#fff;background:#121119;box-shadow:0 14px 30px -12px rgba(18,17,25,.6)}
+.vc .cta b{background:linear-gradient(120deg,#8b6cff,#00e5b0);color:#121119}
+.vc .url{position:absolute;left:30px;top:500px;color:#121119}
+</style></head>
+<body>
+<script>
+const q = new URLSearchParams(location.search), v = q.get('v') || 'a', img = q.get('img') || '';
+const LOGO = (c) => `<svg width="22" height="24" viewBox="0 0 76 84"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="42" r="7" fill="url(#lg)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span>`;
+const BG = `<div class="bg"><i class="g1"></i><i class="g2"></i></div>`;
+const CTA = `<span class="cta">Darmowy projekt strony <b>→</b></span>`;
+const H = `<h1 class="a1 d1">Twoja strona też <span class="it grad">może tak wyglądać.</span></h1>`;
+document.body.className = 'v' + v;
+if (v === 'a') document.body.innerHTML = BG + `<div class="logo a1">${LOGO('rgba(255,255,255,.38)')}</div>` + H +
+  `<div class="phone"><div class="scr" style="background-image:url('${img}')"></div></div>` +
+  `<div class="row a1 d4">${CTA}</div>` +
+  `<div class="url a1 d5" style="position:absolute;left:30px;top:582px">odnovastudio.com · projekt w 2–3 dni</div>`;
+if (v === 'b') document.body.innerHTML = BG + `<div class="logo a1">${LOGO('rgba(255,255,255,.38)')}</div>` + H +
+  `<div class="fan"><div class="f1" style="background-image:url('${q.get('i1')}')"></div><div class="f2" style="background-image:url('${q.get('i2')}')"></div><div class="f3" style="background-image:url('${q.get('i3')}')"></div></div>` +
+  `<div class="row a1 d4">${CTA}<span class="url">odnovastudio.com</span></div>`;
+if (v === 'c') document.body.innerHTML = BG + `<div class="logo a1">${LOGO('#d9d9d2')}</div>` +
+  `<div class="kick a1 d1">Strony, które pracują</div>` +
+  `<h1 class="a1 d2">Twoja strona <span class="it grad">może tak wyglądać.</span></h1><div class="ln"></div>` +
+  `<ul><li class="a1 d3"><span>01</span>Darmowy projekt w 2–3 dni</li><li class="a1 d4"><span>02</span>Bez zobowiązań, bez umowy</li><li class="a1 d5"><span>03</span>Szyta pod Twoją firmę</li></ul>` +
+  `<span class="cta a1 d5">Zamów projekt <b>→</b></span><div class="url a1 d5">odnovastudio.com</div>`;
+</script>
+</body></html>
