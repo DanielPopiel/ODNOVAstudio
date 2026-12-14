@@ -243,7 +243,7 @@ void main(){
   }
   best*=uDust; p+=off*best*.42;
   vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv;
-  float px=uW*(1.+fr*1.5)*(1.+best*.5)*(1.+min(spd,3.)*.35)*uF/max(.05,-mv.z);
+  float px=uW*(1.+fr*1.5)*(1.+best*.5)*(1.+min(spd,3.)*.12)*uF/max(.05,-mv.z);
   gl_PointSize=clamp(px,1.,uMaxPx); vPx=gl_PointSize;
   vec3 c=aCol;
   /* rzut: wszystko przygasa, korony ścian robią się białe jak linie planu */
@@ -259,7 +259,7 @@ void main(){
     float fog=1.-.62*smoothstep(uFogN,uFogF,-mv.z);
     float tw=.82+.18*sin(uT*(1.7+3.1*r)+r*61.);
     c=mix(g*(.35+1.05*lu+(kind<.5?.18:0.))*fres,vec3(1.),pk<0.?uPlan:0.)*(1.+band*.9)*fog*tw+fr*g*.35+best*g*.6;
-    float hot=clamp(spd*.45,0.,1.); c=mix(c,mix(g,vec3(1.),.55)*1.6,hot*.8);
+    float hot=clamp(spd*.45,0.,1.); c=mix(c,mix(g,vec3(1.),.22)*1.05,hot*.55)*(1.-.3*hot); // rozbite drobinki lekko jaśniejsze, bez białego prześwietlenia
   }
   vC=c; vA=vis*cut*drop;
   if(vA<.004) gl_Position=vec4(2.,2.,2.,1.);
