@@ -33,7 +33,7 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 |---|---|---|---|
 | czw 17.12 | Dream Solution (logistyka) | ODNOVA FB/rolki/r02-logistyka.mp4 | czeka na „ok” |
 | pn 21.12 | Fundacja Drzewieckiego | ODNOVA FB/rolki/r04-fundacja.mp4 | czeka na „ok” |
-| pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | nagrać ponownie po naprawie galerii na dzwigsuwalki.pl |
+| pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | czeka na „ok” (galeria na stronie naprawiona 15.12) |
 | czw 24.12 | – (Wigilia, przerwa) | | |
 
 Publikacja: Windsor create_reel publikuje od razu, więc rolka musi wyjść o godzinie z automatu. Token ODNOVA na serwerze nie ma `pages_manage_posts` (15.12) – bez niego serwer nie wrzuci rolki sam.
