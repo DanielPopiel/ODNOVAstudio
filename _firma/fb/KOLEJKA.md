@@ -36,7 +36,7 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 | pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | czeka na „ok” (galeria na stronie naprawiona 15.12) |
 | czw 24.12 | – (Wigilia, przerwa) | | |
 
-Publikacja: Windsor create_reel publikuje od razu, więc rolka musi wyjść o godzinie z automatu. Token ODNOVA na serwerze nie ma `pages_manage_posts` (15.12) – bez niego serwer nie wrzuci rolki sam.
+Publikacja: SERWER, timer `jarvis-odnova-fb-rolki` (pn i czw 18:00), skrypt `jarvis/narzedzia/odnova_fb_rolki.py`, kolejka `jarvis/projekty/odnova-fb/rolki.json` – publikuje tylko pozycje z `"ok": true`; błąd → push w apce. Pliki: odnovastudio.com/media/fb/rolki/<data>-<nazwa>.mp4. Wymaga tokenu z `pages_manage_posts` (15.12: brak – Daniel generuje nowy, potem `klucz_odnova_meta.ps1`). Sprawdzenie: `python narzedzia/odnova_fb_rolki.py --sprawdz` na serwerze.
 Generator 15.12: hak sam zmniejsza krój, gdy tekst nie mieści się w karcie; zdjęcia lazy ładowane przed nagraniem.
 Po 28.12 materiał z realizacji się kończy → nowe projekty albo makiety z podmienioną nazwą firmy.
 
