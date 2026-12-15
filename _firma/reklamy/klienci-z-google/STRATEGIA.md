@@ -128,5 +128,5 @@ Obsługa leada (bez tego KPI nie ma sensu):
 - Kampania: **120254079732110787** „ODNOVA – Klienci z Google – test kątów (I 2027)”, cel Potencjalni klienci, CBO 40 zł/dzień, WSTRZYMANA.
 - Zestaw: **120254079734030787** „KZG – PL 25–65 Advantage+ – 7–21.01”, start 7.01.2027 7:00, koniec 21.01.2027 7:00, formularz na stronie ODNOVAstudio, WSTRZYMANY.
 - Formularz: **2101184614618323** „Klienci z Google – 3 pytania (I 2027)” (branża, miasto, ile zleceń więcej + imię i telefon; ekran powitalny z ceną 549 zł; prosty, bez „większej intencji”).
-- Reklamy K1–K5 (1:1 w feedzie, 9:16 w Stories/Reels): czekają na grafiki pod https://www.odnovastudio.com/p/reklamy-kzg/KZG-<kąt>-1x1.jpg (folder `p/reklamy-kzg/`, push w GitHub Desktop). Po pushu Claude tworzy 5 reklam (wstrzymanych) z tekstami z sekcji 2, przycisk „Wyślij zapytanie” (SIGN_UP / „Zarejestruj się” – do wyboru; w XII był „Dowiedz się więcej”).
+- Reklamy (WSTRZYMANE, grafika 1:1, przycisk „Zarejestruj się”, dodatki AI Mety wyłączone): K1 120254079821490787, K2 120254079830270787, K3 120254079832670787, K4 120254079835090787, K5 120254079837660787. Wersje 9:16 są w `grafiki/` (Meta sama dopasuje 1:1 do Stories; ręczne dopięcie 9:16 w Menedżerze reklam – opcjonalnie).
 - Włączenie: 6.01 wieczorem Daniel (albo Claude po „tak”) włącza kampanię, zestaw i 4–5 reklam. Bez włączenia nic się nie wyda, nawet po 7.01.
