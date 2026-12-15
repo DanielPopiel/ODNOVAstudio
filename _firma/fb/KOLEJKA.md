@@ -26,3 +26,17 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 - Facebook nie planuje rolek przez API: `create_reel` publikuje od razu, więc wysyłka musi ruszyć o godzinie publikacji.
 - 14.12: rolka zaakceptowana; plansza końcowa: wariant B „Portfolio” (`_firma/narzedzia/rolka_plansza.html?v=b`, Daniel wybrał). Gotowa: `Documents\Claude\ODNOVA FB\rolki\proba-02.mp4` (Meble Świerkosz r11, 25 s).
 - 14.12 ok. 23:50: rolka #1 OPUBLIKOWANA na FB (Reel, post 1522960887556560_122111470179564263; plik media/fb/rolki/2026-12-14-realizacja-stolarnia.mp4). Następna: czeka na ustalenie dnia/godziny automatu.
+
+## Rolki 2× w tygodniu (od 15.12): pn i czw 18:00
+
+| Data | Rolka | Plik | Status |
+|---|---|---|---|
+| czw 17.12 | Dream Solution (logistyka) | ODNOVA FB/rolki/r02-logistyka.mp4 | czeka na „ok” |
+| pn 21.12 | Fundacja Drzewieckiego | ODNOVA FB/rolki/r04-fundacja.mp4 | czeka na „ok” |
+| pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | nagrać ponownie po naprawie galerii na dzwigsuwalki.pl |
+| czw 24.12 | – (Wigilia, przerwa) | | |
+
+Publikacja: Windsor create_reel publikuje od razu, więc rolka musi wyjść o godzinie z automatu. Token ODNOVA na serwerze nie ma `pages_manage_posts` (15.12) – bez niego serwer nie wrzuci rolki sam.
+Generator 15.12: hak sam zmniejsza krój, gdy tekst nie mieści się w karcie; zdjęcia lazy ładowane przed nagraniem.
+Po 28.12 materiał z realizacji się kończy → nowe projekty albo makiety z podmienioną nazwą firmy.
+

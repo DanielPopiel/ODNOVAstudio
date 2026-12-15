@@ -11,7 +11,7 @@ Użycie:
 
 --ukryj: elementy do schowania (np. logo z nazwą firmy przy makietach leadów).
 """
-import argparse, io, math, os, subprocess, sys
+import argparse, io, math, os, subprocess, sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
@@ -55,8 +55,15 @@ def warstwa_haka(linie, t):
     if a <= 0:
         return im
     d = ImageDraw.Draw(im)
-    fb, fk = font(INTER, 78, 800), font(KURS, 86)
     x0, y0 = 84, 760 + int((1 - a) * 50)
+    maks = W - 2 * x0  # długi hak: zmniejszamy krój, aż zmieści się w karcie
+    pb = 78
+    while pb > 44 and font(INTER, pb, 800).getlength(linie[0]) > maks:
+        pb -= 2
+    pk = 86
+    while len(linie) > 1 and pk > 48 and font(KURS, pk).getlength(linie[1]) > maks:
+        pk -= 2
+    fb, fk = font(INTER, pb, 800), font(KURS, pk)
     h = 70 + 104 * len(linie)
     d.rounded_rectangle([x0 - 40, y0 - 40, W - 84 + 40, y0 - 40 + h], 34, fill=(12, 11, 18, int(228 * a)))
     for x in range(x0, x0 + 140):  # krótka kreska w barwach marki
@@ -95,6 +102,13 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b"):
         pg = ctx.new_page()
         pg.clock.install()
         pg.goto(url, wait_until="load")
+        # zdjęcia „lazy” ładujemy od razu, żeby galerie nie były puste w nagraniu
+        pg.evaluate("""() => document.querySelectorAll('img').forEach(i => {
+            i.loading = 'eager'; if (i.dataset.src && !i.src) i.src = i.dataset.src; })""")
+        for _ in range(60):
+            if pg.evaluate("[...document.images].every(i => i.complete)"):
+                break
+            time.sleep(0.25)
         pg.clock.run_for(1500)
         css = "html{scroll-behavior:auto!important}::-webkit-scrollbar{display:none}"
         if ukryj:
