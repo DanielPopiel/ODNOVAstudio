@@ -1,0 +1,132 @@
+# Kampania Meta „Klienci z Google” – test 7–21.01.2027
+
+Oferta: abonament dla firm budowlanych i wykończeniowych. Mapa 249 zł, **Telefon 549 zł (rekomendowany)**, Lider 990 zł/mies. netto; start 490 / 990 / 1990 zł; min. 6 mies., potem z miesiąca na miesiąc; gwarancja 90 dni (brak wzrostu telefonów i tras z wizytówki → kolejny miesiąc gratis). Biznesplan: https://claude.ai/artifact/KKEJJm17ccmwGx7H8h19ew
+
+## 0. Próg opłacalności (liczony przed startem)
+
+- Klient „Telefon”: 990 zł start + 549 zł × 6 mies. = **4 284 zł netto** minimalnej wartości.
+- Biznesplan: klient ≤ 1 200 zł, rozmowa ≤ 150 zł. Przy leadzie ok. 80 zł (test XI–XII) to znaczy: co **2. lead musi skończyć się rozmową**, a co **8. rozmowa umową**.
+- Budżet testu: 40 zł × 14 dni = **560 zł**. Realny cel testu: 4–6 rozmów i 1 umowa. Zero rozmów po 7 dniach = kąty nie działają, nie dokładamy.
+
+## 1. Research (15.12.2026)
+
+### Biblioteka reklam Meta (Polska, aktywne)
+| Reklamodawca | Od kiedy | Hook / przekaz | Co z tego bierzemy |
+|---|---|---|---|
+| Oferteo | 08.2025 (działa >1 rok) | „Sprawdzasz różne serwisy ze zleceniami?” Wizytówka za 0 zł, płacisz za kontakt | Wykonawcy płacą za zlecenia, nie za „marketing” – mówimy językiem zleceń i telefonów |
+| Localo | 10.2026, kilka wersji | Darmowy audyt wizytówki, „bez rejestracji, w 30 sekund”, porównanie z 5 konkurentami | Darmowy audyt jako niskie wejście; „konkurent obok” jako hook |
+| SEOmotive | 12.2026 | „87% wybiera firmę z TOP 3”, darmowy raport pozycji | Liczba + TOP 3 w Mapach |
+| Top3wGoogle | 04.2026 (8 mies.) | Cytat klienta: „po zmianach zaczęli dzwonić”, „bez długich umów”, TOP 3 w 27 dni | Głos klienta i „telefon”, nie „SEO” |
+| Overflow | 12.2026, kilka wersji | „Ile zleceń zgarnęła konkurencja, bo klienci znaleźli ich, a nie Ciebie?” | Strata na rzecz konkurencji – najmocniejszy hook w niszy |
+| Freedom Flow | 10–11.2026 | „100+ zapytań lub zwrot pieniędzy”, długi tekst z kwotami klientów | Gwarancja w nagłówku działa w budowlance |
+| Boodly | aktywne | „Dla branży budowlanej i instalacyjnej” – strony tylko dla jednej niszy | Specjalizacja w nazwie reklamy |
+| Brandfit | 11.2026 | „Agencja za wizytówkę bierze 400–800 zł/mies.” | Klient zna stawki agencji – jawna cena to przewaga |
+| Rozwiń Swoją Firmę | 12.2026 | „Wycena jest darmowa. Dla klienta tak. Dla Ciebie nie.” | Ból wykonawcy: puste wyceny |
+
+**Luka:** nikt w niszy nie pokazuje ceny w reklamie. Wszyscy prowadzą do „konsultacji”. Nasza przewaga = jawna cena + gwarancja + jedna branża. Zgadza się z wnioskiem z XI–XII: leady dawała tylko statyczna grafika z ofertą wprost.
+
+### Oferty agencji z Google
+- Pozycjonowanie lokalne małej firmy: ok. 1 500–2 500 zł netto/mies. (cenauslug.pl, 2026).
+- Samo prowadzenie wizytówki: 400–800 zł/mies. (wg reklam konkurencji), tanie oferty od 100 zł/mies. (zwykle słabe).
+- Jednorazowa strona firmowa: 3 000–9 000 zł (kb.pl, cenauslug.pl). Abonamenty „strona w abonamencie” to głównie kreatory (Hostinger 12–26 zł/mies., Zuna Pro ok. 4 000 zł/rok) – bez wizytówki i opinii.
+- Wniosek: „Telefon” 549 zł = strona + wizytówka + opinie w cenie samej wizytówki w agencji. To zdanie trafia do reklamy.
+
+## 2. Kąty (jedna grafika na kąt, wszystkie z ceną wprost)
+
+| # | Kąt | Nagłówek grafiki | Do kogo / ból |
+|---|---|---|---|
+| K1 | Oferta wprost | „Strona + wizytówka Google + opinie. 549 zł/mies.” | Właściciel, który porównuje ceny |
+| K2 | Mapy – TOP 3 | „Klient wpisuje „remont łazienki”. Widzi 3 firmy. Jest wśród nich Twoja?” | Firma z poleceń, słaba wizytówka |
+| K3 | Gwarancja 90 dni | „Więcej telefonów z Google w 90 dni. Albo kolejny miesiąc gratis.” | Ktoś, kto już się sparzył na agencji |
+| K4 | Sezon / styczeń | „Sezon rusza w marcu. Klienci szukają wykonawcy już teraz.” | Firma z pustym kalendarzem na wiosnę |
+| K5 | Jedno zlecenie | „Jedna łazienka = 15 000 zł. Abonament = 549 zł.” | Kalkulujący właściciel, porównanie z agencją |
+
+### Teksty reklam (tekst główny, nagłówek, przycisk „Wyślij zapytanie”)
+
+**K1 – Oferta wprost**
+Masz firmę remontową lub budowlaną i klienci przychodzą tylko z poleceń?
+Robimy to za Ciebie w jednym abonamencie:
+✅ nowa strona (w cenie)
+✅ uporządkowana wizytówka Google
+✅ opinie zbierane automatycznie po każdej budowie
+✅ raport co miesiąc: ile było telefonów
+549 zł netto/mies. Start 990 zł. Po 6 miesiącach z miesiąca na miesiąc.
+Zostaw kontakt – oddzwonię w ciągu jednego dnia roboczego z bezpłatnym audytem Twojej wizytówki.
+Nagłówek: Klienci z Google dla firm budowlanych
+
+**K2 – Mapy TOP 3**
+Klient wpisuje „remont łazienki {miasto}”. Google pokazuje 3 firmy. Dzwoni do jednej z nich.
+Jeśli Twojej tam nie ma, te zlecenia biorą inni, choć robią gorzej.
+Sprawdzę za darmo, na którym miejscu jesteś i co poprawić, żeby wejść do pierwszej trójki. Potem, jeśli zechcesz, zrobię to w abonamencie: strona + wizytówka + opinie za 549 zł netto/mies.
+Nagłówek: Darmowy audyt: gdzie jesteś w Mapach Google?
+
+**K3 – Gwarancja**
+Płaciłeś już agencji i nie wiesz, co z tego było?
+U nas liczy się jedno: telefony i wyznaczenia trasy z Twojej wizytówki Google. Pokazuję je w raporcie co miesiąc.
+Jeśli po 90 dniach nie będzie ich więcej niż przed startem, kolejny miesiąc robię gratis.
+Pakiet „Telefon”: strona + wizytówka + opinie, 549 zł netto/mies.
+Nagłówek: Więcej telefonów w 90 dni albo miesiąc gratis
+
+**K4 – Sezon**
+Sezon remontowy rusza w marcu, ale klienci wybierają wykonawcę już w styczniu i lutym. Szukają w Google i patrzą na opinie.
+Wizytówka i strona potrzebują 2–3 miesięcy, żeby zacząć dzwonić. Jeśli zaczniesz teraz, zdążysz na wiosnę.
+Strona + wizytówka + opinie: 549 zł netto/mies.
+Nagłówek: Zdąż przed sezonem 2027
+
+**K5 – Jedno zlecenie**
+Remont łazienki to 15–30 tys. zł. Wykończenie mieszkania jeszcze więcej.
+Abonament „Telefon” kosztuje 549 zł netto miesięcznie: strona, wizytówka Google i opinie w cenie, którą agencje biorą za samą wizytówkę.
+Jedno zlecenie z Google zwraca rok abonamentu.
+Nagłówek: Jedno zlecenie zwraca cały rok
+
+## 3. Kreacje
+- Statyczne, ciemny styl „D” (wygrywał w XII), kolory ODNOVA (fiolet #6A4DF6 → turkus #10D9C0), Sora + Inter, bez twarzy Daniela. Tło/ilustracja z Gemini, tekst nakładany w HTML (polskie znaki bez błędów). Formaty 1080×1080 i 1080×1920.
+- Pliki: `_firma/reklamy/klienci-z-google/grafiki/`, generator `generator.py`.
+- Rolki (Higgsfield): tylko po akceptacji scenariusza i kadrów (`ROLKI.md`), maks. ok. 1/3 kredytów. W XI–XII filmy nie dawały leadów – rolka to dodatkowy test, nie podstawa.
+
+## 4. Ustawienia kampanii
+- Konto act_785137101887735, strona ODNOVAstudio 1522960887556560.
+- Cel: Potencjalni klienci, formularz błyskawiczny (prosty – „większa intencja” była gorsza w XII).
+- CBO 40 zł/dzień, zestaw od 7.01.2027 do 21.01.2027 (14 dni). Wszystko WSTRZYMANE – włącza Daniel (albo Claude po „tak”).
+- Kierowanie: Polska, 25–65, Advantage+ odbiorcy, wszystkie miejsca (szerokie działało lepiej niż zawężanie). O tym, do kogo trafia, decyduje treść kreacji (budowlanka).
+- Formularz „Klienci z Google – 3 pytania”: branża (wybór), miasto (tekst), ile zleceń więcej miesięcznie (wybór) + imię i telefon (z profilu). Ekran końcowy: „Oddzwonię w ciągu 1 dnia roboczego”.
+- Dodatki AI Mety wyłączone.
+
+## 5. KPI i zasady wyłączania
+
+**Główna miara: koszt rozmowy** (lead, z którym Daniel faktycznie porozmawiał min. 5 min o ofercie). Lead bez rozmowy się nie liczy.
+
+| Miara | Cel | Czerwona lampka |
+|---|---|---|
+| Koszt rozmowy | ≤ 150 zł | > 200 zł po 300 zł wydatku |
+| Lead → rozmowa | ≥ 50% | < 30% po 5 leadach |
+| Koszt leada (pomocniczo) | ≤ 80 zł | > 120 zł |
+| Koszt klienta | ≤ 1 200 zł | brak umowy po 1 000 zł łącznie |
+| CTR (link) | ≥ 1% | < 0,6% po 1 500 wyświetleniach |
+
+Zasady dla pojedynczej reklamy:
+1. Wydała 80 zł (1 cel leada) i 0 leadów, CTR < 0,6% → wyłącz.
+2. Wydała 160 zł i 0 leadów → wyłącz bez względu na CTR.
+3. Ma 3 leady i 0 rozmów (nie odbierają, „nie pamiętam”, spoza branży) → wyłącz, nawet jeśli lead jest tani.
+4. Koszt rozmowy > 200 zł po 300 zł wydatku → wyłącz.
+5. Częstotliwość > 2,5 i rosnący koszt rozmowy → kreacja wypalona, dorób wariant zwycięskiego kąta.
+6. Meta nie wydaje na reklamę (< 5 zł przez 3 dni) → zostaw, nie liczy się jako przegrana; po teście daj jej „drugie życie” w osobnym zestawie.
+
+Zasady dla kampanii:
+- Dzień 3–4 (ok. 150 zł): pierwszy przegląd, wyłączenia wg reguł 1–2. Budżetu nie zmieniamy.
+- Dzień 7 (ok. 280 zł): 0 rozmów → stop całej kampanii i nowe kąty. ≥ 2 rozmowy → jedziemy dalej.
+- Dzień 14 (560 zł): koszt rozmowy ≤ 150 zł i co najmniej 1 wysłana oferta → zwycięski kąt do kampanii stałej, +20% budżetu co 3 dni, nowe warianty tylko tego kąta.
+- Liczy się koszt klienta: po 1 200 zł bez umowy cała kampania do przeglądu z Danielem.
+
+Obsługa leada (bez tego KPI nie ma sensu):
+- Telefon w ciągu 15 min (w dniu lotu SMS: „Dzień dobry, tu Daniel z ODNOVA, oddzwonię dziś po 18”).
+- 3 próby: ten sam dzień, następny dzień, dzień 3 + SMS. Potem etap „nie odbiera”.
+- Wynik rozmowy: apka → Leady → „Po rozmowie” (to jest licznik rozmów do KPI). Źródło: `meta`, kampania „Klienci z Google”.
+- W rozmowie: 3 pytania z formularza już znane → od razu darmowy audyt wizytówki w 24 h → oferta „Telefon”.
+
+## 6. Stan na koncie Meta (15.12.2026)
+- Kampania: **120254079732110787** „ODNOVA – Klienci z Google – test kątów (I 2027)”, cel Potencjalni klienci, CBO 40 zł/dzień, WSTRZYMANA.
+- Zestaw: **120254079734030787** „KZG – PL 25–65 Advantage+ – 7–21.01”, start 7.01.2027 7:00, koniec 21.01.2027 7:00, formularz na stronie ODNOVAstudio, WSTRZYMANY.
+- Formularz: **2101184614618323** „Klienci z Google – 3 pytania (I 2027)” (branża, miasto, ile zleceń więcej + imię i telefon; ekran powitalny z ceną 549 zł; prosty, bez „większej intencji”).
+- Reklamy K1–K5 (1:1 w feedzie, 9:16 w Stories/Reels): czekają na grafiki pod https://www.odnovastudio.com/p/reklamy-kzg/KZG-<kąt>-1x1.jpg (folder `p/reklamy-kzg/`, push w GitHub Desktop). Po pushu Claude tworzy 5 reklam (wstrzymanych) z tekstami z sekcji 2, przycisk „Wyślij zapytanie” (SIGN_UP / „Zarejestruj się” – do wyboru; w XII był „Dowiedz się więcej”).
+- Włączenie: 6.01 wieczorem Daniel (albo Claude po „tak”) włącza kampanię, zestaw i 4–5 reklam. Bez włączenia nic się nie wyda, nawet po 7.01.
