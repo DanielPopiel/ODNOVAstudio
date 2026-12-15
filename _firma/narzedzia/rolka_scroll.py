@@ -7,7 +7,7 @@ Na wierzch: hak na starcie (prosty krój + kursywa), plansza końcowa ODNOVA (ro
 
 Użycie:
   python -X utf8 _firma/narzedzia/rolka_scroll.py <url_lub_ścieżka> <wyjście.mp4>
-      [--hak "Linia 1|linia kursywą"] [--muzyka house_soft] [--sek 18] [--ukryj "selektor,selektor"]
+      [--hak "Linia 1|linia kursywą"] [--muzyka house_soft] [--sek 18] [--ukryj "selektor,selektor"] [--podmien "Nazwa=>Zamiennik;…"]
 
 --ukryj: elementy do schowania (np. logo z nazwą firmy przy makietach leadów).
 """
@@ -87,7 +87,7 @@ JS_KROK = """(dt) => {
 }"""
 
 
-def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b"):
+def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b", podmien="", usun=""):
     kl_start, kl_scroll = int(2.2 * FPS), int(sek_scroll * FPS)
     sek_konc = 3.5
     ff = subprocess.Popen([FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -109,10 +109,23 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b"):
             if pg.evaluate("[...document.images].every(i => i.complete)"):
                 break
             time.sleep(0.25)
+        if podmien:  # nazwy firm → neutralny tekst (w treści, alt i title)
+            pary = [x.split("=>", 1) for x in podmien.split(";") if "=>" in x]
+            pg.evaluate("""pary => {
+                const re = pary.map(([a, b]) => [new RegExp(a.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&'), 'gi'), b]);
+                const zm = t => re.reduce((s, [r, b]) => s.replace(r, b), t);
+                const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                while (w.nextNode()) { const n = w.currentNode; const v = zm(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+                document.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(e =>
+                    ['alt','title','aria-label','placeholder'].forEach(a => e.hasAttribute(a) && e.setAttribute(a, zm(e.getAttribute(a)))));
+                document.title = zm(document.title);
+            }""", pary)
         pg.clock.run_for(1500)
         css = "html{scroll-behavior:auto!important}::-webkit-scrollbar{display:none}"
         if ukryj:
             css += ukryj + "{visibility:hidden!important}"
+        if usun:  # całe bloki (np. zdjęcie z szyldem firmy) – bez dziury w układzie
+            css += usun + "{display:none!important}"
         pg.add_style_tag(content=css)
         cdp = ctx.new_cdp_session(pg)
         cdp.send("Animation.enable")
@@ -220,7 +233,9 @@ if __name__ == "__main__":
     ap.add_argument("--muzyka", default="house_soft")
     ap.add_argument("--sek", type=float, default=17)
     ap.add_argument("--ukryj", default="")
+    ap.add_argument("--podmien", default="", help='"Nazwa=>Zamiennik;Inna=>…" – ukrywa nazwy firm w tekście')
+    ap.add_argument("--usun", default="", help="selektory do całkowitego usunięcia (display:none)")
     ap.add_argument("--plansza", default="b", help="a telefon, b portfolio (domyślna), c jasna")
     a = ap.parse_args()
     url = a.url if a.url.startswith("http") else "file:///" + os.path.abspath(a.url).replace("\\", "/")
-    nagraj(url, a.sek, a.hak.split("|"), a.ukryj, os.path.abspath(a.wyjscie), a.muzyka, a.plansza)
+    nagraj(url, a.sek, a.hak.split("|"), a.ukryj, os.path.abspath(a.wyjscie), a.muzyka, a.plansza, a.podmien, a.usun)

@@ -16,8 +16,12 @@ Konto: `facebook_organic`, strona 1522960887556560. Posty z linkiem robi osobny 
 | 04 | 04_przycisk_300mln.png | 2027-01-05 | zaplanowany 14.12 |
 | 05 | 05_404.png | 2027-01-12 | zaplanowany 14.12 |
 | 06 | 06_hamburger.png | 2027-01-19 | czeka na „ok” (planować po 21.12 – limit 29 dni) |
+| 07 | 07_telefony.png | 2027-01-26 | czeka na „ok” (planować po 28.12) |
+| 08 | 08_3_sekundy.png | 2027-02-02 | czeka na „ok” (planować po 4.01) |
+| 09 | 09_pierwsza_domena.png | 2027-02-09 | czeka na „ok” (planować po 11.01) |
+| 10 | 10_wzor_f.png | 2027-02-16 | czeka na „ok” (planować po 18.01) |
 
-Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym stylu (1080x1350).
+Grafiki 07+ robi `Documents\Claude\ODNOVA FB\ciekawostki\zrodlo\render.py` (szablon karta.html, Sora/Inter/JetBrains Mono): dopisz kartę w KARTY i uruchom. Po #10 bank pusty.
 
 ## Rolki – raz w tygodniu
 - Generator: `python -X utf8 _firma/narzedzia/rolka_scroll.py <strona> <wyjście.mp4> --hak "Linia|kursywa" [--muzyka house_soft] [--sek 19] [--ukryj "selektor"]`
@@ -35,8 +39,12 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 | pn 21.12 | Fundacja Drzewieckiego | ODNOVA FB/rolki/r04-fundacja.mp4 | zaplanowana (ok 15.12) |
 | pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | zaplanowana (ok 15.12) |
 | czw 24.12 | – (Wigilia, przerwa) | | |
+| czw 31.12 | – (Sylwester, przerwa) | | |
+| pn 4.01 | makieta siłowni (bez nazwy) | ODNOVA FB/rolki/r05-silownia.mp4 | czeka na „ok” (w rolki.json, ok=false) |
+| czw 7.01 | makieta domu weselnego (bez nazwy) | ODNOVA FB/rolki/r06-dworek.mp4 | czeka na „ok” |
+| pn 11.01 | makieta kwiaciarni (bez nazwy) | ODNOVA FB/rolki/r07-kwiaciarnia.mp4 | czeka na „ok” |
 
 Publikacja: SERWER, timer `jarvis-odnova-fb-rolki` (pn i czw 18:00), skrypt `jarvis/narzedzia/odnova_fb_rolki.py`, kolejka `jarvis/projekty/odnova-fb/rolki.json` – publikuje tylko pozycje z `"ok": true`; błąd → push w apce. Pliki: odnovastudio.com/media/fb/rolki/<data>-<nazwa>.mp4. Token z `pages_manage_posts` na serwerze od 15.12 (nie wygasa; aplikacja JARVIS Captain ma przypadek użycia „Manage everything on your Page”). Sprawdzenie: `python narzedzia/odnova_fb_rolki.py --sprawdz` na serwerze.
 Generator 15.12: hak sam zmniejsza krój, gdy tekst nie mieści się w karcie; zdjęcia lazy ładowane przed nagraniem.
-Po 28.12 materiał z realizacji się kończy → nowe projekty albo makiety z podmienioną nazwą firmy.
+Po 28.12 materiał z realizacji się kończy → makiety z podmienioną nazwą: `--podmien "Nazwa=>Twoja Siłownia;tel=>Twój numer;ul. X=>Twój adres"` (tekst, alt, title), `--ukryj` (logo, pasek makiety), `--usun` (zdjęcia z szyldem, bez dziury). Zawsze obejrzeć klatki – nazwy bywają na zdjęciach.
 
