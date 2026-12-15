@@ -31,9 +31,9 @@ Po 06 bank jest pusty – trzeba dopisać nowe ciekawostki i grafiki w tym samym
 
 | Data | Rolka | Plik | Status |
 |---|---|---|---|
-| czw 17.12 | Dream Solution (logistyka) | ODNOVA FB/rolki/r02-logistyka.mp4 | czeka na „ok” |
-| pn 21.12 | Fundacja Drzewieckiego | ODNOVA FB/rolki/r04-fundacja.mp4 | czeka na „ok” |
-| pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | czeka na „ok” (galeria na stronie naprawiona 15.12) |
+| czw 17.12 | Dream Solution (logistyka) | ODNOVA FB/rolki/r02-logistyka.mp4 | zaplanowana (ok 15.12) |
+| pn 21.12 | Fundacja Drzewieckiego | ODNOVA FB/rolki/r04-fundacja.mp4 | zaplanowana (ok 15.12) |
+| pn 28.12 | Dźwig Suwałki | ODNOVA FB/rolki/r03-dzwig.mp4 | zaplanowana (ok 15.12) |
 | czw 24.12 | – (Wigilia, przerwa) | | |
 
 Publikacja: SERWER, timer `jarvis-odnova-fb-rolki` (pn i czw 18:00), skrypt `jarvis/narzedzia/odnova_fb_rolki.py`, kolejka `jarvis/projekty/odnova-fb/rolki.json` – publikuje tylko pozycje z `"ok": true`; błąd → push w apce. Pliki: odnovastudio.com/media/fb/rolki/<data>-<nazwa>.mp4. Token z `pages_manage_posts` na serwerze od 15.12 (nie wygasa; aplikacja JARVIS Captain ma przypadek użycia „Manage everything on your Page”). Sprawdzenie: `python narzedzia/odnova_fb_rolki.py --sprawdz` na serwerze.
