@@ -633,7 +633,11 @@ body{background:var(--bg)}
 .paper .plan li::before{background:#0a0a0a}
 :root{--chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7.5 12.3 3 3 6-6.3'/%3E%3C/svg%3E")}
 .plan>.btn{align-self:flex-start}
-.plans.set-a,.plans.set-b{display:grid}
+.plans.set-a,.plans.set-b,.plans.set-c{display:grid}
+.plans.set-c{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){.plans.set-c{grid-template-columns:1fr}}
+.tog{flex-wrap:wrap;justify-content:center}
+@media(max-width:620px){.tog{border-radius:24px;display:flex;width:100%}.tog button{flex:1 1 auto;padding:10px 12px}}
 .plans[hidden]{display:none!important}
 /* zespół */
 .tm{position:relative}
@@ -698,6 +702,18 @@ body{background:var(--bg)}
 .hdr p.tel{margin:0}.hdr p.tel a{text-decoration:none;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 @media(max-width:1180px){.hdr p.tel{display:none}}
 @media(max-width:1020px){.hdr .wrap>nav{display:none}}
+/* regulaminy: rozwijana lista na prawo od „Kup karnet” (prośba Roberta 14.12) */
+.regdd{position:relative}
+.regdd summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:600;letter-spacing:.01em;padding:8px 0}
+.regdd summary::-webkit-details-marker{display:none}
+.regdd summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.regdd details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.regdd summary:hover,.regdd details[open] summary{color:var(--acc)}
+.regdd-m{position:absolute;right:0;top:calc(100% + 10px);min-width:300px;background:#0f0f0f;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--rad);padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:grid;z-index:50}
+.regdd-m a{display:block;padding:12px 14px;border-radius:6px;text-decoration:none;font-weight:600;line-height:1.3}
+.regdd-m a:hover{background:rgba(255,255,255,.06);color:var(--acc)}
+@media(max-width:1300px){.hdr nav ul{font-size:16px;gap:4px 18px}.regdd summary{font-size:16px}}
+@media(max-width:1020px){.regdd{display:none}}
 @media(max-width:760px){.hdr .logo img,.stuck .hdr .logo img{height:62px!important}.hdr .wrap,.stuck .hdr .wrap{min-height:70px}}
 /* stopka */
 .foot ul{padding:0;list-style:none}
@@ -809,10 +825,11 @@ body{background:var(--bg)}
 <div class="wp-block-group fixtop is-layout-flow wp-block-group-is-layout-flow" id="top">
 <header class="wp-block-group hdr is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group wrap is-layout-flow wp-block-group-is-layout-flow">
-<div class="logo wp-block-site-logo"><a aria-current="page" class="custom-logo-link" href="#start" rel="home"><img srcset="assets/img/logo-122.png 122w, assets/img/logo-174.png 174w, assets/img/logo-218.png 218w, assets/img/logo-261.png 261w, assets/img/logo-348.png 348w, assets/img/logo-jasne.png 364w" sizes="(max-width: 760px) 123px, 174px" alt="Olimpia Fitness Club — logo" class="custom-logo" decoding="async" height="55" src="assets/img/logo-jasne.png" width="110"/></a></div>
+<div class="logo wp-block-site-logo"><a aria-current="page" class="custom-logo-link" href="#start" rel="home"><img srcset="assets/img/logo-122.png 122w, assets/img/logo-174.png 174w, assets/img/logo-218.png 218w, assets/img/logo-261.png 261w, assets/img/logo-348.png 348w, assets/img/logo-jasne.png 364w" sizes="(max-width: 760px) 123px, 174px" alt="Olimpia Fitness Club — logo" class="custom-logo" decoding="async" height="56" src="assets/img/logo-jasne.png" width="110"/></a></div>
 <nav class="items-justified-center menu wp-block-navigation is-content-justification-center is-layout-flex wp-container-core-navigation-is-layout-d9a36c2f wp-block-navigation-is-layout-flex"><ul class="wp-block-navigation__container items-justified-center menu wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#uslugi"><span class="wp-block-navigation-item__label">Usługi</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#historia"><span class="wp-block-navigation-item__label">O klubie</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#cennik"><span class="wp-block-navigation-item__label">Cennik</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#zespol"><span class="wp-block-navigation-item__label">Zespół</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="#kontakt"><span class="wp-block-navigation-item__label">Kontakt</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank"><span class="wp-block-navigation-item__label">Grafik zajęć</span></a></li></ul></nav>
 <p class="tel wp-block-paragraph" data-edytuj="tekst"><a href="tel:+48226738734">(+48) 22 673 87 34</a></p>
 <a class="btn p cta" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup karnet</a>
+<div class="regdd"><details><summary>Regulaminy</summary><div class="regdd-m"><a href="regulamin/">Regulamin klubu</a><a href="regulamin-zajec/">Regulamin zapisów na zajęcia fitness</a></div></details></div>
 </div>
 </header>
 </div>
@@ -831,8 +848,8 @@ body{background:var(--bg)}
 <div class="wp-block-group hs is-layout-flow wp-block-group-is-layout-flow">
 <figure class="wp-block-image size-full kb" data-edytuj="zdjęcie"><img alt="Wyciągi i ławki na siłowni Olimpia" class="wp-image-20" srcset="assets/img/olimpia-z21.jpg 1920w, assets/img/olimpia-z21-1024x683.jpg 1024w, assets/img/olimpia-z21-768x512.jpg 768w, assets/img/olimpia-z21-1536x1024.jpg 1536w" decoding="async" height="1280" sizes="(max-width: 1920px) 100vw, 1920px" src="assets/img/olimpia-z21.jpg" width="1920"/></figure>
 <div class="wp-block-group hs-c is-layout-flow wp-block-group-is-layout-flow">
-<h2 class="wp-block-heading h1" data-edytuj="tekst">Senior lub student? <em>Trenujesz taniej</em></h2>
-<p class="sub wp-block-paragraph" data-edytuj="tekst">Open Student za 169 zł i Open Senior za 140 zł miesięcznie. Pełny dostęp do siłowni i zajęć grupowych.</p>
+<h2 class="wp-block-heading h1" data-edytuj="tekst">Forma <em>w każdym wieku</em></h2>
+<p class="sub wp-block-paragraph" data-edytuj="tekst">Studenci i seniorzy trenują taniej!</p>
 <div class="acts"><a class="btn p" href="#cennik">Sprawdź ceny karnetów</a>
 <a class="btn g" href="tel:+48226738734">Zadzwoń</a></div>
 </div>
@@ -849,8 +866,8 @@ body{background:var(--bg)}
 <div class="wp-block-group hs is-layout-flow wp-block-group-is-layout-flow">
 <figure class="wp-block-image size-full kb" data-edytuj="zdjęcie"><img alt="Terapia bańkami w gabinecie fizjoterapii Olimpii" class="wp-image-5" srcset="assets/img/olimpia-f02.jpg 1920w, assets/img/olimpia-f02-1024x683.jpg 1024w, assets/img/olimpia-f02-768x512.jpg 768w, assets/img/olimpia-f02-1536x1024.jpg 1536w" decoding="async" height="1280" loading="lazy" sizes="auto, (max-width: 1920px) 100vw, 1920px" src="assets/img/olimpia-f02.jpg" width="1920"/></figure>
 <div class="wp-block-group hs-c is-layout-flow wp-block-group-is-layout-flow">
-<h2 class="wp-block-heading h1" data-edytuj="tekst">Fizjo <em>w klubie</em></h2>
-<p class="sub wp-block-paragraph" data-edytuj="tekst">Zapisz się na terapię ruchu do Jarka, fizjoterapeuty Olimpii. Gabinet masażu i fizjoterapii masz piętro w piętro z salą.</p>
+<h2 class="wp-block-heading h1" data-edytuj="tekst">Fizjoterapia <em>w Olimpii</em></h2>
+<p class="sub wp-block-paragraph" data-edytuj="tekst"><strong>Twoje ciało zasługuje na dobrą opiekę.</strong> Ból, ograniczenia ruchowe, przeciążenia po treningach? Zadbaj o swoje ciało pod okiem doświadczonego fizjoterapeuty. Indywidualne podejście, profesjonalna terapia i gabinet na miejscu.</p>
 <div class="acts"><a class="btn p" href="https://olimpiafizjo.booksy.com/h" rel="noopener" target="_blank">Umów wizytę online</a>
 <a class="btn g" href="#fizjo">Więcej o fizjo</a></div>
 </div>
@@ -898,15 +915,16 @@ body{background:var(--bg)}
 <div class="wp-block-group wrap is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group fz-g is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group fz-t fx fx-left is-layout-flow wp-block-group-is-layout-flow">
-<p class="kat wp-block-paragraph" data-edytuj="tekst">Gabinet na miejscu</p>
-<h2 class="wp-block-heading h2" data-edytuj="tekst">Fizjo <em>w klubie</em></h2>
-<p class="lead wp-block-paragraph" data-edytuj="tekst">Terapia ruchu i masaż u Jarka, fizjoterapeuty Olimpii. Gabinet masz piętro w piętro z salą, więc wizytę łatwo połączyć z treningiem.</p>
-<p class="lead wp-block-paragraph" data-edytuj="tekst">Wolne terminy sprawdzisz i zarezerwujesz online w Booksy. Możesz też zapisać się w recepcji albo pod numerem klubu.</p>
-<div class="acts"><a class="btn p" href="https://olimpiafizjo.booksy.com/h" rel="noopener" target="_blank">Umów wizytę na Booksy</a>
-<a class="btn g" href="tel:+48226738734">Zadzwoń</a></div>
+<p class="kat wp-block-paragraph" data-edytuj="tekst">Zadbaj o swoją sprawność</p>
+<h2 class="wp-block-heading h2" data-edytuj="tekst">Fizjoterapia <em>w Olimpii</em></h2>
+<p class="lead wp-block-paragraph" data-edytuj="tekst">Ból, napięcia mięśniowe, kontuzje lub przeciążenia treningowe? Pomożemy Ci wrócić do pełnej sprawności i cieszyć się ruchem bez ograniczeń.</p>
+<p class="lead wp-block-paragraph" data-edytuj="tekst">W naszym gabinecie skorzystasz z indywidualnie dobranej fizjoterapii, terapii ruchowej i masażu. Profesjonalna opieka fizjoterapeuty, komfortowe warunki i dogodna lokalizacja – wszystko w jednym miejscu.</p>
+<p class="lead wp-block-paragraph" data-edytuj="tekst">Nie odkładaj zdrowia na później. Umów wizytę i zadbaj o swoje ciało!</p>
+<div class="acts"><a class="btn p" href="https://olimpiafizjo.booksy.com/h" rel="noopener" target="_blank">Umów wizytę online</a>
+<a class="btn g" href="tel:+48226738734">Zadzwoń do nas</a></div>
 <div class="wp-block-group qr is-layout-flow wp-block-group-is-layout-flow">
 <figure class="wp-block-image size-full is-resized" data-edytuj="zdjęcie"><img alt="Kod QR do zapisów na fizjoterapię w Booksy" decoding="async" src="assets/demo/qr-booksy.png" style="width:104px"/></figure>
-<p class="wp-block-paragraph" data-edytuj="tekst">Zeskanuj kod telefonem i wybierz wolny termin w Booksy.</p>
+<p class="wp-block-paragraph" data-edytuj="tekst">Zeskanuj kod QR i wybierz dogodny termin w Booksy.</p>
 </div>
 </div>
 <div class="wp-block-group fz-f is-layout-flow wp-block-group-is-layout-flow">
@@ -932,11 +950,11 @@ body{background:var(--bg)}
 <div class="wp-block-group kd is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group kdf kiedy fx fx-left is-layout-flow wp-block-group-is-layout-flow">
 <p class="lbl wp-block-paragraph" data-edytuj="tekst">Kiedyś</p>
-<figure class="wp-block-image size-full" data-edytuj="zdjęcie"><img alt="Sala siłowa Olimpii w 2016 roku" class="wp-image-10" srcset="assets/img/olimpia-k01.jpg 1200w, assets/img/olimpia-k01-1024x768.jpg 1024w, assets/img/olimpia-k01-768x576.jpg 768w" decoding="async" height="900" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-k01.jpg" width="1200"/><figcaption class="wp-element-caption">Sala siłowa Olimpii w 2016 roku</figcaption></figure>
+<figure class="wp-block-image size-full" data-edytuj="zdjęcie"><img alt="Strefa wolnych ciężarów w Olimpii w 2016 roku" class="wp-image-10" srcset="assets/img/olimpia-k02.jpg 1200w, assets/img/olimpia-k02-1024x768.jpg 1024w, assets/img/olimpia-k02-768x576.jpg 768w" decoding="async" height="900" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-k02.jpg" width="1200"/><figcaption class="wp-element-caption">Strefa wolnych ciężarów w Olimpii w 2016 roku</figcaption></figure>
 </div>
 <div class="wp-block-group kdf fx fx-right is-layout-flow wp-block-group-is-layout-flow">
 <p class="lbl wp-block-paragraph" data-edytuj="tekst">Dziś</p>
-<figure class="wp-block-image size-full" data-edytuj="zdjęcie"><img alt="Siłownia Olimpia Fitness Club dziś" class="wp-image-24" srcset="assets/img/olimpia-z34.jpg 1200w, assets/img/olimpia-z34-1024x683.jpg 1024w, assets/img/olimpia-z34-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z34.jpg" width="1200"/><figcaption class="wp-element-caption">Siłownia Olimpia Fitness Club dziś</figcaption></figure>
+<figure class="wp-block-image size-full" data-edytuj="zdjęcie"><img alt="Siłownia Olimpia Fitness Club dziś" class="wp-image-23" srcset="assets/img/olimpia-z34.jpg 1200w, assets/img/olimpia-z34-1024x683.jpg 1024w, assets/img/olimpia-z34-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z34.jpg" width="1200"/><figcaption class="wp-element-caption">Siłownia Olimpia Fitness Club dziś</figcaption></figure>
 </div>
 </div>
 </div>
@@ -948,7 +966,7 @@ body{background:var(--bg)}
 <figure class="wp-block-image size-full fx fx-zoom" data-edytuj="zdjęcie"><img alt="Neon Olimpii nad strefą wolnych ciężarów" class="wp-image-16" srcset="assets/img/olimpia-z15.jpg 1200w, assets/img/olimpia-z15-683x1024.jpg 683w, assets/img/olimpia-z15-768x1152.jpg 768w, assets/img/olimpia-z15-1024x1536.jpg 1024w" decoding="async" height="1800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z15.jpg" width="1200"/><figcaption class="wp-element-caption">Neon Olimpii nad strefą wolnych ciężarów</figcaption></figure>
 <figure class="wp-block-image size-full fx fx-zoom d1" data-edytuj="zdjęcie"><img alt="Strefa cardio" class="wp-image-19" srcset="assets/img/olimpia-z19.jpg 1200w, assets/img/olimpia-z19-1024x683.jpg 1024w, assets/img/olimpia-z19-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z19.jpg" width="1200"/><figcaption class="wp-element-caption">Strefa cardio</figcaption></figure>
 <figure class="wp-block-image size-full fx fx-zoom d2" data-edytuj="zdjęcie"><img alt="Recepcja i barek" class="wp-image-12" srcset="assets/img/olimpia-z04.jpg 1200w, assets/img/olimpia-z04-1024x694.jpg 1024w, assets/img/olimpia-z04-768x520.jpg 768w" decoding="async" height="813" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z04.jpg" width="1200"/><figcaption class="wp-element-caption">Recepcja i barek</figcaption></figure>
-<figure class="wp-block-image size-full fx fx-zoom d3" data-edytuj="zdjęcie"><img alt="Strefa wolnych ciężarów" class="wp-image-25" srcset="assets/img/olimpia-z37.jpg 1200w, assets/img/olimpia-z37-1024x683.jpg 1024w, assets/img/olimpia-z37-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z37.jpg" width="1200"/><figcaption class="wp-element-caption">Strefa wolnych ciężarów</figcaption></figure>
+<figure class="wp-block-image size-full fx fx-zoom d3" data-edytuj="zdjęcie"><img alt="Strefa wolnych ciężarów" class="wp-image-24" srcset="assets/img/olimpia-z37.jpg 1200w, assets/img/olimpia-z37-1024x683.jpg 1024w, assets/img/olimpia-z37-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z37.jpg" width="1200"/><figcaption class="wp-element-caption">Strefa wolnych ciężarów</figcaption></figure>
 <figure class="wp-block-image size-full fx fx-zoom" data-edytuj="zdjęcie"><img alt="Sala fitness" class="wp-image-17" srcset="assets/img/olimpia-z17.jpg 1200w, assets/img/olimpia-z17-1024x683.jpg 1024w, assets/img/olimpia-z17-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z17.jpg" width="1200"/><figcaption class="wp-element-caption">Sala fitness</figcaption></figure>
 <figure class="wp-block-image size-full fx fx-zoom d1" data-edytuj="zdjęcie"><img alt="Strefa relaksu" class="wp-image-14" srcset="assets/img/olimpia-z09.jpg 1200w, assets/img/olimpia-z09-1024x683.jpg 1024w, assets/img/olimpia-z09-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z09.jpg" width="1200"/><figcaption class="wp-element-caption">Strefa relaksu</figcaption></figure>
 </div>
@@ -1005,7 +1023,7 @@ body{background:var(--bg)}
 </div>
 <div class="wp-block-group gr fx fx-right is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading gh" data-edytuj="tekst">Trenowały u nas legendy polskiego sportu i… polskiego rocka</h3>
-<figure class="wp-block-image size-full frame" data-edytuj="zdjęcie"><img alt="Ścianka z logo Olimpia Fitness Club przy stojaku z hantlami" class="wp-image-23" srcset="assets/img/olimpia-z31.jpg 1200w, assets/img/olimpia-z31-1024x683.jpg 1024w, assets/img/olimpia-z31-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z31.jpg" width="1200"/><figcaption class="wp-element-caption">Olimpia Fitness Club · Saska Kępa od 2000 roku</figcaption></figure>
+<figure class="wp-block-image size-full frame" data-edytuj="zdjęcie"><img alt="Ściana pamiątek w Olimpii: zdjęcia z 27 lat klubu" class="wp-image-25" srcset="assets/img/olimpia-z39.jpg 1200w, assets/img/olimpia-z39-1024x683.jpg 1024w, assets/img/olimpia-z39-768x512.jpg 768w" decoding="async" height="800" loading="lazy" sizes="auto, (max-width: 1200px) 100vw, 1200px" src="assets/img/olimpia-z39.jpg" width="1200"/><figcaption class="wp-element-caption">Olimpia Fitness Club · Saska Kępa od 2000 roku</figcaption></figure>
 </div>
 </div>
 </div>
@@ -1013,7 +1031,7 @@ body{background:var(--bg)}
 <section class="wp-block-group sec pricing paper is-layout-flow wp-block-group-is-layout-flow" id="cennik">
 <div class="wp-block-group wrap is-layout-flow wp-block-group-is-layout-flow">
 <h2 class="wp-block-heading h2 fx fx-left" data-edytuj="tekst">Elastyczna oferta <em>dla każdego</em></h2>
-<div aria-label="Rodzaj karnetu" class="tog fx fx-zoom" role="group"><button aria-pressed="true" data-plans="a" type="button">Karnety</button><button aria-pressed="false" data-plans="b" type="button">Senior · Student · Day Pass</button></div>
+<div aria-label="Rodzaj karnetu" class="tog fx fx-zoom" role="group"><button aria-pressed="true" data-plans="a" type="button">Karnety</button><button aria-pressed="false" data-plans="b" type="button">Senior · Student · Day Pass</button><button aria-pressed="false" data-plans="c" type="button">Solarium · Fizjoterapia</button></div>
 <div class="wp-block-group plans set-a is-layout-flow wp-block-group-is-layout-flow">
 <article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading" data-edytuj="tekst">Flex</h3>
@@ -1047,7 +1065,7 @@ body{background:var(--bg)}
 <article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading" data-edytuj="tekst">Month</h3>
 <div class="wp-block-group prw is-layout-flow wp-block-group-is-layout-flow">
-<p class="pr wp-block-paragraph" data-edytuj="tekst">240</p>
+<p class="pr wp-block-paragraph" data-edytuj="tekst">249</p>
 <p class="jd wp-block-paragraph" data-edytuj="tekst">zł / 30 dni</p>
 </div>
 <ul class="wp-block-list" data-edytuj="lista">
@@ -1061,7 +1079,7 @@ body{background:var(--bg)}
 <article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading" data-edytuj="tekst">Open Senior</h3>
 <div class="wp-block-group prw is-layout-flow wp-block-group-is-layout-flow">
-<p class="pr wp-block-paragraph" data-edytuj="tekst">140</p>
+<p class="pr wp-block-paragraph" data-edytuj="tekst">149</p>
 <p class="jd wp-block-paragraph" data-edytuj="tekst">zł / 30 dni</p>
 </div>
 <ul class="wp-block-list" data-edytuj="lista">
@@ -1095,6 +1113,33 @@ body{background:var(--bg)}
 <li>bez umowy</li>
 </ul>
 <a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup Day Pass</a>
+</article>
+</div>
+<div class="wp-block-group plans set-c is-layout-flow wp-block-group-is-layout-flow">
+<article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading" data-edytuj="tekst">Solarium</h3>
+<div class="wp-block-group prw is-layout-flow wp-block-group-is-layout-flow">
+<p class="pr wp-block-paragraph" data-edytuj="tekst">4,50</p>
+<p class="jd wp-block-paragraph" data-edytuj="tekst">zł / min</p>
+</div>
+<ul class="wp-block-list" data-edytuj="lista">
+<li>płatność za każdą minutę</li>
+<li>solarium na miejscu w klubie</li>
+</ul>
+<a class="btn p" href="tel:+48226738734">Zadzwoń</a>
+</article>
+<article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
+<h3 class="wp-block-heading" data-edytuj="tekst">Fizjoterapia</h3>
+<div class="wp-block-group prw is-layout-flow wp-block-group-is-layout-flow">
+<p class="pr wp-block-paragraph" data-edytuj="tekst">200</p>
+<p class="jd wp-block-paragraph" data-edytuj="tekst">zł / 50 min</p>
+</div>
+<ul class="wp-block-list" data-edytuj="lista">
+<li>wizyta fizjoterapeutyczna lub masaż</li>
+<li>masaż leczniczy, relaksacyjny, sportowy, odchudzający i bańką chińską</li>
+<li>zapisy online w Booksy</li>
+</ul>
+<a class="btn p" href="https://olimpiafizjo.booksy.com/h" rel="noopener" target="_blank">Umów wizytę online</a>
 </article>
 </div>
 <p class="note wp-block-paragraph" data-edytuj="tekst">Akceptujemy wszystkie rodzaje kart i systemów partnerskich: Multisport, Fit Profit, Medicover Sport, a także popularne karty płatnicze.</p>
@@ -1367,10 +1412,16 @@ if(hero){
 var wrap=d.querySelector('.hdr .wrap'),mn=d.querySelector('.hdr nav');
 if(wrap&&mn){var det=d.createElement('details');det.className='mnav';var links='';
   mn.querySelectorAll('a').forEach(function(a){links+='<a href="'+a.getAttribute('href')+'"'+(a.target?' target="_blank" rel="noopener"':'')+'>'+a.textContent+'</a>'});
+  d.querySelectorAll('.hdr .regdd-m a').forEach(function(a){links+='<a href="'+a.getAttribute('href')+'">'+a.textContent+'</a>'});
   var tel=d.querySelector('.hdr .tel a'),cta=d.querySelector('.hdr .cta');
   if(tel)links+='<a href="'+tel.getAttribute('href')+'">'+tel.textContent+'</a>';
   if(cta)links+='<a class="btn p cta" href="'+cta.getAttribute('href')+'" target="_blank" rel="noopener">'+cta.textContent+'</a>';
   det.innerHTML='<summary>Menu</summary><nav aria-label="Menu mobilne">'+links+'</nav>';wrap.appendChild(det)}
+/* 2b. regulaminy w menu: otwieranie najechaniem, zamykanie kliknięciem obok i Esc */
+d.querySelectorAll('.regdd details').forEach(function(dt){var w=dt.parentNode,t;
+  if(matchMedia('(hover:hover)').matches){w.addEventListener('mouseenter',function(){clearTimeout(t);dt.open=true});w.addEventListener('mouseleave',function(){t=setTimeout(function(){dt.open=false},250)})}
+  d.addEventListener('click',function(e){if(!w.contains(e.target))dt.open=false});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')dt.open=false})});
 /* 3. opinie: ikona cudzysłowu i nawigacja */
 var qt=d.querySelector('.qt');
 if(qt){var n=qt.querySelectorAll('.slide').length;
@@ -1379,7 +1430,7 @@ if(qt){var n=qt.querySelectorAll('.slide').length;
   qt.querySelector('.slides').setAttribute('aria-live','polite');
   qt.insertAdjacentHTML('beforeend','<div class="qnav"><button type="button" data-q="-1" aria-label="Poprzednia opinia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><span class="qc"><b>01</b> / '+('0'+n).slice(-2)+'</span><button type="button" data-q="1" aria-label="Następna opinia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>')}
 /* 4. cennik: zestawy a/b dla przełącznika */
-d.querySelectorAll('.plans').forEach(function(p){var s=p.classList.contains('set-b')?'b':'a';p.dataset.set=s;p.id='pl-'+s;if(s==='b')p.hidden=true});
+d.querySelectorAll('.plans').forEach(function(p){var s=p.classList.contains('set-b')?'b':p.classList.contains('set-c')?'c':'a';p.dataset.set=s;p.id='pl-'+s;if(s!=='a')p.hidden=true});
 /* 5. zespół: monogram, dopóki nie ma zdjęcia */
 d.querySelectorAll('.tm').forEach(function(t){if(t.querySelector('figure'))return;var h=t.querySelector('h3');if(!h)return;
   var a=d.createElement('div');a.className='av';a.setAttribute('aria-hidden','true');a.innerHTML='<b>'+h.textContent.trim().charAt(0)+'</b>';t.insertBefore(a,t.firstChild)});
