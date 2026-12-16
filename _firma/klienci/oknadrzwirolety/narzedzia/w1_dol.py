@@ -161,6 +161,7 @@ html:not(.js) .ofl .ofr h3{color:var(--ink)}
  html:not(.js) .mbar{transform:none}
  .foot{padding-bottom:110px}
 }
+@media (max-width:760px){.intro h2{font-size:clamp(1.55rem,6.4vw,2rem)}}
 @media (max-width:420px){.form .two{grid-template-columns:1fr;gap:0}}
 @media (prefers-reduced-motion:reduce){
  .mq-t{animation:none;width:auto}.mq ul[aria-hidden]{display:none}.mq ul{flex-wrap:wrap;gap:14px 40px}

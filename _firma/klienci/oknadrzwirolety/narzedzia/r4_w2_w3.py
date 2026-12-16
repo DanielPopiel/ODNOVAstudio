@@ -20,6 +20,7 @@ def go(path,old,extra=''):
     s=s.replace('</style>',CSS+extra+'</style>',1)
     open(path,'w',encoding='utf-8').write(s)
 W2HERO='''
+@media (max-width:760px){.sx text{font-size:30px}.sx .mk text{font-size:20px}.sx .mk circle{r:19}}
 /* hero na niskich ekranach */
 @media (min-width:761px) and (max-height:860px){
  .steps{display:none}
