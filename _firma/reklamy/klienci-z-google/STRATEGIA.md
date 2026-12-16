@@ -130,3 +130,32 @@ Obsługa leada (bez tego KPI nie ma sensu):
 - Formularz: **2101184614618323** „Klienci z Google – 3 pytania (I 2027)” (branża, miasto, ile zleceń więcej + imię i telefon; ekran powitalny z ceną 549 zł; prosty, bez „większej intencji”).
 - Reklamy (WSTRZYMANE, grafika 1:1, przycisk „Zarejestruj się”, dodatki AI Mety wyłączone): K1 120254079821490787, K2 120254079830270787, K3 120254079832670787, K4 120254079835090787, K5 120254079837660787. Wersje 9:16 są w `grafiki/` (Meta sama dopasuje 1:1 do Stories; ręczne dopięcie 9:16 w Menedżerze reklam – opcjonalnie).
 - Włączenie: 6.01 wieczorem Daniel (albo Claude po „tak”) włącza kampanię, zestaw i 4–5 reklam. Bez włączenia nic się nie wyda, nawet po 7.01.
+
+## 7. Analiza ceny i promocji (16.12.2026) – do decyzji Daniela
+
+Ceny konkurencji (ze stron, 16.12):
+| Firma | Cena | Start | Umowa | Gwarancja / chwyt |
+|---|---|---|---|---|
+| Top3wGoogle | 590 zł/mies. za SAMĄ wizytówkę | 0 zł („bez opłaty na start”) | bez umowy rocznej, rezygnacja mailem | brak gwarancji TOP3, darmowy audyt PDF w 24 h |
+| Boodly (strony dla budowlanki) | „kilka tysięcy zł” jednorazowo | – | bez kar | TOP10 w 30 dni w umowie, jedna firma z branży na okolicę |
+| Localo (narzędzie, robisz sam) | 39–149 zł/mies. netto | 0 zł, 14 dni za darmo | bez zobowiązań | 30 dni zwrotu |
+| Oferteo (zlecenia) | 207–1 199 zł netto za pakiety punktów | konto 0 zł, −20% na 1. pakiet | brak | zwrot po 45 dniach bez klienta |
+| Freedom Flow | brak ceny | konsultacja | ? | 100 zapytań albo zwrot |
+
+Wnioski:
+- 549 zł/mies. NIE jest drogie: Top3wGoogle bierze 590 zł za samą wizytówkę, my dajemy też stronę i opinie. Obniżka miesięcznej ceny niewiele da, a zjada marżę na zawsze.
+- Barierą jest wejście: **990 zł startu + 6 miesięcy umowy**, podczas gdy konkurencja ma 0 zł startu i rezygnację mailem. Do tego nowa firma bez opinii o sobie = ryzyko po stronie klienta.
+- Wyróżniki, których nikt nie łączy: jawna cena + strona w abonamencie + gwarancja + wyłączność branży w mieście.
+
+Warianty:
+| # | Oferta | Plus | Minus |
+|---|---|---|---|
+| A | **Pakiet założycielski**: pierwsze 10 firm – start 0 zł (zamiast 990), 549 zł/mies., cena zamrożona na zawsze | usuwa główną barierę, „10 miejsc” daje pośpiech, prawda (szukamy pierwszych klientów) | −990 zł na kliencie (wartość 6 mies.: 3 294 zł zamiast 4 284 zł, nadal 2,7× limit kosztu klienta 1 200 zł) |
+| B | Obniżka na stałe: 449 zł/mies. + start 990 | prosta | zostaje bariera startu, mniej zarabiasz z każdym klientem co miesiąc |
+| C | Pierwszy miesiąc za 1 zł, potem 549 zł | mocny hak w reklamie | przyciąga „łowców gratisów”, praca nad stroną za darmo |
+| D | **Wyłączność**: jedna firma z danej branży na miasto | wykonawca nie chce pomagać konkurencji; uzasadnia pośpiech | ogranicza skalę w małych miastach (na start bez znaczenia) |
+| E | **Gwarancja bez ryzyka**: brak wzrostu telefonów po 90 dniach → kończysz umowę bez kar (zamiast „miesiąc gratis”) | zbija lęk przed 6-mies. umową, mocniejsza niż u konkurencji | ryzyko 3 miesięcy pracy bez kontynuacji |
+| F | Hak „od 249 zł/mies.” (pakiet Mapa) w reklamie, w rozmowie Telefon | niższy próg w reklamie | leady nastawione na najtańszy pakiet |
+
+**Rekomendacja: A + D + E razem** – „Pierwsze 10 firm budowlanych: 0 zł na start, 549 zł/mies., jedna firma z branży na miasto, a jeśli po 90 dniach nie dzwonią częściej, kończysz bez kar”. Cena miesięczna bez zmian, zmienia się ryzyko klienta. Po 10 klientach start wraca do 990 zł (to też jest argument w reklamie: „potem 990 zł”).
+Wdrożenie w reklamach: nowe nagłówki K1/K3 + 1 nowa kreacja „0 zł na start – zostało X z 10 miejsc”; K5 bez zmian (porównanie z agencją: „agencje biorą 590 zł za samą wizytówkę”).
