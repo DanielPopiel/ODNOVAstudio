@@ -207,6 +207,6 @@ Zastępuje pakiet założycielski (0 zł dla 10 firm, 90 dni, min. 6 mies.).
 - Reklamy v3 (wstrzymane, zestaw 120254079734030787):
   K1 120254094768790787 · K2 120254094769270787 · K3 120254094769430787 · K4 120254094770010787
   K5 120254094770160787 · K6 120254094770630787 · R1 120254094771880787 · R2 120254094772520787
-- Stare reklamy v2 (K1–K6, R1, R2 z pakietem założycielskim) zostają wstrzymane – NIE włączać.
+- Stare reklamy v2 (K1–K6, R1, R2 z pakietem założycielskim) USUNIĘTE 16.12 na prośbę Daniela. W zestawie zostały tylko reklamy v3.
 - Start 7.01 (za zgodą Daniela): v3 K3, K6, K1, K2 (+ ewentualnie R1 jako test).
 - Prawnik: zapisy o 30 dniach zwrotu, miesięcznym wypowiedzeniu i własności strony.
