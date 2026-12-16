@@ -165,3 +165,8 @@ Wdrożenie w reklamach: nowe nagłówki K1/K3 + 1 nowa kreacja „0 zł na start
 - Licznik miejsc i zajęte „branża + miasto” prowadzić w Leadach/Klientach – reklama mówi prawdę tylko, jeśli to pilnujemy. Po 10 umowach: zmienić teksty na start 990 zł.
 - Budżet 40 zł/dzień przy 6 reklamach: na start włączyć 4 (K1, K3, K6, K2), K4 i K5 w zapasie (lekcja z XII: przy małym budżecie Meta i tak wydaje na 1–2 reklamy).
 - Do poprawy w umowie (prawnik): klauzula wyjścia po 90 dniach i wyłączność branży w mieście.
+
+**16.12.2026 (cd.): strona oferty i rolki.**
+- Strona https://www.odnovastudio.com/klienci-z-google/ – pakiety Mapa/Telefon/Lider, pakiet założycielski (0 zł startu, 10 miejsc, 1 firma z branży na miasto, wyjście po 90 dniach), formularz (imię, telefon, branża, miasto, ile zleceń) → web3forms, temat „Klienci z Google: …”. Karta 06 na stronie głównej + link w stopce i na stronie dla firm budowlanych.
+- Rolki (Higgsfield Seedance 2.5, 5 klipów, ok. 176 kr.; montaż `rolki.py`, bez muzyki): **R1 „Kto odebrał ten telefon?” 120254090923060787**, **R2 „Zima to czas na wiosnę” 120254090924260787** – obie wstrzymane, ten sam formularz. Pliki: `p/reklamy-kzg/KZG-R1.mp4`, `KZG-R2.mp4`.
+- Rolki to test dodatkowy (w XI film nie dawał leadów): na start nie włączać, chyba że Daniel zechce 1 rolkę obok K1/K3/K6/K2; reguła 80 zł bez leada → wyłączyć.

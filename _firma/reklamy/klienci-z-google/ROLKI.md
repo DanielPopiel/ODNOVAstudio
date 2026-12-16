@@ -1,4 +1,4 @@
-# Rolki „Klienci z Google” – scenariusze do akceptacji (nic jeszcze nie wygenerowane w Higgsfield)
+# Rolki „Klienci z Google” – ZROBIONE 16.12 (R1, R2 w kampanii, wstrzymane; plansza: 0 zł na start · 549 zł/mies. · jedna firma z branży na miasto)
 
 Budżet: Higgsfield ma 1 101 kredytów → limit 1/3 = ok. 367. Plan: 5 klipów po 5 s × 35 kr. (Seedance 2.5, 9:16) = **ok. 175 kredytów** (16%), zapas na 1–2 poprawki.
 Kadry startowe = grafiki z Gemini (za darmo), klip animuje kadr. Napisy, plansza końcowa z ceną i montaż robię sam (ffmpeg, muzyka Pixabay) – 0 kredytów. Bez twarzy, bez lektora (napisy, bo większość ogląda bez dźwięku).
