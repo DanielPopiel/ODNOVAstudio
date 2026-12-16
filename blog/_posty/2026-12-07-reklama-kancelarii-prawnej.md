@@ -204,7 +204,7 @@ Jeśli odhaczyłeś mniej niż 13 z 18 punktów, warto zacząć od poprawek tre�
 
 Zasady etyki nie podnoszą ceny strony. Wymagają za to dobrze napisanych tekstów, bo to w tekstach są ryzyka. Orientacyjne widełki rynkowe dla różnych typów stron opisałem w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/), a własny zakres policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/).
 
-W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z osobnymi podstronami specjalizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówkę Google ustawiam w cenie każdej strony. Jak wyglądają przykładowe projekty dla kancelarii, zobaczysz na stronie [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/).
+W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z osobnymi podstronami specjalizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówkę Google ustawiam w cenie każdej strony. Jak wyglądają przykładowe projekty dla kancelarii, zobaczysz na stronie [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/). Jeśli współpracujesz z biurem rachunkowym przy obsłudze firm, podobny plan pozyskiwania klientów dla księgowych opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
 
 ## Podsumowanie
 

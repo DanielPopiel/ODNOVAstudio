@@ -50,7 +50,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [x] A strona internetowa dla kancelarii adwokackiej / radcy prawnego (wpis informacyjny: reklama kancelarii prawnej, 70/mies.) → `/blog/reklama-kancelarii-prawnej/`
 - [x] A strona internetowa dla firmy budowlanej (wpis informacyjny: marketing firmy budowlanej, 70/mies.; podstrona usługi już istnieje) → `/blog/marketing-firmy-budowlanej/`
 - [x] A strona dla gabinetu stomatologicznego (wpis informacyjny: reklama gabinetu stomatologicznego, 50/mies.) → `/blog/reklama-gabinetu-stomatologicznego/`
-- [ ] A strona dla biura rachunkowego
+- [x] A strona dla biura rachunkowego (wpis informacyjny: reklama biura rachunkowego, 140/mies.; jak pozyskać klientów do biura rachunkowego 110/mies.) → `/blog/reklama-biura-rachunkowego/`
 - [ ] A strona dla hotelu / pensjonatu (rezerwacje bez prowizji Booking)
 - [ ] A strona dla siłowni / klubu fitness
 - [ ] B WordPress czy strona statyczna — co wybrać dla firmy

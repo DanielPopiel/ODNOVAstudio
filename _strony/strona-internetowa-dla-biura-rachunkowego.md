@@ -61,3 +61,5 @@ Część biur obsługuje klientów z całej Polski zdalnie, część stawia na r
 Podajesz adres obecnej strony biura. Biorę Twój zakres usług, dane i zdjęcia i w 2–3 dni przygotowuję trzy klikalne warianty. Wybierasz, poprawiamy, płacisz dopiero za zaakceptowaną stronę. Wizytówkę Google ustawiam w cenie.
 
 Widełki dla swojego zakresu sprawdzisz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a więcej o kosztach przeczytasz we wpisie [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
+
+Jak zdobywać klientów przez wizytówkę Google, polecenia i Google Ads, co wolno w reklamie biura i jak rozłożyć to na 90 dni, opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
