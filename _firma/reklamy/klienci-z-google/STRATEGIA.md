@@ -170,3 +170,28 @@ Wdrożenie w reklamach: nowe nagłówki K1/K3 + 1 nowa kreacja „0 zł na start
 - Strona https://www.odnovastudio.com/klienci-z-google/ – pakiety Mapa/Telefon/Lider, pakiet założycielski (0 zł startu, 10 miejsc, 1 firma z branży na miasto, wyjście po 90 dniach), formularz (imię, telefon, branża, miasto, ile zleceń) → web3forms, temat „Klienci z Google: …”. Karta 06 na stronie głównej + link w stopce i na stronie dla firm budowlanych.
 - Rolki (Higgsfield Seedance 2.5, 5 klipów, ok. 176 kr.; montaż `rolki.py`, bez muzyki): **R1 „Kto odebrał ten telefon?” 120254090923060787**, **R2 „Zima to czas na wiosnę” 120254090924260787** – obie wstrzymane, ten sam formularz. Pliki: `p/reklamy-kzg/KZG-R1.mp4`, `KZG-R2.mp4`.
 - Rolki to test dodatkowy (w XI film nie dawał leadów): na start nie włączać, chyba że Daniel zechce 1 rolkę obok K1/K3/K6/K2; reguła 80 zł bez leada → wyłączyć.
+
+## 16.12.2026 – frazy z Google (Ubersuggest, Polska) → uproszczenie oferty
+
+Co wpisują FIRMY (nasi klienci), mies.:
+- wizytówka google 9 900 · pozycjonowanie wizytówki google 1 000 (CPC ok. 35 zł) · pozycjonowanie lokalne 720 · wizytówka google moja firma 880
+- pytania o cenę: wizytówka google cena 140, czy wizytówka google jest płatna 140, pozycjonowanie wizytówki google cena 260
+- nieufność: „wizytówka google oszuści” 110, „oszustwo wizytówka google”
+- ból: „wizytówka google nie przynosi klientów”, „brak telefonów”, „dlaczego wizytówka się nie wyświetla / spadła / zniknęła”
+- nowy trend: „pozycjonowanie firmy w chatgpt / w ai”
+- „marketing dla firm budowlanych”, „jak zdobyć klientów firma budowlana” ≈ 0 – firmy nie szukają „marketingu”, szukają naprawy wizytówki.
+
+Co wpisują KLIENCI firm budowlanych:
+- usługa + miasto: wykończenia wnętrz warszawa 720, remont łazienki warszawa 720, dekarz warszawa 720, firma remontowa kraków 210
+- cena: ile kosztuje remont łazienki 1 600, remont łazienki koszty robocizny 1 600, cena za m2, cennik
+- „kompleksowe wykończenia wnętrz” 880, „pod klucz”
+- dużo „<nazwa firmy> opinie” – klienci sprawdzają opinie przed telefonem
+- klik w reklamie Google dla tych fraz: 13–51 zł
+
+Wnioski do oferty:
+1. Mówić słowami firm: „pozycjonowanie wizytówki Google”, nie „Klienci z Google”/„marketing”.
+2. Nagłówek z bólu: „Masz wizytówkę w Google, a telefon milczy?”
+3. Odpowiedzieć na „czy płatna” i „oszuści”: wizytówka jest darmowa, płacisz za prowadzenie; nie dzwonimy „z Google”, umowa miesięczna, 30 dni zwrotu.
+4. Co robimy = to, co wpisują klienci: podstrony „usługa + miasto” z cennikiem orientacyjnym (np. „Remont łazienki Radom – ile kosztuje”), opinie, zdjęcia realizacji.
+5. Argument cenowy: jeden klik w reklamie 20–50 zł; 549 zł = ok. 15–25 klików, a pozycja zostaje.
+6. Dodatek: widoczność w ChatGPT/AI (mamy audyt GEO).
