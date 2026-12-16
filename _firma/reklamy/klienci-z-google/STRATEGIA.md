@@ -214,3 +214,10 @@ Zastępuje pakiet założycielski (0 zł dla 10 firm, 90 dni, min. 6 mies.).
 ## 16.12.2026 – oferta ujednolicona na całej stronie (decyzja Daniela)
 - „Pozycjonowanie lokalne od 199 zł” zastąpione abonamentem „Klienci z Google” od 249 zł (249/549/990, 0 zł start, umowa miesięczna, 30 dni zwrotu) na głównej (karta 03), w kalkulatorze, na stronach miast, branż i 4 wpisach bloga. Karta 06 usunięta (zlana z 03). Wizytówka jednorazowo 349 zł zostaje.
 - Strona /klienci-z-google/ lekko ogólniejsza (tytuł bez „budowlanych”, opcja „Inna branża (usługi lokalne)”), reklamy dalej celują w budowlankę.
+
+## 16.12.2026 – testy przed startem (zrobione)
+- Formularz na stronie: zgłoszenie TEST wysłane, mail z web3forms doszedł do Gmaila po ok. 20 s (temat „Klienci z Google: <branża> · <miasto>”).
+- Formularz Meta v3: testowy lead (Lead Ads Testing Tool) policzony przez panel JARVIS-a, potem usunięty.
+- Próbny audyt: „remont łazienki Radom” – pierwsza trójka ma 1–8 opinii (słaba konkurencja w mniejszych miastach = mocny argument); PDF: Documents\Claude\ODNOVA-audyty-PDF\PRZYKLAD Radom – audyt wizytówki Google.pdf (pola „–” nie sprawdzane).
+- Kalendarz: przypomnienie 6.01 9:00 „zgoda na start”.
+- UWAGA: Ischgl 9–16.01 nachodzi na kampanię 7–21.01 – decyzja Daniela: przesunąć start albo oddzwaniać z wyjazdu.

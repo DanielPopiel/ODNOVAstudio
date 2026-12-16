@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Audyt wizytówki Google – BRON-MIL Wykończenia wnętrz</title>
+<!--
+  Szablon audytu „Klienci z Google” (jedna strona, 900 px, PDF przez _firma/narzedzia/audyt_render.py).
+  Podmień wszystkie {{…}}. Zrzut pierwszej trójki z Map zapisz obok jako top3.png.
+  Pozycja: wpisz liczbę („7”) albo „poza 10” / „brak”. Klasa .zle/.ok koloruje komórkę.
+-->
+<style>
+  :root{--fiolet:#5b3cc4;--fiolet-j:#efeafd;--tekst:#1b1a22;--szary:#6b6878;--linia:#e4e1ec;--zle:#c2410c;--ok:#15803d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tekst);background:#fff;width:900px;padding:48px 56px 40px;font-size:15px;line-height:1.5}
+  header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--tekst);padding-bottom:14px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:20px}.logo span{color:var(--fiolet)}
+  .data{color:var(--szary);font-size:13px}
+  h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:28px 0 6px;font-weight:800}
+  h1 em{font-style:italic;font-weight:400;font-family:Georgia,"Times New Roman",serif;color:var(--fiolet)}
+  .pod{color:var(--szary)}
+  .wynik{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+  .kafel{border:1px solid var(--linia);border-radius:10px;padding:16px 18px}
+  .kafel small{display:block;color:var(--szary);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .kafel b{display:block;font-size:40px;line-height:1.1;margin:4px 0 2px;color:var(--fiolet)}
+  .kafel .fraza{font-weight:600}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--szary);margin:28px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--linia);vertical-align:top}
+  th{font-weight:600;font-size:12px;color:var(--szary)}
+  td:first-child{color:var(--szary);width:30%}
+  td.ty,th.ty{background:var(--fiolet-j);font-weight:600;color:var(--tekst)}
+  .zle{color:var(--zle)}.ok{color:var(--ok)}
+  .zrzut{margin-top:12px;border:1px solid var(--linia);border-radius:10px;overflow:hidden}
+  .zrzut img{display:block;width:100%}
+  ol.popr{list-style:none;counter-reset:p}
+  ol.popr li{counter-increment:p;position:relative;padding:12px 0 12px 48px;border-bottom:1px solid var(--linia)}
+  ol.popr li::before{content:counter(p);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--fiolet);color:#fff;font-weight:700;display:grid;place-items:center}
+  ol.popr b{display:block}
+  ol.popr span{color:var(--szary)}
+  .oferta{margin-top:28px;background:var(--tekst);color:#fff;border-radius:12px;padding:22px 24px}
+  .oferta b{color:#c9b8ff}
+  .oferta p+p{margin-top:6px;color:#cfcbe0;font-size:14px}
+  footer{margin-top:20px;color:var(--szary);font-size:12px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ODNOVA<span>°</span>studio</div>
+  <div class="data">Audyt wizytówki Google · 16.12.2026</div>
+</header>
+
+<h1>BRON-MIL Wykończenia wnętrz: <em>czy klient Cię znajdzie?</em></h1>
+<p class="pod">Sprawdziłem, co widzi klient, który wpisuje w Google usługę i miasto. Bez nazwy Twojej firmy, w oknie bez historii.</p>
+
+<div class="wynik">
+  <div class="kafel"><small>Twoje miejsce w Mapach</small><b>4. miejsce</b><span class="fraza">„remont łazienki Radom”</span></div>
+  <div class="kafel"><small>Twoje miejsce w Mapach</small><b>poza pierwszą siódemką</b><span class="fraza">„firma remontowa Radom”</span></div>
+</div>
+
+<h2>Ty i pierwsza trójka – „remont łazienki Radom”</h2>
+<table>
+  <tr><th></th><th class="ty">BRON-MIL Wykończenia wnętrz</th><th>1. ML-BUD</th><th>2. Fajneremonty</th><th>3. Ekspert Wykończenia Wnętrz</th></tr>
+  <tr><td>Opinie</td><td class="ty">6</td><td>8</td><td>1</td><td>7</td></tr>
+  <tr><td>Średnia ocena</td><td class="ty">5,0</td><td>3,1</td><td>5,0</td><td>5,0</td></tr>
+  <tr><td>Ostatnia opinia</td><td class="ty">–</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Zdjęcia</td><td class="ty">–</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Kategoria główna</td><td class="ty">Usługi remontowo-budowlane</td><td>Usługi remontowo-budowlane</td><td>Remonty</td><td>Usługi remontowo-budowlane</td></tr>
+  <tr><td>Posty na wizytówce</td><td class="ty">–</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Strona www</td><td class="ty">brak</td><td>jest</td><td>jest</td><td>brak</td></tr>
+</table>
+<div class="zrzut"><img src="top3.png" alt="Pierwsza trójka w Mapach Google dla frazy remont łazienki Radom"></div>
+
+<h2>Trzy rzeczy, które dadzą najwięcej</h2>
+<ol class="popr">
+  <li><b>Opinie: 6 to za mało, ale konkurencja też ma mało</b><span>Pierwsza trójka ma 1–8 opinii. Przy 20–25 świeżych opiniach (SMS po każdym zleceniu + kod QR) realnie wchodzi Pan do pierwszej trójki w Radomiu.</span></li>
+  <li><b>Strona z podstroną „Remont łazienki Radom”</b><span>Nie ma Pan strony, a dwie firmy z pierwszej trójki mają. Podstrona z cennikiem orientacyjnym i zdjęciami łazienek odpowiada na to, co ludzie wpisują: „ile kosztuje remont łazienki”.</span></li>
+  <li><b>Kategorie i usługi w wizytówce</b><span>Wszyscy mają ogólną kategorię „Usługi remontowo-budowlane”. Dodatkowe kategorie i lista usług (łazienki, wykończenia, płytki) z cenami „od” pomogą wyświetlać się też na „firma remontowa Radom”, gdzie dziś Pana nie ma.</span></li>
+</ol>
+
+<div class="oferta">
+  <p>Możesz to zrobić sam – ten audyt jest Twój. Albo zrobię to za Ciebie: <b>Wizytówka + strona 549 zł netto/mies.</b> (sama wizytówka 249 zł).</p>
+  <p>0 zł na start · umowa miesięczna · 30 dni gwarancji zwrotu pieniędzy · raport co miesiąc: telefony, trasy, opinie.</p>
+  <p>Zadzwonię czwartek, 18 grudnia, 10:00, żeby omówić. Wcześniej? 503 511 148</p>
+</div>
+
+<footer>
+  <span>Daniel Popiel · ODNOVA°studio · kontakt@odnovastudio.com · odnovastudio.com</span>
+  <span>Wyniki z 16.12.2026; Mapy mogą się różnić zależnie od miejsca wyszukiwania.</span>
+</footer>
+</body>
+</html>
