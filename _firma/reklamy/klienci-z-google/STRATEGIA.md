@@ -159,3 +159,9 @@ Warianty:
 
 **Rekomendacja: A + D + E razem** – „Pierwsze 10 firm budowlanych: 0 zł na start, 549 zł/mies., jedna firma z branży na miasto, a jeśli po 90 dniach nie dzwonią częściej, kończysz bez kar”. Cena miesięczna bez zmian, zmienia się ryzyko klienta. Po 10 klientach start wraca do 990 zł (to też jest argument w reklamie: „potem 990 zł”).
 Wdrożenie w reklamach: nowe nagłówki K1/K3 + 1 nowa kreacja „0 zł na start – zostało X z 10 miejsc”; K5 bez zmian (porównanie z agencją: „agencje biorą 590 zł za samą wizytówkę”).
+
+**DECYZJA Daniela 16.12.2026: A + D + E.** Pakiet założycielski dla pierwszych 10 firm: 0 zł na start (od 11. firmy 990 zł), 549 zł netto/mies. zamrożone na stałe, jedna firma z branży na miasto, a jeśli po 90 dniach telefonów i tras z wizytówki nie jest więcej niż przed startem – klient kończy umowę bez kar (zastępuje „miesiąc gratis”). Umowa nadal 6 mies.
+- Wdrożone 16.12: grafiki v2 (`p/reklamy-kzg/*-v2.jpg`), nowe teksty K1–K5, nowa reklama **K6 „10 miejsc, 0 zł na start” 120254090266010787** (wstrzymana).
+- Licznik miejsc i zajęte „branża + miasto” prowadzić w Leadach/Klientach – reklama mówi prawdę tylko, jeśli to pilnujemy. Po 10 umowach: zmienić teksty na start 990 zł.
+- Budżet 40 zł/dzień przy 6 reklamach: na start włączyć 4 (K1, K3, K6, K2), K4 i K5 w zapasie (lekcja z XII: przy małym budżecie Meta i tak wydaje na 1–2 reklamy).
+- Do poprawy w umowie (prawnik): klauzula wyjścia po 90 dniach i wyłączność branży w mieście.
