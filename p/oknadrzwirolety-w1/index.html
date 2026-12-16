@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23f4f3ef%22/%3E%3Cpath%20d%3D%22M7%2014V7h7M18%207h7v7M7%2018v7h7%22%20fill%3D%22none%22%20stroke%3D%22%23424a4d%22%20stroke-width%3D%223.2%22/%3E%3Cpath%20d%3D%22M25%2018v7h-7%22%20fill%3D%22none%22%20stroke%3D%22%23ff6333%22%20stroke-width%3D%223.2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--paper:#f4f3ef;--white:#fbfbf9;--ink:#20262a;--mut:#5a6368;--gr:#424a4d;--dark:#1e2427;--or:#ff6333;--or-t:#b4401a;--line:#d8d6cf;--night:#0f1726;
---serif:"Brygada 1918",Georgia,serif;--sans:"Albert Sans",system-ui,sans-serif}
+:root{--paper:#f3f2ee;--white:#fbfaf7;--ink:#1b2125;--mut:#5a6368;--gr:#424a4d;--dark:#1e2427;--or:#ff6333;--or-t:#b4401a;--line:#d8d6cf;--night:#0f1726;
+--serif:"Funnel Display",system-ui,sans-serif;--sans:"Host Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.04rem/1.62 var(--sans);font-variant-numeric:lining-nums}
 ::selection{background:#ffd2c2;color:var(--ink)}:focus-visible{outline:2px solid var(--or);outline-offset:3px}
@@ -21,9 +21,9 @@ input,select,textarea{caret-color:var(--or);accent-color:var(--or)}
 a{color:inherit}img{max-width:100%;height:auto;display:block}
 .wrap{width:min(1240px,100% - 48px);margin:0 auto}
 section[id]{scroll-margin-top:calc(var(--hdr-h,68px) + 8px)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.06;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.02;letter-spacing:-.025em}
 h2{font-size:clamp(2rem,3.4vw,3.2rem);max-width:16em}
-h2 em,h1 em{font-style:italic;font-weight:500;white-space:nowrap}
+h2 em,h1 em{font-style:normal;font-weight:400;white-space:nowrap}
 p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
 .btn-o{background:var(--or);color:#1a1310}.btn-o:hover{background:#ff7a50}
@@ -34,7 +34,7 @@ p{margin:0}
 .hdr{position:fixed;inset:0 0 auto;z-index:60;background:rgba(244,243,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gr)}
-.brand b{font:600 1.32rem/1 var(--serif);letter-spacing:.06em;color:var(--ink)}
+.brand b{font:700 1.3rem/1 var(--serif);letter-spacing:.04em;color:var(--ink)}
 .brand small{font-size:.8rem;color:var(--mut);border-left:1px solid var(--line);padding-left:10px;line-height:1.2;white-space:nowrap}
 .hdr nav.dn{display:flex;gap:26px;margin-left:auto;font-weight:500}
 .hdr nav a{text-decoration:none;color:var(--mut);white-space:nowrap}.hdr nav a:hover{color:var(--ink)}
@@ -68,7 +68,7 @@ html:not(.js) .pin{position:relative}
 .acts{position:relative;height:5.6em;max-width:30em;margin:20px 0 26px}
 .act-t{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease;font-size:1.1rem;color:#eef0f0}
 .act-t.cur{opacity:1;transform:none}
-.act-t b{display:block;font:500 1.5rem/1.2 var(--serif);font-style:italic;color:#fff;margin-bottom:4px}
+.act-t b{display:block;font:600 1.45rem/1.2 var(--serif);color:#fff;margin-bottom:4px}
 .hbtn{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hbtn .btn-g{color:#fff}
 .dial{position:absolute;right:max(24px,calc((100% - 1240px)/2));top:calc(var(--hdr-h,68px) + 26px);z-index:3;color:#fff;width:200px;text-align:right}
@@ -88,118 +88,150 @@ html:not(.js) .pin{position:relative}
  .hcap{display:none}
 }
 /* sekcje */
-.sec{padding:clamp(72px,10vw,128px) 0}
-.dark{background:var(--dark);color:#eceeee}
-.white{background:var(--white)}
-.lead{font-size:1.14rem;color:var(--mut);max-width:34em}
-.dark .lead{color:#b9c1c4}
-.rule{border:0;border-top:1px solid var(--line);margin:0}
+.sec{padding:clamp(84px,10vw,144px) 0}
+.lead{font-size:clamp(1.06rem,1.2vw,1.18rem);color:var(--mut);max-width:32em;line-height:1.6}
+h2{font-size:clamp(2.3rem,4.6vw,4.4rem);max-width:none}
+.rv{opacity:1}.js .rv{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+.lnk{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--or-t);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.lnk:hover{color:var(--ink)}
+
+/* karuzela marek */
+.mq{background:var(--paper);border-bottom:1px solid var(--line);padding:30px 0}
+.mq .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.mq-l{font-size:.92rem;color:var(--mut);white-space:nowrap}
+.mq-v{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq ul{display:flex;align-items:center;gap:64px;list-style:none;margin:0;padding:0 64px 0 0}
+.mq li{white-space:nowrap;font:600 clamp(1.5rem,2.2vw,2rem)/1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.mq li:nth-child(even){font-weight:400;color:#7b8285}
+@keyframes mq{to{transform:translateX(-50%)}}
+
 /* wstęp */
-.intro{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:end}
-.intro h2{font-size:clamp(1.9rem,3.2vw,3rem);max-width:none}
-.facts{border-top:1px solid var(--ink)}
-.facts div{display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.98rem}
-.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:500}
+.intro{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(36px,6vw,96px);align-items:end}
+.intro h2{font-size:clamp(2rem,3.7vw,3.5rem);font-weight:500;line-height:1.08}
+.intro h2 b{font-weight:700}
+.facts{margin:0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mut);font-size:.95rem}.facts dd{margin:0;font-weight:500}
+
 /* oferta */
-.of-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:46px}
-.of{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,4vw,64px)}
-.okna{position:relative}
-.okna figure{margin:0;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:#ddd}
-.okna figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.okna:hover figure img{transform:scale(1.03)}
-.okna h3{font-size:clamp(1.8rem,2.6vw,2.4rem);margin:26px 0 10px}
-.okna p{color:var(--mut);max-width:34em}
-.lines{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:18px;font-weight:500;font-size:.96rem}
-.lines span{white-space:nowrap}
-.lines span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--or);margin:0 12px 2px}
-.plist{border-top:1px solid var(--ink)}
-.prow{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;padding:16px 10px 16px 0;border-bottom:1px solid var(--line);transition:background .3s}
-.prow:hover{background:rgba(255,99,51,.06)}
-.prow img{width:84px;height:84px;object-fit:cover;border-radius:3px}
-.prow h3{font-size:1.38rem;margin-bottom:4px}
-.prow p{color:var(--mut);font-size:.96rem;line-height:1.5}
-/* wieczór */
-.eve{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:center}
-.eve figure{margin:0;position:relative}
-.eve figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.eve figcaption{margin-top:12px;font-size:.88rem;color:#9aa4a8}
-.trio{margin-top:34px;border-top:1px solid rgba(255,255,255,.16)}
-.trio p{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);color:#c3cacc}
-.trio b{font:500 1.24rem var(--serif);color:#fff;margin-right:8px}
+.white{background:var(--white)}
+.of-h{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.of{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,5vw,88px);align-items:start}
+.ofl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ofr{border-bottom:1px solid var(--line);padding:22px 0 22px 0;cursor:default;position:relative;transition:padding .35s ease}
+.ofr h3{font-size:clamp(1.7rem,2.6vw,2.4rem);font-weight:600;display:flex;align-items:baseline;gap:14px;color:#9aa0a2;transition:color .3s}
+.ofr h3 small{font:500 .9rem var(--sans);letter-spacing:0;color:var(--mut)}
+.ofr p{max-width:30em;color:var(--mut);margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s ease,opacity .35s ease,margin .35s}
+.ofr .tags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--ink);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s,opacity .35s,margin .35s}
+.ofr.on h3{color:var(--ink)}
+.ofr.on p{max-height:9em;opacity:1;margin-top:10px}
+.ofr.on .tags{max-height:5em;opacity:1;margin-top:12px}
+.ofr::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--or);transition:width .5s ease}
+.ofr.on::before{width:72px}
+.ofr .mimg{display:none}
+.ofig{position:sticky;top:calc(var(--hdr-h,68px) + 28px);margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#e7e5df}
+.ofig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s ease}
+.ofig img.on{opacity:1;transform:none}
+.ofig figcaption{position:absolute;left:16px;bottom:14px;font-size:.8rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html:not(.js) .ofr p,html:not(.js) .ofr .tags{max-height:none;opacity:1;margin-top:10px}
+html:not(.js) .ofl .ofr h3{color:var(--ink)}
+
+/* proces */
+.dark{background:var(--dark);color:#e8ebeb}
+.dark .lead{color:#b5bdc0}
+.pr-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:26px 28px 0 0;border-top:1px solid rgba(255,255,255,.18);position:relative}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 clamp(2.6rem,4vw,3.8rem)/1 var(--serif);color:rgba(255,255,255,.28);margin-bottom:26px;transition:color .5s}
+.steps li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--or);transition:width .9s ease}
+.steps li.in::before{color:var(--or)}.steps li.in::after{width:100%}
+.steps h3{font-size:1.32rem;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
+.steps p{color:#b5bdc0;font-size:.98rem;max-width:20em}
+
 /* realizacje */
-.strip-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
-.ctrl{display:flex;gap:10px}
-.ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background .25s,color .25s}
-.ctrl button:hover{background:var(--ink);color:#fff}
-.strip{display:grid;grid-template-columns:7fr 5fr;gap:clamp(18px,2.4vw,32px);width:min(1240px,100% - 48px);margin:0 auto}
-.strip figure{margin:0}
-.strip figure:first-child{grid-row:span 2}
-.strip figure:nth-child(4),.strip figure:nth-child(5){grid-row:auto}
-.strip .pair{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:inherit}
-.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.strip .ph{overflow:hidden;border-radius:4px}
-.strip figure:hover img{transform:scale(1.03)}
-.strip figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;margin-top:12px;font-size:.92rem;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
-.strip figcaption b{color:var(--ink);font-weight:600}.strip figcaption b,.strip figcaption span{white-space:nowrap}
+.re-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rg figure{margin:0}
+
+.rg .ph{overflow:hidden;border-radius:4px;background:#e2e0da}
+.rg img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.rg figure:hover img{transform:scale(1.03)}
+.rg .ph{aspect-ratio:4/5}
+.rg figcaption{display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--mut);padding-top:12px;min-height:40px}
+.rg figcaption b{color:var(--ink);font-weight:600}
+
 /* serwis */
-.srv{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
-.slist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);columns:2;column-gap:40px}
-.slist li{break-inside:avoid;padding:15px 0 15px 22px;border-bottom:1px solid var(--line);position:relative}
-.slist li::before{content:"";position:absolute;left:0;top:24px;width:10px;height:10px;border:2px solid var(--gr);border-right-color:transparent;border-bottom-color:transparent}
-.brands{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 34px}
-.brands small{color:var(--mut);width:100%}
-.brands span{font:500 clamp(1.25rem,2vw,1.7rem) var(--serif);white-space:nowrap}
+.srv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.sl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sl li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:18px 10px;border-bottom:1px solid var(--line);transition:background .25s}
+.sl li:hover{background:#f3efe9}
+.sl b{font:600 1.12rem/1.3 var(--serif);letter-spacing:-.01em}
+.sl span{color:var(--mut)}
+
 /* kontakt */
-.kont{background:var(--gr);color:#f1f2f2}
-.kgrid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,90px);align-items:start}
-.salons{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
-.salon{border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
-.salon h3{font-size:1.55rem;margin-bottom:10px}
-.salon p{color:#d3d8da;font-size:.98rem}
-.salon a.t{display:inline-block;margin-top:10px;font:600 1.24rem var(--sans);text-decoration:none;white-space:nowrap}
-.salon a.t:hover{color:#ffb79d}
-.salon a.m{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:.94rem;color:#ffc7b3}
-.form{background:var(--white);color:var(--ink);border-radius:6px;padding:clamp(24px,3vw,38px)}
-.form h3{font-size:1.75rem;margin-bottom:6px}
-.form>p{color:var(--mut);margin-bottom:18px;font-size:.96rem}
-.form label{display:block;font-size:.92rem;font-weight:500;margin:14px 0 6px}
-.form input,.form select,.form textarea{width:100%;font:400 1rem var(--sans);padding:12px 14px;border:1px solid #cfccc4;border-radius:6px;background:#fff;color:var(--ink)}
-.form textarea{min-height:92px;resize:vertical}
-.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form .btn{width:100%;margin-top:20px}
-.form small{display:block;margin-top:10px;color:var(--mut);font-size:.84rem}
+.kont{background:#252c2f;color:#eef0f0}
+.kgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:start}
+.kont h2 em{color:#fff}
+.salons{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.salon{border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+.salon h3{font-size:1.6rem;margin-bottom:10px}
+.salon p{color:#c3cacc}
+.salon .t{display:inline-block;font:600 1.45rem var(--serif);letter-spacing:-.01em;text-decoration:none;margin:14px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.salon .m{color:#ffb79e;text-decoration:none;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.salon .m:hover{color:#fff}
+.mail{margin-top:30px;color:#c3cacc}.mail a{color:#fff;font-weight:600}
+.form{background:var(--white);color:var(--ink);padding:clamp(26px,3vw,40px);border-radius:6px}
+.form h3{font-size:1.7rem;margin-bottom:6px}
+.form>p{color:var(--mut);margin-bottom:18px}
+.form label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+.form input,.form select,.form textarea{width:100%;min-height:48px;border:1px solid #cfccc4;border-radius:4px;background:#fff;padding:10px 12px;font:inherit;color:var(--ink)}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 3px rgba(255,99,51,.18)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .btn{width:100%;margin-top:22px;min-height:52px}
+.form small{display:block;margin-top:12px;color:var(--mut);font-size:.86rem}
+
 /* stopka */
-.foot{background:var(--dark);color:#aeb6b9;padding:44px 0 40px;font-size:.92rem}
+.foot{background:#161b1e;color:#aeb6b9;padding:52px 0 44px;font-size:.92rem}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
 .foot .brand b{color:#fff}.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .foot nav a{text-decoration:none}.foot nav a:hover{color:#fff}
-/* pasek mobilny */
+
 .mbar{display:none}
+@media (max-width:980px){
+ .rg{grid-template-columns:1fr 1fr}
+ .intro,.of,.pr-h,.re-h,.srv,.kgrid{grid-template-columns:1fr}
+ .ofig{display:none}
+ .ofr .mimg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;margin-bottom:16px}
+ .ofr h3{color:var(--ink)}
+ .ofl .ofr p,.ofl .ofr .tags{max-height:none;opacity:1;margin-top:10px}
+ .ofr::before{width:48px}
+ .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+}
 @media (max-width:760px){
- .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(30,36,39,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .35s}
+ .mq .wrap{grid-template-columns:1fr;gap:14px}
+ .mq ul{gap:40px;padding-right:40px}
+ .steps{grid-template-columns:1fr}
+ .steps li{padding-right:0}
+ .rg{grid-template-columns:1fr 1fr;gap:14px}
+ .sl li{grid-template-columns:1fr;gap:4px}
+ .salons{grid-template-columns:1fr}
+ .facts div{grid-template-columns:6.5em 1fr}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,27,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .35s}
  .mbar .btn{min-height:46px;padding:0 12px}.mbar .btn-g{color:#fff}
  body.past-hero .mbar{transform:none}
  html:not(.js) .mbar{transform:none}
  .foot{padding-bottom:110px}
 }
-/* odsłanianie */
-.js .rv{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
-.js .rv.in{opacity:1;transform:none}
-@media (max-width:980px){
- .intro,.of,.eve,.srv,.kgrid{grid-template-columns:1fr}
- .slist{columns:1}
+@media (max-width:420px){.form .two{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){
+ .mq-t{animation:none;width:auto}.mq ul[aria-hidden]{display:none}.mq ul{flex-wrap:wrap;gap:14px 40px}
+ .js .rv{opacity:1;transform:none;transition:none}
+ .steps li::before{color:var(--or)}.steps li::after{width:100%}
 }
-@media (max-width:560px){
- .wrap{width:calc(100% - 40px)}
- .intro h2{font-size:1.62rem}
- .facts div{grid-template-columns:7em 1fr}
- .of-head,.strip-h{flex-direction:column;align-items:flex-start}
- .prow{grid-template-columns:68px 1fr;gap:14px}.prow img{width:68px;height:68px}
- .salons{grid-template-columns:1fr}
- .form .two{grid-template-columns:1fr}
-}
-@media (max-width:700px){.strip,.strip .pair{grid-template-columns:1fr;width:calc(100% - 40px)}.strip .pair{width:auto}.strip figure:first-child{grid-row:auto}.strip figure:first-child .ph{height:auto!important}.strip figure:first-child img{height:auto!important;aspect-ratio:4/3}.strip img[style]{aspect-ratio:4/3!important}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -243,112 +275,109 @@ html:not(.js) .pin{position:relative}
  </div>
 </section>
 
+<section class="mq" aria-label="Marki, z którymi pracujemy"><div class="wrap">
+<p class="mq-l">Marki, z którymi pracujemy</p>
+<div class="mq-v"><div class="mq-t"><ul><li>Oknoplast</li><li>Wiśniowski</li><li>Porta</li><li>Anwis</li><li>Aluhaus</li><li>Polskone</li><li>Oknoplast</li><li>Wiśniowski</li><li>Porta</li><li>Anwis</li><li>Aluhaus</li><li>Polskone</li></ul><ul aria-hidden="true"><li>Oknoplast</li><li>Wiśniowski</li><li>Porta</li><li>Anwis</li><li>Aluhaus</li><li>Polskone</li><li>Oknoplast</li><li>Wiśniowski</li><li>Porta</li><li>Anwis</li><li>Aluhaus</li><li>Polskone</li></ul></div></div>
+</div></section>
+
 <section class="sec">
- <div class="wrap intro">
-  <h2 class="rv">Autoryzowany przedstawiciel Oknoplast w Inowrocławiu i okolicach. Od ponad 15 lat dobieramy, mierzymy i montujemy stolarkę u Państwa w domu.</h2>
-  <dl class="facts rv">
-   <div><dt>Salony</dt><dd>Inowrocław i Barcin</dd></div>
-   <div><dt>Pomiar</dt><dd>bezpłatny, razem z wyceną</dd></div>
-   <div><dt>Montaż</dt><dd>nowoczesne techniki montażu</dd></div>
-   <div><dt>Po montażu</dt><dd>serwis okien, drzwi, rolet i bram</dd></div>
-  </dl>
- </div>
+<div class="wrap intro">
+<h2 class="rv"><b>Od ponad 15 lat</b> dobieramy, mierzymy i montujemy okna, drzwi i rolety w domach Inowrocławia, Barcina i okolic.</h2>
+<dl class="facts">
+<div><dt>Oknoplast</dt><dd>autoryzowany przedstawiciel</dd></div>
+<div><dt>Salony</dt><dd>Inowrocław i Barcin</dd></div>
+<div><dt>Pomiar</dt><dd>bezpłatny, razem z wyceną</dd></div>
+<div><dt>Po montażu</dt><dd>serwis okien, drzwi i rolet</dd></div>
+</dl>
+</div>
 </section>
 
 <section class="sec white" id="oferta">
- <div class="wrap">
-  <div class="of-head"><h2 class="rv">Wszystko, co zamyka i otwiera dom</h2><p class="lead">Okna, drzwi, rolety, bramy, roletki i moskitiery – dobrane w jednym salonie i zamontowane przez jedną ekipę.</p></div>
-  <div class="of">
-   <article class="okna">
-    <figure><img src="img/r21.webp" alt="Łukowe okno narożne w brązowej ramie – realizacja IMAGO" width="1600" height="1200" loading="lazy"></figure>
-    <h3>Okna Oknoplast</h3>
-    <p>Bogaty wybór nowoczesnych okien z Grupy Oknoplast – także łukowe, narożne i duże przeszklenia tarasowe. Pomagamy dobrać profil, szybę i kolor do domu.</p>
-    <div class="lines"><span>Prolux</span><span>Winergetic Premium</span><span>Winergetic Premium Passive</span><span>Platinium Evolution</span><span>Koncept</span></div>
-   </article>
-   <div class="plist">
-    <div class="prow"><img src="img/drzwi.webp" alt="" width="400" height="250" loading="lazy"><div><h3>Drzwi</h3><p>Zewnętrzne i wewnętrzne sprawdzonych marek, m.in. Porta – bo najważniejsze jest bezpieczeństwo bliskich.</p></div></div>
-    <div class="prow"><img src="img/rolety.webp" alt="" width="400" height="250" loading="lazy"><div><h3>Rolety</h3><p>Dobrze dobrana roleta chroni przed mrozem, słońcem i intruzami.</p></div></div>
-    <div class="prow"><img src="img/bramy.webp" alt="" width="200" height="250" loading="lazy"><div><h3>Bramy garażowe</h3><p>Bramy Wiśniowski: bezpieczeństwo, trwałość i estetyka.</p></div></div>
-    <div class="prow"><img src="img/roletki.webp" alt="" width="200" height="250" loading="lazy"><div><h3>Roletki i żaluzje</h3><p>Chronią przed słońcem i dają wnętrzu intymność.</p></div></div>
-    <div class="prow"><img src="img/moskitiery.webp" alt="" width="200" height="250" loading="lazy"><div><h3>Moskitiery</h3><p>Skuteczna ochrona okien i drzwi przed owadami.</p></div></div>
-   </div>
-  </div>
- </div>
+<div class="wrap">
+<div class="of-h"><h2 class="rv">Co montujemy</h2><p class="lead">Wszystko, co zamyka i otwiera dom – dobrane w jednym salonie i zamontowane przez jedną ekipę.</p></div>
+<div class="of">
+<ul class="ofl" id="ofl">
+<li class="ofr on" data-i="0" tabindex="0"><img class="mimg" src="img/o-wnetrze.webp" alt="Salon z dużym oknem tarasowym" width="1152" height="864" loading="lazy"><h3>Okna <small>Oknoplast</small></h3><p>Duże przeszklenia, okna narożne, łukowe i tarasowe. Pomagamy dobrać profil, szybę i kolor do domu i do budżetu.</p><div class="tags"><span>Prolux</span><span>Winergetic Premium</span><span>Winergetic Premium Passive</span><span>Platinium Evolution</span><span>Koncept</span></div></li>
+<li class="ofr" data-i="1" tabindex="0"><img class="mimg" src="img/o-drzwi.webp" alt="Antracytowe drzwi wejściowe" width="1152" height="864" loading="lazy"><h3>Drzwi <small>zewnętrzne i wewnętrzne</small></h3><p>Drzwi wejściowe i wewnętrzne sprawdzonych marek, m.in. Porta – bo najważniejsze jest bezpieczeństwo bliskich.</p></li>
+<li class="ofr" data-i="2" tabindex="0"><img class="mimg" src="img/o-rolety.webp" alt="Rolety zewnętrzne na elewacji" width="1152" height="864" loading="lazy"><h3>Rolety <small>zewnętrzne</small></h3><p>Chronią przed mrozem, słońcem i intruzami. Montujemy je w nowych i w wymienianych oknach.</p></li>
+<li class="ofr" data-i="3" tabindex="0"><img class="mimg" src="img/o-brama.webp" alt="Brama segmentowa w antracycie" width="1152" height="864" loading="lazy"><h3>Bramy garażowe <small>Wiśniowski</small></h3><p>Bramy segmentowe Wiśniowski: bezpieczeństwo, trwałość i estetyka, z montażem.</p></li>
+<li class="ofr" data-i="4" tabindex="0"><img class="mimg" src="img/o-sypialnia.webp" alt="Plisa w oknie sypialni" width="1152" height="864" loading="lazy"><h3>Roletki i żaluzje <small>Anwis</small></h3><p>Osłony okienne do każdego pokoju: chronią przed słońcem i dają wnętrzu intymność.</p></li>
+<li class="ofr" data-i="5" tabindex="0"><h3>Moskitiery</h3><p>Ochrona okien i drzwi przed owadami – latem okno może zostać otwarte.</p></li>
+</ul>
+<figure class="ofig" id="ofig" aria-hidden="true"><img data-i="0" class="on" src="img/o-wnetrze.webp" alt="" width="1152" height="864" loading="lazy" style=""><img data-i="1" class="" src="img/o-drzwi.webp" alt="" width="1152" height="864" loading="lazy" style=""><img data-i="2" class="" src="img/o-rolety.webp" alt="" width="1152" height="864" loading="lazy" style=""><img data-i="3" class="" src="img/o-brama.webp" alt="" width="1152" height="864" loading="lazy" style=""><img data-i="4" class="" src="img/o-sypialnia.webp" alt="" width="1152" height="864" loading="lazy" style=""><img data-i="5" class="" src="img/o-sypialnia.webp" alt="" width="1152" height="864" loading="lazy" style="object-position:30% 50%"><figcaption>Wizualizacje poglądowe</figcaption></figure>
+</div>
+</div>
 </section>
 
-<section class="sec dark">
- <div class="wrap eve">
-  <div>
-   <h2 class="rv">Wieczorem okno ma <em>trzymać ciepło</em>, a nie wpuszczać zimno</h2>
-   <p class="lead" style="margin-top:20px">Dlatego zaczynamy od pomiaru u Państwa: sprawdzamy otwór, ścianę i to, od której strony wieje. Dopiero potem dobieramy okno, roletę i sposób montażu.</p>
-   <div class="trio">
-    <p><b>Mróz.</b>Rolety zewnętrzne i ciepły montaż ograniczają straty ciepła.</p>
-    <p><b>Słońce.</b>Roletki i żaluzje Anwis chronią wnętrze w upalne popołudnia.</p>
-    <p><b>Spokój.</b>Solidne okucia i drzwi zewnętrzne to bezpieczeństwo domowników.</p>
-   </div>
-  </div>
-  <figure class="rv"><img src="img/r22.webp" alt="Widok przez okno łukowe od środka domu" width="1600" height="1200" loading="lazy"><figcaption>Okno łukowe od środka – realizacja IMAGO</figcaption></figure>
- </div>
+<section class="sec dark" id="proces">
+<div class="wrap">
+<div class="pr-h"><h2 class="rv">Od pomiaru do&nbsp;serwisu</h2><p class="lead">Jedna firma prowadzi całą wymianę: doradza, mierzy, montuje i wraca, gdy po latach coś trzeba poprawić.</p></div>
+<ol class="steps" id="steps">
+<li><h3>Salon albo telefon</h3><p>Zapraszamy do salonu w Inowrocławiu lub Barcinie – doradzimy przy wyborze okien, drzwi i rolet.</p></li>
+<li><h3>Bezpłatny pomiar</h3><p>Przyjeżdżamy, mierzymy otwory i sprawdzamy ściany, zanim cokolwiek wycenimy.</p></li>
+<li><h3>Wycena</h3><p>Dostają Państwo wycenę dla wybranej linii i koloru.</p></li>
+<li><h3>Montaż i serwis</h3><p>Montujemy nowoczesnymi technikami, a po latach konserwujemy i naprawiamy.</p></li>
+</ol>
+</div>
 </section>
 
 <section class="sec" id="realizacje">
- <div class="wrap strip-h"><h2 class="rv">Realizacje z naszej okolicy</h2></div>
- <div class="strip" id="strip">
-  <figure><div class="ph" style="height:calc(100% - 52px)"><img style="height:100%" src="img/r14.webp" alt="Antracytowe przeszklenie narożne domu" width="1600" height="1200" loading="lazy"></div><figcaption><b>Przeszklenie narożne</b><span>antracytowe ramy</span></figcaption></figure>
-  <figure><div class="ph"><img src="img/r24.webp" alt="Narożne okno w brązowej ramie" width="1000" height="750" loading="lazy"></div><figcaption><b>Okno narożne</b><span>okleina drewnopodobna</span></figcaption></figure>
-  <figure><div class="ph"><img src="img/r23.webp" alt="Dom z łukowym oknem" width="1000" height="750" loading="lazy"></div><figcaption><b>Okno łukowe</b><span>dom jednorodzinny</span></figcaption></figure>
-  <div class="pair">
-   <figure><div class="ph"><img src="img/r32.webp" alt="Budynek z łukowymi oknami i bramami garażowymi" width="1000" height="750" loading="lazy"></div><figcaption><b>Okna łukowe i bramy</b><span>budynek mieszkalny</span></figcaption></figure>
-   <figure><div class="ph"><img src="img/r31.webp" alt="Budynek wielorodzinny z nowymi oknami" width="1000" height="750" loading="lazy" style="aspect-ratio:16/9"></div><figcaption><b>Budynek wielorodzinny</b><span>okna i drzwi balkonowe</span></figcaption></figure>
-  </div>
- </div>
+<div class="wrap">
+<div class="re-h"><h2 class="rv">Nasze montaże</h2><p class="lead">Zdjęcia z realizacji IMAGO w okolicy – takie, jakie zrobiliśmy w dniu odbioru.</p></div>
+<div class="rg">
+<figure class="big"><div class="ph"><img src="img/r21.webp" alt="Łukowe okno narożne w brązowej ramie" width="1600" height="1200" loading="lazy"></div><figcaption><b>Okno łukowe narożne</b><span>okleina drewnopodobna</span></figcaption></figure>
+<figure class="sm"><div class="ph"><img src="img/r14.webp" alt="Antracytowe przeszklenie narożne domu" width="1600" height="1200" loading="lazy"></div><figcaption><b>Przeszklenie narożne</b><span>antracyt</span></figcaption></figure>
+<figure class="sm"><div class="ph"><img src="img/r32.webp" alt="Budynek z łukowymi oknami i bramami garażowymi" width="1000" height="750" loading="lazy"></div><figcaption><b>Okna łukowe i bramy</b><span>budynek mieszkalny</span></figcaption></figure>
+<figure class="wide"><div class="ph"><img src="img/r31.webp" alt="Budynek wielorodzinny z nowymi oknami" width="1000" height="750" loading="lazy" style="object-position:50% 60%"></div><figcaption><b>Budynek wielorodzinny</b><span>okna i drzwi balkonowe</span></figcaption></figure>
+</div>
+</div>
 </section>
 
 <section class="sec white" id="serwis">
- <div class="wrap srv">
-  <div><h2 class="rv">Serwis także <em>po latach</em></h2><p class="lead" style="margin-top:18px">Konserwujemy i naprawiamy stolarkę okienną i drzwiową – okna oraz drzwi zewnętrzne i wewnętrzne.</p></div>
-  <ul class="slist">
-   <li>Montaż bram, drzwi i okien oraz ich przeróbki</li>
-   <li>Dodatkowe okucia, np. klamki z kluczem</li>
-   <li>Wymiana wszystkich rodzajów szyb zespolonych</li>
-   <li>Montaż nawietrzników okiennych</li>
-   <li>Montaż i naprawy rolet, moskitier i żaluzji</li>
-   <li>Konserwacja okien i drzwi</li>
-  </ul>
- </div>
- <div class="wrap brands"><small>Marki, z którymi pracujemy</small><span>Oknoplast</span><span>Wiśniowski</span><span>Porta</span><span>Anwis</span><span>Aluhaus</span><span>Polskone</span></div>
+<div class="wrap srv">
+<div><h2 class="rv">Serwis <em>po latach</em></h2><p class="lead" style="margin-top:20px">Konserwujemy i naprawiamy stolarkę okienną i drzwiową.</p><p style="margin-top:26px"><a class="lnk" href="#pomiar">Zgłoś naprawę <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p></div>
+<ul class="sl">
+<li><b>Konserwacja i naprawa</b><span>Okna oraz drzwi zewnętrzne i wewnętrzne.</span></li>
+<li><b>Montaż i przeróbki</b><span>Bramy, drzwi i okna oraz ich przeróbki.</span></li>
+<li><b>Dodatkowe okucia</b><span>Na przykład klamki z kluczem.</span></li>
+<li><b>Szyby zespolone</b><span>Wymiana wszystkich rodzajów szyb.</span></li>
+<li><b>Nawietrzniki</b><span>Montaż w istniejących oknach.</span></li>
+<li><b>Rolety, moskitiery, żaluzje</b><span>Montaż i naprawy.</span></li>
+</ul>
+</div>
 </section>
 
 <section class="sec kont" id="kontakt">
- <div class="wrap kgrid">
-  <div>
-   <h2 class="rv">Zapraszamy do salonów w <em>Inowrocławiu i Barcinie</em></h2>
-   <p class="lead" style="margin-top:18px;color:#d3d8da">W salonie doradzimy przy wyborze okien, drzwi, rolet i bram. Pomiar i wycenę umówimy od razu.</p>
-   <div class="salons">
-    <div class="salon"><h3>Inowrocław</h3><p>al. Niepodległości 80 B<br>88-100 Inowrocław</p><a class="t" href="tel:+48523832256">52 383 22 56</a><br><a class="m" href="https://www.google.com/maps/search/?api=1&amp;query=al.+Niepodleg%C5%82o%C5%9Bci+80B+Inowroc%C5%82aw" target="_blank" rel="noopener">Wyznacz trasę <svg class="arr" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-    <div class="salon"><h3>Barcin</h3><p>ul. Słowackiego 28<br>88-190 Barcin</p><a class="t" href="tel:+48523832584">52 383 25 84</a><br><a class="m" href="https://www.google.com/maps/search/?api=1&amp;query=ul.+S%C5%82owackiego+28+Barcin" target="_blank" rel="noopener">Wyznacz trasę <svg class="arr" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
-   </div>
-  </div>
-  <form class="form" id="pomiar" onsubmit="event.preventDefault();this.querySelector('small').textContent='Dziękujemy – oddzwonimy, żeby ustalić termin pomiaru.'">
-   <h3>Bezpłatny pomiar i wycena</h3>
-   <p>Zostaw numer – oddzwonimy i ustalimy termin.</p>
-   <div class="two"><div><label for="f1">Imię</label><input id="f1" autocomplete="given-name"></div><div><label for="f2">Telefon</label><input id="f2" type="tel" autocomplete="tel" required></div></div>
-   <label for="f3">Miejscowość</label><input id="f3">
-   <label for="f4">Co wymieniamy?</label><select id="f4"><option>Okna</option><option>Drzwi</option><option>Rolety</option><option>Bramę garażową</option><option>Roletki lub żaluzje</option><option>Moskitiery</option><option>Serwis / naprawa</option></select>
-   <label for="f5">Wiadomość</label><textarea id="f5" placeholder="np. 6 okien w domu z lat 90."></textarea>
-   <button class="btn btn-o" type="submit">Umów pomiar</button>
-   <small>Odpowiadamy w godzinach pracy salonów.</small>
-  </form>
- </div>
+<div class="wrap kgrid">
+<div>
+<h2 class="rv">Zapraszamy do&nbsp;salonów</h2>
+<p class="lead" style="margin-top:18px;color:#c3cacc">Doradzimy przy wyborze okien, drzwi, rolet i bram. Pomiar i wycenę umówimy od razu.</p>
+<div class="salons">
+<div class="salon"><h3>Inowrocław</h3><p>al. Niepodległości 80 B<br>88-100 Inowrocław</p><a class="t" href="tel:+48523832256">52 383 22 56</a><br><a class="m" href="https://www.google.com/maps/search/?api=1&amp;query=al.+Niepodleg%C5%82o%C5%9Bci+80B+Inowroc%C5%82aw" target="_blank" rel="noopener">Wyznacz trasę <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+<div class="salon"><h3>Barcin</h3><p>ul. Słowackiego 28<br>88-190 Barcin</p><a class="t" href="tel:+48523832584">52 383 25 84</a><br><a class="m" href="https://www.google.com/maps/search/?api=1&amp;query=ul.+S%C5%82owackiego+28+Barcin" target="_blank" rel="noopener">Wyznacz trasę <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+</div>
+<p class="mail">E-mail: <a href="mailto:info@oknadrzwirolety.com">info@oknadrzwirolety.com</a></p>
+</div>
+<form class="form" id="pomiar" onsubmit="event.preventDefault();this.querySelector('small').textContent='Dziękujemy – oddzwonimy, żeby ustalić termin pomiaru.'">
+<h3>Bezpłatny pomiar i wycena</h3>
+<p>Zostaw numer – oddzwonimy i ustalimy termin.</p>
+<div class="two"><div><label for="f1">Imię</label><input id="f1" autocomplete="given-name"></div><div><label for="f2">Telefon</label><input id="f2" type="tel" autocomplete="tel" required></div></div>
+<label for="f3">Miejscowość</label><input id="f3">
+<label for="f4">Co wymieniamy?</label><select id="f4"><option>Okna</option><option>Drzwi</option><option>Rolety</option><option>Bramę garażową</option><option>Roletki lub żaluzje</option><option>Moskitiery</option><option>Serwis / naprawa</option></select>
+<label for="f5">Wiadomość</label><textarea id="f5" placeholder="np. 6 okien w domu z lat 90."></textarea>
+<button class="btn btn-o" type="submit">Umów bezpłatny pomiar</button>
+<small>Odpowiadamy w godzinach pracy salonów.</small>
+</form>
+</div>
 </section>
 </main>
 
 <footer class="foot">
- <div class="wrap">
-  <a class="brand" href="#top"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13V4h9M19 4h9v9M4 19v9h9" fill="none" stroke="#c9cfd1" stroke-width="3.4"/><path d="M28 19v9h-9" fill="none" stroke="#ff6333" stroke-width="3.4"/></svg><b>IMAGO</b></a>
-  <nav><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#serwis">Serwis</a><a href="#kontakt">Salony</a><a href="mailto:info@oknadrzwirolety.com">info@oknadrzwirolety.com</a></nav>
-  <span>IMAGO okna drzwi rolety · NIP [uzupełnić]</span>
- </div>
+<div class="wrap">
+<a class="brand" href="#top"><svg class="mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13V4h9M19 4h9v9M4 19v9h9" fill="none" stroke="#c9cfd1" stroke-width="3.4"/><path d="M28 19v9h-9" fill="none" stroke="#ff6333" stroke-width="3.4"/></svg><b>IMAGO</b></a>
+<nav><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="#serwis">Serwis</a><a href="#kontakt">Salony</a><a href="mailto:info@oknadrzwirolety.com">info@oknadrzwirolety.com</a></nav>
+<span>IMAGO okna drzwi rolety · NIP [uzupełnić]</span>
+</div>
 </footer>
 <div class="mbar"><a class="btn btn-g" href="tel:+48523832256">Zadzwoń</a><a class="btn btn-o" href="#pomiar">Bezpłatny pomiar</a></div>
 
@@ -385,7 +414,16 @@ else if(mob){
 }
 /* pasek mobilny dopiero pod hero */
 const ph=()=>document.body.classList.toggle('past-hero',hero.getBoundingClientRect().bottom<innerHeight*.5);addEventListener('scroll',ph,{passive:true});ph();
-/* galeria */
+/* oferta: aktywny wiersz */
+const ofl=document.getElementById('ofl'),ofig=document.getElementById('ofig');
+if(ofl&&ofig){const rows=[...ofl.querySelectorAll('.ofr')],ims=[...ofig.querySelectorAll('img')];
+ const act=i=>{rows.forEach((r,k)=>r.classList.toggle('on',k===i));ims.forEach((m,k)=>m.classList.toggle('on',k===i))};
+ rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>act(i));r.addEventListener('focus',()=>act(i))});
+ if('IntersectionObserver' in window&&matchMedia('(min-width:981px)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)act(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});rows.forEach(r=>io.observe(r))}}
+/* proces: etapy zapalane po kolei */
+const st=[...document.querySelectorAll('#steps li')];
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=st.indexOf(e.target);setTimeout(()=>e.target.classList.add('in'),i*220);io2.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});st.forEach(e=>io2.observe(e))}else st.forEach(e=>e.classList.add('in'));
+
 
 /* odsłanianie */
 const rv=[...document.querySelectorAll('.rv')];let hit=false;
