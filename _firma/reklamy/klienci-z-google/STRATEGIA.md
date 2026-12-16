@@ -195,3 +195,18 @@ Wnioski do oferty:
 4. Co robimy = to, co wpisują klienci: podstrony „usługa + miasto” z cennikiem orientacyjnym (np. „Remont łazienki Radom – ile kosztuje”), opinie, zdjęcia realizacji.
 5. Argument cenowy: jeden klik w reklamie 20–50 zł; 549 zł = ok. 15–25 klików, a pozycja zostaje.
 6. Dodatek: widoczność w ChatGPT/AI (mamy audyt GEO).
+
+## 16.12.2026 – OFERTA v3 (decyzja Daniela: prosto, bez gwiazdek) – OBOWIĄZUJE
+Zastępuje pakiet założycielski (0 zł dla 10 firm, 90 dni, min. 6 mies.).
+- Wizytówka 249 · Wizytówka + strona 549 (polecany) · Pełny pakiet 990 zł netto/mies. (reklamy + widoczność w ChatGPT/AI)
+- 0 zł na start · umowa miesięczna (miesięczne wypowiedzenie) · 30 dni gwarancji zwrotu 100% za pierwszy miesiąc
+- Strona przechodzi na klienta po 12 mies. albo wykup 2 500 zł (tylko w FAQ/umowie). Jedna firma z branży na miasto – tylko w FAQ.
+- Strona oferty /klienci-z-google/ przerobiona (nagłówek „Masz wizytówkę w Google, a telefon milczy?”), karta na głównej i ramka na stronie budowlanej też.
+- Grafiki v3: grafiki/*-v3.png, publiczne p/reklamy-kzg/*-v3.jpg; rolki R1/R2 z nową planszą (KZG-R1-v3.mp4, KZG-R2-v3.mp4).
+- Nowy formularz Meta 2775698612863294 (ta sama treść pytań, nowy opis: od 249 zł, 0 zł start, umowa miesięczna, 30 dni zwrotu).
+- Reklamy v3 (wstrzymane, zestaw 120254079734030787):
+  K1 120254094768790787 · K2 120254094769270787 · K3 120254094769430787 · K4 120254094770010787
+  K5 120254094770160787 · K6 120254094770630787 · R1 120254094771880787 · R2 120254094772520787
+- Stare reklamy v2 (K1–K6, R1, R2 z pakietem założycielskim) zostają wstrzymane – NIE włączać.
+- Start 7.01 (za zgodą Daniela): v3 K3, K6, K1, K2 (+ ewentualnie R1 jako test).
+- Prawnik: zapisy o 30 dniach zwrotu, miesięcznym wypowiedzeniu i własności strony.
