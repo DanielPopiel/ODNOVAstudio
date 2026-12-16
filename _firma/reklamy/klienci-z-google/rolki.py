@@ -31,9 +31,9 @@ h1{{font:800 96px/1.05 Sora;margin-bottom:44px}}
 .l{{position:absolute;left:84px;right:84px;top:1150px;font:700 50px Sora;padding:34px 40px;border-radius:28px;
 background:linear-gradient(90deg,#9B80FF,#3FA6D8 55%,#10D9C0);color:#0C0C12;text-align:center}}
 .b{{position:absolute;left:84px;top:1330px;font:700 40px Sora;color:#fff}}.b span{{color:#8FE9CF}}</style>
-<div class="w"><p class="p">Pakiet założycielski · 10 miejsc</p><h1>{h1}</h1>
-<p class="big g">0&nbsp;zł na start</p><p class="s">potem 549&nbsp;zł netto/mies.<br>strona + wizytówka Google + opinie</p>
-<p class="s">Jedna firma z branży na miasto.</p></div>
+<div class="w"><p class="p">Pozycjonowanie wizytówki Google</p><h1>{h1}</h1>
+<p class="big g">od 249&nbsp;zł</p><p class="s">netto/mies. · 0&nbsp;zł na start<br>umowa miesięczna</p>
+<p class="s">30 dni gwarancji zwrotu pieniędzy.</p></div>
 <div class="l">Zostaw numer – oddzwonię</div><p class="b">ODNOVA<span>°</span>studio</p>"""
 
 def png(html, out, transparent=False):
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     caps = {
         "n1": "Ktoś właśnie szuka firmy od remontu.",
         "n2": "Google pokazuje 3&nbsp;firmy.<br>Twojej tu nie ma?",
-        "n3": "Strona + wizytówka + opinie.<br>Robię to za Ciebie.",
+        "n3": "Wizytówka + strona + opinie.<br>Robię to za Ciebie.",
         "n4": "Styczeń.<br>Na budowach cisza.",
         "n5": "W marcu klienci już wybrali wykonawcę.<br>W Google.",
     }

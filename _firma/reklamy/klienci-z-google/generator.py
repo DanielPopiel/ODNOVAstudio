@@ -35,30 +35,31 @@ def page(w, h, body):
 # Treść kątów: (plik tła, nagłówek, podtytuł, cena/etykieta, pigułka)
 KATY = {
     "K1-oferta": ("g1.png",
-        'Strona + wizytówka<br>Google + opinie.<br><span class="grad">0 zł na start.<br>549 zł / mies.</span>',
-        "Dla pierwszych 10 firm budowlanych.<br>Jedna firma z branży na miasto.",
-        None, "Pakiet założycielski"),
+        'Pozycjonowanie<br>wizytówki Google<br>+ strona.<br><span class="grad">549 zł / mies.</span>',
+        "0 zł na start. Umowa miesięczna.<br>30 dni gwarancji zwrotu pieniędzy.",
+        None, "Wizytówka + strona"),
     "K2-mapy": ("g2.png",
-        'Klient wpisuje<br>„remont łazienki”.<br><span class="grad">Widzi 3 firmy.<br>Jest Twoja?</span>',
-        "Darmowy audyt: gdzie jesteś w Mapach Google<br>i co poprawić, żeby dzwonili do Ciebie.",
-        ("0 zł na start", "potem 549 zł netto / mies. · 10 pierwszych firm"), "Darmowy audyt"),
+        'Klient wpisuje<br>„remont łazienki”<br>+ Twoje miasto.<br><span class="grad">Jesteś w top 3?</span>',
+        "Ustawiamy wizytówkę i stronę tak,<br>żeby Google pokazywał Twoją firmę.",
+        ("od 249 zł / mies.", "0 zł na start · umowa miesięczna"), "Pozycjonowanie wizytówki Google"),
     "K3-gwarancja": ("g3.png",
-        'Więcej telefonów<br>z Google w&nbsp;90&nbsp;dni.<br><span class="grad">Albo kończysz<br>umowę bez kar.</span>',
-        "Liczymy telefony i trasy z&nbsp;Twojej wizytówki.<br>Raport co miesiąc, czarno na białym.",
-        ("0 zł na start", "potem 549 zł netto / mies. · 10 pierwszych firm"), "Gwarancja 90 dni"),
+        'Masz wizytówkę<br>w Google,<br>a telefon milczy?<br><span class="grad">Naprawimy to.</span>',
+        "Albo oddamy pieniądze: 30 dni gwarancji.<br>Umowa miesięczna, 0 zł na start.",
+        ("od 249 zł / mies.", "netto · rezygnujesz kiedy chcesz"), "30 dni gwarancji zwrotu"),
     "K4-sezon": ("g4.png",
         'Sezon rusza w&nbsp;marcu.<br><span class="grad">Klienci szukają<br>wykonawcy już teraz.</span>',
-        "Strona i wizytówka potrzebują 2–3 miesięcy,<br>żeby zaczęły dzwonić. Zdąż przed wiosną.",
-        ("0 zł na start", "potem 549 zł netto / mies. · 10 pierwszych firm"), "Sezon 2027"),
+        "Wizytówka i strona potrzebują 2–3 miesięcy,<br>żeby zaczęły dzwonić. Zdąż przed wiosną.",
+        ("od 249 zł / mies.", "0 zł na start · 30 dni gwarancji"), "Sezon 2027"),
     "K5-zlecenie": ("g5.png",
-        'Jedna łazienka<br>= 15 000 zł.<br><span class="grad">Abonament<br>= 549 zł / mies.</span>',
-        "Strona, wizytówka Google i opinie w cenie,<br>którą agencje biorą za samą wizytówkę.<br>0 zł na start dla pierwszych 10 firm.",
+        'Jedna łazienka<br>= 15 000 zł.<br><span class="grad">Wizytówka + strona<br>= 549 zł / mies.</span>',
+        "Klik w reklamie Google to 20–50 zł.<br>Miejsce w Mapach zostaje i dzwoni dalej.<br>0 zł na start, 30 dni gwarancji zwrotu.",
         None, "Jedno zlecenie zwraca rok"),
-    "K6-10-miejsc": ("g6.png",
-        'Szukam 10 firm<br>budowlanych.<br><span class="grad">0 zł na start.</span>',
-        "Strona + wizytówka Google + opinie za 549&nbsp;zł/mies.<br>Jedna firma z branży na miasto: kto pierwszy,<br>ten ma swoje miasto.",
-        ("10 miejsc", "potem start 990 zł"), "Pakiet założycielski"),
+    "K6-pakiety": ("g6.png",
+        'Więcej telefonów<br>z Google.<br><span class="grad">Od 249 zł / mies.</span>',
+        "Wizytówka 249 · Wizytówka + strona 549<br>Pełny pakiet z reklamami 990 zł netto/mies.",
+        ("0 zł na start", "umowa miesięczna · 30 dni zwrotu"), "Bez umowy na rok"),
 }
+
 
 def kreacja(key, sq):
     bg, h1, sub, price, pill = KATY[key]
@@ -92,7 +93,7 @@ async def main():
             for sq, (w, h), suf in [(True, (1080, 1080), "1x1"), (False, (1080, 1920), "9x16")]:
                 pg = await b.new_page(viewport={"width": w, "height": h})
                 await pg.set_content(kreacja(key, sq)); await pg.wait_for_timeout(1800)
-                await pg.screenshot(path=str(OUT / f"KZG-{key}-{suf}.png")); await pg.close()
+                await pg.screenshot(path=str(OUT / f"KZG-{key}-{suf}-v3.png")); await pg.close()
                 print("ok", key, suf)
         await b.close()
 
