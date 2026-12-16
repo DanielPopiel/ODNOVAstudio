@@ -3,37 +3,39 @@
 Krótka karta projektu. Czytana na początku każdej rundy poprawek zamiast całej makiety.
 
 ## Klient
-- Firma, miasto, branża, obecna strona: IMAGO (Grupa Imago), salony stolarki w Inowrocławiu (al. Niepodległości 80 B, 52 383 22 56) i Barcinie (ul. Słowackiego 28, 52 383 25 84); autoryzowany przedstawiciel Oknoplast; okna, drzwi, rolety, bramy, roletki i żaluzje, moskitiery + serwis. Strona oknadrzwirolety.com (stary szablon Bootstrap/jQuery, kafle, Roboto, liczniki od 0).
-- Hasło klienta: „Profesjonalizm absolutny”; „Umów się na darmowy pomiar i wycenę”; „ponad 15 lat doświadczenia”.
-- Marki: Oknoplast, Wiśniowski, Porta, Anwis, Aluhaus, Polskone.
-- Wątek: formularz „3 warianty” ze strony ODNOVA (Gmail 1a27db079c4f50eb), 2026-12-16. Status: makieta.
+- Firma, miasto, branża, obecna strona: IMAGO (Grupa Imago), salony stolarki w Inowrocławiu (al. Niepodległości 80 B, 52 383 22 56) i Barcinie (ul. Słowackiego 28, 52 383 25 84); autoryzowany przedstawiciel Oknoplast; okna, drzwi, rolety, bramy Wiśniowski, roletki i żaluzje, moskitiery + serwis. Strona oknadrzwirolety.com (stary szablon Bootstrap, kafle, liczniki od 0).
+- Hasło klienta: „Profesjonalizm absolutny”, „więcej światła, ciepła i ciszy w Twoim domu”, „Umów się na darmowy pomiar i wycenę”, „ponad 15 lat doświadczenia”. Marki: Oknoplast, Wiśniowski, Porta, Anwis, Aluhaus, Polskone.
+- Wątek: formularz „3 warianty” ze strony ODNOVA (Gmail 1a27db079c4f50eb), 2026-12-16. Status: makieta (runda 2).
 
-## Warianty
+## Warianty (runda 2 – zbudowane od zera)
 | Wariant | Pomysł (1 zdanie) | Kroje | Hero / ruch | Status |
 |---|---|---|---|---|
-| w1 „Rama” | Marka+: barwy logo, oferta jako ciemna lista wierszy, realizacje 7/5, formularz pomiaru | Familjen Grotesk + Hanken Grotesk | 4 narożniki znaku IMAGO rozjeżdżają się w ramę okna wokół zdjęcia (CSS, clip-path) | makieta |
-| w2 „Roleta” | 180°: ciemny, filmowy, oferta zygzakiem, proces 1–4, galeria przewijana w bok | Anybody (wdth 118) + IBM Plex Sans | roleta z lamel zwija się w górę i odsłania widok przez okno łukowe (CSS) | makieta |
-| w3 „Pomiar” | Inna opowieść: wszystko prowadzi do darmowego pomiaru, oferta jako tabela-specyfikacja | Brygada 1918 + Schibsted Grotesk | linie wymiarowe szerokość/wysokość rysują się wokół zdjęcia na siatce papieru (SVG liczone JS) | makieta |
+| w1 „Doba” | Marka+: hasło klienta „światło, ciepło, cisza” jako doba w życiu domu | Brygada 1918 (prosty + kursywa) + Albert Sans | r33 przy przewijaniu przechodzi z dnia przez zmierzch w noc, okna zapalają się po kolei (kafelki światła l0–l9 liczone z jasności szyby – ramy i balustrady zostają ciemne), łuk słońca w rogu; telefon: gra sam w pętli z powrotem przez świt | makieta |
+| w2 „Lamele” | 180°: ciemny, filmowy, techniczny | Schibsted Grotesk + Newsreader italic + IBM Plex Sans | zewnętrzna roleta CSS: najpierw szczeliny między lamelami, potem pancerz zwija się w skrzynkę i odsłania r22 (widok przez okno łukowe); telefon: gra sam 4 s | makieta |
+| w3 „Montaż” | Inna opowieść: droga klienta od pomiaru do gotowego okna | Familjen Grotesk + EB Garamond italic + Hanken Grotesk | time-lapse budowy r11 → r12 → r14 odsłaniany pionową linią słupka (clip-path), podpis „etap X z 3”; telefon: pętla | makieta |
 
 ## Paleta (z materiału klienta)
-- z CSS klienta: grafit #424a4d / #535a5f, szary #7e878b, pomarańcz #ff6333
-- w1: tło --bg #e8e9e8 (chłodna szarość zamiast kremu – detektor impeccable), tekst --ink #262c2f, ciemne sekcje --dark #23292c, akcent --or #ff6333, akcent tekstowy --or-t #a8380f
-- w2: tło --bg #121516, jasne sekcje --light #eeede8, akcent --or #ff6a3d
-- w3: papier --paper #fbfbf8, granat --ink #1c2836 / --navy #18222e, akcent --or #ef5a2a, tekstowy --or-t #b23d14
+- marka (CSS klienta): grafit #424a4d, pomarańcz #ff6333
+- w1: papier --paper #f4f3ef, biel --white #fbfbf9, tekst --ink #20262a, ciemne --dark #1e2427, kontakt --gr #424a4d, akcent --or #ff6333
+- w2: antracyt #15191b / #1d2326, jasne #efeee9, akcent #ff6333 (tekst na jasnym #b8401a)
+- w3: papier #f6f5f1, grafit #24292b, ciemne #2a3033, akcent #ff6333 (tekst #b8401a)
 
 ## Układ
-- w1: hero split → oferta (lista wierszy, ciemna) → realizacje 7/5 + 4 miniatury → serwis (ciemny) → dwa salony → formularz pomiaru (grafit) → stopka
-- w2: hero pełny ekran → oferta zygzak + 3 mniejsze → proces 1–4 (ciemny) → galeria w bok → serwis → kontakt z kartami salonów
-- w3: hero z rysunkiem wymiarowym → pasek „pomiar bezpłatny” → tabela produktów → realizacje mozaika (granat) → serwis → salony
-- Znak IMAGO odrysowany jako SVG (viewBox 0 0 47 63), nazwa składana krojem wariantu.
+- w1: hero doba → wstęp + fakty (dl) → oferta: Okna Oknoplast duże + lista 5 produktów z miniaturami → ciemna „wieczór” (mróz/słońce/spokój + r22) → realizacje 7/5 → serwis + marki → kontakt grafit z formularzem → stopka
+- w2: hero roleta → oferta jako ciemna lista-specyfikacja (miniatura przy najechaniu) → jasna „Rolety, które znikają w skrzynce” → ciemna galeria → serwis → pas marek → kontakt → stopka
+- w3: hero montaż → „Jak to wygląda” 4 etapy na osi → „Co montujemy” → ciemne realizacje → serwis → marki → kontakt
+- Znak IMAGO odrysowany jako SVG (4 narożniki, prawy dolny pomarańczowy), nazwa składana krojem wariantu.
 
 ## Odrzucone i dlaczego
-- Pas liczb z „O nas” (1500 klientów, 7000 produktów, 10 mld) pominięty – liczniki od 0 i nieweryfikowalne; „ponad 15 lat” tylko w zdaniu.
-- Zdjęcia montażu z ludźmi (r11, r12) tylko z daleka, bez twarzy.
+- Runda 1 (Rama / Roleta / Pomiar) – Daniel: „oklepane, z błędami” (W1: pas marek łamał się i dotykał krawędzi, W2: podpisy zdjęć wychodziły za ekran na telefonie). Zbudowane od nowa.
+- Hero „okno otwiera się, kamera wjeżdża” – zajęte przez Oknonet W2.
+- Galeria przewijana w bok (W1) – kontrola zgłaszała podpisy poza ekranem; zamieniona na siatkę 7/5.
+- r13 – widać twarz montera; pominięte. Liczby z „O nas” (liczniki od 0) – pominięte.
 
 ## Uwagi Daniela i klienta (najnowsze na górze)
+- 2026-12-16 (runda 2): „strony muszą robić efekt wow i się wyróżniać, nie mogą wyglądać jak oklepane strony z AI; dopracowane, bez błędów”.
 - 2026-12-16: pierwsza wersja trzech wariantów z formularza.
 
 ## Pliki
-- Zdjęcia ze strony klienta (realizacje 1000×750, kafle oferty 200–600 px – małe, przy wdrożeniu poprosić o oryginały i logo w wektorze).
-- Skrypty robocze: /home/jarvis/odnova-makiety/szkice/_okn/skr (prep.py – korekta i webp, shot.py – zrzuty, prez.py – miniatury i QR).
+- Zdjęcia ze strony klienta (realizacje 1000×750, kafle oferty 200–600 px – małe; przy wdrożeniu poprosić o oryginały i logo w wektorze).
+- Skrypty: /home/jarvis/odnova-makiety/szkice/_okn/skr – prep2.py (korekta, webp, ×1,6 dla kadrów hero), swiatla.py (kafelki światła W1), shot2.py (zrzuty), prez2.py (miniatury, QR, og.jpg). Fakty: szkice/_okn/fakty.md.
