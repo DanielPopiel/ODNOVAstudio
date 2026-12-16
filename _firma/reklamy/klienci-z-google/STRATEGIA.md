@@ -1,4 +1,4 @@
-# Kampania Meta „Klienci z Google” – test 7–21.01.2027
+# Kampania Meta „Klienci z Google” – test 5–19.01.2027
 
 Oferta: abonament dla firm budowlanych i wykończeniowych. Mapa 249 zł, **Telefon 549 zł (rekomendowany)**, Lider 990 zł/mies. netto; start 490 / 990 / 1990 zł; min. 6 mies., potem z miesiąca na miesiąc; gwarancja 90 dni (brak wzrostu telefonów i tras z wizytówki → kolejny miesiąc gratis). Biznesplan: https://claude.ai/artifact/KKEJJm17ccmwGx7H8h19ew
 
@@ -126,7 +126,7 @@ Obsługa leada (bez tego KPI nie ma sensu):
 
 ## 6. Stan na koncie Meta (15.12.2026)
 - Kampania: **120254079732110787** „ODNOVA – Klienci z Google – test kątów (I 2027)”, cel Potencjalni klienci, CBO 40 zł/dzień, WSTRZYMANA.
-- Zestaw: **120254079734030787** „KZG – PL 25–65 Advantage+ – 7–21.01”, start 7.01.2027 7:00, koniec 21.01.2027 7:00, formularz na stronie ODNOVAstudio, WSTRZYMANY.
+- Zestaw: **120254079734030787** „KZG – PL 25–65 Advantage+ – 7–21.01”, start 5.01.2027 0:00, koniec 19.01.2027 0:00 (przesunięte 16.12 na prośbę Daniela), formularz na stronie ODNOVAstudio, WSTRZYMANY.
 - Formularz: **2101184614618323** „Klienci z Google – 3 pytania (I 2027)” (branża, miasto, ile zleceń więcej + imię i telefon; ekran powitalny z ceną 549 zł; prosty, bez „większej intencji”).
 - Reklamy (WSTRZYMANE, grafika 1:1, przycisk „Zarejestruj się”, dodatki AI Mety wyłączone): K1 120254079821490787, K2 120254079830270787, K3 120254079832670787, K4 120254079835090787, K5 120254079837660787. Wersje 9:16 są w `grafiki/` (Meta sama dopasuje 1:1 do Stories; ręczne dopięcie 9:16 w Menedżerze reklam – opcjonalnie).
 - Włączenie: 6.01 wieczorem Daniel (albo Claude po „tak”) włącza kampanię, zestaw i 4–5 reklam. Bez włączenia nic się nie wyda, nawet po 7.01.
@@ -220,4 +220,4 @@ Zastępuje pakiet założycielski (0 zł dla 10 firm, 90 dni, min. 6 mies.).
 - Formularz Meta v3: testowy lead (Lead Ads Testing Tool) policzony przez panel JARVIS-a, potem usunięty.
 - Próbny audyt: „remont łazienki Radom” – pierwsza trójka ma 1–8 opinii (słaba konkurencja w mniejszych miastach = mocny argument); PDF: Documents\Claude\ODNOVA-audyty-PDF\PRZYKLAD Radom – audyt wizytówki Google.pdf (pola „–” nie sprawdzane).
 - Kalendarz: przypomnienie 6.01 9:00 „zgoda na start”.
-- UWAGA: Ischgl 9–16.01 nachodzi na kampanię 7–21.01 – decyzja Daniela: przesunąć start albo oddzwaniać z wyjazdu.
+- Decyzja Daniela 16.12: start 5.01 (zestaw 5–19.01, przypomnienie w kalendarzu 4.01 18:00). Ischgl 9–16.01 wypada w trakcie – leady oddzwaniane z wyjazdu.
