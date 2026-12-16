@@ -210,3 +210,7 @@ Zastępuje pakiet założycielski (0 zł dla 10 firm, 90 dni, min. 6 mies.).
 - Stare reklamy v2 (K1–K6, R1, R2 z pakietem założycielskim) USUNIĘTE 16.12 na prośbę Daniela. W zestawie zostały tylko reklamy v3.
 - Start 7.01 (za zgodą Daniela): v3 K3, K6, K1, K2 (+ ewentualnie R1 jako test).
 - Umowa: decyzja Daniela 16.12 – piszemy sami (bez prawnika), gdy pojawią się pierwsi klienci; ma zawierać 30 dni zwrotu (tylko 1. miesiąc), miesięczne wypowiedzenie, stronę na licencji do 12 mies. / wykup 2 500 zł, wizytówkę jako własność klienta, brak gwarancji pozycji.
+
+## 16.12.2026 – oferta ujednolicona na całej stronie (decyzja Daniela)
+- „Pozycjonowanie lokalne od 199 zł” zastąpione abonamentem „Klienci z Google” od 249 zł (249/549/990, 0 zł start, umowa miesięczna, 30 dni zwrotu) na głównej (karta 03), w kalkulatorze, na stronach miast, branż i 4 wpisach bloga. Karta 06 usunięta (zlana z 03). Wizytówka jednorazowo 349 zł zostaje.
+- Strona /klienci-z-google/ lekko ogólniejsza (tytuł bez „budowlanych”, opcja „Inna branża (usługi lokalne)”), reklamy dalej celują w budowlankę.
