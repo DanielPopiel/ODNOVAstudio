@@ -51,7 +51,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [x] A strona internetowa dla firmy budowlanej (wpis informacyjny: marketing firmy budowlanej, 70/mies.; podstrona usługi już istnieje) → `/blog/marketing-firmy-budowlanej/`
 - [x] A strona dla gabinetu stomatologicznego (wpis informacyjny: reklama gabinetu stomatologicznego, 50/mies.) → `/blog/reklama-gabinetu-stomatologicznego/`
 - [x] A strona dla biura rachunkowego (wpis informacyjny: reklama biura rachunkowego, 140/mies.; jak pozyskać klientów do biura rachunkowego 110/mies.) → `/blog/reklama-biura-rachunkowego/`
-- [ ] A strona dla hotelu / pensjonatu (rezerwacje bez prowizji Booking)
+- [x] A strona dla hotelu / pensjonatu (wpis informacyjny: prowizja booking, 210/mies.) → `/blog/prowizja-booking/`
 - [ ] A strona dla siłowni / klubu fitness
 - [ ] B WordPress czy strona statyczna — co wybrać dla firmy
 - [ ] B przebudowa strony internetowej — kiedy warto i jak nie stracić pozycji w Google

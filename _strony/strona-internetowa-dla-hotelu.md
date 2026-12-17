@@ -43,7 +43,7 @@ Portale rezerwacyjne dają widoczność, ale za każdą rezerwację biorą prowi
 | 250 000 zł | 37 500 zł |
 | 500 000 zł | 75 000 zł |
 
-Nie chodzi o to, żeby rezygnować z portali. Chodzi o to, żeby gość, który i tak szuka Cię w Google, mógł zarezerwować bezpośrednio — i miał ku temu powód.
+Nie chodzi o to, żeby rezygnować z portali. Chodzi o to, żeby gość, który i tak szuka Cię w Google, mógł zarezerwować bezpośrednio — i miał ku temu powód. Pełne wyliczenia, zasady cenowe po zmianach z 2024 r. i listę kontrolną znajdziesz w poradniku [prowizja Booking: ile naprawdę oddajesz](/blog/prowizja-booking/).
 
 ## Co musi mieć strona hotelu lub pensjonatu
 
