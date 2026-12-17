@@ -5,6 +5,7 @@ slug: strona-internetowa-dla-malej-firmy
 description: "Co musi mieć strona internetowa małej firmy: obowiązkowe dane, RODO i cookies, elementy, które dają zapytania, oraz lista kontrolna do sprawdzenia."
 lead: "Krótka odpowiedź: strona małej firmy musi mieć dane firmy wymagane przepisami, politykę prywatności, jasną ofertę z cenami lub widełkami, dowody (realizacje, opinie) i kontakt w jednym kliknięciu. Do tego musi szybko działać na telefonie. Niżej masz pełną listę kontrolną, podzieloną na to, co obowiązkowe, i to, co przynosi klientów."
 date: 2026-12-03
+updated: 2026-12-18
 cluster: strony
 keywords: [strona internetowa dla małej firmy, co musi mieć strona firmowa, obowiązkowe informacje na stronie firmy, strona firmowa lista kontrolna, strona internetowa jednoosobowa działalność]
 faq:
@@ -227,6 +228,19 @@ Technika:
 - [ ] Strona jest dodana do Google Search Console.
 
 Jeśli odhaczyłeś mniej niż 12 punktów, Twoja strona prawdopodobnie traci zapytania. Najczęściej wystarczy poprawić kilka elementów, a nie robić wszystko od nowa.
+
+## Z praktyki: strona, która po cichu przestała działać
+
+W grudniu 2026 robiłem audyt widoczności domu weselnego. Na sam lokal opinie są świetne: 4,6★ przy ponad 200 opiniach i odpowiedzi właściciela prawie na każdą. A strona?
+
+- **Nie działa pod adresem https.** Przeglądarka ostrzega albo nie otwiera jej wcale.
+- **Brak ustawienia dla telefonów** (meta viewport), więc na komórce widać pomniejszoną wersję komputerową.
+- **Numeru telefonu nie da się kliknąć**, a na stronie nie ma nagłówka H1.
+- **Statystyki od 2023 roku nie zbierają danych**: stary Universal Analytics, który Google wyłączył.
+- **Komunie, chrzciny i imprezy firmowe są tylko w ukrytych słowach kluczowych.** Na stronie nie ma o nich ani słowa, więc Google nie pokaże jej na te frazy.
+- **Pod tą samą nazwą działają jeszcze hotel i sala bankietowa w innych województwach**, co miesza Google i klientom.
+
+Właściciel nie miał jak się o tym dowiedzieć. Strona „stoi”, tylko od kilku lat nie pracuje. Dlatego listę kontrolną z tego wpisu warto przejść raz w roku, nawet jeśli nic nie zmieniałeś.
 
 ## Kiedy poprawić obecną stronę, a kiedy zrobić nową
 

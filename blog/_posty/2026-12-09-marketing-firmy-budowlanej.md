@@ -5,6 +5,7 @@ slug: marketing-firmy-budowlanej
 description: "Marketing firmy budowlanej i remontowej krok po kroku: wizytówka Google, strona z realizacjami, opinie, portale ze zleceniami, reklamy i lista kontrolna."
 lead: "Krótka odpowiedź: firma budowlana najwięcej zleceń z internetu dostaje z trzech miejsc: z wizytówki Google, z własnej strony z realizacjami i z poleceń, które klient sprawdza w sieci. Portale ze zleceniami i reklamy dokładasz dopiero wtedy, gdy te trzy rzeczy działają. Niżej masz kolejność działań, porównanie kanałów w tabeli i listę kontrolną do odhaczenia."
 date: 2026-12-09
+updated: 2026-12-18
 cluster: strony
 keywords: [marketing firmy budowlanej, reklama firmy budowlanej, jak zdobyć zlecenia budowlane, marketing dla firm remontowych, strona firmy budowlanej, wizytówka Google firma budowlana]
 faq:
@@ -129,6 +130,18 @@ Stawki za kliknięcie w usługach budowlanych mocno zależą od miasta, frazy i 
 ### Facebook i Instagram
 
 Media społecznościowe sprawdzają się w budowlance jako dziennik budowy: krótkie filmy z postępów, metamorfozy przed i po, zespół przy pracy. Reklamy na Facebooku pomagają być rozpoznawalnym w okolicy, ale rzadziej trafiają na kogoś, kto akurat dziś szuka wykonawcy. Traktuj je jako dodatek do Google, nie zamiennik.
+
+## Z praktyki: co znalazłem w audycie firmy budowlanej
+
+W grudniu 2026 robiłem audyt widoczności firmy budującej domy pod dużym miastem. To przykład firmy, która robi bardzo dużo dobrze, a mimo to nie łapie klientów z Google:
+
+- **4,9★ i 46 opinii**, odpowiedź właściciela na większość z nich, regularnie dodawane zdjęcia. Wizytówka jest wzorowa.
+- **Strona ma 15 podstron usług i 7 podstron okolic**, każda po 700–1100 słów, z poprawnymi nagłówkami i danymi dla Google.
+- **A mimo to na „budowa domów + miasto” i „firma budowlana + miasto” była poza pierwszą dwudziestką.** Wyżej były portale ze zleceniami i konkurencja.
+
+Czego brakowało? Tego, czego tekst nie zastąpi: **ani jednego zdjęcia realizacji i ani jednej opinii na podstronach usług**, a na stronie głównej jedyne zdjęcie człowieka było zdjęciem z banku zdjęć (budowlaniec w kasku). Nie było też osobnej podstrony „dom pod klucz”, choć to jedna z najczęściej wpisywanych fraz.
+
+Wniosek dla firm budowlanych: same długie teksty pod Google to za mało. Klient i wyszukiwarka chcą zobaczyć dowód, że to Ty zbudowałeś te domy.
 
 ## Najczęstsze błędy w marketingu firm budowlanych
 

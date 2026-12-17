@@ -5,6 +5,7 @@ slug: reklama-gabinetu-stomatologicznego
 description: "Reklama gabinetu stomatologicznego po zmianie KEL: co wolno na stronie, w Google i social mediach, czego unikać i lista kontrolna dla gabinetu."
 lead: "Krótka odpowiedź: od 1 stycznia 2025 r. lekarz dentysta może informować o swoich usługach (art. 71 nowego Kodeksu Etyki Lekarskiej), ale gabinet jako podmiot leczniczy nadal nie może się reklamować (art. 14 ustawy o działalności leczniczej). W praktyce wolno rzeczowo informować: zabiegi, ceny, lekarze, godziny, rejestracja. Nie wolno: obietnic efektów, „najlepszy w mieście”, presji czasu i promocji. Niżej masz tabelę, co wolno, a co nie, plan pozyskiwania pacjentów i listę kontrolną."
 date: 2026-12-10
+updated: 2026-12-18
 cluster: strony
 keywords: [reklama gabinetu stomatologicznego, marketing gabinetu stomatologicznego, czy dentysta może się reklamować, kodeks etyki lekarskiej reklama, jak pozyskać pacjentów do gabinetu stomatologicznego, strona gabinetu stomatologicznego]
 faq:
@@ -188,6 +189,19 @@ Przejdź przez listę z otwartą stroną i wizytówką w drugiej karcie.
 - [ ] Plan wpisów edukacyjnych (np. 1–2 w miesiącu)
 - [ ] Agencja lub osoba prowadząca social media zna zasady art. 71 KEL i art. 14 ustawy
 - [ ] Teksty kampanii sprawdzone tym samym testem: informuje czy nakłania?
+
+## Z praktyki: co znalazłem w audycie gabinetu stomatologicznego
+
+W grudniu 2026 robiłem audyt widoczności gabinetu implantologicznego z miasta powiatowego w Wielkopolsce. Gabinet jest pierwszy w Google i w Mapach na „implanty + miasto”, ale na frazę w pobliskim większym mieście był już dopiero szósty, za portalami i większymi klinikami. Co go hamowało:
+
+- **Trzy osobne wizytówki** (praktyka i dwóch lekarzy) z łącznie 44 opiniami. Pacjent widzi rozproszoną firmę, a opinie nie sumują się w jednym miejscu.
+- **Ostatnia odpowiedź na opinię sprzed roku** i tylko ok. 3 nowe opinie w ciągu 12 miesięcy. Stare opinie 1★ zostały bez odpowiedzi.
+- **Brak nagłówka H1** na stronie głównej i na wszystkich sprawdzonych podstronach miast i lekarzy.
+- **Na stronie głównej klikalny był tylko prywatny numer jednego lekarza**, a numer rejestracji dopiero w zakładce Kontakt.
+- **Dane dla Google bez adresu i godzin.** Wtyczka SEO dodała tylko ogólny opis strony, bez danych gabinetu (typ Dentist z adresem i godzinami otwarcia).
+- **Podstrony ośmiu miast** z zrzutem mapy jako jedynym obrazkiem. Część z nich miała jeszcze stare tytuły w stylu „.:Implanty zębowe:.”.
+
+Plus: gabinet prowadzi aktywnego bloga i ma prawdziwe zdjęcia gabinetu i zespołu. Fundament jest dobry, brakuje uporządkowania.
 
 ## Najczęstsze błędy w marketingu gabinetów
 

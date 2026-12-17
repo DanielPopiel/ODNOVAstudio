@@ -5,6 +5,7 @@ slug: reklama-biura-rachunkowego
 description: "Reklama biura rachunkowego krok po kroku: wizytówka Google, strona, Google Ads, polecenia, KSeF 2027. Co wolno, plan na 90 dni i lista kontrolna."
 lead: "Krótka odpowiedź: biuro rachunkowe najczęściej zdobywa klientów z poleceń i z lokalnego wyszukiwania w Google („biuro rachunkowe + miasto”). Dlatego reklamę biura zaczynasz od wizytówki Google z opiniami i strony, na której widać zakres usług, orientacyjne ceny i formularz wyceny. Dopiero potem dokładasz Google Ads i treści. Niżej masz tabelę kanałów, zasady, na które trzeba uważać, plan na 90 dni i listę kontrolną."
 date: 2026-12-16
+updated: 2026-12-18
 cluster: strony
 keywords: [reklama biura rachunkowego, jak pozyskać klientów do biura rachunkowego, marketing biura rachunkowego, strona biura rachunkowego, wizytówka Google biuro rachunkowe, Google Ads biuro rachunkowe]
 faq:
@@ -202,6 +203,18 @@ Polecenia są najważniejszym źródłem klientów w tej branży, ale większoś
 - [ ] Lista partnerów polecających
 - [ ] Pytanie „skąd o nas wiesz?” przy każdym nowym kliencie
 - [ ] Przegląd źródeł klientów co kwartał
+
+## Z praktyki: co znalazłem w audycie biura rachunkowego
+
+W grudniu 2026 robiłem audyt widoczności biura rachunkowego z ponad 30-letnim stażem, z dwoma biurami w aglomeracji warszawskiej. Klienci znają je od lat, ale w Google wyglądało to tak:
+
+- **Pierwsze miejsce tylko na własną nazwę.** Na frazy „biuro rachunkowe + dzielnica” i „biuro rachunkowe + miasto” biuro było poza pierwszą dziesiątką. Na tę samą nazwę w Google pojawiały się też cztery inne firmy.
+- **3 i 6 opinii w dwóch wizytówkach**, najstarsze sprzed 9 i 13 lat. Przy jednej wizytówce Google pokazywało jako lokalizację… biuro nieruchomości z tego samego budynku.
+- **Dwie wizytówki w dwóch różnych kategoriach** („Biuro podatkowe” i „Księgowy”), choć to jedna firma z tą samą ofertą.
+- **Strona z napisem „25 lat z sukcesami” i stopką z 2017 roku**, 9 nagłówków H1, numery telefonów, których nie da się kliknąć na komórce, i brak jakichkolwiek statystyk.
+- **Sześć miejscowości w tytule strony** i ani jednej podstrony lokalnej, która by je opisywała.
+
+Nic z tego nie wymaga reklamy ani budżetu. To kilka godzin porządków w wizytówce i na stronie, a dopiero potem ma sens płacenie za kliknięcia.
 
 ## Najczęstsze błędy w marketingu biur rachunkowych
 
