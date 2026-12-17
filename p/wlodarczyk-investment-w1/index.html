@@ -1,347 +1,604 @@
 <!doctype html>
 <html lang="pl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Włodarczyk Investment — biuro nieruchomości Tychy · Od marzeń do kluczy</title>
-<meta name="description" content="Biuro nieruchomości Włodarczyk Investment z Tychów: sprzedaż, zakup, najem, rynek pierwotny, home staging, fotografia, skany 3D i dron. ul. Żwakowska 20, Tychy.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Włodarczyk Investment · biuro nieruchomości Tychy · W1 „Klucz”</title>
+<meta name="description" content="Włodarczyk Investment, biuro nieruchomości w Tychach: sprzedaż, zakup i najem mieszkań, home staging, skany 3D. ul. Żwakowska 20.">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Włodarczyk Investment — Od marzeń do kluczy"><meta property="og:url" content="https://www.odnovastudio.com/p/wlodarczyk-investment-w1/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Włodarczyk Investment · Od marzeń do kluczy">
+<meta property="og:description" content="Biuro nieruchomości w Tychach: sprzedaż, zakup i najem mieszkań, home staging, skany 3D.">
+<meta property="og:url" content="https://www.odnovastudio.com/p/wlodarczyk-investment-w1/">
 <meta property="og:image" content="https://www.odnovastudio.com/p/wlodarczyk-investment-w1/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="theme-color" content="#0E1522">
 <link rel="icon" href="img/znak.png">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script>
+(function(h){h.classList.add('js');
+var mob=matchMedia('(max-width: 820px), (pointer: coarse)').matches, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+h.classList.add(rm?'rm':(mob?'mob':'desk'));})(document.documentElement);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
 <style>
-:root{--bg:#0c0e12;--bg2:#12151b;--ink:#ece8df;--mute:#a7a59e;--gold:#caa35a;--gold2:#e6c886;--paper:#f3efe6;--pink:#1b1a17;--line:rgba(236,232,223,.14);--lineD:rgba(27,26,23,.16);
---fh:'Marcellus',Georgia,serif;--fb:'Hanken Grotesk',system-ui,sans-serif}
+:root{--ink:#0E1522;--ink2:#162033;--sun:#F4A76A;--sun2:#E58A47;--bone:#ECE6DC;--mute:#B8B2A7;--line:rgba(236,230,220,.14);
+--fh:'Castoro',Georgia,serif;--fb:'Onest',system-ui,sans-serif;--hdr-h:72px}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.6 var(--fb);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-::selection{background:var(--gold);color:#111}
-:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-input,textarea,select{caret-color:var(--gold);accent-color:var(--gold)}
-h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+h1,h2{font-family:var(--fh);font-weight:400;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic}
 p{margin:0 0 1em}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
-section[id]{scroll-margin-top:calc(var(--hdr-h,76px) + 6px)}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 40px}
 .tel{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
-/* nagłówek */
-.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(12,14,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:26px;min-height:72px}
-.brand{margin-right:auto;display:block}
-.brand img{width:132px;height:auto}
-.nav{display:flex;gap:26px}
+
+/* NAGŁÓWEK */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(14,21,34,.66);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line);transition:background .4s}
+.hdr.solid{background:rgba(14,21,34,.92)}
+.hdr .wrap{display:flex;align-items:center;gap:32px;min-height:72px}
+.brand{margin-right:auto;display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+.brand img{width:17px;height:auto}
+.brand b{font-family:var(--fh);font-weight:400;font-size:21px;letter-spacing:.005em}
+.brand small{display:block;font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:.02em}
+.nav{display:flex;gap:28px}
 .nav a{text-decoration:none;font-size:15px;color:var(--mute);transition:color .2s}
-.nav a:hover{color:var(--gold2)}
-.hcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;background:var(--gold);color:#16130c;white-space:nowrap;transition:background .2s}
-.hcta:hover{background:var(--gold2)}
+.nav a:hover{color:var(--bone)}
+.htel{text-decoration:none;font-size:15px;color:var(--bone)}
+.hcta{text-decoration:none;font-weight:500;font-size:15px;padding:11px 20px;border-radius:999px;background:var(--sun);color:var(--ink);white-space:nowrap;transition:background .2s}
+.hcta:hover{background:#F8BD8B}
 .mnav{display:none;position:relative}
-.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:15px}
 .mnav summary::-webkit-details-marker{display:none}
-.mnav nav{position:absolute;right:0;top:calc(100% + 10px);background:#171a20;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:220px;display:flex;flex-direction:column}
-.mnav nav a{padding:12px 14px;text-decoration:none}
-@media(max-width:940px){.nav{display:none}.mnav{display:block}}
-@media(max-width:480px){.hdr .hcta{display:none}.brand img{width:112px}}
-/* HERO: klucz i drzwi */
-.hero{position:relative;background:radial-gradient(120% 80% at 70% 40%,#171a21 0%,var(--bg) 60%)}
-.js .hero .stage{height:280vh}
-.hero .pin{min-height:100vh;display:flex;align-items:center;padding:calc(var(--hdr-h,72px) + 30px) 0 40px;overflow:hidden}
-.js .hero .pin{position:sticky;top:0}
-.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(44px,5.6vw,86px);line-height:1.0}
-.hero h1 span{display:block;color:var(--gold2)}
-.lead{font-size:clamp(17px,1.3vw,19px);color:var(--mute);max-width:40ch;margin:26px 0 30px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;background:var(--gold);color:#16130c;transition:background .2s,transform .2s}
-.btn:hover{background:var(--gold2);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
-.btn svg{width:18px;height:18px}
-.hmeta{display:flex;gap:28px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:520px}
-.hmeta b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.scene{position:relative;height:min(620px,calc(100vh - var(--hdr-h,72px) - 90px));min-height:430px;perspective:1600px;display:flex;align-items:center;justify-content:center}
-.frame{position:relative;height:100%;aspect-ratio:.62;border:1px solid rgba(202,163,90,.35);border-radius:3px;padding:10px;background:#0a0b0e}
-.room{position:absolute;inset:10px;overflow:hidden;background:linear-gradient(160deg,#f6e4bd 0%,#e7c487 45%,#b98a45 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px;color:#241b0c}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,248,226,.55) 31%,rgba(255,248,226,.18) 46%,transparent 47%),linear-gradient(115deg,transparent 52%,rgba(255,248,226,.4) 53%,rgba(255,248,226,.1) 62%,transparent 63%),linear-gradient(0deg,rgba(80,52,18,.35) 0 22%,transparent 22.2%);opacity:calc(.3 + var(--glow,0)*.7)}
-.room::before{content:"";position:absolute;left:-20%;top:-10%;width:90%;height:80%;background:radial-gradient(closest-side,rgba(255,250,235,.85),transparent);opacity:var(--glow,0);transition:opacity .2s}
-.room .ofr{position:relative;z-index:2;opacity:var(--ofr,0);transform:translateY(calc((1 - var(--ofr,0))*14px))}
-.ofr small{display:block;font-size:13px;letter-spacing:.02em;color:#5a4320}
-.ofr strong{display:block;font-family:var(--fh);font-weight:400;font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin:6px 0 10px}
-.ofr ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(36,27,12,.25);font-size:14px;display:grid;gap:3px}
-.ofr a{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;text-underline-offset:4px}
-.door{position:absolute;inset:10px;transform-origin:0 50%;transform:rotateY(calc(var(--open,0) * -97deg));transform-style:preserve-3d;background:linear-gradient(100deg,#1a1d24 0%,#14161c 60%,#101217 100%);box-shadow:inset 0 0 0 1px rgba(202,163,90,.25)}
-.door::before{content:"";position:absolute;inset:22px;border:1px solid rgba(202,163,90,.22)}
-.door::after{content:"";position:absolute;left:22px;right:22px;top:52%;height:1px;background:rgba(202,163,90,.22)}
-.door .num{position:absolute;left:34px;top:34px;font-family:var(--fh);color:var(--gold);font-size:15px;opacity:.85}
-.keyhole{position:absolute;right:30px;top:50%;width:26px;height:58px;margin-top:-29px;border-radius:13px;background:linear-gradient(#2a2e37,#1d2027);box-shadow:inset 0 0 0 1px rgba(202,163,90,.45)}
-.keyhole i{position:absolute;left:50%;top:15px;width:8px;height:24px;margin-left:-4px;border-radius:4px 4px 1px 1px;background:#050608}
-.key{position:absolute;right:-118px;top:50%;width:190px;height:58px;margin-top:-29px;transform-origin:0 50%;
-transform:translate(calc(var(--kx,1)*260px),calc(var(--ky,1)*180px)) rotate(calc(var(--kr,1)*-38deg)) rotateX(calc(var(--turn,0)*80deg));transition:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
-.key svg{width:100%;height:100%;overflow:visible}
-.scap{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font-size:13px;color:var(--mute)}
-.scap b{color:var(--gold2);font-weight:500}
-.prog{position:absolute;left:50%;bottom:-16px;width:120px;height:1px;margin-left:-60px;background:var(--line)}
-.prog i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
-@media(max-width:900px){
- .js .hero .stage{height:auto}.js .hero .pin{position:relative}
- .hgrid{grid-template-columns:1fr;gap:56px}
- .scene{height:auto;min-height:0;width:100%}
- .frame{height:min(500px,118vw);margin:0 auto}
- .key{width:150px;right:-92px}
- .hmeta{display:none}
- .lead{margin:20px 0 24px}
+.mnav summary i{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 5px 0 currentColor;transform:translateY(-2.5px)}
+.mnav nav{position:absolute;right:0;top:calc(100% + 12px);background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:240px;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.mnav nav a{padding:13px 14px;text-decoration:none;border-radius:8px}
+.mnav nav a:hover{background:rgba(236,230,220,.06)}
+.mnav nav .m-cta{margin-top:6px;background:var(--sun);color:var(--ink);font-weight:500;text-align:center}
+@media(max-width:1060px){.nav{display:none}.mnav{display:block}}
+@media(max-width:640px){.htel{display:none}.wrap{padding:0 20px}}
+@media(max-width:420px){.hdr .hcta{display:none}}
+
+/* HERO */
+.hero{position:relative;background:var(--ink)}
+.desk .hero .stage{height:560vh}
+.pin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
+.desk .pin,.mob .pin{position:sticky;top:0}
+#film,#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#film{opacity:0}
+html:not(.js) #film,.rm #film{display:none}
+.poster{position:absolute;inset:0;background:url(img/kadr-start.jpg) 50% 32%/cover;opacity:.55}
+.js:not(.rm) .poster{display:none}
+.vign{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(120% 90% at 50% 38%,transparent 42%,rgba(14,21,34,.55) 75%,var(--ink) 100%),
+ linear-gradient(180deg,rgba(14,21,34,.7) 0,transparent 22%,transparent 70%,rgba(14,21,34,.85) 100%)}
+.glow{position:absolute;left:50%;top:var(--gy,92%);width:70vw;height:30vh;transform:translate(-50%,-50%);pointer-events:none;opacity:0;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(244,167,106,.55),rgba(244,167,106,0) 70%);mix-blend-mode:normal}
+.copy{position:absolute;z-index:3;left:0;right:0;pointer-events:none}
+.copy .wrap{pointer-events:none}
+.copy a,.copy .acts{pointer-events:auto}
+.c1{top:0;bottom:0;display:flex;align-items:center;padding-top:var(--hdr-h)}
+.c1 .wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr}
+.c1 .txt{position:relative}
+.c1 .txt::before{content:"";position:absolute;inset:-18% -30% -18% -60%;z-index:-1;background:radial-gradient(60% 55% at 40% 50%,rgba(14,21,34,.92),rgba(14,21,34,0) 75%)}
+.hero h1{font-size:clamp(2.2rem,4vw,3.75rem);line-height:1.08;max-width:14ch}
+.hero h1 span{display:block}
+.lead{margin:22px 0 0;max-width:46ch;color:var(--mute);font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn-p{background:var(--sun);color:var(--ink)}
+.btn-p:hover{background:#F8BD8B}
+.btn-g{border:1px solid rgba(236,230,220,.28);color:var(--bone)}
+.btn-g:hover{border-color:var(--bone)}
+.btn svg{width:16px;height:16px}
+.offer{position:absolute;z-index:3;left:0;right:0;bottom:30px}
+.offer a{display:inline-flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-decoration:none;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;max-width:100%}
+.offer a b{font-weight:500;color:var(--bone)}
+.offer a:hover b{color:var(--sun)}
+.offer .num{font-variant-numeric:lining-nums tabular-nums}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(14,21,34,.86) 0,rgba(14,21,34,.55) 38%,rgba(14,21,34,0) 62%),linear-gradient(0deg,rgba(14,21,34,.75) 0,rgba(14,21,34,0) 45%)}
+.c2{bottom:0;padding-bottom:clamp(40px,9vh,96px);opacity:0}
+.c2 .txt{max-width:600px;position:relative}
+.c2 .txt::before{content:"";position:absolute;inset:-40% -40% -40% -50%;z-index:-1;background:radial-gradient(55% 55% at 40% 55%,rgba(14,21,34,.82),rgba(14,21,34,0) 75%)}
+.c2 h2{font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.12}
+.c2 p{margin-top:16px;color:#D8D2C7;max-width:48ch}
+.prog{position:absolute;z-index:4;left:40px;right:40px;bottom:0;height:2px;background:rgba(236,230,220,.08)}
+.prog i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--sun)}
+.mob .prog,.rm .prog,html:not(.js) .prog{display:none}
+.load{position:absolute;z-index:4;right:40px;bottom:22px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mob .load{display:none}
+
+/* telefon: tekst na dole, animacja gra sama */
+@media(max-width:820px),(pointer:coarse){
+ .c1{align-items:flex-end;padding:0 0 92px}
+ .c1 .wrap{display:block}
+ .c1 .txt::before{inset:-30% -20% -40% -20%;background:linear-gradient(180deg,rgba(14,21,34,0),rgba(14,21,34,.9) 40%)}
+ .hero h1{font-size:clamp(2.2rem,8.6vw,2.6rem)}
+ .lead{font-size:16px;margin-top:14px}
+ .acts{margin-top:20px}
+ .offer{bottom:20px}
+ .offer a{font-size:14px;gap:4px 10px}
 }
-/* sekcje */
-.sec{padding:120px 0}
-.light{background:var(--paper);color:var(--pink)}
-.light .mute{color:#5e5a52}
-.mute{color:var(--mute)}
-.shead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end;margin-bottom:56px}
-.shead h2{font-size:clamp(36px,4.2vw,62px)}
-.shead p{margin:0;font-size:18px}
-/* oferty: wiersze ogłoszeń */
-.offers{border-top:1px solid var(--lineD)}
-.of{display:grid;grid-template-columns:110px minmax(0,5fr) minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--lineD);text-decoration:none;transition:background .25s,padding .25s}
-.of:hover{background:rgba(202,163,90,.12);padding-left:14px;padding-right:14px}
-.of .id{font-size:13px;color:#7a7368;font-variant-numeric:tabular-nums}
-.of h3{font-size:clamp(23px,2vw,30px);line-height:1.15}
-.of h3 small{display:block;font-family:var(--fb);font-size:14px;color:#6c665b;margin-top:8px;letter-spacing:0}
-.of .sp{font-size:15px;color:#3c3830}
-.of .sp>span{display:block}
-.of .pr{font-family:var(--fh);font-size:clamp(24px,2.2vw,34px);text-align:right;white-space:nowrap}
-.of .pr small{display:block;font-family:var(--fb);font-size:13px;color:#6c665b}
-.tag{display:inline-block;font-family:var(--fb);font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#1b1a17;color:var(--gold2);margin:0 6px 6px 0;white-space:nowrap}
-.ofnote{margin-top:22px;font-size:15px}
-@media(max-width:860px){.of{grid-template-columns:1fr auto;gap:10px 20px}.of .id{grid-column:1/-1}.of .sp{grid-column:1/-1}.of .pr{grid-column:1/-1;text-align:left}.of h3{grid-column:1/-1}}
+.mob .c2{display:none}
+
+/* SEKCJE */
+section[id]{scroll-margin-top:calc(var(--hdr-h) + 8px)}
+.sec{padding:clamp(80px,11vw,140px) 0}
+.l{background:var(--bone);color:var(--ink);--mute2:#4E5560;--acc:#9A4A1C;--ln:rgba(14,21,34,.14)}
+.d{background:var(--ink);color:var(--bone);--mute2:var(--mute);--acc:var(--sun);--ln:var(--line)}
+.sec h2{font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.12;max-width:22ch}
+.sec .intro{color:var(--mute2);max-width:56ch;margin:18px 0 0}
+.shead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.shead .intro{margin:0}
+h3{font-family:var(--fh);font-weight:400;margin:0;letter-spacing:-.005em}
+.l .btn-g{border-color:rgba(14,21,34,.3);color:var(--ink)}
+.l .btn-g:hover{border-color:var(--ink)}
+.l .btn-p{background:var(--ink);color:var(--bone)}
+.l .btn-p:hover{background:#26324A}
+.arr{width:22px;height:22px;flex:none}
+/* oferty */
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;align-items:center}
+.feat figure{margin:0;position:relative}
+.feat img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.feat figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.feat .no{font-size:14px;color:var(--mute2);font-variant-numeric:tabular-nums}
+.feat h3{font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.15;margin:10px 0 12px}
+.feat p{color:var(--mute2);margin:0}
+.spec{margin:26px 0 30px;border-top:1px solid var(--ln)}
+.spec div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.spec dt{color:var(--mute2)}.spec dd{margin:0;font-variant-numeric:lining-nums tabular-nums}
+.spec .price{font-family:var(--fh);font-size:1.6rem;line-height:1.2}
+.rows{margin-top:72px;border-top:1px solid var(--ln)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 170px 150px 28px;gap:24px;align-items:baseline;padding:26px 6px;border-bottom:1px solid var(--ln);text-decoration:none;transition:background .25s}
+.row:hover{background:rgba(14,21,34,.04)}
+.row .no{font-size:14px;color:var(--mute2);font-variant-numeric:tabular-nums}
+.row h3{font-size:1.45rem;line-height:1.2}
+.row p{margin:6px 0 0;color:var(--mute2);font-size:16px}
+.row .m,.row .c{font-variant-numeric:lining-nums tabular-nums}
+.row .c{font-family:var(--fh);font-size:1.35rem;text-align:right}
+.row .arr{align-self:center;transition:transform .25s}
+.row:hover .arr{transform:translateX(4px)}
+.sell{margin-top:40px;font-size:17px}
+.sell a{color:var(--acc);font-weight:500;text-underline-offset:5px}
 /* usługi */
-.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:70px}
-.core li{list-style:none;border-top:1px solid var(--line);padding:26px 0}
-.core{margin:0;padding:0}
-.core h3{font-size:clamp(28px,2.6vw,40px);color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.core h3{flex-wrap:wrap}.core h3 em{white-space:nowrap;font-style:normal;font-family:var(--fb);font-size:14px;color:var(--gold)}
-.core p{margin:10px 0 0;color:var(--mute);max-width:46ch}
-.prod{border:1px solid var(--line);padding:34px;border-radius:4px;background:var(--bg2)}
-.prod h3{font-size:30px;margin-bottom:8px}
-.prod>p{color:var(--mute);margin-bottom:22px}
-.prod dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
-.prod dt{font-family:var(--fh);font-size:21px;color:var(--gold2);padding-top:18px;border-top:1px solid var(--line)}
-.prod dd{margin:6px 0 18px;font-size:15px;color:var(--mute)}
-.prod dl>div{transition:transform .25s}
-.prod dl>div:hover{transform:translateX(4px)}
-@media(max-width:900px){.svc{grid-template-columns:1fr;gap:40px}.prod{padding:24px}.prod dl{grid-template-columns:1fr}}
-/* droga do kluczy */
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.road li{list-style:none;padding:30px 26px 0 0;border-top:2px solid var(--pink);position:relative}
-.road li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--fh);font-size:46px;color:#b8924c;display:block;line-height:1;margin-bottom:16px}
-.road h3{font-size:24px;margin-bottom:10px}
-.road p{font-size:15.5px;color:#4b473f}
-.road{margin:0;padding:0}
-.quote{margin:70px 0 0;padding-top:40px;border-top:1px solid var(--lineD);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:30px;align-items:end}
-.quote p{font-family:var(--fh);font-size:clamp(26px,2.6vw,40px);line-height:1.2;margin:0}
-.quote small{font-size:14px;color:#5e5a52}
-@media(max-width:860px){.road{grid-template-columns:1fr 1fr;gap:40px 24px}.quote{grid-template-columns:1fr}}
-@media(max-width:520px){.road{grid-template-columns:1fr}}
+.svc{border-top:1px solid var(--ln)}
+.svc li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.svc ul,.prod{list-style:none;margin:0;padding:0}
+.svc h3{font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.15;transition:color .25s}
+.svc .who{font-size:14px;color:var(--mute)}
+.svc p{margin:0;color:#D3CDC2;max-width:52ch}
+.prodh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;margin-top:88px;align-items:end}
+.prodh h3{font-size:clamp(1.5rem,2.3vw,2rem)}
+.prodh p{margin:0;color:var(--mute);max-width:52ch}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px}
+.prod li{padding:22px 0 26px;border-top:1px solid var(--ln)}
+.prod b{display:block;font-weight:500;font-size:17px;margin-bottom:6px}
+.prod b{color:var(--bone)}
+.prod span{color:var(--mute);font-size:16px}
+/* proces */
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps4 li{padding-right:36px}
+.steps4 li{position:relative;padding-top:30px}
+.steps4 li::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ln)}
+.steps4 li::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.steps4 li.in::after,html:not(.js) .steps4 li::after,.rm .steps4 li::after{transform:none}
+.steps4 .n{font:italic 1.3rem/1 var(--fh);color:var(--acc);font-variant-numeric:lining-nums}
+.steps4 h3{font-size:1.4rem;margin:14px 0 8px}
+.steps4 p{margin:0;color:var(--mute2);font-size:16px}
+/* cytat */
+.quote{position:relative;padding:clamp(120px,16vw,200px) 0;overflow:hidden}
+.quote .bg{position:absolute;inset:0;background:url(img/cytat.webp) 50% 50%/cover;opacity:.85}
+.quote::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(14,21,34,.6) 45%,rgba(14,21,34,.12) 100%),linear-gradient(0deg,var(--ink),transparent 25%,transparent 75%,var(--ink))}
+.quote .wrap{position:relative;z-index:1}
+.quote blockquote{margin:0;font-family:var(--fh);font-style:italic;font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.25;max-width:26ch}
+.quote cite{display:block;margin-top:24px;font-style:normal;color:var(--mute);font-size:15px}
 /* zespół */
-.team{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:26px;align-items:end}
-.ag figure{margin:0;overflow:hidden;border-radius:3px;background:#222}
-.ag img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ag:hover img{transform:scale(1.03)}
-.ag h3{font-size:26px;margin:18px 0 2px}
-.ag.big h3{font-size:clamp(30px,3vw,44px)}
-.ag p{margin:0;font-size:15px;color:var(--mute)}
-.ag a{color:var(--gold2);text-decoration:none;font-size:15px}
-.ag a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:860px){.team{grid-template-columns:1fr 1fr}.ag.big{grid-column:1/-1}}
+.team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.team figure{margin:0}
+.team img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:#d9d3c8}
+.team h3{font-size:1.5rem;margin:20px 0 4px}
+.team .role{color:var(--mute2);font-size:15px;margin:0}
+.team a.tel{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
 /* kontakt */
-.contact{background:linear-gradient(180deg,#d9b56f,#caa35a);color:#1d160a}
-.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:60px;align-items:start}
-.contact h2{font-size:clamp(38px,4.4vw,64px);margin-bottom:24px}
-.cinfo{font-size:17px;line-height:1.7}
-.cinfo a{text-decoration:none;border-bottom:1px solid rgba(29,22,10,.4)}
-.cinfo .big{font-family:var(--fh);font-size:clamp(30px,3vw,42px);display:block;border:0;margin:10px 0 4px}
-.form{background:#fbf8f1;color:#1b1a17;padding:34px;border-radius:4px}
-.form label{display:block;font-size:14px;margin-bottom:6px}
-.form input,.form textarea,.form select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(27,26,23,.25);border-radius:6px;background:#fff}
-.frow{margin-bottom:14px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form button{font:inherit;font-weight:600;border:0;cursor:pointer;padding:15px 24px;border-radius:999px;background:#1b1a17;color:var(--gold2);min-height:50px}
-.map{width:100%;height:260px;border:0;margin-top:26px;border-radius:4px;filter:grayscale(.3) contrast(1.05)}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:36px}.f2{grid-template-columns:1fr}.form{padding:22px}}
-footer{padding:46px 0 60px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-footer img{width:120px}
-footer nav{display:flex;gap:22px;flex-wrap:wrap}
-footer a{text-decoration:none}
-/* pasek mobilny */
+.kont{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
+.cl{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--ln)}
+.cl li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.cl span{color:var(--mute)}
+.cl a{text-decoration:none;overflow-wrap:normal}
+.cl a:hover{color:var(--sun)}
+.form{background:var(--bone);color:var(--ink);border-radius:8px;padding:clamp(24px,3.4vw,44px)}
+.form label{display:block;font-size:15px;font-weight:500;margin:0 0 6px}
+.form .f{margin-bottom:18px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form input,.form select,.form textarea{width:100%;font:16px/1.4 var(--fb);color:var(--ink);background:#F7F4EE;border:1px solid rgba(14,21,34,.22);border-radius:6px;padding:12px 14px;caret-color:#9A4A1C;accent-color:#9A4A1C}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid #9A4A1C;outline-offset:1px;border-color:transparent}
+.form textarea{min-height:120px;resize:vertical}
+.form .btn{border:0;cursor:pointer;width:100%;justify-content:center;background:var(--ink);color:var(--bone)}
+.form .btn:hover{background:#26324A}
+.form small{display:block;margin-top:12px;color:#5A606A;font-size:13px}
+.form .ok{display:none;margin-top:14px;font-size:15px;color:#2F5D3A}
+.form.sent .ok{display:block}
+/* stopka */
+.foot{background:#0A101B;color:var(--mute);padding:64px 0 110px;font-size:15px}
+.foot .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.foot img{width:210px;height:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:flex-end}
+.foot a{text-decoration:none}.foot a:hover{color:var(--bone)}
+.foot .reg{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 28px}
+/* pasek telefonu */
 .mbar{display:none}
-@media(max-width:760px){
- .sec{padding:84px 0}.shead{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
- .wrap{padding:0 20px}
- body{padding-bottom:76px}
- .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(12,14,18,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
- .past .mbar{transform:none}
- .mbar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;background:var(--gold);color:#16130c}
- .mbar a+a{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:820px),(pointer:coarse){
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:60;transform:translateY(140%);transition:transform .35s}
+ .past-hero .mbar,html:not(.js) .mbar{transform:none}
+ .mbar a{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:500;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+ .mbar a:first-child{background:var(--ink2);color:var(--bone);border:1px solid var(--line)}
+ .mbar a:last-child{background:var(--sun);color:var(--ink)}
 }
-html:not(.js) .mbar{transform:none}
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
-.js .rv.in{opacity:1;transform:none}
-.rm .rv{opacity:1!important;transform:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.l :focus-visible{outline-color:#9A4A1C}
+.row:focus-visible{outline-offset:-2px}
+#proces .shead,#zespol .shead{grid-template-columns:1fr;max-width:36rem;gap:16px}
+#oferty{padding-top:clamp(64px,7vw,96px)}
+#proces{padding-block:clamp(64px,8vw,104px)}
+.svc .t .who{display:block;margin-top:6px}
+.feat figcaption{background:rgba(14,21,34,.62);padding:3px 10px;border-radius:3px;text-shadow:none}
+.row{position:relative}
+.row .th{position:absolute;right:200px;top:50%;width:200px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;opacity:0;transform:translateY(-50%) scale(.96);transition:opacity .3s,transform .3s;pointer-events:none;z-index:2;box-shadow:0 16px 40px rgba(14,21,34,.25)}
+.row:hover .th{opacity:1;transform:translateY(-50%)}
+.zg{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400 !important;color:#4E5560;margin:4px 0 18px !important}
+.zg input{width:20px !important;height:20px;flex:none;margin-top:2px;padding:0 !important}
+.zg a{color:#9A4A1C}
+.foot .kt2{display:flex;flex-wrap:wrap;gap:8px 28px;grid-column:1/-1}
+.foot .kt2 a,.foot .kt2 span{color:var(--bone)}
+/* odsłanianie: tylko nagłówki sekcji */
+.js .rv{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+.js .rv.in,.rm .rv{opacity:1;transform:none}
+@media(max-width:1000px){
+ .shead,.feat,.kont,.prodh{grid-template-columns:1fr}
+ .feat figure{margin-bottom:28px}
+ .row{grid-template-columns:1fr auto;gap:6px 16px;padding:22px 0}
+ .row .no{grid-column:1/-1}.row .m{grid-column:1}.row .c{grid-column:2;grid-row:2/4;align-self:center}.row .arr{display:none}
+ .svc li{grid-template-columns:1fr;gap:6px}
+ .prod{grid-template-columns:1fr 1fr}
+ .steps4{grid-template-columns:1fr 1fr;gap:44px 28px}
+ .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media(max-width:640px){
+ .prod,.steps4{grid-template-columns:1fr}
+ .team{grid-template-columns:1fr 1fr}
+ .team li:first-child{grid-column:1/-1}
+ .team li:first-child img{aspect-ratio:1/1;object-position:50% 25%}
+ .form .two{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr}.row .c{grid-column:1;grid-row:auto;text-align:left;font-size:1.5rem}
+ .cl li{grid-template-columns:1fr !important;gap:2px}
+ .team li:not(:first-child) h3{font-size:1.2rem}
+ .foot nav a{min-height:44px;display:inline-flex;align-items:center}
+ .spec div,.cl li{grid-template-columns:96px 1fr}
+ .foot .g{grid-template-columns:1fr}.foot nav{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.c1,.c2{transition:none}}
 </style>
 </head>
 <body>
-<header class="hdr" id="hdr"><div class="wrap">
- <a class="brand" href="#top" aria-label="Włodarczyk Investment, strona główna"><img src="img/logo.png" alt="Włodarczyk Investment — Od marzeń do kluczy" width="900" height="409"></a>
- <nav class="nav" aria-label="Główna"><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#droga">Jak pracujemy</a><a href="#zespol">Agenci</a><a href="#kontakt">Kontakt</a></nav>
- <a class="hcta tel" href="tel:+48533601898">533 601 898</a>
- <details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne"><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#droga">Jak pracujemy</a><a href="#zespol">Agenci</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+48533601898">Zadzwoń: 533 601 898</a></nav></details>
-</div></header>
+<header class="hdr" id="hdr">
+ <div class="wrap">
+  <a class="brand" href="#start" aria-label="Włodarczyk Investment – początek strony"><img src="img/znak.png" alt="" width="199" height="400"><span><b>Włodarczyk</b><small>Investment · Tychy</small></span></a>
+  <nav class="nav" aria-label="Główne"><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#proces">Jak pracujemy</a><a href="#zespol">Zespół</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="htel tel" href="tel:+48533601898">533 601 898</a>
+  <a class="hcta" href="#kontakt">Wycena mieszkania</a>
+  <details class="mnav"><summary><i></i>Menu</summary><nav aria-label="Menu"><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#proces">Jak pracujemy</a><a href="#zespol">Zespół</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+48533601898">Zadzwoń: 533 601 898</a><a class="m-cta" href="#kontakt">Wycena mieszkania</a></nav></details>
+ </div>
+</header>
 
-<main id="top">
-<section class="hero" id="hero"><div class="stage" id="stage"><div class="pin">
- <div class="wrap hgrid">
-  <div>
-   <h1>Od marzeń <span>do kluczy.</span></h1>
-   <p class="lead">Biuro nieruchomości z Tychów. Prowadzimy sprzedających i kupujących przez całą transakcję: jasne zasady, realne decyzje i spokojny przebieg, aż klucze trafią we właściwe ręce.</p>
-   <div class="btns"><a class="btn" href="#oferty">Zobacz oferty</a><a class="btn ghost" href="#kontakt">Wycena i rozmowa</a></div>
-   <div class="hmeta"><div><b>ul. Żwakowska 20</b>Tychy</div><div><b>Pn–Pt 9:00–18:00</b>biuro</div><div><b>Tychy, Katowice</b>i cały Śląsk</div></div>
-  </div>
-  <div class="scene" id="scene" aria-hidden="true">
-   <div class="frame">
-    <div class="room"><div class="ofr">
-     <small>Oferta WI-2026-0001 · rynek pierwotny</small>
-     <strong>Tychy, Żwaków<br>49,55 m² z loggią</strong>
-     <ul><li>2 pokoje · loggia 8,21 m²</li><li>445 950 zł · bez prowizji, bez PCC</li><li>klucze do 31.12.2026</li></ul>
-     <a href="#oferty">Szczegóły oferty</a>
+<section class="hero" id="start">
+ <div class="stage" id="stage">
+  <div class="pin" id="pin">
+   <div class="poster" aria-hidden="true"></div>
+   <canvas id="film" aria-hidden="true"></canvas>
+   <div class="glow" id="glow" aria-hidden="true"></div>
+   <div class="vign" aria-hidden="true"></div>
+   <div class="shade" id="shade" aria-hidden="true"></div>
+   <canvas id="gl" aria-hidden="true"></canvas>
+   <div class="copy c1" id="c1">
+    <div class="wrap"><div class="txt">
+     <h1><span>Od marzeń</span> <em>do kluczy.</em></h1>
+     <p class="lead">Sprzedajemy, kupujemy i wynajmujemy mieszkania w Tychach i na Śląsku. Prowadzimy całą sprawę: wycenę, zdjęcia, home staging, negocjacje i akt, aż do chwili, gdy oddajemy klucze.</p>
+     <div class="acts"><a class="btn btn-p" href="#oferty">Zobacz oferty</a><a class="btn btn-g tel" href="tel:+48533601898"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 1.8h2.4l1.2 3-1.6 1.1a8.6 8.6 0 0 0 4.6 4.6l1.1-1.6 3 1.2v2.4a1.6 1.6 0 0 1-1.7 1.6A12.6 12.6 0 0 1 1.9 3.5a1.6 1.6 0 0 1 1.6-1.7Z"/></svg>533 601 898</a></div>
     </div></div>
-    <div class="door"><span class="num">20</span><div class="keyhole"><i></i></div>
-     <div class="key"><svg viewBox="0 0 190 58"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset=".5" stop-color="#caa35a"/><stop offset="1" stop-color="#8d6a2c"/></linearGradient></defs>
-      <g fill="none" stroke="url(#kg)" stroke-linejoin="miter"><path d="M128 29 L148 6 L186 6 L186 52 L148 52 Z" stroke-width="6"/><path d="M150 29 L160 18 L174 18 L174 40 L160 40 Z" stroke-width="4.5"/></g>
-      <g fill="url(#kg)"><rect x="12" y="25" width="140" height="8"/><rect x="14" y="33" width="12" height="14"/><rect x="32" y="33" width="9" height="10"/><rect x="47" y="33" width="7" height="6"/></g></svg></div>
-    </div>
-    <div class="prog"><i></i></div>
-    <p class="scap" id="scap"><b>Klucz</b> · przewiń, żeby otworzyć</p>
    </div>
+   <div class="offer" id="offer"><div class="wrap"><a href="#oferty"><b>Ten klucz otwiera: 2 pokoje, Tychy Żwaków</b><span class="num">49,55 m² + loggia 8,21 m² · 445 950 zł</span></a></div></div>
+   <div class="copy c2" id="c2">
+    <div class="wrap"><div class="txt">
+     <h2>Kupujący ma poczuć, że jest <em>u siebie,</em> zanim zdejmie buty.</h2>
+     <p>Dlatego każde mieszkanie przygotowujemy do pokazu: światło, porządek, home staging i zdjęcia, które mówią prawdę o metrażu.</p>
+     <div class="acts"><a class="btn btn-p" href="#kontakt">Umów bezpłatną wycenę</a><a class="btn btn-g" href="#uslugi">Co robimy przed sprzedażą</a></div>
+    </div></div>
+   </div>
+   <div class="load" id="load" aria-hidden="true"></div>
+   <div class="prog" aria-hidden="true"><i id="bar"></i></div>
   </div>
  </div>
-</div></div></section>
+</section>
 
-<section class="sec light" id="oferty"><div class="wrap">
- <div class="shead rv"><h2>Oferty, które prowadzimy teraz</h2><p class="mute">Każda oferta ma swój numer, pełny opis i agenta, który ją prowadzi. Można filtrować po mieście, typie i cenie.</p></div>
- <div class="offers">
-  <a class="of" href="#kontakt"><span class="id">WI-2026-0001</span><h3>Mieszkanie 2-pokojowe, Tychy Żwaków<small>Nowa inwestycja przy terenach zielonych, rachunek powierniczy</small></h3><div class="sp"><span><span class="tag">bez prowizji</span><span class="tag">bez PCC</span></span><span>49,55 m² + loggia 8,21 m² · klucze do 31.12.2026</span></div><div class="pr">445 950 zł<small>9 000 zł/m²</small></div></a>
-  <a class="of" href="#kontakt"><span class="id">WI-2026-0004</span><h3>Mieszkanie 3-pokojowe, Katowice Wełnowiec<small>Murapol Corfa, ul. Owocowa · osiedle zamknięte, smart home</small></h3><div class="sp"><span><span class="tag">bez prowizji</span><span class="tag">bez PCC</span></span><span>51,30 m² · miejsce w garażu 30 000 zł</span></div><div class="pr">523 260 zł<small>rynek pierwotny</small></div></a>
-  <a class="of" href="#kontakt"><span class="id">WI-2026-0002</span><h3>Działka ROD „Pod Lasem”, Tychy Glinka<small>Działka nr 42 przy ul. Grzybowej, murowana altana z łazienką i poddaszem</small></h3><div class="sp"><span>203 m² · prąd i woda cały rok</span><span>wędzarnia, kominek, ogródek</span></div><div class="pr">78 900 zł<small>prawo do użytkowania</small></div></a>
+<section class="sec l" id="oferty">
+ <div class="wrap">
+  <div class="shead"><h2 class="rv">Oferty, które prowadzimy teraz</h2><p class="intro">Każda oferta ma swój numer, pełny opis i agenta, który ją prowadzi. Na stronie docelowej można je filtrować po mieście, typie i cenie.</p></div>
+  <article class="feat">
+   <figure><img src="img/oferta-salon.webp" alt="Jasny salon z wyjściem na loggię" width="1400" height="788" loading="lazy"><figcaption>zdjęcie poglądowe</figcaption></figure>
+   <div>
+    <span class="no">WI-2026-0001 · rynek pierwotny</span>
+    <h3>Mieszkanie 2-pokojowe, Tychy Żwaków</h3>
+    <p>Nowa inwestycja przy terenach zielonych, wpłaty na rachunek powierniczy.</p>
+    <dl class="spec">
+     <div><dt>Cena</dt><dd class="price">445 950 zł</dd></div>
+     <div><dt>Powierzchnia</dt><dd>49,55 m² + loggia 8,21 m²</dd></div>
+     <div><dt>Za metr</dt><dd>9 000 zł/m²</dd></div>
+     <div><dt>Klucze</dt><dd>do 31.12.2026</dd></div>
+     <div><dt>Koszty</dt><dd>bez prowizji, bez PCC</dd></div>
+    </dl>
+    <a class="btn btn-p" href="#kontakt">Zapytaj o to mieszkanie</a>
+   </div>
+  </article>
+  <div class="rows">
+   <a class="row" href="#kontakt"><span class="no">WI-2026-0004</span><div><h3>Mieszkanie 3-pokojowe, Katowice Wełnowiec</h3><p>Murapol Corfa, ul. Owocowa. Osiedle zamknięte, smart home, miejsce w garażu za 30 000 zł.</p></div><span class="m">51,30 m²</span><span class="c">523 260 zł</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+   <a class="row" href="#kontakt"><span class="no">WI-2026-0002</span><div><h3>Działka ROD „Pod Lasem”, Tychy Glinka</h3><p>Działka nr 42 przy ul. Grzybowej. Murowana altana z łazienką i poddaszem, prąd i woda cały rok.</p></div><span class="m">203 m²</span><span class="c">78 900 zł</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <p class="sell">Chcą Państwo sprzedać albo wynająć? <a href="#kontakt">Zamów bezpłatną analizę i wstępną wycenę</a>.</p>
  </div>
- <p class="ofnote mute">Chcą Państwo sprzedać albo wynająć? <a href="#kontakt">Zamów bezpłatną analizę i wstępną wycenę</a>.</p>
-</div></section>
+</section>
 
-<section class="sec" id="uslugi"><div class="wrap">
- <div class="shead rv"><h2>Sprzedaż, zakup, najem. I wszystko, co sprawia, że oferta się wyróżnia.</h2><p class="mute">Prowadzimy transakcję od pierwszej rozmowy do aktu notarialnego, a ofertę przygotowujemy u siebie: od home stagingu po skan 3D.</p></div>
- <div class="svc">
-  <ul class="core rv">
-   <li><h3>Sprzedaż <em>dla właścicieli</em></h3><p>Analiza rynku, cena ofertowa, marketing, selekcja kupujących, negocjacje i dokumenty do aktu notarialnego.</p></li>
-   <li><h3>Zakup <em>dla kupujących</em></h3><p>Szukamy według budżetu, weryfikujemy stan prawny i lokalizację, negocjujemy cenę, pomagamy z finansowaniem.</p></li>
-   <li><h3>Najem <em>dla obu stron</em></h3><p>Prezentacja, weryfikacja najemców, umowa i bezpieczne przekazanie mieszkania.</p></li>
-   <li><h3>Rynek pierwotny <em>mieszkania i domy</em></h3><p>Porównujemy inwestycje deweloperów i prowadzimy do odbioru kluczy.</p></li>
-   <li><h3>Skup i inwestycje <em>szybka decyzja</em></h3><p>Bezpłatna analiza, zakup inwestycyjny albo wsparcie pilnej sprzedaży, sieć inwestorów.</p></li>
+<section class="sec d" id="uslugi">
+ <div class="wrap">
+  <div class="shead"><h2 class="rv">Sprzedaż, zakup, najem. <em>I to, co robi różnicę.</em></h2><p class="intro">Prowadzimy transakcję od pierwszej rozmowy do aktu notarialnego, a ofertę przygotowujemy u siebie.</p></div>
+  <div class="svc"><ul>
+   <li><div class="t"><h3>Sprzedaż</h3><span class="who">dla właścicieli</span></div><p>Analiza rynku, cena ofertowa, marketing, selekcja kupujących, negocjacje i dokumenty do aktu notarialnego.</p></li>
+   <li><div class="t"><h3>Zakup</h3><span class="who">dla kupujących</span></div><p>Szukamy według budżetu, sprawdzamy stan prawny i lokalizację, negocjujemy cenę, pomagamy z finansowaniem.</p></li>
+   <li><div class="t"><h3>Najem</h3><span class="who">dla obu stron</span></div><p>Prezentacja, weryfikacja najemców, umowa i bezpieczne przekazanie mieszkania.</p></li>
+   <li><div class="t"><h3>Rynek pierwotny</h3><span class="who">mieszkania i domy</span></div><p>Porównujemy inwestycje deweloperów i prowadzimy do odbioru kluczy.</p></li>
+   <li><div class="t"><h3>Skup i inwestycje</h3><span class="who">szybka decyzja</span></div><p>Bezpłatna analiza, zakup inwestycyjny albo wsparcie pilnej sprzedaży z pomocą sieci inwestorów.</p></li>
+  </ul></div>
+  <div class="prodh"><h3>Produkcja oferty</h3><p>Pierwsze wrażenie sprzedaje mieszkanie. Robimy je u siebie, bez szukania podwykonawców.</p></div>
+  <ul class="prod">
+   <li><b>Home staging</b><span>Dodatki, światło i dekoracje dobrane do kupującego.</span></li>
+   <li><b>Fotografia</b><span>Sesja i obróbka pod portale oraz media społecznościowe.</span></li>
+   <li><b>Skan LiDAR i spacer 3D</b><span>Model mieszkania z dokładnym układem, do obejrzenia online.</span></li>
+   <li><b>Dron</b><span>Działka, okolica i dojazd z lotu ptaka.</span></li>
+   <li><b>Wykończenia i remonty</b><span>Sprawdzony zespół: projekt, remont, smart home.</span></li>
+   <li><b>Finansowanie</b><span>Pomoc przy kredycie, także na rynku pierwotnym.</span></li>
   </ul>
-  <div class="prod rv">
-   <h3>Produkcja oferty</h3>
-   <p>Pierwsze wrażenie sprzedaje. Robimy je u siebie, bez szukania podwykonawców.</p>
-   <dl>
-    <div><dt>Home staging</dt><dd>Dodatki, światło i dekoracje dobrane do kupującego.</dd></div>
-    <div><dt>Fotografia</dt><dd>Sesja i obróbka pod portale oraz social media.</dd></div>
-    <div><dt>LiDAR i spacer 3D</dt><dd>Model mieszkania z dokładnym układem, online.</dd></div>
-    <div><dt>Dron</dt><dd>Działka, okolica i dojazd z lotu ptaka.</dd></div>
-    <div><dt>Wykończenia</dt><dd>Sprawdzony zespół: projekt, remont, smart home.</dd></div>
-    <div><dt>Finansowanie</dt><dd>Pomoc przy kredycie przy zakupie i na rynku pierwotnym.</dd></div>
-   </dl>
+ </div>
+</section>
+
+<section class="sec l" id="proces">
+ <div class="wrap">
+  <div class="shead"><h2 class="rv">Droga do kluczy</h2><p class="intro">Bez presji i bez chaosu. Tak wygląda sprzedaż mieszkania z nami.</p></div>
+  <ol class="steps4">
+   <li><span class="n">01</span><h3>Rozmowa i analiza</h3><p>Poznajemy nieruchomość i Państwa plan. Analiza rynku i wstępna wycena są bezpłatne.</p></li>
+   <li><span class="n">02</span><h3>Przygotowanie</h3><p>Home staging, zdjęcia, skan 3D i dron. Oferta, którą widać na portalach.</p></li>
+   <li><span class="n">03</span><h3>Prezentacje i negocjacje</h3><p>Wybieramy poważnych kupujących, pokazujemy mieszkanie i negocjujemy warunki.</p></li>
+   <li><span class="n">04</span><h3>Akt i klucze</h3><p>Dokumenty, notariusz i spokojne przekazanie mieszkania nowemu właścicielowi.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="quote d" aria-label="Cytat">
+ <div class="bg" aria-hidden="true"></div>
+ <div class="wrap"><blockquote>„Nikt nie kupuje czterech ścian. Kupuje spokój, bezpieczeństwo i miejsce, do którego będzie wracał z przyjemnością.”<cite>Szymon Włodarczyk, właściciel biura</cite></blockquote></div>
+</section>
+
+<section class="sec l" id="zespol">
+ <div class="wrap">
+  <div class="shead"><h2 class="rv">Agenci, którzy odbierają telefon</h2><p class="intro">Transakcje prowadzimy z wyczuciem i dyskrecją. Każdy agent ma bezpośredni numer.</p></div>
+  <ul class="team">
+   <li><figure><img src="img/szymon.webp" alt="Szymon Włodarczyk" width="900" height="1125" loading="lazy"><figcaption><h3>Szymon Włodarczyk</h3><p class="role">właściciel biura</p><a class="tel" href="tel:+48533601898">533 601 898</a></figcaption></figure></li>
+   <li><figure><img src="img/adam.webp" alt="Adam Ronkiewicz" width="900" height="1124" loading="lazy"><figcaption><h3>Adam Ronkiewicz</h3><p class="role">agent nieruchomości</p><a class="tel" href="tel:+48534360408">534 360 408</a></figcaption></figure></li>
+   <li><figure><img src="img/franek.webp" alt="Franciszek Hejczyk" width="900" height="1125" loading="lazy"><figcaption><h3>Franciszek Hejczyk</h3><p class="role">agent nieruchomości</p><a class="tel" href="tel:+48531827361">531 827 361</a></figcaption></figure></li>
+  </ul>
+ </div>
+</section>
+
+<section class="sec d" id="kontakt">
+ <div class="wrap kont">
+  <div>
+   <h2 class="rv">Porozmawiajmy o Państwa nieruchomości</h2>
+   <p class="intro">Analiza rynku i wstępna wycena są bezpłatne. Wystarczy telefon albo kilka zdań w formularzu.</p>
+   <ul class="cl">
+    <li><span>Telefon</span><a class="tel" href="tel:+48533601898">+48 533 601 898</a></li>
+    <li><span>E-mail</span><a href="mailto:biuro-nieruchomosci@wlodarczyk-investment.pl">biuro-nieruchomosci@<wbr>wlodarczyk-investment.pl</a></li>
+    <li><span>Biuro</span><div>ul. Żwakowska 20, 43-100 Tychy</div></li>
+    <li><span>Godziny</span><div>Pn–Pt 9:00–18:00</div></li>
+   </ul>
   </div>
+  <form class="form" id="form" action="#" novalidate>
+   <div class="two"><div class="f"><label for="f1">Imię i nazwisko</label><input id="f1" name="imie" autocomplete="name" required aria-required="true"></div><div class="f"><label for="f2">Telefon</label><input id="f2" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true"></div></div>
+   <div class="f"><label for="f3">E-mail</label><input id="f3" name="email" type="email" autocomplete="email"></div>
+   <div class="f"><label for="f4">Sprawa</label><select id="f4" name="sprawa"><option>Chcę sprzedać</option><option>Chcę kupić</option><option>Najem</option><option>Rynek pierwotny</option><option>Home staging, zdjęcia, 3D, dron</option></select></div>
+   <div class="f"><label for="f5">Wiadomość</label><textarea id="f5" name="wiadomosc"></textarea></div>
+   <label class="zg"><input type="checkbox" required> <span>Zgadzam się na kontakt w tej sprawie. <a href="#">Polityka prywatności</a></span></label>
+   <button class="btn" type="submit">Wyślij wiadomość</button>
+   <small>Odpowiadamy w godzinach pracy biura, zwykle tego samego dnia.</small>
+   <p class="ok" role="status">Dziękujemy. W makiecie formularz nie wysyła wiadomości.</p>
+  </form>
  </div>
-</div></section>
+</section>
 
-<section class="sec light" id="droga"><div class="wrap">
- <div class="shead rv"><h2>Droga do kluczy</h2><p class="mute">Bez presji i bez chaosu. Tak wygląda sprzedaż mieszkania z nami.</p></div>
- <ol class="road rv">
-  <li><h3>Rozmowa i analiza</h3><p>Poznajemy nieruchomość i Państwa plan. Analiza rynku i wstępna wycena są bezpłatne.</p></li>
-  <li><h3>Przygotowanie</h3><p>Home staging, zdjęcia, skan 3D i dron. Oferta, którą widać na portalach.</p></li>
-  <li><h3>Prezentacje i negocjacje</h3><p>Selekcjonujemy kupujących, pokazujemy mieszkanie i negocjujemy warunki.</p></li>
-  <li><h3>Akt i klucze</h3><p>Dokumenty, notariusz i spokojne przekazanie nieruchomości nowemu właścicielowi.</p></li>
- </ol>
- <div class="quote rv"><p>„Nikt nie kupuje czterech ścian. Kupuje spokój, bezpieczeństwo i miejsce, do którego będzie wracał z przyjemnością.”</p><small>z opisu oferty Włodarczyk Investment</small></div>
-</div></section>
-
-<section class="sec" id="zespol"><div class="wrap">
- <div class="shead rv"><h2>Agenci, którzy odbierają telefon</h2><p class="mute">Transakcje prowadzimy z wyczuciem i dyskrecją. Każdy agent ma bezpośredni numer.</p></div>
- <div class="team">
-  <div class="ag big rv"><figure><img src="img/szymon.webp" alt="Szymon Włodarczyk" width="900" height="1125" loading="lazy"></figure><h3>Szymon Włodarczyk</h3><p>właściciel biura · <a class="tel" href="tel:+48533601898">533 601 898</a></p></div>
-  <div class="ag rv"><figure><img src="img/adam.webp" alt="Adam Ronkiewicz" width="900" height="1125" loading="lazy"></figure><h3>Adam Ronkiewicz</h3><p>agent nieruchomości<br><a class="tel" href="tel:+48534360408">534 360 408</a></p></div>
-  <div class="ag rv"><figure><img src="img/franek.webp" alt="Franciszek Hejczyk" width="900" height="1125" loading="lazy"></figure><h3>Franciszek Hejczyk</h3><p>agent nieruchomości<br><a class="tel" href="tel:+48531827361">531 827 361</a></p></div>
+<footer class="foot">
+ <div class="wrap g">
+  <img src="img/logo.png" alt="Włodarczyk Investment – od marzeń do kluczy" width="900" height="409" loading="lazy">
+  <nav aria-label="Stopka"><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#zespol">Zespół</a><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/wlodarczyk_investment_biuro/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590590402653" rel="noopener" target="_blank">Facebook</a></nav>
+  <div class="kt2"><a class="tel" href="tel:+48533601898">+48 533 601 898</a><a href="mailto:biuro-nieruchomosci@wlodarczyk-investment.pl">biuro-nieruchomosci@wlodarczyk-investment.pl</a><span>Pn–Pt 9:00–18:00</span></div>
+  <div class="reg"><span>© 2026 Włodarczyk Investment</span><span>ul. Żwakowska 20, 43-100 Tychy</span><span>NIP: [uzupełnić]</span><span>OC pośrednika: [uzupełnić]</span><a href="#">Polityka prywatności</a></div>
  </div>
-</div></section>
+</footer>
+<div class="mbar"><a class="tel" href="tel:+48533601898">Zadzwoń</a><a href="#kontakt">Wycena</a></div>
 
-<section class="sec contact" id="kontakt"><div class="wrap cgrid">
- <div>
-  <h2>Porozmawiajmy o Państwa nieruchomości</h2>
-  <div class="cinfo">
-   <a class="big tel" href="tel:+48533601898">+48 533 601 898</a>
-   <a href="mailto:biuro-nieruchomosci@wlodarczyk-investment.pl">biuro-nieruchomosci@wlodarczyk-investment.pl</a><br>
-   ul. Żwakowska 20, 43-100 Tychy<br>Pn–Pt 9:00–18:00
-  </div>
-  <iframe class="map" title="Mapa: ul. Żwakowska 20, Tychy" loading="lazy" src="https://www.google.com/maps?q=Tychy%20%C5%BBwakowska%2020&output=embed"></iframe>
- </div>
- <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Dziękujemy, oddzwonimy'">
-  <div class="f2"><div class="frow"><label for="n">Imię i nazwisko</label><input id="n" required autocomplete="name"></div><div class="frow"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div></div>
-  <div class="frow"><label for="e">E-mail</label><input id="e" type="email" required autocomplete="email"></div>
-  <div class="frow"><label for="s">Sprawa</label><select id="s"><option>Chcę sprzedać</option><option>Chcę kupić</option><option>Najem</option><option>Rynek pierwotny</option><option>Home staging, zdjęcia, 3D, dron</option></select></div>
-  <div class="frow"><label for="m">Wiadomość</label><textarea id="m" rows="4" required></textarea></div>
-  <button type="submit">Wyślij wiadomość</button>
- </form>
-</div></section>
-</main>
 
-<footer><div class="wrap">
- <img src="img/logo.png" alt="Włodarczyk Investment" width="900" height="409" loading="lazy">
- <nav><a href="#oferty">Oferty</a><a href="#uslugi">Usługi</a><a href="#zespol">Agenci</a><a href="https://www.instagram.com/wlodarczyk_investment_biuro/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590590402653">Facebook</a></nav>
- <span>© 2026 Włodarczyk Investment · Tychy</span>
-</div></footer>
-<div class="mbar"><a class="tel" href="tel:+48533601898">Zadzwoń</a><a href="#kontakt">Napisz</a></div>
-
-<script>
-(()=>{
-const R=document.documentElement,hdr=document.getElementById('hdr');
-const m=()=>R.style.setProperty('--hdr-h',hdr.offsetHeight+'px');m();addEventListener('resize',m);
-const stage=document.getElementById('stage'),scene=document.getElementById('scene'),cap=document.getElementById('scap');
-const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-const caps=['<b>Klucz</b> · przewiń, żeby otworzyć','<b>Przekręcamy</b> · umowa podpisana','<b>Witamy w domu</b> · Tychy, Żwaków'];
-let lastC=-1;
-function draw(p){
- const a=ease(cl(p,0,.38)),t=ease(cl(p,.4,.58)),o=ease(cl(p,.6,.92));
- const s=scene.style;
- s.setProperty('--kx',(1-a).toFixed(4));s.setProperty('--ky',(1-a).toFixed(4));s.setProperty('--kr',(1-a).toFixed(4));
- s.setProperty('--turn',t.toFixed(4));s.setProperty('--open',o.toFixed(4));
- s.setProperty('--glow',cl(p,.55,.85).toFixed(3));s.setProperty('--ofr',cl(p,.78,1).toFixed(3));s.setProperty('--p',p.toFixed(3));
- const c=p<.4?0:p<.62?1:2;if(c!==lastC){cap.innerHTML=caps[c];lastC=c}
-}
-const mob=()=>matchMedia('(max-width:900px)').matches;
-if(R.classList.contains('rm')){draw(1)}
-else{
- let auto=null;
- const scrollP=()=>{const r=stage.getBoundingClientRect(),span=r.height-innerHeight;return span>0?cl(-r.top,0,span*.92):0};
- const play=()=>{if(auto)return;const t0=performance.now();auto=1;const f=n=>{const p=Math.min(1,(n-t0)/5200);draw(p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- const tick=()=>{if(mob()){const r=scene.getBoundingClientRect();if(r.top<innerHeight*.55)play()}else draw(scrollP())};
- addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
-}
-const hero=document.getElementById('hero');
-addEventListener('scroll',()=>document.body.classList.toggle('past',hero.getBoundingClientRect().bottom<innerHeight*.4),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const sweep=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')});
-addEventListener('scrollend',sweep);setTimeout(()=>{if(!document.querySelector('.rv.in'))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))},4000);
+<script type="module">
+import * as THREE from 'three';
+const H=document.documentElement, $=s=>document.querySelector(s);
+const MOB=H.classList.contains('mob'), RM=H.classList.contains('rm');
+const hdr=$('#hdr'); const mh=()=>H.style.setProperty('--hdr-h',hdr.offsetHeight+'px'); mh(); addEventListener('resize',mh);
 document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+if(RM) await new Promise(()=>{}); // bez animacji: zostaje plakat
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, eo=t=>1-Math.pow(1-t,3);
+
+/* ---------- klatki filmu ---------- */
+const N=68, small=Math.min(innerWidth,screen.width)*Math.min(devicePixelRatio,2)<=1000;
+const dir=small?'seq/s/':'seq/b/'; const frames=new Array(N); let loaded=0;
+let tempo=null; fetch('seq/tempo.json').then(r=>r.json()).then(t=>{if(t.length===N)tempo=t}).catch(()=>{});
+const loadEl=$('#load');
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=dir+String(i+1).padStart(3,'0')+'.webp';
+ im.onload=()=>{frames[i]=im;loaded++;loadEl.textContent=loaded<N?'Wczytywanie '+Math.round(loaded/N*100)+'%':'';need=true}}
+const nearest=i=>{for(let d=0;d<N;d++){if(frames[i-d])return frames[i-d];if(frames[i+d])return frames[i+d]}return null};
+const fc=$('#film'), fx=fc.getContext('2d',{alpha:false});
+const LOCK={x:.499,y:.323}, GAP={y:.919};
+let W=0,Hh=0,dpr=1;
+function size(){dpr=Math.min(devicePixelRatio,MOB?1.5:2);W=fc.clientWidth;Hh=fc.clientHeight;fc.width=W*dpr;fc.height=Hh*dpr;need=true;if(gl)gl.resize()}
+function cover(zoom){const iw=1600,ih=900,s=Math.max(W/iw,Hh/ih);
+ // ogniskowa w punkcie zamka: zamek zostaje w tym samym miejscu ekranu przy zbliżeniu
+ const ox=(W-iw*s)/2, oy=(Hh-ih*s)/2; const lx=ox+LOCK.x*iw*s, ly=oy+LOCK.y*ih*s;
+ return {s:s*zoom, ox:lx-LOCK.x*iw*s*zoom, oy:ly-LOCK.y*ih*s*zoom, lx, ly}}
+function frameAt(q){ if(!tempo) return q*(N-1);
+ for(let i=1;i<N;i++) if(tempo[i]>=q){const a=tempo[i-1],b=tempo[i];return i-1+(b>a?(q-a)/(b-a):0)} return N-1}
+let lastDraw='';
+function drawFilm(idx,zoom){const key=idx+'|'+zoom.toFixed(4)+'|'+W+'x'+Hh; if(key===lastDraw)return;
+ const im=nearest(idx); if(!im)return; lastDraw=key;
+ const c=cover(zoom); fx.setTransform(dpr,0,0,dpr,0,0); fx.fillStyle='#0E1522'; fx.fillRect(0,0,W,Hh);
+ fx.drawImage(im,c.ox,c.oy,1600*c.s,900*c.s)}
+
+/* ---------- klucz 3D ---------- */
+let gl=null;
+async function initGL(){
+ const cv=$('#gl'); let r;
+ try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+ const {GLTFLoader}=await import('./js/jsm/loaders/GLTFLoader.js');
+ const {RoomEnvironment}=await import('./js/jsm/environments/RoomEnvironment.js');
+ r.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2)); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
+ r.outputColorSpace=THREE.SRGBColorSpace; r.localClippingEnabled=true;
+ const scene=new THREE.Scene(); const pm=new THREE.PMREMGenerator(r);
+ scene.environment=pm.fromScene(new RoomEnvironment(),0.035).texture; scene.environmentIntensity=.85;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,60); cam.position.set(0,0,8);
+ const sunL=new THREE.DirectionalLight(0xF4A76A,2.6); sunL.position.set(4,3,5); scene.add(sunL);
+ const rim=new THREE.DirectionalLight(0x9FB4D8,1.4); rim.position.set(-5,2,-2); scene.add(rim);
+ const gltf=await new GLTFLoader().loadAsync('img/klucz.glb');
+ const TIP=new THREE.Vector3(-.345,-.086,.8), ATT=new THREE.Vector3(-.43,-.09,-.5);
+ // model dzielimy płaszczyznami na klucz (sztywny) i brelok (wisi na kółku, frontem do widza)
+ const loc=[[new THREE.Vector3(-1,0,0),-.42],[new THREE.Vector3(0,0,1),.12],[new THREE.Vector3(1,0,0),.42],[new THREE.Vector3(0,0,-1),-.12]].map(([n,c])=>new THREE.Plane(n,c));
+ const wp=loc.map(p=>p.clone());
+ const mesh=gltf.scene, fobMesh=gltf.scene.clone(true); const mats=[];
+ mesh.traverse(o=>{if(o.isMesh){const m=o.material;m.clippingPlanes=[wp[0],wp[1]];m.clipIntersection=true;m.transparent=true;m.envMapIntensity=1.1;m.side=THREE.DoubleSide;mats.push(m)}});
+ fobMesh.traverse(o=>{if(o.isMesh){const m=o.material.clone();m.clippingPlanes=[wp[2],wp[3]];m.clipIntersection=false;o.material=m;mats.push(m)}});
+ mesh.position.copy(TIP).multiplyScalar(-1); fobMesh.position.copy(ATT).multiplyScalar(-1);
+ const key=new THREE.Group(); key.add(mesh); scene.add(key);
+ const fob=new THREE.Group(); fob.add(fobMesh); scene.add(fob);
+ // zasłona w płaszczyźnie drzwi: ostrze znika w zamku (zapis tylko głębi)
+ const occ=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshBasicMaterial({colorWrite:false})); occ.renderOrder=-1; scene.add(occ);
+ const qHang=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,-1,0),new THREE.Vector3(0,0,1),new THREE.Vector3(-1,0,0)));
+ const qF=new THREE.Quaternion(), qSw=new THREE.Quaternion(), Z=new THREE.Vector3(0,0,1), att=new THREE.Vector3();
+ // pozy: wisząca (idle) i do zamka (ostrze w głąb ekranu, płasko w pionie, brelok w dół)
+ const qIdle=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,-.12));
+ const b=new THREE.Vector3(.35,0,.937).normalize(), n=new THREE.Vector3(0,1,0), c=new THREE.Vector3().crossVectors(b,n);
+ const M=new THREE.Matrix4().makeBasis(b,n,c), Wm=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0));
+ const qIns=new THREE.Quaternion().setFromRotationMatrix(Wm.multiply(M.transpose()));
+ const CEN=TIP.clone().multiplyScalar(-1); // środek bryły względem czubka
+ const tmp=new THREE.Vector3(), q=new THREE.Quaternion(), qT=new THREE.Quaternion(), qm=new THREE.Quaternion(), eul=new THREE.Euler();
+ function resize(){r.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix()}
+ resize();
+ const halfH=Math.tan(THREE.MathUtils.degToRad(15))*8;
+ const toWorld=(sx,sy)=>new THREE.Vector3((sx/W*2-1)*halfH*cam.aspect,-(sy/Hh*2-1)*halfH,0);
+ function update(p,t,mx,my,lock){
+  const wide=W/Hh; const narrow=wide<1;
+  const idleS=narrow?.95:1.18, lockS=Math.max(.26,(48/1600)*lock.s*1600/Hh*2*halfH*2.1);
+  const idleC=narrow?new THREE.Vector3(.35,.95,1):new THREE.Vector3(halfH*cam.aspect*.42,.1,1);
+  const L=toWorld(lock.lx,lock.ly);
+  const tr=ease(seg(p,.1,.32)), push=ease(seg(p,.32,.40)), turn=seg(p,.40,.49), fade=seg(p,.51,.57);
+  // wiszący klucz: lekkie kołysanie + reakcja na mysz
+  eul.set(.08*Math.sin(t*.9)+my*.25,.28*Math.sin(t*.45)+mx*.5,.05*Math.sin(t*.7),'XYZ'); qm.setFromEuler(eul);
+  q.copy(qm).multiply(qIdle);
+  qT.copy(qIns); const tw=turn<1?(1-Math.pow(1-turn,3))*1.06-.06*Math.sin(turn*Math.PI):1; // obrót z lekkim dociągnięciem
+  qT.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-Math.PI/2*Math.max(0,tw)));
+  q.slerp(qT,tr);
+  const s=lerp(idleS,lockS,tr); key.scale.setScalar(s); key.quaternion.copy(q);
+  const idleTip=idleC.clone().sub(tmp.copy(CEN).applyQuaternion(q).multiplyScalar(s));
+  const lockTip=L.clone().setZ(lerp(.55,-.62,push)*s/.9);
+  key.position.lerpVectors(idleTip,lockTip,tr);
+  key.updateMatrixWorld(true);
+  mesh.updateMatrixWorld(true); fobMesh.updateMatrixWorld(true);
+  // brelok: w spoczynku sztywno z kluczem, w zamku wisi frontem i buja się po obrocie
+  att.copy(ATT).sub(TIP).multiplyScalar(s).applyQuaternion(q).add(key.position);
+  const tt=Math.max(0,p-.44)*40, sw=.32*Math.sin(tt*2.2)*Math.exp(-tt*.55)+.05*Math.sin(t*1.3)*(1-tr*.6);
+  qSw.setFromAxisAngle(Z,sw); qF.copy(qSw).multiply(qHang);
+  const hq=q.clone().slerp(qF,ease(seg(p,.16,.33)));
+  fob.position.copy(att); fob.quaternion.copy(hq); fob.scale.setScalar(s); fob.updateMatrixWorld(true);
+  mesh.updateMatrixWorld(true); fobMesh.updateMatrixWorld(true);
+  for(let i=0;i<4;i++){wp[i].copy(loc[i]).applyMatrix4((i<2?mesh:fobMesh).matrixWorld)}
+  occ.visible=tr>.97;
+  const op=1-fade; key.visible=fob.visible=op>0.01; mats.forEach(m=>m.opacity=op);
+  sunL.intensity=2.6+1.6*seg(p,.42,.5)*(1-fade);
+  r.render(scene,cam);
+ }
+ return {resize,update};
+}
+
+/* ---------- pętla ---------- */
+let P=0, need=true, mx=0, my=0, tmx=0, tmy=0, t0=performance.now(), last=t0;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine) addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+const shade=$('#shade'), stage=$('#stage'), c1=$('#c1'), c2=$('#c2'), offer=$('#offer'), glow=$('#glow'), bar=$('#bar');
+function target(now){
+ if(MOB){const T=17,t=((now-t0)/1000)%T; const p=clamp(t/14.2); return {p,dip:t>T-.7?(t-(T-.7))/.7:t<.5?1-t/.5:0}}
+ const r=stage.getBoundingClientRect(); return {p:clamp(-r.top/(r.height-innerHeight)),dip:0}}
+function tick(now){frame(now);requestAnimationFrame(tick)}
+window.__seek=p=>{window.__fp=p;frame(performance.now())};
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000); last=now;
+ const T=window.__fp!=null?{p:window.__fp,dip:0}:target(now); P=(MOB||window.__fp!=null)?T.p:P+(T.p-P)*Math.min(1,dt*6);
+ if(Math.abs(T.p-P)<1e-4)P=T.p;
+ mx+=(tmx-mx)*Math.min(1,dt*3); my+=(tmy-my)*Math.min(1,dt*3);
+ const p=P;
+ // film: drzwi wyłaniają się z ciemności, potem otwierają
+ const door=.22+.78*eo(seg(p,.04,.26)), zoom=lerp(1.14,1,ease(seg(p,.05,.36)));
+ const fq=seg(p,.5,.93), idx=Math.round(frameAt(fq));
+ drawFilm(idx,zoom);
+ fc.style.opacity=(door*(1-T.dip)).toFixed(3);
+ fc.style.filter='brightness('+(lerp(.35,1,door)).toFixed(3)+')';
+ shade.style.opacity=eo(seg(p,.86,.96)).toFixed(3);
+ const g=seg(p,.43,.5)*(1-seg(p,.54,.64)); glow.style.opacity=(g*.9).toFixed(3);
+ glow.style.setProperty('--gy',(cover(zoom).oy+GAP.y*900*cover(zoom).s)/Hh*100+'%');
+ if(!MOB){
+  const o1=1-seg(p,.06,.17); c1.style.opacity=o1; c1.style.transform='translateY('+(-28*seg(p,.06,.17))+'px)'; c1.style.visibility=o1<.01?'hidden':'visible';
+  offer.style.opacity=1-seg(p,.03,.1);
+  const o2=eo(seg(p,.9,.97)); c2.style.opacity=o2; c2.style.transform='translateY('+(24*(1-o2))+'px)'; c2.style.visibility=o2<.01?'hidden':'visible';
+  bar.style.transform='scaleX('+p.toFixed(4)+')';
+  // wyjście ze sticky: wygaszanie tekstu gdy sekcja odjeżdża
+  const sb=stage.getBoundingClientRect().bottom; if(sb<innerHeight) c2.style.opacity=o2*clamp(sb/innerHeight*1.4-.2);
+  hdr.classList.toggle('solid',p>.98||sb<innerHeight);
+ }
+ if(gl) gl.update(p,(now-t0)/1000,mx,my,cover(zoom));
+}
+addEventListener('resize',size);
+size();
+initGL().then(g=>{gl=g;if(g)g.resize()}).catch(e=>console.warn('3D niedostępne',e));
+requestAnimationFrame(tick);
+</script>
+<script>
+// odsłanianie nagłówków, etapy procesu, pasek na telefonie, formularz (działa także przy wyłączonych animacjach)
+(function(){var H=document.documentElement;
+var els=[].slice.call(document.querySelectorAll('.rv,.steps4 li'));
+if('IntersectionObserver' in window){var hit=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hit=true;e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+ els.forEach(function(e,i){if(e.matches('.steps4 li'))e.style.transitionDelay=(i%4)*120+'ms';io.observe(e)});
+ setTimeout(function(){if(!hit)els.forEach(function(e){e.classList.add('in')})},4000);
+ var sw=function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)e.classList.add('in')})};var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;setTimeout(function(){tk=0;sw()},180)}},{passive:true});
+}else els.forEach(function(e){e.classList.add('in')});
+var hero=document.getElementById('start');
+var ph=function(){document.body.classList.toggle('past-hero',hero.getBoundingClientRect().bottom<innerHeight*.5)};addEventListener('scroll',ph,{passive:true});ph();
+var f=document.getElementById('form');f.addEventListener('submit',function(e){e.preventDefault();f.classList.add('sent')});
 })();
 </script>
 </body></html>
