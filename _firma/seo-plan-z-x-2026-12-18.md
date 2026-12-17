@@ -16,3 +16,7 @@
 
 ## Odrzucone
 Kupowanie linków, „60 skilli SEO za komentarz”, masowe zakładanie kont (pamba), sztuczki z domeną pod Black Week.
+
+## Zrobione 18.12
+- Bing Webmaster Tools: odnovastudio.com zaimportowane z GSC (konto Google popekpopek14, z sitemap).
+- IndexNow: klucz w katalogu głównym, skrypt `python _firma/narzedzia/indexnow.py [url...]` (bez argumentów = cała sitemap); 18.12 zgłoszone 28 adresów (202).
