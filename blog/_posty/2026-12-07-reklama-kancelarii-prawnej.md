@@ -1,13 +1,16 @@
 ---
 title: "Reklama kancelarii prawnej: co wolno na stronie adwokata i radcy prawnego? Lista kontrolna"
-seo_title: "Reklama kancelarii prawnej — co wolno na stronie"
+seo_title: "Reklama kancelarii prawnej i adwokata — co wolno w 2026"
 slug: reklama-kancelarii-prawnej
 description: "Reklama kancelarii prawnej po zmianach w etyce adwokackiej: co wolno na stronie, czego nie wolno, ceny, opinie klientów, Google Ads i lista kontrolna."
 lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, mogą informować o swoich usługach, także przez stronę, Google Ads i media społecznościowe. Nie wolno porównywać się z innymi, obiecywać wyniku sprawy, używać haseł typu „najlepszy” ani ujawniać tajemnicy klienta. Niżej masz tabelę, różnice między adwokatem a radcą i listę kontrolną do sprawdzenia własnej strony."
 date: 2026-12-07
+updated: 2026-12-18
 cluster: strony
-keywords: [reklama kancelarii prawnej, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
+keywords: [reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
 faq:
+  - q: "Czy zakaz reklamy adwokatów nadal obowiązuje?"
+    a: "Nie. Całkowity zakaz reklamy adwokatów zniosła uchwała Naczelnej Rady Adwokackiej z 26 maja 2023 r. Zostały zakazy szczegółowe: reklama porównawcza, natarczywa, nierzetelna i taka, która obiecuje wynik sprawy."
   - q: "Czy adwokat może się reklamować?"
     a: "Tak. 26 maja 2023 r. Naczelna Rada Adwokacka zmieniła Kodeks Etyki Adwokackiej i uchyliła dawny zakaz reklamy. Adwokat może używać informacji handlowej, o ile jest rzetelna, nieporównawcza, nienatarczywa i nie budzi nieuzasadnionych oczekiwań co do wyniku sprawy."
   - q: "Czy radca prawny może mieć reklamę w Google?"
@@ -45,7 +48,7 @@ Ten poradnik jest dla właściciela kancelarii, który chce mieć stronę przyno
 
 Niżej rozwijam każdy punkt i pokazuję, jak przełożyć to na konkretne sekcje strony.
 
-## Co się zmieniło: adwokat może się reklamować od 2023 roku
+## Zakaz reklamy adwokatów: co się zmieniło w 2023 roku
 
 Przez dekady adwokatów obowiązywał praktycznie całkowity zakaz reklamy. Mogli informować o kancelarii, ale bez zabiegania o klienta. 26 maja 2023 roku Naczelna Rada Adwokacka przyjęła uchwałę, która zmieniła Kodeks Etyki Adwokackiej w zakresie informacji handlowej i reklamy. Zmiana zaczęła obowiązywać od razu.
 
@@ -76,6 +79,18 @@ Radcowie prawni mieli szersze możliwości wcześniej. Kodeks Etyki Radcy Prawne
 - **Pośrednicy:** nie wolno płacić za polecanie klientów, zlecać ukrytych opinii, publikować płatnych artykułów udających niezależne porady ani działać przez cudze lub anonimowe profile.
 
 Różnica między zawodami jest więc dziś mniejsza, niż była kilka lat temu. Największa różnica praktyczna dotyczy klientów i spraw: adwokat za zgodą klienta może się do nich odwołać, radca powinien być tu dużo ostrożniejszy, bo tajemnica obowiązuje także przy zgodzie.
+
+## Z praktyki: co znalazłem w audycie strony kancelarii
+
+W grudniu 2026 robiłem audyt widoczności kancelarii adwokackiej z powiatowego miasta na Mazowszu. Kancelaria ma dobre opinie (5,0 w Google) i jest pierwsza w wynikach na nazwisko adwokata. Mimo to na frazę „adwokat + miasto” była dopiero na 7. miejscu w Mapach. Przyczyny nie miały nic wspólnego z etyką. Były czysto techniczne:
+
+- **3 opinie wobec 31–100 u kancelarii wyżej w Mapach.** Ostatnia opinia sprzed trzech lat. Wystarczy spokojnie prosić klientów po zakończonej sprawie, bez żadnych zachęt.
+- **Brak opisu strony dla Google** (meta description) i **7 nagłówków H1** na stronie głównej. Google nie wie, która informacja jest najważniejsza.
+- **Numer stacjonarny bez kierunkowego** w linku do dzwonienia. Na komórce kliknięcie po prostu nie działa.
+- **Podstrony specjalizacji to same listy haseł** („rozwody, alimenty, podział majątku”) bez jednego zdania opisu. Google nie ma czego pokazać na frazę „rozwód + miasto”.
+- **Zdjęcia z banków zdjęć** zamiast zdjęć kancelarii.
+
+Wniosek: większość kancelarii nie traci klientów przez zbyt odważną reklamę, tylko przez brak podstaw. Każdy z tych punktów da się naprawić w zgodzie z kodeksem etyki.
 
 ## Jak przełożyć zasady etyki na stronę kancelarii: sekcja po sekcji
 

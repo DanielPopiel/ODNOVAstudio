@@ -2,7 +2,7 @@
 slug: tworzenie-stron-internetowych-wroclaw
 order: 0
 short: Wrocław
-seo_title: "Tworzenie stron internetowych Wrocław — od 1 500 zł"
+seo_title: "Tworzenie stron www Wrocław — strony dla firm od 1 500 zł"
 title: "Tworzenie stron internetowych — Wrocław"
 description: "Strony internetowe dla firm z Wrocławia i okolic: Kobierzyce, Długołęka, Siechnice. Trzy klikalne warianty w 2–3 dni, płacisz za zaakceptowany."
 eyebrow: "Tworzenie stron internetowych · Wrocław"

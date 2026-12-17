@@ -15,7 +15,7 @@ BLOG = ROOT / "blog"
 SRC = BLOG / "_posty"
 SITE = "https://www.odnovastudio.com"
 AUTHOR = {"@type": "Person", "name": "Daniel Popiel", "url": SITE + "/#omnie"}
-ORG = {"@type": "Organization", "name": "ODNOVAstudio", "url": SITE + "/",
+ORG = {"@type": "Organization", "name": "ODNOVA Studio", "url": SITE + "/",
        "logo": SITE + "/apple-touch-icon.png", "email": "kontakt@odnovastudio.com"}
 MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
             "sierpnia", "września", "października", "listopada", "grudnia"]
@@ -184,7 +184,7 @@ def render_post(p, posts):
 </div>
 </main>
 """
-    return head(f"{p.get('seo_title', p['title'])} | ODNOVA°studio", p["description"], url, "article", ld) + body + FOOT
+    return head(f"{p.get('seo_title', p['title'])} | ODNOVA Studio", p["description"], url, "article", ld) + body + FOOT
 
 
 def card(p):
@@ -213,7 +213,7 @@ def render_index(posts):
 {CTA}
 </div></main>
 """
-    return head("Blog o stronach internetowych, SEO i marketingu dla firm | ODNOVA°studio",
+    return head("Blog o stronach internetowych, SEO i marketingu dla firm | ODNOVA Studio",
                 "Poradniki dla firm: ile kosztuje strona, jak wypozycjonować firmę w Google, wizytówka Google, marketing i automatyzacje. Konkretnie, z liczbami.",
                 url, "website", ld) + body + FOOT
 
@@ -244,7 +244,7 @@ def update_sitemap(posts, extra=()):
 # ───────────────────────── Podstrony usług (strony dla branż) i kalkulator ─────────────────────────
 USLUGI = ROOT / "_strony"
 FIRMA_ID = SITE + "/#firma"
-PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVAstudio", "url": SITE + "/", "sameAs": ["https://www.facebook.com/profile.php?id=61596927902555"]}
+PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVA Studio", "url": SITE + "/", "sameAs": ["https://www.facebook.com/profile.php?id=61596927902555"]}
 KALK_SLUG = "kalkulator-strony-internetowej"
 AUDYT_SLUG = "darmowy-audyt-strony"
 
@@ -375,7 +375,7 @@ def render_usluga(p, pages, posts):
 </div>
 </main>
 """
-    ttl = p["seo_title"] + " | ODNOVA°studio"
+    ttl = p["seo_title"] + " | ODNOVA Studio"
     return head(ttl if len(ttl) <= 62 else p["seo_title"], p["description"], url, "website", ld, current="") + body + FOOT
 
 
@@ -405,7 +405,7 @@ def render_kalkulator(posts):
     ]
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
     body = (USLUGI / "kalkulator.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
-    return head("Kalkulator ceny strony internetowej | ODNOVA°studio",
+    return head("Kalkulator ceny strony internetowej | ODNOVA Studio",
                 "Policz, ile będzie kosztować Twoja strona internetowa: wizytówka, strona firmowa, teksty, rezerwacje, języki. Widełki netto i brutto od ręki.",
                 url, "website", ld, current="kalk") + body + FOOT
 
@@ -433,7 +433,7 @@ def render_audyt():
     ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
           '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js" defer></script>')
     body = (USLUGI / "audyt.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
-    return head("Darmowy audyt strony internetowej w 60 sekund | ODNOVA°studio",
+    return head("Darmowy audyt strony internetowej w 60 sekund | ODNOVA Studio",
                 "Sprawdź za darmo swoją stronę: szybkość na telefonie, wersja mobilna, SEO i wizytówka Google. Wynik od razu, plan poprawek na e-mail.",
                 url, "website", ld, current="audyt") + body + FOOT
 
@@ -485,7 +485,7 @@ def _offer(name, price, monthly=False, desc=None):
 
 AUTO_PAGES = [
     {"slug": "automatyzacje", "src": "automatyzacje.html", "short": "Automatyzacje",
-     "title": "Automatyzacja procesów w małej firmie | ODNOVA°studio",
+     "title": "Automatyzacja procesów w małej firmie | ODNOVA Studio",
      "desc": "Automatyzacje dla małych firm: opinie Google, zapytania w jednym miejscu, przypomnienia o wizytach, rezerwacje i asystent AI. Bez rocznej umowy.",
      "service": "Automatyzacja procesów biznesowych", "faq": AUTO_FAQ,
      "offers": [_offer("Opinie Google na autopilocie — wdrożenie", 490), _offer("Opinie Google na autopilocie — abonament", 99, True),
