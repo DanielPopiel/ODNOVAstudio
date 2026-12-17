@@ -283,8 +283,8 @@ html:not(.js) .feat figure .dr,.rm .feat figure .dr{display:none}
 /* usługi: przyklejony kadr zmienia się z aktywną usługą */
 .svx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}
 .svx .pic{position:sticky;top:calc(var(--hdr-h) + 40px);aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#1a2233}
-.svx .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.1,1)}
-.svx .pic img.on{clip-path:inset(0);transform:none;z-index:1}
+.svx .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 2.4s cubic-bezier(.2,.7,.1,1)}
+.svx .pic img.on{opacity:1;transform:none;z-index:1}
 .svx .pic .cap{position:absolute;left:18px;bottom:16px;z-index:3;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .svx .pic::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(14,21,34,.55),transparent 35%)}
 .svc li{grid-template-columns:1fr !important;gap:10px;padding:34px 0 !important;transition:opacity .5s}
@@ -301,19 +301,19 @@ html:not(.js) .feat figure .dr,.rm .feat figure .dr{display:none}
 .desk #proces .steps4 li:not(.lit){opacity:.35}
 .mob #proces .trk,.rm #proces .trk,html:not(.js) #proces .trk{display:none}
 /* cytat: kadr odsłania się przez dziurkę od klucza */
-.js:not(.rm) .quote{height:240vh;padding:0;overflow:visible}
-.js:not(.rm) .quote .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .quote .pin{position:static}
-.js:not(.rm) .quote .bg{opacity:1;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cpath d='M33 70 L22 160 L78 160 L67 70Z'/%3E%3C/svg%3E") 50% 50%/calc(var(--kh,1)*90px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'%3E%3Ccircle cx='50' cy='50' r='34'/%3E%3Cpath d='M33 70 L22 160 L78 160 L67 70Z'/%3E%3C/svg%3E") 50% 50%/calc(var(--kh,1)*90px) no-repeat}
-.js:not(.rm) .quote.open .bg{-webkit-mask:none;mask:none}
-.js:not(.rm) .quote::after{opacity:var(--qa,0)}
-.quote .pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--ink) 0,rgba(14,21,34,.6) 45%,rgba(14,21,34,.12) 100%);opacity:var(--qa,1);z-index:0}
-.quote .pin .wrap{z-index:1}
-.quote::after{display:none}
-.js:not(.rm) .quote blockquote .w>i{opacity:.16;transition:opacity .25s}
+.quote{padding:clamp(96px,12vw,160px) 0}
+.quote .bg,.quote::after{display:none}
+.qg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
+.qph{position:relative;margin:0;aspect-ratio:4/5;border-radius:999px 999px 4px 4px;overflow:hidden;background:#1a2233}
+.qph img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;transform:translateY(var(--qy,0px));will-change:transform}
+.qph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(244,167,106,.35)}
+.quote blockquote{max-width:24ch}
+.js:not(.rm) .quote blockquote .w>i{opacity:.18;transition:opacity .3s}
 .js:not(.rm) .quote blockquote .w.lit>i{opacity:1}
 .quote blockquote .w{clip-path:none}
 .quote blockquote .w>i{transform:none !important}
+@media(max-width:800px){.qg{grid-template-columns:1fr}.qph{max-width:320px;aspect-ratio:3/4}}
 /* zespół: portrety wyjeżdżają od dołu */
 .team figure>img{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.1,1)}
 .js:not(.rm) .team li:not(.in) figure>img{clip-path:inset(100% 0 0 0);transform:scale(1.1)}
@@ -346,6 +346,30 @@ html:not(.js) .feat figure .dr,.rm .feat figure .dr{display:none}
  .foot .g{grid-template-columns:1fr}.foot nav{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.c1,.c2{transition:none}}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);perspective:1400px}
+.cards .vc{display:block}
+.card{position:relative;display:grid;grid-template-columns:38% 1fr;aspect-ratio:85/55;border-radius:10px;overflow:hidden;background:var(--ink);color:var(--bone);
+ box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -18px rgba(14,21,34,.55),0 3px 8px rgba(14,21,34,.18);transform-style:preserve-3d;
+ transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .5s cubic-bezier(.2,.7,.1,1),box-shadow .5s}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(244,167,106,.28);border-radius:5px;pointer-events:none;z-index:1}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.12),transparent 45%);opacity:var(--go,0);transition:opacity .4s}
+.card .ph{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.card .ct{position:relative;display:flex;flex-direction:column;padding:clamp(16px,1.8vw,24px) clamp(16px,1.8vw,24px) clamp(16px,1.6vw,22px);min-width:0}
+.card .mk{width:auto;height:30px;margin:0 0 auto;align-self:flex-start;opacity:.95}
+.card h3{font-family:var(--fh);font-weight:400;font-size:clamp(1.15rem,1.55vw,1.4rem);line-height:1.15;margin:12px 0 2px;color:var(--bone)}
+.card .role{margin:0;color:var(--mute);font-size:14px}
+.card a.tel{margin-top:12px;align-self:flex-start;color:var(--sun);font-weight:500;font-size:16px;font-variant-numeric:lining-nums tabular-nums;text-decoration:none;border-bottom:1px solid rgba(244,167,106,.5);padding-bottom:1px}
+.card .adr{margin-top:6px;font-size:12.5px;color:var(--mute)}
+@media(hover:hover){.cards .vc:hover .card{box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 34px 60px -24px rgba(14,21,34,.6),0 6px 14px rgba(14,21,34,.2)}}
+/* rozdanie wizytówek: leżą stosem, przy wejściu w widok rozjeżdżają się na miejsca */
+.js:not(.rm) .cards .vc{transition:transform 1.1s cubic-bezier(.2,.75,.15,1),opacity .6s}
+.js:not(.rm) .cards:not(.in) .vc{opacity:0}
+.js:not(.rm) .cards:not(.in) .vc:nth-child(1){transform:translate(calc(100% + 32px),40px) rotate(-7deg)}
+.js:not(.rm) .cards:not(.in) .vc:nth-child(2){transform:translateY(60px) rotate(4deg)}
+.js:not(.rm) .cards:not(.in) .vc:nth-child(3){transform:translate(calc(-100% - 32px),50px) rotate(9deg)}
+.cards .vc:nth-child(2){transition-delay:.08s}.cards .vc:nth-child(3){transition-delay:.16s}
+@media(max-width:1000px){.cards{grid-template-columns:1fr;max-width:460px}.js:not(.rm) .cards:not(.in) .vc{transform:translateY(40px) rotate(-3deg) !important}}
+@media(max-width:420px){.card h3{font-size:1.1rem}.card a.tel{font-size:15px;margin-top:8px}.card .mk{height:24px}}
 </style>
 </head>
 <body>
@@ -453,17 +477,31 @@ html:not(.js) .feat figure .dr,.rm .feat figure .dr{display:none}
 </section>
 
 <section class="quote d" aria-label="Cytat"><div class="pin">
- <div class="bg" aria-hidden="true"></div>
- <div class="wrap"><blockquote>„Nikt nie kupuje czterech ścian. Kupuje spokój, bezpieczeństwo i miejsce, do którego będzie wracał z przyjemnością.”<cite>Szymon Włodarczyk, właściciel biura</cite></blockquote></div>
+ <div class="wrap qg">
+  <figure class="qph"><img src="img/cytat.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+  <blockquote>„Nikt nie kupuje czterech ścian. Kupuje spokój, bezpieczeństwo i miejsce, do którego będzie wracał z przyjemnością.”<cite>Szymon Włodarczyk, właściciel biura</cite></blockquote>
+ </div>
 </div></section>
 
 <section class="sec l" id="zespol">
  <div class="wrap">
   <div class="shead"><h2>Agenci, którzy odbierają telefon</h2><p class="intro">Transakcje prowadzimy z wyczuciem i dyskrecją. Każdy agent ma bezpośredni numer.</p></div>
-  <ul class="team">
-   <li><figure><img src="img/szymon.webp" alt="Szymon Włodarczyk" width="900" height="1125" loading="lazy"><figcaption><h3>Szymon Włodarczyk</h3><p class="role">właściciel biura</p><a class="tel" href="tel:+48533601898">533 601 898</a></figcaption></figure></li>
-   <li><figure><img src="img/adam.webp" alt="Adam Ronkiewicz" width="900" height="1124" loading="lazy"><figcaption><h3>Adam Ronkiewicz</h3><p class="role">agent nieruchomości</p><a class="tel" href="tel:+48534360408">534 360 408</a></figcaption></figure></li>
-   <li><figure><img src="img/franek.webp" alt="Franciszek Hejczyk" width="900" height="1125" loading="lazy"><figcaption><h3>Franciszek Hejczyk</h3><p class="role">agent nieruchomości</p><a class="tel" href="tel:+48531827361">531 827 361</a></figcaption></figure></li>
+  <ul class="cards">
+   <li class="vc"><div class="card">
+    <img class="ph" src="img/szymon.webp" alt="Szymon Włodarczyk" width="900" height="1125" loading="lazy">
+    <div class="ct"><img class="mk" src="img/znak.png" alt="" width="199" height="400"><h3>Szymon Włodarczyk</h3><p class="role">właściciel biura</p>
+     <a class="tel" href="tel:+48533601898">533 601 898</a><span class="adr">Żwakowska 20 · Tychy</span></div>
+   </div></li>
+   <li class="vc"><div class="card">
+    <img class="ph" src="img/adam.webp" alt="Adam Ronkiewicz" width="900" height="1125" loading="lazy">
+    <div class="ct"><img class="mk" src="img/znak.png" alt="" width="199" height="400"><h3>Adam Ronkiewicz</h3><p class="role">agent nieruchomości</p>
+     <a class="tel" href="tel:+48534360408">534 360 408</a><span class="adr">Żwakowska 20 · Tychy</span></div>
+   </div></li>
+   <li class="vc"><div class="card">
+    <img class="ph" src="img/franek.webp" alt="Franciszek Hejczyk" width="900" height="1125" loading="lazy">
+    <div class="ct"><img class="mk" src="img/znak.png" alt="" width="199" height="400"><h3>Franciszek Hejczyk</h3><p class="role">agent nieruchomości</p>
+     <a class="tel" href="tel:+48531827361">531 827 361</a><span class="adr">Żwakowska 20 · Tychy</span></div>
+   </div></li>
   </ul>
  </div>
 </section>
@@ -572,7 +610,9 @@ async function initGL(){
  const qIdle=new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2,0,-.12));
  const b=new THREE.Vector3(.35,0,.937).normalize(), n=new THREE.Vector3(0,1,0), c=new THREE.Vector3().crossVectors(b,n);
  const M=new THREE.Matrix4().makeBasis(b,n,c), Wm=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,1,0));
- const qIns=new THREE.Quaternion().setFromRotationMatrix(Wm.multiply(M.transpose()));
+ // klucz wchodzi pod kątem 48° (w widoku z przodu prosty klucz byłby widoczny tylko krawędzią)
+ const YAW=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),48*Math.PI/180), BD=new THREE.Vector3(0,0,-1).applyQuaternion(YAW);
+ const qIns=YAW.clone().multiply(new THREE.Quaternion().setFromRotationMatrix(Wm.multiply(M.transpose())));
  const CEN=TIP.clone().multiplyScalar(-1); // środek bryły względem czubka
  const tmp=new THREE.Vector3(), q=new THREE.Quaternion(), qT=new THREE.Quaternion(), qm=new THREE.Quaternion(), eul=new THREE.Euler();
  function resize(){r.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix()}
@@ -589,11 +629,11 @@ async function initGL(){
   eul.set(.08*Math.sin(t*.9)+my*.25,.28*Math.sin(t*.45)+mx*.5,.05*Math.sin(t*.7),'XYZ'); qm.setFromEuler(eul);
   q.copy(qm).multiply(qIdle);
   qT.copy(qIns); const tw=turn<1?(1-Math.pow(1-turn,3))*1.06-.06*Math.sin(turn*Math.PI):1; // obrót z lekkim dociągnięciem
-  qT.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-Math.PI/2*Math.max(0,tw)));
+  qT.premultiply(new THREE.Quaternion().setFromAxisAngle(BD,-.5*Math.max(0,tw)));
   q.slerp(qT,tr);
   const s=lerp(idleS,lockS,tr); key.scale.setScalar(s); key.quaternion.copy(q);
   const idleTip=idleC.clone().sub(tmp.copy(CEN).applyQuaternion(q).multiplyScalar(s));
-  const lockTip=L.clone().setZ(lerp(.55,-.62,push)*s/.9);
+  const lockTip=L.clone().addScaledVector(BD,lerp(-.55,.62,push)*s/.9);
   key.position.lerpVectors(idleTip,lockTip,tr);
   key.updateMatrixWorld(true);
   mesh.updateMatrixWorld(true); fobMesh.updateMatrixWorld(true);
@@ -630,7 +670,8 @@ function frame(now){
  mx+=(tmx-mx)*Math.min(1,dt*3); my+=(tmy-my)*Math.min(1,dt*3);
  const p=P;
  // film: drzwi wyłaniają się z ciemności, potem otwierają
- const door=.22+.78*eo(seg(p,.04,.26)), zoom=lerp(1.14,1,ease(seg(p,.05,.36)));
+ // kamera podjeżdża do zamka razem z kluczem, a odjeżdża, gdy drzwi się otwierają
+ const door=.22+.78*eo(seg(p,.04,.26)), zoom=lerp(lerp(1.14,1.55,ease(seg(p,.06,.38))),1,ease(seg(p,.5,.68)));
  const fq=seg(p,.5,.93), idx=Math.round(frameAt(fq));
  drawFilm(idx,zoom);
  fc.style.opacity=(door*(1-T.dip)).toFixed(3);
@@ -677,8 +718,11 @@ function split(el){var n=0;(function walk(node){[].slice.call(node.childNodes).f
  else if(c.nodeType===1&&c.tagName!=='CITE')walk(c)})})(el);el.classList.add('sp')}
 document.querySelectorAll('.sec h2, .quote blockquote').forEach(split);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-document.querySelectorAll('.sp:not(blockquote), .feat figure, .row, .team li').forEach(function(e){io.observe(e)});
-if(H.classList.contains('rm'))document.querySelectorAll('.sp,.feat figure,.row,.team li').forEach(function(e){e.classList.add('in')});
+document.querySelectorAll('.sp:not(blockquote), .feat figure, .row, .cards').forEach(function(e){io.observe(e)});
+if(H.classList.contains('rm'))document.querySelectorAll('.sp,.feat figure,.row,.cards').forEach(function(e){e.classList.add('in')});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!H.classList.contains('rm'))[].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+ c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100).toFixed(1)+'%');c.style.setProperty('--gy',(y*100).toFixed(1)+'%');c.style.setProperty('--go',1)});
+ c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');c.style.setProperty('--go',0)})});
 // usługi: aktywna pozycja = ta na wysokości środka ekranu
 var lis=[].slice.call(document.querySelectorAll('.svc li')),pics=[].slice.call(document.querySelectorAll('.svx .pic img'));
 function act(i){lis.forEach(function(l,j){l.classList.toggle('on',j===i)});pics.forEach(function(p,j){p.classList.toggle('on',j===i)})}
@@ -687,10 +731,9 @@ var q=document.querySelector('.quote'),wq=[].slice.call(q.querySelectorAll('bloc
 function onS(){var mid=innerHeight*.5,best=0;lis.forEach(function(l,j){if(l.getBoundingClientRect().top<mid)best=j});act(best);
  if(!H.classList.contains('rm')){
   var r=pr.querySelector('.steps4').getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.88-r.top)/(innerHeight*.5)));trk.style.setProperty('--k',k.toFixed(4));st.forEach(function(li,j){li.classList.toggle('lit',k>=j/4+.02)});
-  var b=q.getBoundingClientRect(),t=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));
-  var kh=t<.55?1+Math.pow(t/.55,2.4)*60:61;q.style.setProperty('--kh',kh.toFixed(2));q.classList.toggle('open',t>=.55);
-  q.style.setProperty('--qa',Math.min(1,Math.max(0,(t-.35)/.25)).toFixed(3));
-  var nw=Math.round(Math.min(1,Math.max(0,(t-.4)/.3))*wq.length);wq.forEach(function(w,j){w.classList.toggle('lit',j<nw)})}}
+  var b=q.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)));
+  q.style.setProperty('--qy',((t-.5)*-60).toFixed(1)+'px');
+  var nw=Math.round(Math.min(1,Math.max(0,(t-.3)/.3))*wq.length);wq.forEach(function(w,j){w.classList.toggle('lit',j<nw)})}}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
 })();
 </script>

@@ -3,10 +3,13 @@ import base64, re, os, json, mimetypes
 MT={'.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.js':'text/javascript','.json':'application/json'}
 def uri(path):
     return f'data:{MT[os.path.splitext(path)[1]]};base64,'+base64.b64encode(open(path,'rb').read()).decode()
-NAZWY={'w1':'Wlodarczyk-Investment-W1-Klucz-PREZENTACJA.html','w2':'Wlodarczyk-Investment-W2-Rzut-PREZENTACJA.html'}
+NAZWY={'w1':'Wlodarczyk-Investment-W1-Klucz-PREZENTACJA.html','w2':'Wlodarczyk-Investment-W2-Rzut-PREZENTACJA.html','w3':'Wlodarczyk-Investment-W3-Adres-PREZENTACJA.html'}
 os.makedirs('prezentacje',exist_ok=True)
-for v in ['w1','w2']:
+for v in ['w1','w2','w3']:
     s=open(f'{v}/index.html',encoding='utf-8').read()
+    if v=='w3':
+        s=re.sub(r'(?<=["(])img/([\w.-]+\.(?:webp|jpg|png))(?=[")])',lambda m:uri(f'{v}/img/{m.group(1)}'),s)
+        open('prezentacje/'+NAZWY[v],'w',encoding='utf-8').write(s); print(v, round(os.path.getsize('prezentacje/'+NAZWY[v])/1e6,1),'MB', re.findall(r'["(]img/[^")]+',s)[:3]); continue
     # moduły three.js przez importmap z data-URI
     gl=open(f'{v}/js/jsm/loaders/GLTFLoader.js',encoding='utf-8').read().replace("'../utils/BufferGeometryUtils.js'","'three/u/bgu'") if os.path.exists(f'{v}/js/jsm/loaders/GLTFLoader.js') else None
     def js(t): return 'data:text/javascript;base64,'+base64.b64encode(t.encode()).decode()

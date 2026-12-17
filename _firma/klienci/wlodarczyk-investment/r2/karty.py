@@ -8,7 +8,8 @@ def spaced(d,xy,t,f,fill,sp,anchor_center=True):
     for c in t: d.text((x,xy[1]),c,font=f,fill=fill); x+=d.textlength(c,font=f)+sp
 def ctext(d,y,t,f,fill): d.text((500,y),t,font=f,fill=fill,anchor='mt')
 V=[dict(v='w1',nazwa='W1 „Klucz”',bg='#0E1522',fg='#ECE6DC',ac='#F4A76A',mu='#B8B2A7',ln='#2A3346',qr='#0E1522',h='castoro.ttf',hi='castoro-i.ttf',b='onest-4.ttf',bb='onest-6.ttf'),
-   dict(v='w2',nazwa='W2 „Rzut”',bg='#EEF0EC',fg='#1E2328',ac='#C23A2B',mu='#535B63',ln='#C9CEC8',qr='#1E2328',h='geo-4.ttf',hi='lit-i.ttf',b='geo-4.ttf',bb='geo-5.ttf')]
+   dict(v='w2',nazwa='W2 „Rzut”',bg='#EEF0EC',fg='#1E2328',ac='#C23A2B',mu='#535B63',ln='#C9CEC8',qr='#1E2328',h='geo-4.ttf',hi='lit-i.ttf',b='geo-4.ttf',bb='geo-5.ttf'),
+   dict(v='w3',nazwa='W3 „Adres”',bg='#F2ECE2',fg='#1C1517',ac='#6E1F25',mu='#6B6061',ln='#D9CFC1',qr='#1C1517',h='fd-6.ttf',hi='pet-i.ttf',b='fs-4.ttf',bb='fs-6.ttf')]
 for c in V:
     url=f'https://www.odnovastudio.com/p/wlodarczyk-investment-{c["v"]}/'
     q=segno.make(url,error='h'); buf=io.BytesIO(); q.save(buf,kind='png',scale=14,border=2,dark=c['qr'],light='#ffffff'); buf.seek(0)
