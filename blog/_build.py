@@ -4,6 +4,7 @@
 Wpisy: blog/_posty/*.md (front matter YAML + Markdown).
 Wynik: blog/<slug>/index.html, blog/index.html, blog/feed.xml, wpisy w /sitemap.xml.
 Uruchom z katalogu głównego repo:  python3 blog/_build.py
+Na końcu zmienione strony idą do IndexNow (wyłączenie: --bez-indexnow).
 Katalogi z "_" są ignorowane przez GitHub Pages (Jekyll), więc źródła nie wychodzą do sieci.
 """
 import html, json, re, sys, datetime as dt
@@ -534,7 +535,36 @@ def check_miasto(p, html):
         raise SystemExit(f"BŁĄD /{p['slug']}/: na stronie miasta {p['city']} zostało: {', '.join(zle)}")
 
 
+def snapshot():
+    """Treść wszystkich wygenerowanych stron, żeby po budowie wiedzieć, co się zmieniło."""
+    files = list(ROOT.glob("*/index.html")) + list(BLOG.glob("*/index.html")) + [BLOG / "index.html"]
+    return {f: f.read_bytes() for f in files if f.exists()}
+
+
+def zglos_indexnow(before):
+    """Zgłasza do IndexNow (Bing, Copilot, Yandex) tylko strony zmienione w tej budowie.
+    Wyłączenie: python blog/_build.py --bez-indexnow"""
+    if "--bez-indexnow" in sys.argv:
+        return
+    changed = [f for f, data in snapshot().items() if before.get(f) != data]
+    urls = sorted(SITE + "/" + f.parent.relative_to(ROOT).as_posix() + "/" for f in changed)
+    if not urls:
+        print("IndexNow: brak zmienionych stron.")
+        return
+    import subprocess
+    try:
+        r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "_firma" / "narzedzia" / "indexnow.py"), *urls],
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=60)
+        if r.returncode == 0:
+            print(f"IndexNow: zgłoszono {len(urls)} stron ({(r.stdout or '').strip()}).")
+        else:
+            print("UWAGA IndexNow nie zadziałał (strona zbudowana normalnie):", (r.stderr or r.stdout or "").strip()[-200:])
+    except Exception as e:
+        print("UWAGA IndexNow nie zadziałał (strona zbudowana normalnie):", e)
+
+
 def main():
+    before = snapshot()
     posts = load_posts()
     live = {p["slug"] for p in posts}
     for p in posts:
@@ -570,6 +600,7 @@ def main():
     if stale:
         print("UWAGA: foldery bez źródła (usunąć ręcznie):", ", ".join(stale))
     print(f"Gotowe: {len(posts)} wpisów, sitemap i RSS zaktualizowane.")
+    zglos_indexnow(before)
 
 
 if __name__ == "__main__":
