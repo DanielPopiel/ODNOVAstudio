@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Włodarczyk Investment — Nieruchomości z charakterem</title>
+    <meta
+      name="description"
+      content="Włodarczyk Investment — luksusowe nieruchomości z charakterem. Oferty, usługi, agenci i kontakt."
+    />
+    <link rel="icon" type="image/png" href="small-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Przejdź do treści głównej</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="#home"
+          aria-label="Włodarczyk Investment — strona główna"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <img src="small-logo.png" alt="" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Włodarczyk Investment</span>
+            <span class="brand-tagline">Od marzeń do kluczy</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Główna nawigacja">
+          <a href="#offers">Oferty</a>
+          <a href="#services">Usługi</a>
+          <a href="#agents">Agenci</a>
+          <a href="#contact">Kontakt</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="social" aria-label="Social media">
+            <a
+              class="social-link"
+              href="https://www.instagram.com/wlodarczyk_investment_biuro/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+            <a
+              class="social-link"
+              href="https://www.facebook.com/profile.php?id=61590590402653&locale=pl_PL"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Facebook</a
+            >
+            
+          </div>
+
+          <button class="btn btn-ghost" type="button" data-scroll="#contact">
+            Skontaktuj się
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="container hero-inner">
+          <div class="hero-copy reveal">
+            <p class="hero-kicker">Włodarczyk Investment</p>
+            <h1 class="hero-title">Od marzeń do kluczy</h1>
+            <p class="hero-subtitle">
+              Kompleksowo prowadzimy sprzedających i kupujących przez cały
+              proces transakcji. Dbamy o jasne zasady, realne decyzje i spokojny
+              przebieg na każdym etapie. Bez presji, bez chaosu - z pełną
+              odpowiedzialnością po obu stronach.
+            </p>
+            <div class="hero-ctas">
+              <button
+                class="btn btn-primary"
+                type="button"
+                data-scroll="#offers"
+              >
+                Zobacz oferty
+              </button>
+              <button
+                class="btn btn-ghost"
+                type="button"
+                data-scroll="#contact"
+              >
+                Skontaktuj się
+              </button>
+            </div>
+          </div>
+          <div class="hero-card reveal" aria-hidden="true">
+            <img
+              class="hero-card-logo"
+              src="LOGO..png"
+              alt="Włodarczyk Investment"
+            />
+          </div>
+          <div class="watermark-logo" aria-hidden="true">
+            <img src="LOGO..png" alt="Włodarczyk Investment" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="offers" aria-labelledby="offers-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="offers-title">Oferty</h2>
+              <p class="section-subtitle">
+                Wybierz lokalizację, typ i budżet — a potem otwórz szczegóły.
+              </p>
+            </div>
+          </div>
+
+          <div class="toolbar reveal" role="region" aria-label="Filtry ofert">
+            <div class="toolbar-row">
+              <label class="field">
+                <span class="field-label">Miasto</span>
+                <input
+                  id="filter-city"
+                  type="text"
+                  placeholder="Tychy"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Typ</span>
+                <select id="filter-type">
+                  <option value="">Wszystkie</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Cena min (tys. zł)</span>
+                <input
+                  id="filter-price-min"
+                  inputmode="numeric"
+                  type="number"
+                  min="0"
+                  placeholder="np. 300"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Cena max (tys. zł)</span>
+                <input
+                  id="filter-price-max"
+                  inputmode="numeric"
+                  type="number"
+                  min="0"
+                  placeholder="np. 650"
+                />
+              </label>
+
+              <button class="btn btn-outline" type="button" id="filters-clear">
+                Wyczyść filtry
+              </button>
+            </div>
+
+            <div class="toolbar-row toolbar-row-meta">
+              <div class="results" id="offers-results" aria-live="polite">
+                —
+              </div>
+              <div class="toolbar-hint">
+                Kliknij kartę, aby otworzyć szczegóły.
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="grid"
+            id="offers-grid"
+            aria-live="polite"
+            aria-busy="false"
+          ></div>
+        </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="services-title">Usługi </h2>
+              <p class="section-subtitle">
+                Wyróżnij ofertę i przyspiesz proces sprzedaży dzięki produkcji
+                premium.
+              </p>
+            </div>
+          </div>
+
+          <div class="services">
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Sprzedaż nieruchomości" src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">01 • Sprzedaż</div>
+                  <h3 class="card-title">Sprzedaż nieruchomości</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Prowadzimy cały proces sprzedaży tak, aby był bezpieczny, skuteczny i komfortowy dla właściciela.</p>
+                <ul class="feature-list">
+                  <li>Analiza rynku i strategia sprzedaży</li>
+                  <li>Optymalna cena ofertowa i marketing</li>
+                  <li>Selekcja kupujących i prezentacje</li>
+                  <li>Negocjacje, dokumenty i wsparcie do aktu notarialnego</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="sales">Zapytaj o sprzedaż</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Zakup nieruchomości" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">02 • Zakup</div>
+                  <h3 class="card-title">Zakup nieruchomości</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Szukamy nieruchomości dopasowanej do potrzeb klienta i dbamy o bezpieczeństwo całego procesu zakupu.</p>
+                <ul class="feature-list">
+                  <li>Analiza potrzeb, budżetu i preferencji</li>
+                  <li>Weryfikacja ofert, lokalizacji i stanu prawnego</li>
+                  <li>Negocjacje ceny oraz warunków zakupu</li>
+                  <li>Wsparcie przy finansowaniu i przekazaniu kluczy</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="buying">Zapytaj o zakup</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Najem nieruchomości" src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">03 • Najem</div>
+                  <h3 class="card-title">Najem nieruchomości</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Pomagamy znaleźć zweryfikowanego najemcę i bezpiecznie przeprowadzić właściciela przez cały proces najmu.</p>
+                <ul class="feature-list">
+                  <li>Przygotowanie nieruchomości i prezentacja</li>
+                  <li>Weryfikacja najemców i warunków najmu</li>
+                  <li>Dokumenty oraz wsparcie przy podpisaniu umowy</li>
+                  <li>Bezpieczne przekazanie nieruchomości</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="renting">Zapytaj o najem</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Rynek pierwotny" src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">04 • Mieszkania i domy</div>
+                  <h3 class="card-title">Rynek pierwotny</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Prowadzimy klienta przez oferty deweloperów, oszczędzając czas, stres i formalności.</p>
+                <ul class="feature-list">
+                  <li>Dostęp do szerokiej bazy inwestycji</li>
+                  <li>Porównanie układów i standardów wielu projektów</li>
+                  <li>Wsparcie przy finansowaniu i negocjacjach</li>
+                  <li>Opieka od wyboru do odbioru kluczy</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="new-development">Zapytaj o rynek pierwotny</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Skup nieruchomości" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">05 • Skup</div>
+                  <h3 class="card-title">Skup i inwestycje</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Oferujemy szybką analizę nieruchomości i dobór rozwiązania do sytuacji właściciela.</p>
+                <ul class="feature-list">
+                  <li>Bezpłatna analiza i wstępna wycena</li>
+                  <li>Zakup inwestycyjny lub wsparcie pilnej sprzedaży</li>
+                  <li>Dostęp do sieci inwestorów</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="investment-buyout">Zapytaj o analizę</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Home staging" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">06 • Home staging</div>
+                  <h3 class="card-title">Profesjonalny home staging</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Przygotowujemy wnętrza tak, aby od pierwszych sekund przyciągały uwagę kupujących.</p>
+                <ul class="feature-list">
+                  <li>Analiza potencjału nieruchomości i grupy docelowej</li>
+                  <li>Dobór dodatków, oświetlenia i dekoracji</li>
+                  <li>Przygotowanie pod sesję zdjęciową i spacer 3D</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="homestaging">Zapytaj o home staging</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Fotografia" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">07 • Fotografia</div>
+                  <h3 class="card-title">Fotografia</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Tworzymy zdjęcia, które wzmacniają pierwsze wrażenie i wyróżniają ofertę na portalach.</p>
+                <ul class="feature-list">
+                  <li>Profesjonalna sesja fotograficzna nieruchomości</li>
+                  <li>Kadry podkreślające przestrzeń i funkcjonalność</li>
+                  <li>Obróbka zdjęć pod portale i social media</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="photography">Zapytaj o fotografię</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Skany 3D LiDAR" src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">08 • Skany 3D</div>
+                  <h3 class="card-title">LiDAR i wirtualne spacery</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Tworzymy realistyczne modele 3D nieruchomości z dokładnym odwzorowaniem układu.</p>
+                <ul class="feature-list">
+                  <li>Skanowanie technologią LiDAR</li>
+                  <li>Interaktywny spacer 3D online</li>
+                  <li>Lepsza weryfikacja zainteresowanych klientów</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="3d-scans">Zapytaj o skan 3D</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Ujęcia z drona" src="https://images.unsplash.com/photo-1508615070457-7baeba4003ab?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">09 • Dron</div>
+                  <h3 class="card-title">Ujęcia z drona</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Pokazujemy nieruchomość z lotu ptaka, wraz z otoczeniem i pełnym kontekstem lokalizacji.</p>
+                <ul class="feature-list">
+                  <li>Zdjęcia lotnicze i filmy z drona</li>
+                  <li>Prezentacja działki, infrastruktury i okolicy</li>
+                  <li>Materiały do ogłoszeń i social mediów</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="drone">Zapytaj o drona</button>
+              </div>
+            </details>
+
+            <details class="service-card card reveal">
+              <summary class="service-summary">
+                <div class="image-wrap service-image">
+                  <img loading="lazy" alt="Wykończenia i remonty" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" />
+                </div>
+                <div class="card-body">
+                  <div class="card-line">10 • Wykończenia i remonty</div>
+                  <h3 class="card-title">Wykończenia i remonty</h3>
+                  <div class="service-expand-hint">Rozwiń szczegóły</div>
+                </div>
+              </summary>
+              <div class="service-panel">
+                <p class="service-copy">Łączymy klientów ze sprawdzonym zespołem realizującym remonty i wykończenia od projektu po odbiór.</p>
+                <ul class="feature-list">
+                  <li>Projektowanie wnętrz i wykończenia pod klucz</li>
+                  <li>Generalne remonty i modernizacje</li>
+                  <li>Nadzór, dobór materiałów i rozwiązania smart home</li>
+                </ul>
+                <button class="btn btn-primary" type="button" data-scroll="#contact" data-prefill="renovation">Zapytaj o remont</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="agents" aria-labelledby="agents-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="agents-title">Agenci</h2>
+              <p class="section-subtitle">
+                Zespół, który prowadzi transakcje z wyczuciem i dyskrecją.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="grid"
+            id="agents-grid"
+            aria-live="polite"
+            aria-busy="false"
+          ></div>
+
+          <div class="section-foot reveal">
+            <button
+              class="btn btn-primary"
+              type="button"
+              data-scroll="#contact"
+              id="contact-all-cta"
+            >
+              Skontaktuj się z całym zespołem
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="contact-title">Kontakt</h2>
+              <p class="section-subtitle">
+                Napisz, a wrócimy z odpowiedzią w możliwie krótkim czasie.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <form class="form reveal" id="contact-form" novalidate>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Imię i nazwisko *</span>
+                  <input name="name" autocomplete="name" required />
+                </label>
+                <label class="field">
+                  <span class="field-label">Email *</span>
+                  <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Telefon</span>
+                <input name="phone" autocomplete="tel" />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Wiadomość *</span>
+                <textarea name="message" rows="5" required></textarea>
+              </label>
+
+              <button class="btn btn-primary" type="submit">
+                Wyślij wiadomość
+              </button>
+              <div
+                class="form-status"
+                id="contact-status"
+                role="status"
+                aria-live="polite"
+              ></div>
+            </form>
+
+            <aside class="office reveal" aria-label="Dane biura">
+              <h3>Biuro</h3>
+              <div class="office-line">ul. Żwakowska 20, 43-100 Tychy</div>
+              <div class="office-line">Pn–Pt: 9:00–18:00</div>
+              <div class="office-line">
+                <a href="tel:+48533601898">+48 533 601 898</a>
+              </div>
+              <div class="office-line">
+                <a href="mailto:biuro-nieruchomosci@wlodarczyk-investment.pl"
+                  >biuro-nieruchomosci@wlodarczyk-investment.pl</a
+                >
+              </div>
+
+              <div class="map">
+                <iframe
+                  title="Mapa — Włodarczyk Investment"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Tychy%20Żwakowska%2020&output=embed"
+                ></iframe>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <a href="#" id="admin-open-link">© <span id="year"></span> Włodarczyk Investment</a>
+        </div>
+        <div class="footer-right">
+          <a
+            href="https://www.instagram.com/wlodarczyk_investment_biuro/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          >
+          <a
+            href="https://www.facebook.com/profile.php?id=61590590402653&locale=pl_PL"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Facebook</a
+          >
+         
+        </div>
+      </div>
+    </footer>
+
+    <button
+      class="back-to-top"
+      type="button"
+      id="back-to-top"
+      aria-label="Wróć na górę"
+      hidden
+    >
+      ↑
+    </button>
+
+    <!-- Offer Modal -->
+    <div
+      class="modal"
+      id="offer-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="offer-modal-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="document">
+        <div class="modal-head">
+          <h3 id="offer-modal-title">Szczegóły oferty</h3>
+          <div class="modal-head-actions">
+            <button
+              class="btn btn-ghost"
+              type="button"
+              id="offer-fullscreen"
+              hidden
+            >
+              Fullscreen
+            </button>
+            <button
+              class="icon-btn"
+              type="button"
+              data-close="true"
+              aria-label="Zamknij"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="offer-modal-grid">
+            <div class="offer-media">
+              <div class="image-frame" id="offer-main-image-frame">
+                <img id="offer-main-image" alt="" />
+                <div class="image-overlay">
+                  <button
+                    class="icon-pill"
+                    type="button"
+                    id="offer-prev"
+                    aria-label="Poprzednie zdjęcie"
+                    hidden
+                  >
+                    ‹
+                  </button>
+                  <div
+                    class="image-indicator"
+                    id="offer-image-indicator"
+                    hidden
+                  >
+                    1 / 1
+                  </div>
+                  <button
+                    class="icon-pill"
+                    type="button"
+                    id="offer-next"
+                    aria-label="Następne zdjęcie"
+                    hidden
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              <div class="thumbs" id="offer-thumbs"></div>
+            </div>
+
+            <div class="offer-content">
+              <div class="offer-meta" id="offer-meta">—</div>
+              <div class="offer-price" id="offer-price">—</div>
+              <div class="offer-desc" id="offer-desc"></div>
+
+              <div class="offer-actions">
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  id="offer-contact"
+                >
+                  Skontaktuj się
+                </button>
+                <button class="btn btn-outline" type="button" id="offer-share">
+                  Udostępnij
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent Modal -->
+    <div
+      class="modal"
+      id="agent-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="agent-modal-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="document">
+        <div class="modal-head">
+          <h3 id="agent-modal-title">Profil agenta</h3>
+          <button
+            class="icon-btn"
+            type="button"
+            data-close="true"
+            aria-label="Zamknij"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="agent-modal" id="agent-modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <!-- Admin Login Modal -->
+    <div
+      class="modal"
+      id="admin-login-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-login-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="document">
+        <div class="modal-head">
+          <h3 id="admin-login-title">Panel admina</h3>
+          <button
+            class="icon-btn"
+            type="button"
+            data-close="true"
+            aria-label="Zamknij"
+          >
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="admin-auth">
+            <p class="admin-auth-user" id="admin-auth-user">Nie zalogowano</p>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" id="admin-google-login">
+                Zaloguj przez Google
+              </button>
+              <button class="btn btn-ghost" type="button" id="admin-google-logout" hidden>
+                Wyloguj
+              </button>
+            </div>
+            <div
+              class="form-status"
+              id="admin-login-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unified Admin Edit Modal -->
+    <div
+      class="modal"
+      id="admin-edit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-edit-title"
+      hidden
+    >
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-panel" role="document">
+        <div class="modal-head">
+          <h3 id="admin-edit-title">Edytuj</h3>
+          <button
+            class="icon-btn"
+            type="button"
+            data-close="true"
+            aria-label="Zamknij"
+          >
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="admin-edit-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+    ></div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js",
+          "firebase/firestore/lite": "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore-lite.js",
+          "firebase/storage": "https://www.gstatic.com/firebasejs/12.15.0/firebase-storage.js"
+        }
+      }
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

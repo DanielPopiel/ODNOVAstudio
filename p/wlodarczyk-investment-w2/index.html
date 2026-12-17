@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Włodarczyk Investment — nieruchomości Tychy · sprzedaż, home staging, skany 3D</title>
+<meta name="description" content="Włodarczyk Investment, biuro nieruchomości w Tychach: sprzedaż, zakup i najem z pełną produkcją oferty — home staging, fotografia, skan LiDAR i spacer 3D, dron. ul. Żwakowska 20.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Włodarczyk Investment — mieszkania, które widać"><meta property="og:url" content="https://www.odnovastudio.com/p/wlodarczyk-investment-w2/">
+<meta property="og:image" content="https://www.odnovastudio.com/p/wlodarczyk-investment-w2/og.jpg">
+<link rel="icon" href="img/znak.png">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1eb;--ink:#1d2836;--mute:#56606c;--brass:#85601f;--brass2:#c79a50;--navy:#18222f;--paper:#fbfaf6;--line:rgba(29,40,54,.15);--lineL:rgba(243,241,235,.16);
+--fh:'Newsreader',Georgia,serif;--fb:'IBM Plex Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+input,textarea,select{caret-color:var(--brass);accent-color:var(--brass)}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.012em}
+h1 em,h2 em{font-style:italic;white-space:nowrap}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+section[id]{scroll-margin-top:calc(var(--hdr-h,70px) + 6px)}
+.tel{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(243,241,235,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:70px}
+.brand{margin-right:auto;display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:22px;height:auto}
+.brand b{font-family:var(--fh);font-weight:500;font-size:21px;letter-spacing:-.01em;white-space:nowrap}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--brass)}
+.hcta{text-decoration:none;font-weight:500;font-size:15px;padding:10px 18px;background:var(--ink);color:var(--bg);white-space:nowrap;border-radius:2px}
+.hcta:hover{background:var(--brass)}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--line);font-size:15px}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;right:0;top:calc(100% + 10px);background:var(--paper);border:1px solid var(--line);padding:8px;min-width:230px;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(29,40,54,.15)}
+.mnav nav a{padding:12px 14px;text-decoration:none}
+@media(max-width:940px){.nav{display:none}.mnav{display:block}}
+@media(max-width:480px){.hdr .hcta{display:none}}
+/* HERO: rzut -> skan 3D -> światło */
+.hero{background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:center top}
+.js .hero .stage{height:300vh}
+.hero .pin{min-height:100vh;padding:calc(var(--hdr-h,70px) + 34px) 0 30px;display:flex;flex-direction:column;overflow:hidden}
+.js .hero .pin{position:sticky;top:0}
+.htop{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,5.2vw,80px);max-width:12ch}
+.hero h1 span{display:block}
+.hlead{font-size:17px;color:var(--mute);margin:0 0 6px}
+.hlead a{display:inline-block;margin-top:16px;font-weight:500;color:var(--ink);text-underline-offset:5px;text-decoration-color:var(--brass)}
+.scene{position:relative;flex:1;min-height:340px;display:flex;align-items:center;justify-content:center;perspective:1500px;margin-top:10px}
+.scal{width:560px;height:400px;transform:scale(var(--s,1));transform-style:preserve-3d}
+.floor{position:relative;width:560px;height:400px;transform-style:preserve-3d;transform-origin:50% 50%;
+transform:rotateX(calc(var(--t,0)*56deg)) rotateZ(calc(var(--t,0)*-34deg)) translateZ(0)}
+.floor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.floor .fill{opacity:var(--lt,0);transition:opacity .2s}
+.floor .ln{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+.wall{position:absolute;transform-origin:0 0;background:linear-gradient(180deg,rgba(251,250,246,.96),rgba(234,229,218,.9));border:1px solid rgba(29,40,54,.38);border-bottom:0}
+.wall.low{background:rgba(251,250,246,.75)}
+.scan{position:absolute;left:-10px;right:-10px;height:46px;top:0;background:linear-gradient(180deg,transparent,rgba(199,154,80,.5),transparent);transform:translateY(calc(var(--sc,0)*380px));opacity:calc(var(--sc,0)*(1 - var(--sc,0))*4)}
+.lbl{position:absolute;font-size:13px;color:var(--ink);white-space:nowrap;opacity:var(--lb,0);transform:translateZ(2px)}
+.lbl b{font-family:var(--fh);font-weight:500;font-size:17px;display:block;line-height:1.1}
+.steps{display:flex;gap:28px;justify-content:center;font-size:14px;color:var(--mute);margin-top:6px}
+.steps span{display:flex;align-items:center;gap:8px;white-space:nowrap;transition:color .3s}
+.steps span::before{content:"";width:22px;height:1px;background:currentColor}
+.steps span.on{color:var(--ink);font-weight:500}
+.steps span.on::before{background:var(--brass);height:2px}
+.pnote{position:absolute;right:0;bottom:0;font-size:12.5px;color:var(--mute);margin:0}
+@media(max-width:900px){
+ .js .hero .stage{height:auto}.js .hero .pin{position:relative;min-height:0}
+ .htop{grid-template-columns:1fr;gap:16px}
+ .scene{flex:none;height:118vw;max-height:520px;min-height:0;margin-top:4px}
+ .steps{gap:14px;font-size:13px}.steps span::before{width:12px}
+ .pnote{position:static;text-align:center;margin-top:8px}
+}
+/* sekcje */
+.sec{padding:120px 0}
+.dark{background:var(--navy);color:#ece9e1}
+.dark .mute{color:#a9b0b9}
+.mute{color:var(--mute)}
+.sh{max-width:820px;margin-bottom:60px}
+.sh h2{font-size:clamp(36px,4.3vw,64px)}
+.sh p{font-size:18px;margin:20px 0 0;max-width:58ch}
+/* produkcja: wiersze z dużymi nazwami */
+.rows{border-top:1px solid var(--lineL)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:34px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--lineL);transition:padding .3s,background .3s}
+.row:hover{background:rgba(199,154,80,.08);padding-left:16px}
+.row h3{font-size:clamp(30px,3.2vw,48px)}
+.row h3 em{color:var(--brass2)}
+.row p{margin:0;color:#c9ccd1}
+.row small{font-size:14px;color:#a9b0b9;text-align:right}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:8px}.row small{text-align:left}}
+/* oferty: arkusz */
+.sheet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
+.big,.small{background:var(--paper);border:1px solid var(--line);padding:34px;position:relative;transition:border-color .25s,transform .25s}
+.big:hover,.small:hover{border-color:var(--brass);transform:translateY(-2px)}
+.big{grid-row:span 2;display:flex;flex-direction:column}
+.big h3{font-size:clamp(32px,3.2vw,46px);margin:10px 0 18px}
+.code{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.price{font-family:var(--fh);font-size:clamp(34px,3.4vw,52px);line-height:1;margin-top:auto;padding-top:26px}
+.price small{font-family:var(--fb);font-size:14px;color:var(--mute);display:block;margin-top:8px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 18px}
+.spec div{padding:14px 12px 14px 0;font-size:14px;color:var(--mute)}
+.spec div+div{padding-left:14px;border-left:1px solid var(--line)}
+.spec b{display:block;font-family:var(--fh);font-weight:500;font-size:24px;color:var(--ink);font-variant-numeric:lining-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:500;padding:4px 12px;border:1px solid var(--brass);color:var(--brass);white-space:nowrap}
+.small h3{font-size:28px;margin:8px 0 10px}
+.small .price{font-size:34px;padding-top:16px}
+.mini{position:absolute;right:30px;top:30px;width:92px;opacity:.85}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}.big,.small{padding:24px}.mini{width:64px;right:20px;top:20px}.spec b{font-size:20px}}
+/* transakcje: akordeon */
+.trans{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:70px}
+.trans aside p{font-size:18px}
+.trans aside a{font-weight:500;text-underline-offset:5px;text-decoration-color:var(--brass)}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--fh);font-size:clamp(26px,2.4vw,34px);transition:color .2s}
+.acc summary span{white-space:nowrap}.acc summary:hover{color:var(--brass)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{flex:none;width:26px;height:26px;position:relative}
+.acc summary i::before,.acc summary i::after{content:"";position:absolute;left:4px;right:4px;top:12px;height:1.5px;background:currentColor;transition:transform .3s}
+.acc summary i::after{transform:rotate(90deg)}
+.acc details[open] summary i::after{transform:rotate(0)}
+.acc ul{margin:0 0 26px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;font-size:15.5px;color:var(--mute)}
+.acc li{padding-left:18px;position:relative}
+.acc li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--brass)}
+@media(max-width:860px){.trans{grid-template-columns:1fr;gap:30px}.acc ul{grid-template-columns:1fr}}
+/* zespół */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--lineL)}
+.ag{padding:30px 30px 0 0;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:end}
+.ag+.ag{padding-left:30px;border-left:1px solid var(--lineL)}
+.ag img{width:120px;aspect-ratio:4/5;object-fit:cover;transition:transform .5s}
+.ag:hover img{transform:translateY(-4px)}
+.ag h3{font-size:25px;line-height:1.1}
+.ag p{margin:6px 0 0;font-size:14.5px;color:#a9b0b9}
+.ag a{color:#e9c98d;text-decoration:none}
+@media(max-width:960px){.team{grid-template-columns:1fr}.ag+.ag{padding-left:0;border-left:0;border-top:1px solid var(--lineL)}.ag{padding:24px 0}}
+/* kontakt */
+.cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:70px}
+.cg h2{font-size:clamp(36px,4.3vw,62px)}
+.cl{margin-top:30px;border-top:1px solid var(--line)}
+.cl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cl span{color:var(--mute);font-size:14px}
+.cl a{text-decoration:none}
+.cl a:hover{color:var(--brass)}
+.form{background:var(--paper);border:1px solid var(--line);padding:34px}
+.form label{display:block;font-size:14px;margin-bottom:6px;color:var(--mute)}
+.form input,.form textarea,.form select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(29,40,54,.25);background:#fff;border-radius:0}
+.frow{margin-bottom:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form button{font:inherit;font-weight:500;border:0;cursor:pointer;padding:15px 26px;background:var(--ink);color:var(--bg);min-height:50px}
+.form button:hover{background:var(--brass)}
+.map{width:100%;height:240px;border:0;margin-top:26px}
+@media(max-width:860px){.cg{grid-template-columns:1fr;gap:36px}.f2{grid-template-columns:1fr}.form{padding:22px}}
+footer{background:var(--navy);color:#a9b0b9;padding:40px 0 50px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;align-items:center}
+footer img{width:130px}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none}
+.mbar{display:none}
+@media(max-width:760px){
+ .wrap{padding:0 20px}.sec{padding:84px 0}.sh{margin-bottom:36px}
+ body{padding-bottom:76px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(243,241,235,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+ .past .mbar{transform:none}
+ .mbar a{display:flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;font-weight:500;background:var(--ink);color:var(--bg)}
+ .mbar a+a{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+}
+html:not(.js) .mbar{transform:none}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.js .rv.in{opacity:1;transform:none}
+.rm .rv{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"><div class="wrap">
+ <a class="brand" href="#top"><img src="img/znak.png" alt="" width="199" height="400"><b>Włodarczyk Investment</b></a>
+ <nav class="nav" aria-label="Główna"><a href="#produkcja">Produkcja oferty</a><a href="#oferty">Oferty</a><a href="#transakcje">Transakcje</a><a href="#zespol">Agenci</a><a href="#kontakt">Kontakt</a></nav>
+ <a class="hcta" href="#kontakt">Bezpłatna wycena</a>
+ <details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne"><a href="#produkcja">Produkcja oferty</a><a href="#oferty">Oferty</a><a href="#transakcje">Transakcje</a><a href="#zespol">Agenci</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:+48533601898">Zadzwoń: 533 601 898</a></nav></details>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero"><div class="stage" id="stage"><div class="pin">
+ <div class="wrap htop">
+  <h1>Sprzedajemy mieszkania, <em>które widać.</em></h1>
+  <p class="hlead">Biuro nieruchomości z Tychów. Prowadzimy sprzedaż, zakup i najem do aktu notarialnego, a ofertę przygotowujemy sami: home staging, zdjęcia, skan 3D i dron.<br><a href="#produkcja">Jak przygotowujemy ofertę</a></p>
+ </div>
+ <div class="wrap" style="position:relative;flex:1;display:flex;flex-direction:column">
+  <div class="scene" id="scene" aria-hidden="true"><div class="scal"><div class="floor" id="floor">
+   <svg viewBox="0 0 560 400"><g class="fill"><rect x="0" y="0" width="200" height="180" fill="#ead7b4"/><rect x="200" y="0" width="360" height="310" fill="#f1e2c4"/><rect x="0" y="180" width="200" height="130" fill="#dfe3e4"/><rect x="290" y="310" width="270" height="90" fill="#e4dccb"/>
+    <path d="M200 0 L560 0 L560 310 L200 310Z" fill="url(#sun)"/></g>
+    <defs><radialGradient id="sun" cx=".75" cy=".2" r=".8"><stop offset="0" stop-color="#fff7df" stop-opacity=".95"/><stop offset="1" stop-color="#fff7df" stop-opacity="0"/></radialGradient></defs>
+    <g fill="none" stroke="#1d2836" stroke-width="3" pathLength="1"><path class="ln" pathLength="1" d="M0 0H560V310H0Z"/><path class="ln" pathLength="1" d="M200 0V120M200 160V310"/><path class="ln" pathLength="1" d="M0 180H150"/><path class="ln" pathLength="1" d="M290 310V400H560V310" stroke-dasharray="1" /></g>
+    <g fill="none" stroke="#9a6f2c" stroke-width="1.5"><path class="ln" pathLength="1" d="M360 40h150v70h-150z M380 200h110"/><path class="ln" pathLength="1" d="M30 30h120v100h-120z"/></g>
+   </svg>
+   <div class="scan"></div>
+      <span class="lbl" style="left:230px;top:18px"><b>salon z aneksem</b></span>
+      <span class="lbl" style="left:310px;top:340px"><b>loggia 8,21 m²</b></span>
+  </div></div></div>
+  <div class="steps" id="steps"><span class="on">Rzut</span><span>Skan 3D</span><span>Home staging</span></div>
+  <p class="pnote">Rzut poglądowy oferty WI-2026-0001, Tychy Żwaków, 49,55 m²</p>
+ </div>
+</div></div></section>
+
+<section class="sec dark" id="produkcja"><div class="wrap">
+ <div class="sh rv"><h2>Kupujący ogląda ofertę <em>kilka sekund.</em> Przygotowujemy ją tak, żeby została.</h2><p class="mute">Cała produkcja oferty w jednym biurze, bez szukania fotografa i ekipy na własną rękę.</p></div>
+ <div class="rows rv">
+  <div class="row"><h3>Home <em>staging</em></h3><p>Analiza potencjału mieszkania i grupy kupujących, dobór dodatków, oświetlenia i dekoracji pod sesję i spacer 3D.</p><small>przed sesją zdjęciową</small></div>
+  <div class="row"><h3>Fotografia</h3><p>Kadry, które pokazują przestrzeń i funkcjonalność, obrobione pod portale ogłoszeniowe i social media.</p><small>portale i Instagram</small></div>
+  <div class="row"><h3>Skan <em>LiDAR</em> i spacer 3D</h3><p>Realistyczny model mieszkania z dokładnym układem. Kupujący przechodzi przez pokoje online, zanim umówi prezentację.</p><small>mniej pustych prezentacji</small></div>
+  <div class="row"><h3>Ujęcia z <em>drona</em></h3><p>Działka, infrastruktura i okolica z lotu ptaka. Zdjęcia i film do ogłoszeń.</p><small>domy i działki</small></div>
+  <div class="row"><h3>Wykończenia</h3><p>Sprawdzony zespół: projekt wnętrz, wykończenie pod klucz, generalny remont, smart home, nadzór.</p><small>od projektu po odbiór</small></div>
+ </div>
+</div></section>
+
+<section class="sec" id="oferty"><div class="wrap">
+ <div class="sh rv"><h2>Oferty <em>w tej chwili</em></h2><p class="mute">Tychy i Katowice. Na rynku pierwotnym kupują Państwo bez prowizji i bez podatku PCC.</p></div>
+ <div class="sheet">
+  <a class="big rv" href="#kontakt" style="text-decoration:none">
+   <svg class="mini" viewBox="0 0 560 400" fill="none" stroke="#9a6f2c" stroke-width="10"><path d="M0 0H560V310H0Z M200 0V120M200 160V310 M0 180H150 M290 310V400H560V310"/></svg>
+   <span class="code">WI-2026-0001 · rynek pierwotny</span>
+   <h3>Tychy, Żwaków<br><em>2 pokoje z loggią</em></h3>
+   <div class="spec"><div><b>49,55 m²</b>powierzchnia</div><div><b>8,21 m²</b>loggia</div><div><b>12.2026</b>klucze</div></div>
+   <p class="mute">Nowa inwestycja przy terenach zielonych, plac zabaw na osiedlu, rachunek powierniczy. Pomagamy wybrać mieszkanie i finansowanie.</p>
+   <div class="chips"><span>bez prowizji</span><span>bez PCC</span></div>
+   <div class="price">445 950 zł<small>9 000 zł za m²</small></div>
+  </a>
+  <a class="small rv" href="#kontakt" style="text-decoration:none"><span class="code">WI-2026-0004 · rynek pierwotny</span><h3>Katowice, Wełnowiec · 3 pokoje</h3><p class="mute" style="margin:0">Murapol Corfa, ul. Owocowa. 51,30 m², osiedle zamknięte, smart home, pakiet antysmogowy. Miejsce w garażu 30 000 zł.</p><div class="price">523 260 zł</div></a>
+  <a class="small rv" href="#kontakt" style="text-decoration:none"><span class="code">WI-2026-0002 · działka</span><h3>ROD „Pod Lasem”, Tychy</h3><p class="mute" style="margin:0">Działka nr 42, 203 m², ul. Grzybowa. Murowana altana z kuchnią, łazienką i poddaszem, prąd i woda przez cały rok.</p><div class="price">78 900 zł</div></a>
+ </div>
+</div></section>
+
+<section class="sec" id="transakcje" style="background:#e9e5db"><div class="wrap trans">
+ <aside class="rv"><h2 style="font-size:clamp(36px,4vw,58px)">Transakcja <em>bez chaosu</em></h2><p class="mute" style="margin-top:20px">Jasne zasady, realne decyzje i spokojny przebieg na każdym etapie. Bez presji, z pełną odpowiedzialnością po obu stronach.</p><p><a href="#kontakt">Bezpłatna analiza i wstępna wycena</a></p></aside>
+ <div class="acc rv">
+  <details open><summary><span>Sprzedaż nieruchomości</span><i></i></summary><ul><li>Analiza rynku i strategia sprzedaży</li><li>Optymalna cena ofertowa i marketing</li><li>Selekcja kupujących i prezentacje</li><li>Negocjacje, dokumenty, akt notarialny</li></ul></details>
+  <details><summary><span>Zakup nieruchomości</span><i></i></summary><ul><li>Analiza potrzeb, budżetu i preferencji</li><li>Weryfikacja ofert, lokalizacji i stanu prawnego</li><li>Negocjacje ceny i warunków</li><li>Finansowanie i przekazanie kluczy</li></ul></details>
+  <details><summary><span>Najem</span><i></i></summary><ul><li>Przygotowanie i prezentacja</li><li>Weryfikacja najemców</li><li>Dokumenty i podpisanie umowy</li><li>Bezpieczne przekazanie</li></ul></details>
+  <details><summary><span>Rynek pierwotny</span><i></i></summary><ul><li>Szeroka baza inwestycji</li><li>Porównanie układów i standardów</li><li>Finansowanie i negocjacje</li><li>Opieka od wyboru do odbioru kluczy</li></ul></details>
+  <details><summary><span>Skup i inwestycje</span><i></i></summary><ul><li>Bezpłatna analiza i wstępna wycena</li><li>Zakup inwestycyjny lub pilna sprzedaż</li><li>Dostęp do sieci inwestorów</li></ul></details>
+ </div>
+</div></section>
+
+<section class="sec dark" id="zespol"><div class="wrap">
+ <div class="sh rv"><h2>Ludzie od <em>Państwa transakcji</em></h2><p class="mute">Każdy agent ma bezpośredni numer i prowadzi sprawę od pierwszej rozmowy do kluczy.</p></div>
+ <div class="team rv">
+  <div class="ag"><img src="img/szymon.webp" alt="Szymon Włodarczyk" width="900" height="1125" loading="lazy"><div><h3>Szymon Włodarczyk</h3><p>właściciel biura<br><a class="tel" href="tel:+48533601898">533 601 898</a></p></div></div>
+  <div class="ag"><img src="img/adam.webp" alt="Adam Ronkiewicz" width="900" height="1125" loading="lazy"><div><h3>Adam Ronkiewicz</h3><p>agent nieruchomości<br><a class="tel" href="tel:+48534360408">534 360 408</a></p></div></div>
+  <div class="ag"><img src="img/franek.webp" alt="Franciszek Hejczyk" width="900" height="1125" loading="lazy"><div><h3>Franciszek Hejczyk</h3><p>agent nieruchomości<br><a class="tel" href="tel:+48531827361">531 827 361</a></p></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="kontakt"><div class="wrap cg">
+ <div class="rv">
+  <h2>Ile jest warte <em>Państwa mieszkanie?</em></h2>
+  <p class="mute" style="margin-top:20px;font-size:18px">Analiza i wstępna wycena są bezpłatne. Odpowiadamy w możliwie krótkim czasie.</p>
+  <div class="cl">
+   <div><span>Telefon</span><a class="tel" href="tel:+48533601898">+48 533 601 898</a></div>
+   <div><span>E-mail</span><a href="mailto:biuro-nieruchomosci@wlodarczyk-investment.pl" style="word-break:break-all">biuro-nieruchomosci@wlodarczyk-investment.pl</a></div>
+   <div><span>Biuro</span>ul. Żwakowska 20, 43-100 Tychy</div>
+   <div><span>Godziny</span>Pn–Pt 9:00–18:00</div>
+  </div>
+  <iframe class="map" title="Mapa: ul. Żwakowska 20, Tychy" loading="lazy" src="https://www.google.com/maps?q=Tychy%20%C5%BBwakowska%2020&output=embed"></iframe>
+ </div>
+ <form class="form rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Dziękujemy, oddzwonimy'">
+  <div class="frow"><label for="s">Czego dotyczy sprawa</label><select id="s"><option>Sprzedaż mieszkania lub domu</option><option>Zakup</option><option>Najem</option><option>Rynek pierwotny</option><option>Home staging, zdjęcia, skan 3D, dron</option></select></div>
+  <div class="f2"><div class="frow"><label for="n">Imię i nazwisko</label><input id="n" required autocomplete="name"></div><div class="frow"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div></div>
+  <div class="frow"><label for="e">E-mail</label><input id="e" type="email" required autocomplete="email"></div>
+  <div class="frow"><label for="m">Adres i metraż nieruchomości</label><textarea id="m" rows="4" required></textarea></div>
+  <button type="submit">Poproś o wycenę</button>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="img/logo.png" alt="Włodarczyk Investment — Od marzeń do kluczy" width="900" height="409" loading="lazy"><nav><a href="#oferty">Oferty</a><a href="#produkcja">Produkcja oferty</a><a href="https://www.instagram.com/wlodarczyk_investment_biuro/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590590402653">Facebook</a></nav><span>© 2026 Włodarczyk Investment · ul. Żwakowska 20, Tychy</span></div></footer>
+<div class="mbar"><a class="tel" href="tel:+48533601898">Zadzwoń</a><a href="#kontakt">Wycena</a></div>
+
+<script>
+(()=>{
+const R=document.documentElement,hdr=document.getElementById('hdr');
+const m=()=>R.style.setProperty('--hdr-h',hdr.offsetHeight+'px');m();addEventListener('resize',m);
+const floor=document.getElementById('floor'),scene=document.getElementById('scene'),stage=document.getElementById('stage'),steps=[...document.querySelectorAll('#steps span')];
+// ściany: x1,y1,x2,y2,wysokość
+const W=[[0,0,560,0,110],[560,0,560,310,110],[560,310,290,310,110],[200,310,0,310,110],[0,310,0,0,110],[200,0,200,120,110],[200,160,200,310,110],[0,180,150,180,110],[290,310,290,400,34],[290,400,560,400,34],[560,400,560,310,34]];
+const walls=W.map(([x1,y1,x2,y2,h])=>{const d=document.createElement('div');d.className='wall'+(h<50?' low':'');const L=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1);
+ Object.assign(d.style,{left:x1+'px',top:y1+'px',width:L+'px',height:h+'px'});d.dataset.a=a;floor.appendChild(d);return d});
+const cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const fit=()=>{const w=scene.clientWidth,h=scene.clientHeight;scene.style.setProperty('--s',Math.min(1.15,w/640,h/470).toFixed(3))};fit();addEventListener('resize',fit);
+let ls=-1;
+function draw(p){
+ const d=mob()&&!R.classList.contains('rm')?ease(cl(p,0,.22)):1,t=ease(cl(p,.02,.5)),w=ease(cl(p,.4,.74)),lt=ease(cl(p,.7,.94));
+ const s=floor.style;s.setProperty('--d',d.toFixed(4));s.setProperty('--t',t.toFixed(4));s.setProperty('--sc',cl(p,.4,.76).toFixed(3));s.setProperty('--lt',lt.toFixed(3));s.setProperty('--lb',cl(p,.82,1).toFixed(3));
+ walls.forEach(el=>{el.style.transform=`rotateZ(${el.dataset.a}rad) rotateX(90deg) scaleY(${Math.max(.001,w).toFixed(4)})`;el.style.opacity=w>0.01?1:0});
+ const k=p<.3?0:p<.72?1:2;if(k!==ls){steps.forEach((e,i)=>e.classList.toggle('on',i===k));ls=k}
+}
+const mob=()=>matchMedia('(max-width:900px)').matches;
+if(R.classList.contains('rm'))draw(1);
+else{
+ let auto=0;
+ const sp=()=>{const r=stage.getBoundingClientRect(),span=r.height-innerHeight;return span>0?cl(-r.top,0,span*.92):0};
+ const play=()=>{if(auto)return;auto=1;const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/6500);draw(p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ const tick=()=>{if(mob()){if(scene.getBoundingClientRect().top<innerHeight*.9)play()}else draw(sp())};
+ draw(0);addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+ if(mob())setTimeout(play,400);
+}
+const hero=document.getElementById('hero');
+addEventListener('scroll',()=>document.body.classList.toggle('past',hero.getBoundingClientRect().bottom<innerHeight*.4),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+addEventListener('scrollend',()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}));
+setTimeout(()=>{if(!document.querySelector('.rv.in'))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))},4000);
+document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+})();
+</script>
+</body></html>
