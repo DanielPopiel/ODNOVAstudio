@@ -1,11 +1,11 @@
 # Testy: bez JS, reduced-motion, 360 px, menu mobilne. python -I narzedzia/tryby.py
-import asyncio
+import asyncio, sys
 from playwright.async_api import async_playwright
 A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=A)
-        for v in ['w1','w2']:
+        for v in (sys.argv[1:] or ['w1','w2']):
             for name,kw in [('nojs',dict(java_script_enabled=False,viewport={'width':1440,'height':900})),
                             ('rm',dict(reduced_motion='reduce',viewport={'width':1440,'height':900})),
                             ('nojs-m',dict(java_script_enabled=False,viewport={'width':390,'height':844},is_mobile=True,has_touch=True)),

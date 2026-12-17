@@ -26,6 +26,7 @@
 - Instagram klienta zablokowany bez logowania; zdjęcia z Map nie pobrane.
 
 ## Uwagi Daniela i klienta (najnowsze na górze)
+- 2026-12-17 runda 3: „nadal jak strony z AI” → ruch przy przewijaniu wyprowadzony z hero. W1: drzwi rozsuwają się na zdjęcie oferty, klucz jedzie po linii etapów, cytat odsłania się przez dziurkę od klucza, przyklejony kadr usług. W2: nagłówki kreślone z kreską wymiarową, duży rzut kreślony przewijaniem, suwak sam pokazuje przed/po. Hero W2: bez obrotu o 122° i przelotu przez ściany (był „nagły obrót”), nadproża (były „dziury w ścianie”), bez mebli-brył i z pełnymi podłogami (była „dziwna podłoga”).
 - 2026-12-17 runda 2: Daniel chciał prawdziwego 3D z efektem wow i ostrzejszych limitów typografii; zakazane Fraunces, Spectral, Young Serif, Zilla Slab, Archivo, Bodoni Moda oraz powtórka Marcellus/Newsreader z rundy 1. Hero obu wariantów zaakceptowane („Akceptuję, buduj resztę”). Audyt impeccable: 24 poprawki wdrożone (fokus w tonacji sekcji, kroki bez wielkich numerów, grubsza Geologica 400, RODO w formularzach, rzut 3-pokojowy w tabeli, harmonogram ze skalą, różne teksty W1/W2). Odrzucone z audytu: miniatury ofert z obcym zdjęciem (wprowadzałyby w błąd), wymyślone opinie Google (zostały miejsca „[uzupełnić]”).
 - 2026-12-17: pierwsza wersja, kontrola makiety_kontrola.py: 0 problemów.
 
