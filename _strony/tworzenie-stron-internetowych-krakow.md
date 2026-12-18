@@ -137,4 +137,4 @@ Każda branża ma inne pytania klientów i inne przepisy. Zobacz, jak podchodzę
 - [hoteli i pensjonatów](/strona-internetowa-dla-hotelu/),
 - [siłowni i klubów fitness](/strona-internetowa-dla-silowni/).
 
-Pracuję też z firmami z innych miast, np. [z Wrocławia](/tworzenie-stron-internetowych-wroclaw/), [z Poznania](/tworzenie-stron-internetowych-poznan/) i [z Warszawy](/strony-internetowe-warszawa/). Wszystkie usługi w jednym miejscu: [tworzenie stron internetowych dla firm](/tworzenie-stron-internetowych/).
+Pracuję też z firmami z innych miast, np. [z Łodzi](/tworzenie-stron-internetowych-lodz/), [z Wrocławia](/tworzenie-stron-internetowych-wroclaw/), [z Poznania](/tworzenie-stron-internetowych-poznan/) i [z Warszawy](/strony-internetowe-warszawa/). Wszystkie usługi w jednym miejscu: [tworzenie stron internetowych dla firm](/tworzenie-stron-internetowych/).
