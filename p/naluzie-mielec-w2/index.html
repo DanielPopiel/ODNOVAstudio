@@ -13,12 +13,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A63C4'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='%23fff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --asf:#111316;--asf2:#1A1D22;--asf3:#23272E;--linia:#F2F1EC;--mgla:#A9AFB8;
   --zolty:#F5C518;--zolty2:#E0B000;--blue:#0A63C4;--jasne:#ECEEF0;--tekst:#15181C;--szary:#4E5560;
-  --h:'Unbounded',system-ui,sans-serif;--t:'Golos Text',system-ui,sans-serif;
+  --h:'Big Shoulders Display',system-ui,sans-serif;--t:'Atkinson Hyperlegible Next',system-ui,sans-serif;
   --hdr-h:72px;--wrap:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,9 +29,9 @@ body{font-family:var(--t);font-size:1.0625rem;line-height:1.6;color:var(--linia)
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,4.2vw,3.3rem)}
-h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.2}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,5.4vw,4.1rem)}
+h3{font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.05;font-weight:700}
 p{max-width:62ch}
 section[id]{scroll-margin-top:var(--hdr-h)}
 .btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.75em 1.3em;border-radius:999px;font-weight:600;text-decoration:none;font-family:var(--t);font-size:1rem;border:0;cursor:pointer;transition:transform .2s,background .2s}
@@ -44,7 +44,7 @@ section[id]{scroll-margin-top:var(--hdr-h)}
 .hdr .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo svg{width:38px;height:38px;flex:none}
-.logo b{font-family:var(--h);font-weight:600;font-size:1.15rem;display:block;line-height:1;white-space:nowrap}
+.logo b{font-family:var(--h);font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;display:block;line-height:1;white-space:nowrap}
 .logo small{display:block;font-size:.78rem;color:var(--mgla);margin-top:3px}
 .nav{display:flex;gap:26px;margin-left:auto}
 .nav a{text-decoration:none;font-size:.97rem;color:#D6D8DC}.nav a:hover{color:var(--zolty)}
@@ -70,7 +70,7 @@ body.past-hero .heropick{opacity:0;pointer-events:none;transform:translateY(20px
 .js .hero.scroll{height:380vh}
 .js .hero.scroll .pin{position:sticky;top:0}
 .htxt{position:absolute;z-index:3;left:0;right:0;bottom:clamp(28px,7vh,80px)}
-.htxt h1{font-size:clamp(2.3rem,5.4vw,4.6rem);max-width:12.5ch}
+.htxt h1{font-size:clamp(3rem,7vw,6.2rem);max-width:15ch}
 .htxt .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#DADCE0;margin-top:18px;max-width:44ch}
 .htxt .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .scrim::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,19,22,.86) 0%,rgba(17,19,22,.55) 38%,rgba(17,19,22,0) 70%),linear-gradient(0deg,rgba(17,19,22,.75),rgba(17,19,22,0) 45%);pointer-events:none}
@@ -89,14 +89,14 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .plac .htxt{top:calc(var(--hdr-h) + 6vh);bottom:auto}
 .etapy{list-style:none;margin-top:30px;display:grid;gap:4px;max-width:340px}
 .etapy li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);color:#8E949D;transition:color .3s}
-.etapy li i{font-style:normal;font-family:var(--h);font-size:.8rem;width:22px}
+.etapy li i{font-style:normal;font-family:var(--h);font-weight:800;font-size:1rem;width:22px}
 .etapy li.on{color:var(--linia)}.etapy li.on i{color:var(--zolty)}
 
 /* C: orbita */
 .callouts{position:absolute;z-index:3;right:clamp(20px,5vw,72px);top:calc(var(--hdr-h) + 8vh);display:grid;gap:12px;max-width:330px}
 .callouts p{padding:14px 18px;border-radius:12px;background:rgba(17,19,22,.66);backdrop-filter:blur(6px);opacity:0;transform:translateX(14px);transition:opacity .45s,transform .45s;font-size:.98rem}
 .callouts p.on{opacity:1;transform:none}
-.callouts b{font-family:var(--h);font-weight:500;display:flex;align-items:center;gap:9px;font-size:1rem;margin-bottom:2px}.callouts b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zolty);flex:none}
+.callouts b{font-family:var(--h);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.2rem;display:flex;align-items:center;gap:9px;font-size:1rem;margin-bottom:2px}.callouts b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zolty);flex:none}
 
 /* D: lusterko */
 .lustro .kadr{position:absolute;inset:0;transform-origin:50% 24%;will-change:transform}
@@ -113,7 +113,7 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .lead2{font-size:1.15rem;margin-top:22px}
 .punkty{margin-top:34px;display:grid;gap:22px}
 .punkty p{padding-top:18px;border-top:1px solid rgba(21,24,28,.16)}
-.punkty b{font-family:var(--h);font-weight:500;font-size:1.02rem;color:var(--tekst)}
+.punkty b{font-weight:700;color:var(--tekst)}
 .foto{border-radius:18px;overflow:hidden;position:relative}
 .foto img{width:100%;height:100%;object-fit:cover}
 .drift img{transform:scale(1.06);transition:transform .2s linear}
@@ -123,7 +123,7 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .droga .pas{position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,rgba(242,241,236,.35) 0 28px,transparent 28px 52px)}
 .droga ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
 .droga li{padding-top:0}
-.droga .nr{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--asf);border:2px solid rgba(242,241,236,.3);font-family:var(--h);font-weight:600;font-size:1.05rem;color:var(--mgla);transition:all .5s}
+.droga .nr{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--asf);border:2px solid rgba(242,241,236,.3);font-family:var(--h);font-weight:800;font-size:1.5rem;color:var(--mgla);transition:all .5s}
 .droga li.lit .nr{border-color:var(--zolty);color:var(--zolty);box-shadow:0 0 0 8px rgba(245,197,24,.08)}
 .droga h3{margin-top:22px;font-size:1.1rem}
 .droga p{margin-top:8px;color:var(--mgla);font-size:.98rem}
@@ -135,7 +135,7 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .spec dt{font-weight:600}
 .spec dd{color:#353B44;font-variant-numeric:tabular-nums;text-align:right}
 .cena{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:34px}
-.cena strong{font-family:var(--h);font-size:clamp(2.4rem,4.4vw,3.4rem);font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.cena strong{font-family:var(--h);font-size:clamp(3.2rem,6vw,4.6rem);font-weight:800;line-height:1;font-variant-numeric:lining-nums}
 .cena span{color:var(--szary)}
 .dosz{margin-top:44px;padding-top:28px;border-top:1px solid rgba(21,24,28,.16)}
 .jasna .btn-o{color:var(--tekst);border-color:rgba(21,24,28,.35)}
@@ -144,13 +144,13 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .auto{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
 .auto ul{list-style:none;margin-top:28px;display:grid;gap:0}
 .auto li{padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
-.auto li b{font-family:var(--h);font-weight:500;font-size:1rem;display:block}
+.auto li b{font-weight:700;display:block}
 .auto li span{color:var(--mgla);font-size:.98rem}
 
 /* instruktor */
 .jacek{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
 .jacek .foto{aspect-ratio:4/5}
-.cytat{font-family:var(--h);font-weight:500;font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.3;color:var(--tekst);max-width:22ch}
+.cytat{font-family:var(--h);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,3.6vw,3rem);line-height:1;color:var(--tekst);max-width:20ch}
 .podpis{margin-top:22px;color:var(--szary)}
 .podpis b{color:var(--tekst)}
 
@@ -165,7 +165,7 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 /* faq */
 .faq{max-width:900px}
 .faq details{border-bottom:1px solid rgba(21,24,28,.16)}
-.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--h);font-weight:500;font-size:1.1rem;position:relative;color:var(--tekst)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-weight:700;font-size:1.12rem;position:relative;color:var(--tekst)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2px solid var(--tekst);border-bottom:2px solid var(--tekst);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
@@ -173,7 +173,7 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 
 /* kontakt */
 .kontakt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
-.duzy-tel{display:block;font-family:var(--h);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);text-decoration:none;color:var(--zolty);margin-top:26px;font-variant-numeric:lining-nums tabular-nums}
+.duzy-tel{display:block;font-family:var(--h);font-weight:800;font-size:clamp(3rem,6.4vw,5rem);text-decoration:none;color:var(--zolty);margin-top:26px;font-variant-numeric:lining-nums tabular-nums}
 .dane{margin-top:30px;display:grid;gap:10px;color:var(--mgla)}
 .dane b{color:var(--linia);font-weight:600}
 form.plansza{background:var(--linia);color:var(--tekst);border-radius:20px;padding:clamp(24px,3.4vw,40px);display:grid;gap:16px}
@@ -255,7 +255,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 
 <main id="start">
 <!-- HERO A: plac manewrowy -->
-<section class="hero scroll plac" data-hero="plac" aria-label="Plac manewrowy">
+<section class="hero scroll plac" data-hero="plac" hidden aria-label="Plac manewrowy">
   <div class="pin">
     <div class="tex" aria-hidden="true"></div>
     <svg id="placSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -285,9 +285,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 </section>
 
 <!-- HERO B: zapnij pasy -->
-<section class="hero scroll seqhero" data-hero="pasy" data-seq="pasy" data-n="113" hidden aria-label="Zapnij pasy">
+<section class="hero scroll seqhero" data-hero="pasy" data-seq="pasy2" data-n="139" aria-label="Zapnij pasy">
   <div class="pin scrim">
-    <img class="poster" src="seq/pasy/001.webp" alt="Kursant zapina pas w Hyundaiu i20" width="1280" height="720">
+    <img class="poster" src="seq/pasy2/001.webp" alt="Kursant zapina pas w Hyundaiu i20" width="1440" height="810">
     <canvas class="seq" aria-hidden="true"></canvas>
     <div class="htxt"><div class="wrap">
       <h1 class="slowa">Zapnij pasy. Resztę zrobimy razem.</h1>
@@ -300,9 +300,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 </section>
 
 <!-- HERO C: i20 360 -->
-<section class="hero scroll seqhero" data-hero="auto360" data-seq="orbita" data-n="73" hidden aria-label="Hyundai i20 dookoła">
+<section class="hero scroll seqhero" data-hero="auto360" data-seq="orbita2" data-n="85" hidden aria-label="Hyundai i20 dookoła">
   <div class="pin scrim">
-    <img class="poster" src="seq/orbita/001.webp" alt="Biały Hyundai i20 z tablicą L" width="1280" height="720">
+    <img class="poster" src="seq/orbita2/001.webp" alt="Biały Hyundai i20 z tablicą L" width="1600" height="900">
     <canvas class="seq" aria-hidden="true"></canvas>
     <div class="callouts" aria-hidden="true">
       <p data-od="0.12"><b>Hyundai i20</b>Na nim uczysz się od pierwszej do ostatniej godziny.</p>
@@ -339,9 +339,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 
 <div class="heropick" role="group" aria-label="Wybór wersji hero (makieta)">
   <span>Wersja hero</span>
-  <button type="button" data-pick="plac" aria-pressed="true">Plac</button>
-  <button type="button" data-pick="pasy" aria-pressed="false">Pasy</button>
+  <button type="button" data-pick="pasy" aria-pressed="true">Pasy</button>
   <button type="button" data-pick="auto360" aria-pressed="false">i20 360°</button>
+  <button type="button" data-pick="plac" aria-pressed="false">Plac</button>
   <button type="button" data-pick="lusterko" aria-pressed="false">Lusterko</button>
 </div>
 
@@ -484,7 +484,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--linia);font-family:var(--h);font-weight:600">Na Luzie</b> · szkoła jazdy · Mielec<br>NIP [uzupełnić] · nr ośrodka szkolenia kierowców [uzupełnić]</div>
+    <div><b style="color:var(--linia);font-family:var(--h);font-weight:800;text-transform:uppercase;font-size:1.2em">Na Luzie</b> · szkoła jazdy · Mielec<br>NIP [uzupełnić] · nr ośrodka szkolenia kierowców [uzupełnić]</div>
     <nav><a href="#kurs">Kurs</a><a href="#auto">Auto</a><a href="#instruktor">Instruktor</a><a href="#pytania">Pytania</a><a href="#kontakt">Kontakt</a></nav>
     <div>Makieta: ODNOVA Studio</div>
   </div>
@@ -544,7 +544,7 @@ function dashUpTo(len){let out=[],t=0;while(t<len){out.push(Math.min(22,len-t),1
 const scL=['Pierwsza jazda po osiedlu','Ronda bez nerwów','Wieczorem i w deszczu','Plac i trasa egzaminacyjna'];
 function lustro(h,p){const ims=h.querySelectorAll('.kadr img'),n=ims.length,x=p*(n-1)*1.0;ims.forEach((im,i)=>{im.style.opacity=i===0?1:Math.min(1,Math.max(0,(x-(i-1))*1.6-0.3))});
   h.querySelector('.kadr').style.transform='scale('+(1+p*(innerWidth<760?.04:.14))+')';const k=Math.min(n-1,Math.round(x));const sc=h.querySelector('.scn');sc.querySelector('i').textContent='0'+(k+1)+' / 0'+n;sc.querySelector('span').textContent=scL[k]}
-const scP=[[0,'Klik. Pas zapięty.'],[46,'Ręce na kierownicy, lusterka ustawione.'],[66,'Ruszamy. Spokojnie, bez pośpiechu.']];
+const scP=[[0,'Klik. Pas zapięty.'],[42,'Ręce na kierownicę.'],[70,'Ruszamy. Spokojnie, bez pośpiechu.']];
 function tick(){if(!active)return;const p=R?1:prog(active);active.querySelector('.bar b').style.width=(p*100)+'%';
   const id=active.dataset.hero;
   if(id==='plac')plac(R?0:p);
@@ -557,7 +557,7 @@ function tick(){if(!active)return;const p=R?1:prog(active);active.querySelector(
   drift.forEach(im=>{const q=im.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight){const v=(q.top+q.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.06) translateY('+(v*-18).toFixed(1)+'px)'}})}
 let raf;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
 addEventListener('resize',()=>{if(active&&active._f)active._c.width=0;tick()});
-const want=(location.hash.match(/hero-(\w+)/)||[])[1];pick(heroes.some(h=>h.dataset.hero===want)?want:'plac');
+const want=(location.hash.match(/hero-(\w+)/)||[])[1];pick(heroes.some(h=>h.dataset.hero===want)?want:'pasy');
 })();
 </script>
 </body>

@@ -13,12 +13,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A63C4'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='%23fff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700;800&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --papier:#F4F6F5;--biel:#FFFFFF;--ink:#13213B;--tekst:#232B38;--szary:#5A6372;--linia:#D9DEE3;
   --blue:#0A63C4;--blue2:#084F9C;--noc:#0F1A2E;--mgla:#AEB8C7;
-  --h:'Red Hat Display',system-ui,sans-serif;--t:'Red Hat Text',system-ui,sans-serif;--hdr-h:76px;
+  --h:'Funnel Display',system-ui,sans-serif;--t:'Funnel Sans',system-ui,sans-serif;--hdr-h:76px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -28,7 +28,7 @@ body{font-family:var(--t);font-size:1.0625rem;line-height:1.65;color:var(--tekst
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-h1,h2,h3{font-family:var(--h);color:var(--ink);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--h);color:var(--ink);font-weight:700;line-height:1.04;letter-spacing:-.02em}
 h2{font-size:clamp(2rem,4vw,3.2rem)}
 h3{font-size:1.3rem;line-height:1.25;font-weight:600}
 p{max-width:62ch}
@@ -42,7 +42,7 @@ section[id]{scroll-margin-top:var(--hdr-h)}
 .hdr .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo svg{width:40px;height:40px;flex:none}
-.logo b{font-family:var(--h);font-weight:700;font-size:1.25rem;color:var(--ink);display:block;line-height:1;white-space:nowrap}
+.logo b{font-family:var(--h);font-weight:800;font-size:1.3rem;color:var(--ink);display:block;line-height:1;white-space:nowrap}
 .logo small{display:block;font-size:.8rem;color:var(--szary);margin-top:4px}
 .nav{display:flex;gap:28px;margin-left:auto}
 .nav a{text-decoration:none;color:var(--tekst)}.nav a:hover{color:var(--blue)}
@@ -55,9 +55,22 @@ section[id]{scroll-margin-top:var(--hdr-h)}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--noc)}
-.hero picture,.hero .ph{position:absolute;inset:0}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.07);animation:najazd 9s cubic-bezier(.2,.6,.2,1) forwards}
-@keyframes najazd{to{transform:scale(1)}}
+.hero .ph{position:absolute;inset:0}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero .sl.on{opacity:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08)}
+.hero .sl.on img{animation:najazd 7.5s linear forwards}
+.hero .sl:first-child{opacity:1}.js .hero .sl:first-child:not(.on){opacity:0}
+@keyframes najazd{from{transform:scale(1.08)}to{transform:scale(1)}}
+.segs{display:flex;gap:10px;margin-top:40px;max-width:520px}
+.segs button{flex:1;background:none;border:0;padding:12px 0 0;cursor:pointer;text-align:left;color:#C9D3E1;font:500 .88rem var(--t)}
+.segs button span{display:block;height:3px;background:rgba(255,255,255,.25);margin-bottom:10px;position:relative;overflow:hidden;border-radius:2px}
+.segs button span::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.segs button.done span::after{transform:scaleX(1)}
+.segs button.on span::after{animation:pasek 6s linear forwards}
+.segs button.on{color:#fff}
+@keyframes pasek{to{transform:scaleX(1)}}
+.no-js .segs,html:not(.js) .segs{display:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,26,46,.84) 0%,rgba(15,26,46,.62) 34%,rgba(15,26,46,0) 62%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding-top:var(--hdr-h)}
 .hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.8rem);max-width:11ch}
@@ -194,11 +207,17 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
 
 <main id="start">
 <section class="hero" id="hero">
-  <div class="ph"><picture><source media="(max-width:760px)" srcset="img/hero-instruktor-m.webp"><img src="img/hero-instruktor.webp" alt="Jacek, instruktor szkoły jazdy Na Luzie, przy białym Hyundaiu i20 z tablicą L" width="2000" height="1125" fetchpriority="high"></picture></div>
+  <div class="ph">
+    <picture class="sl on"><source media="(max-width:760px)" srcset="img/hero-instruktor-m.webp"><img src="img/hero-instruktor.webp" alt="Jacek, instruktor szkoły jazdy Na Luzie, przy białym Hyundaiu i20 z tablicą L" width="2000" height="1125" fetchpriority="high"></picture>
+    <picture class="sl"><source media="(max-width:760px)" srcset="img/slajd-plac-m.webp"><img src="img/slajd-plac.webp" alt="Hyundai i20 szkoły jazdy na placu manewrowym" width="2000" height="1125" loading="lazy"></picture>
+    <picture class="sl"><source media="(max-width:760px)" srcset="img/slajd-jazda-m.webp"><img src="img/slajd-jazda.webp" alt="Kursantka prowadzi, instruktor tłumaczy" width="2000" height="1125" loading="lazy"></picture>
+    <picture class="sl"><source media="(max-width:760px)" srcset="img/slajd-zdany-m.webp"><img src="img/slajd-zdany.webp" alt="Kursant po zdanym egzaminie ściska dłoń instruktora" width="2000" height="1400" loading="lazy"></picture>
+  </div>
   <div class="wrap">
     <h1 class="slowa">Prawo jazdy w&nbsp;Mielcu, na&nbsp;spokojnie.</h1>
     <p class="lead">Kurs kategorii B z instruktorem, który ma czas na Twoje pytania. Jeździsz jednym autem, Hyundaiem i20, od pierwszej do ostatniej godziny.</p>
     <div class="cta"><a class="btn btn-b" href="#kontakt">Zapisz się na kurs</a><a class="btn btn-l tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a></div>
+    <div class="segs" role="group" aria-label="Zdjęcia w nagłówku"><button type="button" class="on" aria-label="Zdjęcie 1: instruktor"><span></span>Instruktor</button><button type="button" aria-label="Zdjęcie 2: plac"><span></span>Plac</button><button type="button" aria-label="Zdjęcie 3: jazdy"><span></span>Jazdy</button><button type="button" aria-label="Zdjęcie 4: egzamin"><span></span>Egzamin</button></div>
     <p class="nowa"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#0A63C4"/><path d="M7 4h2.6v9H14v2.6H7z" fill="#fff"/></svg>Nowa szkoła jazdy. Zapisy na pierwsze kursy już trwają.</p>
   </div>
 </section>
@@ -334,6 +353,10 @@ let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sweep,140)}
 setTimeout(()=>{if(!fired)rv.forEach(el=>el.classList.add('in'))},4000);
 document.querySelectorAll('.etapy li').forEach(li=>{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){li.classList.add('lit');o.disconnect()}}),{rootMargin:'0px 0px -25% 0px'}).observe(li)});
 const hero=document.getElementById('hero');const ph=hero.querySelector('.ph');
+const sl=[...hero.querySelectorAll('.sl')],sb=[...hero.querySelectorAll('.segs button')];let cur=0,tm;
+function show(i){cur=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===cur));sb.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<cur);void b.offsetWidth;if(k===cur)b.classList.add('on')});
+  const im=sl[cur].querySelector('img');if(im.loading==='lazy')im.loading='eager';clearTimeout(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(()=>show(cur+1),6000)}
+sb.forEach((b,k)=>b.addEventListener('click',()=>show(k)));sl.slice(1).forEach(s=>{const im=s.querySelector('img');setTimeout(()=>{im.loading='eager'},1200)});show(0);
 let raf;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect();document.body.classList.toggle('past-hero',r.bottom<innerHeight*.5);
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&r.bottom>0)ph.style.transform='translateY('+(-r.top*.25).toFixed(1)+'px)'})},{passive:true});
 })();
