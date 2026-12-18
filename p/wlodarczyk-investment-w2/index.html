@@ -162,7 +162,7 @@ h3{font-family:var(--fh);font-weight:400;margin:0;letter-spacing:-.015em}
 .tr .chip{display:inline-block;font-size:13px;padding:3px 9px;border:1px solid var(--ln);border-radius:20px;margin:10px 8px 0 0;color:var(--graph)}
 .tr .chip.r{background:var(--graph);border-color:var(--graph);color:#fff}
 .tr:not(.th){transition:background .2s}
-.tr:not(.th):hover{background:rgba(255,255,255,.6)}
+.tr:not(.th):hover{background:rgba(255,255,255,.6);box-shadow:-20px 0 0 rgba(255,255,255,.6),20px 0 0 rgba(255,255,255,.6)}
 .tr .go{justify-self:end}
 .lnk2{font-weight:500;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;white-space:nowrap}
 .sel{margin-top:36px;display:flex;gap:16px 28px;flex-wrap:wrap;align-items:center}
@@ -543,7 +543,7 @@ async function initGL(){
  const cam=new THREE.PerspectiveCamera(30,1,.1,120);
  scene.add(new THREE.HemisphereLight(0xffffff,0xC8C2B8,.85));
  const sun=new THREE.DirectionalLight(0xFFE9CF,2.3); sun.position.set(C.x-5,10,C.z-7); sun.target.position.copy(C); scene.add(sun,sun.target);
- sun.castShadow=true; sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048); Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30}); sun.shadow.bias=-.0004; sun.shadow.normalBias=.02;
+ sun.castShadow=true; sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048); Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30}); sun.shadow.bias=-.001; sun.shadow.normalBias=.05;
  const root=new THREE.Group(); scene.add(root);
  const slab=new THREE.Mesh(new THREE.BoxGeometry(9.4,.18,8.2),new THREE.MeshStandardMaterial({color:0xE4E6E1,roughness:.95,transparent:true,opacity:0}));
  slab.position.set(4.3,-.09,2.075); slab.receiveShadow=true; root.add(slab);
@@ -553,15 +553,15 @@ async function initGL(){
   m.rotation.x=-Math.PI/2; m.position.set((x1+x2)/2,.003,(z1+z2)/2); m.receiveShadow=true; root.add(m); floors.push(m)})});
  // ściany: jeden materiał boków, grafitowy przekrój na wierzchu; całość rośnie jednym skalowaniem w pionie
  const wallMat=new THREE.MeshStandardMaterial({color:0xF4F2ED,roughness:.9});
- const capMat=new THREE.MeshBasicMaterial({color:0x252A30});
+ const capMat=new THREE.MeshBasicMaterial({color:0x252A30,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
  const walls=new THREE.Group(); root.add(walls);
  let total=0; const lines=LINES.map(([x1,z1,x2,z2,t,h,ops])=>{
   const L=Math.hypot(x2-x1,z2-z1), e=t/2, piv=new THREE.Group();
   piv.position.set(x1,0,z1); piv.rotation.y=-Math.atan2(z2-z1,x2-x1); walls.add(piv);
   const inner=new THREE.Group(); inner.position.x=-e; piv.add(inner); // początek przedłużony o pół grubości
   const box=(a,b,y0,y1)=>{ if(b-a<1e-3||y1-y0<1e-3)return;
-   const m=new THREE.Mesh(new THREE.BoxGeometry(b-a,y1-y0,t),wallMat); m.position.set(e+(a+b)/2,(y0+y1)/2,0); m.castShadow=m.receiveShadow=true; inner.add(m);
-   const c=new THREE.Mesh(new THREE.PlaneGeometry(b-a,t),capMat); c.rotation.x=-Math.PI/2; c.position.set(e+(a+b)/2,y1+.003,0); inner.add(c)};
+   const m=new THREE.Mesh(new THREE.BoxGeometry(b-a,y1-y0,t),wallMat); m.position.set(e+(a+b)/2,(y0+y1)/2,0); m.castShadow=true; inner.add(m);
+   const c=new THREE.Mesh(new THREE.PlaneGeometry(b-a,t),capMat); c.rotation.x=-Math.PI/2; c.position.set(e+(a+b)/2,y1,0); inner.add(c)};
   // odcinki pełne między otworami + parapety i nadproża
   let s=-e; const so=[...ops].sort((p,q)=>p[0]-q[0]);
   so.forEach(([a,b,sill,head])=>{box(s,a,0,h); box(a,b,0,sill); box(a,b,head,h); s=b}); box(s,L+e,0,h);
@@ -570,8 +570,7 @@ async function initGL(){
  const glassMat=new THREE.MeshPhysicalMaterial({color:0xBFD6DF,transparent:true,opacity:0,roughness:.05});
  [[.4,4.6,0,2.3],[6.2,7.6,.9,1.5]].forEach(([a,b,y0,h])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(b-a,h),glassMat); m.position.set((a+b)/2,y0+h/2,0); walls.add(m)});
  // obrys salonu (czerwona linia przy najeździe)
- const hlLine=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[.12,.12],[4.88,.12],[4.88,4.38],[.12,4.38]].map(([x,z])=>new THREE.Vector3(x,.02,z))),new THREE.LineBasicMaterial({color:0xC23A2B,transparent:true,opacity:0}));
- root.add(hlLine);
+
  const labs=ROOMS.map(([n,a,[x1,z1,x2,z2]])=>{const d=document.createElement('div'); d.className='lab'; d.innerHTML='<b>'+n+'</b><span>'+a+' m²</span>'; $('#labels').appendChild(d); return {d,v:new THREE.Vector3((x1+x2)/2,.05,(z1+z2)/2)}});
  const tv=new THREE.Vector3();
  function resize(){r.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix()}
@@ -587,7 +586,6 @@ async function initGL(){
   walls.scale.y=Math.max(grow,.004);
   const fo=eo(seg(grow,.15,.75)); floors.forEach(f=>{f.material.opacity=fo; f.material.transparent=fo<.995; f.material.depthWrite=fo>.5});
   slab.material.opacity=fo; slab.material.transparent=fo<.995; glassMat.opacity=.3*seg(grow,.5,1);
-  hlLine.material.opacity=seg(foc,.2,.6)*(1-seg(p,TM.cl[0],TM.cl[0]+.03));
   // kamera stoi po stronie loggii; jeden spokojny ruch: z góry → skos → bliżej salonu. Bez obrotu wokół modelu.
   const az=lerp(198,206,grow)+lerp(0,-6,foc)+mx*4*(1-foc), el=lerp(88,50,grow)+lerp(0,8,foc)+my*-3*(1-foc);
   const dist=lerp(lerp(21,20.5,grow),16,foc)*fit; sun.castShadow=grow>.06;
@@ -643,12 +641,12 @@ function frame(now){
  let op, tr='none', sh=0;
  if(NG){op=eo(seg(p,TM.ci[0],TM.cl[1]))}
  else{op=eo(ci);
-  if(cl<1&&W>0){const q=gl.floorQuad(W,Hh), R=RECT(); tr=quadMatrix(W,Hh,q.map((c,i)=>[lerp(c[0],R[i][0],cl),lerp(c[1],R[i][1],cl)]))}
-  sh=Math.sin(cl*Math.PI)}
- fc.style.transform=tr; fc.style.opacity=(op*(1-T.dip)).toFixed(3);
- fc.style.boxShadow=sh>.01?'0 '+(30*sh).toFixed(1)+'px '+(60*sh).toFixed(1)+'px rgba(30,35,40,'+(.28*sh).toFixed(3)+')':'none';
+  if(cl<1&&W>0){const q=gl.floorQuad(W,Hh), xs=q.map(c=>c[0]), ys=q.map(c=>c[1]), k=1-cl;
+   const t=Math.max(0,Math.min(...ys))*k, l=Math.max(0,Math.min(...xs))*k, rr=Math.max(0,W-Math.max(...xs))*k, b=Math.max(0,Hh-Math.max(...ys))*k;
+   tr='inset('+t.toFixed(1)+'px '+rr.toFixed(1)+'px '+b.toFixed(1)+'px '+l.toFixed(1)+'px round 6px)'}}
+ fc.style.clipPath=tr==='none'?'inset(0 round 6px)':tr; fc.style.opacity=(op*(1-T.dip)).toFixed(3);
  drawFilm(Math.round(frameAt(seg(p,...TM.v))));
- glc.style.opacity=((1-seg(p,TM.cl[1]-.02,TM.cl[1]+.01))*(1-T.dip)).toFixed(3); labels.style.opacity=1-T.dip;
+ glc.style.opacity=((1-seg(p,TM.cl[0]+.01,(TM.cl[0]+TM.cl[1])/2+.01))*(1-T.dip)).toFixed(3); labels.style.opacity=1-T.dip;
  if(!MOB){bar.style.transform='scaleX('+p.toFixed(4)+')';
   let a=0; steps.forEach((li,i)=>{if(p>=+li.dataset.a-.001)a=i}); steps.forEach((li,i)=>li.classList.toggle('on',i===a))}
 }

@@ -3,11 +3,11 @@ import base64, re, os, json, mimetypes
 MT={'.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.js':'text/javascript','.json':'application/json'}
 def uri(path):
     return f'data:{MT[os.path.splitext(path)[1]]};base64,'+base64.b64encode(open(path,'rb').read()).decode()
-NAZWY={'w1':'Wlodarczyk-Investment-W1-Klucz-PREZENTACJA.html','w2':'Wlodarczyk-Investment-W2-Rzut-PREZENTACJA.html','w3':'Wlodarczyk-Investment-W3-Adres-PREZENTACJA.html'}
+NAZWY={'w3':'Wlodarczyk-Investment-W3-Klucz-PREZENTACJA.html','w2':'Wlodarczyk-Investment-W2-Rzut-PREZENTACJA.html','w1':'Wlodarczyk-Investment-W1-Adres-PREZENTACJA.html'}
 os.makedirs('prezentacje',exist_ok=True)
 for v in ['w1','w2','w3']:
     s=open(f'{v}/index.html',encoding='utf-8').read()
-    if v=='w3':
+    if v=='w1':
         s=re.sub(r'(?<=["(])img/([\w.-]+\.(?:webp|jpg|png))(?=[")])',lambda m:uri(f'{v}/img/{m.group(1)}'),s)
         open('prezentacje/'+NAZWY[v],'w',encoding='utf-8').write(s); print(v, round(os.path.getsize('prezentacje/'+NAZWY[v])/1e6,1),'MB', re.findall(r'["(]img/[^")]+',s)[:3]); continue
     # moduły three.js przez importmap z data-URI
@@ -25,7 +25,7 @@ for v in ['w1','w2','w3']:
     s=s.replace("im.src=dir+String(i+1).padStart(3,'0')+'.webp';","{const k=dir+String(i+1).padStart(3,'0')+'.webp';im.src=window.__F[k]||k;}")
     s=s.replace('<script type="importmap">','<script>window.__F='+json.dumps(fr)+'</script>\n<script type="importmap">',1)
     # GLB i obrazy
-    s=s.replace("loadAsync('img/klucz.glb')","loadAsync('"+(uri(f'{v}/img/klucz.glb') if v=='w1' else '')+"')") if v=='w1' else s
+    s=s.replace("loadAsync('img/klucz.glb')","loadAsync('"+(uri(f'{v}/img/klucz.glb') if v=='w3' else '')+"')") if v=='w3' else s
     s=re.sub(r'(?<=["(])img/([\w.-]+\.(?:webp|jpg|png))(?=[")])',lambda m:uri(f'{v}/img/{m.group(1)}'),s)
     assert 'js/three' not in s and "'seq/s/'" not in s, v
     left=re.findall(r'["(](?:img|seq|js)/[^")]+',s); print(v,'pozostałe ścieżki:',left[:5])

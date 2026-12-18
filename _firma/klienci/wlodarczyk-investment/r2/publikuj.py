@@ -3,9 +3,9 @@
 import os, shutil, re
 from PIL import Image
 REPO=os.path.expanduser('~/Documents/Claude Code/ODNOVAStudio/')
-OPIS={'w1':('Włodarczyk Investment · Od marzeń do kluczy','Biuro nieruchomości w Tychach: sprzedaż, zakup i najem mieszkań, home staging, skany 3D.'),
+OPIS={'w3':('Włodarczyk Investment · Od marzeń do kluczy','Biuro nieruchomości w Tychach: sprzedaż, zakup i najem mieszkań, home staging, skany 3D.'),
       'w2':('Włodarczyk Investment · Najpierw rzut. Potem dom.','Biuro nieruchomości w Tychach: rzut, skan 3D i home staging dla każdej oferty.'),
-      'w3':('Włodarczyk Investment · Twój następny adres','Biuro nieruchomości w Tychach: mieszkania na sprzedaż i wynajem, prowadzone osobiście od wyceny do kluczy.')}
+      'w1':('Włodarczyk Investment · Twój następny adres','Biuro nieruchomości w Tychach: mieszkania na sprzedaż i wynajem, prowadzone osobiście od wyceny do kluczy.')}
 for v in ['w1','w2','w3']:
     dst=REPO+f'p/wlodarczyk-investment-{v}'
     if os.path.isdir(dst): shutil.rmtree(dst)

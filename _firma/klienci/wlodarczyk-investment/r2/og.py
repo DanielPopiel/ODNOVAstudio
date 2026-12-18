@@ -6,7 +6,7 @@ A=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=A)
-        for v,ps in [('w1',.02),('w2',.42),('w3',0)]:
+        for v,ps in [('w3',.02),('w2',.42),('w1',0)]:
             c=await b.new_context(viewport={'width':1200,'height':630},device_scale_factor=1); pg=await c.new_page()
             await pg.goto(f'http://localhost:5096/{v}/',wait_until='networkidle'); await pg.wait_for_timeout(4500)
             await pg.evaluate(f'window.__seek&&window.__seek({ps})'); await pg.wait_for_timeout(1500)
