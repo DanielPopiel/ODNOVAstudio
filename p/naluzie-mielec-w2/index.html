@@ -155,11 +155,19 @@ canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:c
 .podpis b{color:var(--tekst)}
 
 /* trasy */
-.trasy{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden}
+.trasy{position:relative;background:var(--asf)}
+.tpin{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden}
+.js .trasy{height:260vh}
+.js .trasy .tpin{position:sticky;top:0;height:100vh;height:100svh}
 .trasy .bg{position:absolute;inset:0}
-.trasy .bg img{width:100%;height:115%;object-fit:cover}
-.trasy::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,19,22,.95) 10%,rgba(17,19,22,.2) 70%)}
+.trasy .bg img{width:100%;height:100%;object-fit:cover}
+.trasy canvas.dron{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.trasy.gl canvas.dron{opacity:1}.trasy.gl .bg img{visibility:hidden}
+.tpin::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(17,19,22,.95) 8%,rgba(17,19,22,.15) 62%,rgba(17,19,22,.35) 100%);pointer-events:none}
 .trasy .wrap{position:relative;z-index:2;padding-bottom:clamp(60px,9vw,120px)}
+.js .trasy .wrap{opacity:var(--tx,0);transform:translateY(calc((1 - var(--tx,0)) * 24px))}
+.wysokosc{display:flex;gap:18px;margin-top:22px;font-size:.9rem;color:var(--mgla);font-variant-numeric:tabular-nums}
+.wysokosc b{color:var(--zolty);font-weight:600}
 .trasy p{margin-top:18px;color:#D9DBDF}
 
 /* faq */
@@ -224,6 +232,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
   body.past-hero .mbar{transform:none}
   .js .rv{transform:translateY(10px)}
   .spec dd{text-align:left}
+  .trasy .wrap{padding-bottom:104px}
   .lustro .kadr img{object-position:50% 20%}
   .spec div{grid-template-columns:1fr}
 }
@@ -434,10 +443,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
 
 <!-- TRASY -->
 <section class="trasy" id="trasy">
-  <div class="bg"><img src="img/rondo-z-gory.webp" alt="Rondo w Mielcu z lotu ptaka" loading="lazy" width="1600" height="900"></div>
+  <div class="tpin">
+  <div class="bg"><picture><source media="(max-width:760px)" srcset="img/rondo-dron-m.webp"><img src="img/rondo-dron.webp" alt="Rondo na osiedlu z lotu ptaka" loading="lazy" width="2400" height="1350"></picture><canvas class="dron" aria-hidden="true"></canvas></div>
   <div class="wrap">
-    <h2 class="rv">Ronda bez paniki.</h2>
-    <p class="rv">Egzamin praktyczny zdajesz w WORD, na przykład w Tarnobrzegu albo w Rzeszowie. Przed egzaminem jedziemy tam razem i przejeżdżamy trasy, po których jeżdżą egzaminatorzy.</p>
+    <h2>Ronda bez paniki.</h2>
+    <p>Egzamin praktyczny zdajesz w WORD, na przykład w Tarnobrzegu albo w Rzeszowie. Przed egzaminem jedziemy tam razem i przejeżdżamy trasy, po których jeżdżą egzaminatorzy.</p>
+    <p class="wysokosc" aria-hidden="true"><span>wysokość <b class="alt">120 m</b></span><span>trasa egzaminacyjna · rondo</span></p>
+  </div>
   </div>
 </section>
 
@@ -555,7 +567,42 @@ function tick(){if(!active)return;const p=R?1:prog(active);active.querySelector(
   const r=active.getBoundingClientRect();document.body.classList.toggle('past-hero',r.bottom<innerHeight*.5);
   const pin=active.querySelector('.pin .htxt');if(pin){const t=r.bottom-innerHeight;pin.style.opacity=t<0?Math.max(0,1+t/(innerHeight*.5)):1}
   drift.forEach(im=>{const q=im.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight){const v=(q.top+q.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.06) translateY('+(v*-18).toFixed(1)+'px)'}})}
-let raf;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+// przelot dronem nad rondem (WebGL, głębia z wysokości kadru)
+const tr=document.getElementById('trasy'),cv=tr.querySelector('canvas.dron'),timg=tr.querySelector('.bg img'),alt=tr.querySelector('.alt');
+let gl,U={},tex,ms=[0,0],mt=[0,0],dronP=0,dronOn=false;
+function dronInit(){if(gl||R)return;gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl)return;
+  const vs='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+  const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform vec2 r,ir,m;uniform float p;
+  void main(){vec2 uv=vec2(v.x,1.-v.y);float sa=r.x/r.y,ia=ir.x/ir.y;vec2 sc=sa>ia?vec2(1.,ia/sa):vec2(sa/ia,1.);
+    uv=(uv-.5)*sc+.5;
+    float d=smoothstep(0.,1.,uv.y);            /* dół kadru = bliżej kamery */
+    vec2 c=vec2(.5,.66);                        /* rondo */
+    float z=1.+p*(.22+.55*d);                   /* bliższe plany rosną szybciej: lot do przodu */
+    uv=c+(uv-c)/z;
+    uv.y+= -.05*p*(1.-d);                       /* kamera schodzi w dół */
+    uv+=m*(.012+.028*d);                        /* paralaksa od myszy */
+    uv=(uv-.5)*.94+.5;
+    gl_FragColor=texture2D(t,clamp(uv,0.,1.));}`;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  ['t','r','ir','m','p'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const im=new Image();im.onload=()=>{tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.uniform2f(U.ir,im.naturalWidth,im.naturalHeight);tr.classList.add('gl');dronDraw()};
+  im.src=timg.currentSrc||timg.src}
+function dronDraw(){if(!gl||!tex)return;const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+  ms[0]+=(mt[0]-ms[0])*.08;ms[1]+=(mt[1]-ms[1])*.08;
+  gl.uniform2f(U.r,w,h);gl.uniform2f(U.m,ms[0],ms[1]);gl.uniform1f(U.p,dronP);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(dronOn&&(Math.abs(mt[0]-ms[0])>.001||Math.abs(mt[1]-ms[1])>.001))requestAnimationFrame(dronDraw)}
+new IntersectionObserver(es=>es.forEach(e=>{dronOn=e.isIntersecting;if(dronOn){dronInit();dronDraw()}}),{rootMargin:'200px'}).observe(tr);
+addEventListener('pointermove',e=>{if(!dronOn||e.pointerType!=='mouse')return;mt=[(e.clientX/innerWidth-.5)*-1,(e.clientY/innerHeight-.5)*-1];requestAnimationFrame(dronDraw)},{passive:true});
+function dron(){const r=tr.getBoundingClientRect(),span=r.height-innerHeight;dronP=R?.4:Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
+  tr.style.setProperty('--tx',R?1:Math.min(1,Math.max(0,(dronP-.08)*3)).toFixed(3));if(alt)alt.textContent=Math.round(120-dronP*85)+' m';if(dronOn)dronDraw()}
+let raf;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick();dron()})},{passive:true});dron();
 addEventListener('resize',()=>{if(active&&active._f)active._c.width=0;tick()});
 const want=(location.hash.match(/hero-(\w+)/)||[])[1];pick(heroes.some(h=>h.dataset.hero===want)?want:'pasy');
 })();
