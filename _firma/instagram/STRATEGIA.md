@@ -6,7 +6,7 @@
 - Wnioski: (1) nie wrzucamy kilku postów naraz, 1 dziennie maks., stała pora ok. 18:30; (2) ciekawostki przeniesione z FB (404, lorem ipsum) nie działają, zostaje tylko najlepsza (404: 36 kont); (3) najlepiej poszedł reel z realizacją (dobrostan: 16 kont), więc filarem są metamorfozy; (4) jedno CTA: „AUDYT”, zgodne z bio.
 
 ## Cel
-Marka „strony, które robią wow, i AI, które robi robotę”. Mierzymy wiadomościami „PROJEKT” w DM i wejściami z bio, nie lajkami.
+Marka „strony, które robią wow, i AI, które robi robotę”. Mierzymy wiadomościami „AUDYT” w DM i wejściami z bio, nie lajkami.
 
 ## Filary treści (rotacja)
 1. **Metamorfozy stron (Reels, 2×/tydz.)**: nagranie telefonu: stara strona → klik → nowa, przewijanie z efektem. Źródło: dema `Demo *.dc.html` (fikcyjne marki) i wdrożone realizacje. Nigdy makiety leadów z nazwą.
@@ -37,17 +37,7 @@ Godzina: ok. 18:20–18:30. Windsor nie planuje postów IG z wyprzedzeniem, wię
 | 6 | Reel 20 s | Firma budowlana: metamorfoza | „Twoja firma też może tak wyglądać” |
 
 ## Podpisy
-**Reel warsztat:** Strona warsztatu sprzed 15 lat kontra strona z 2026. Ta sama firma, te same usługi, zupełnie inne pierwsze wrażenie. Klient decyduje w kilka sekund, czy zadzwoni. Robię 3 projekty Twojej strony w 2–3 dni i płacisz dopiero za ten, który wybierzesz. Napisz „PROJEKT” w wiadomości. #stronawww #warsztatsamochodowy #mechanik #stronainternetowa #webdesign #małafirma
-
-**Karuzela AI:** Nie musisz mieć działu IT, żeby AI pracowało w Twojej firmie. Opinie, zapytania, przypomnienia, rezerwacje, odpowiedzi na pytania: to da się ustawić w tydzień. Która z tych rzeczy oszczędziłaby Ci najwięcej czasu? Napisz numer. #automatyzacja #AI #sztucznainteligencja #małafirma #biznes
-
-**Reel pensjonat:** Tak wygląda strona wielu pensjonatów. A tak może wyglądać strona, przez którą goście rezerwują bez prowizji portalu. Napisz „PROJEKT”, pokażę Ci 3 warianty dla Twojego obiektu. #pensjonat #noclegi #booking #rezerwacje #stronawww
-
-**Karuzela newsy:** 4 newsy o AI z grudnia, które dotyczą małych firm. Bez szumu, ze źródłami. Zapisz, żeby wrócić. #AI #newsy #AIAct #automatyzacja #małafirma
-
-**Karuzela Booking:** Policzyłem jedną rezerwację: 3 noce po 300 zł. Przy Bookingu z Genius zostaje 688,50 zł, na własnej stronie nawet z rabatem 5% zostaje 855 zł. Pełne wyliczenie i 9 działań na blogu (link w bio). #booking #pensjonat #apartamenty #hotel #rezerwacjebezposrednie
-
-**Reel budowlana:** Strona firmy budowlanej z 2010 roku kontra 2026. Realizacje, które sprzedają same. 3 projekty w 2–3 dni, płacisz za wybrany. Napisz „PROJEKT”. #firmabudowlana #budowadomu #remonty #stronawww #webdesign
+Pełne podpisy, pliki i daty: `KOLEJKA.md`.
 
 ## Do zrobienia przez Daniela
 - Zrobione 18.12: konto podłączone w Windsor.

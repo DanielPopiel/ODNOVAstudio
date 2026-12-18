@@ -1,0 +1,82 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#0e0f14;color:#f4f4f7}
+.s{position:relative;width:1080px;height:1350px;padding:170px 88px 170px;display:flex;flex-direction:column;justify-content:center}
+.k{position:absolute;left:88px;top:96px}
+.ghost{position:absolute;right:50px;bottom:110px;font:800 420px/1 Sora;letter-spacing:-.06em;color:#0000000c}
+.s:not(.light) .ghost{color:#ffffff0d}
+.s.light{background:#f7f7f4;color:#0e0f14}
+.s.vio{background:#6a4df6;color:#fff}
+.k{font:600 26px Inter;letter-spacing:.16em;text-transform:uppercase;color:#00ae88}
+.light .k{color:#0e8a66}.vio .k{color:#d8d0ff}
+h1{font:800 112px/1.0 Sora;letter-spacing:-.035em;margin-top:40px}
+h2{font:800 88px/1.04 Sora;letter-spacing:-.03em;margin-top:28px}
+h1 em,h2 em{font-style:normal;color:#a594ff}.light h1 em,.light h2 em{color:#6a4df6}.vio h1 em,.vio h2 em{color:#0e0f14}
+p.t{font:500 38px/1.38 Inter;margin-top:36px;color:#c9cad4;max-width:880px}
+.light p.t{color:#3c3e4c}.vio p.t{color:#efeaff}
+.big{font:800 260px/.9 Sora;letter-spacing:-.05em;color:#a594ff}
+.light .big{color:#6a4df6}
+.n{position:absolute;right:88px;top:90px;font:700 30px Sora;color:#6c6e7c}
+.light .n{color:#9a9ca8}
+.foot{position:absolute;left:88px;right:88px;bottom:62px;display:flex;justify-content:space-between;font:600 26px Inter;color:#8b8d9a}
+.vio .foot{color:#e6e0ff}
+.swipe{color:#00ae88}.light .swipe{color:#0e8a66}.vio .swipe{color:#fff}
+.src{position:absolute;left:88px;right:88px;bottom:110px;font:500 24px/1.4 Inter;color:#7d7f8c}
+.light .src{color:#7a7c88}
+table{margin-top:44px;border-collapse:collapse;width:100%;font:500 34px Inter}
+td{padding:22px 0;border-bottom:2px solid #2a2d37}.light td{border-color:#e0e0da}
+td:last-child{text-align:right;font-weight:700}
+tr.hi td{color:#00ae88}.light tr.hi td{color:#0e8a66}
+ul{list-style:none;padding:0;margin-top:44px}
+li{font:600 40px/1.3 Inter;padding:20px 0 20px 64px;position:relative;border-bottom:2px solid #2a2d37}
+.light li{border-color:#e0e0da}
+li::before{content:"";position:absolute;left:0;top:34px;width:30px;height:30px;border-radius:9px;background:#00ae88}
+.btn{display:inline-block;margin-top:52px;background:#0e0f14;color:#fff;font:700 40px Inter;padding:30px 44px;border-radius:20px}
+.light .btn{background:#6a4df6}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 2px,transparent 2px),linear-gradient(90deg,#ffffff08 2px,transparent 2px);background-size:90px 90px;pointer-events:none}
+.light .grid{background-image:linear-gradient(#0000000a 2px,transparent 2px),linear-gradient(90deg,#0000000a 2px,transparent 2px)}
+</style></head><body><div id="root"></div>
+<script>
+const K={
+ ai:[
+  {c:'',k:'Automatyzacje · małe firmy',h1:'5 rzeczy, które <em>AI zrobi</em> za Twoją firmę już dziś',t:'Bez programisty na etacie i bez rocznej umowy.',sw:1},
+  {c:'light',k:'01',h2:'Zbiera opinie w Google <em>za Ciebie</em>',t:'Po wizycie klient dostaje SMS lub maila z linkiem do opinii. Ty nie musisz pamiętać, żeby prosić.'},
+  {c:'light',k:'02',h2:'Zbiera zapytania <em>w jednym miejscu</em>',t:'Formularz, WhatsApp, Messenger i Instagram trafiają do jednej skrzynki. Żadne zapytanie nie ginie w telefonie.'},
+  {c:'light',k:'03',h2:'Przypomina o <em>wizytach</em>',t:'Automatyczny SMS dzień przed wizytą. Mniej pustych terminów, mniej telefonów „czy aktualne?”.'},
+  {c:'light',k:'04',h2:'Przyjmuje <em>rezerwacje</em> o 23:00',t:'Klient wybiera wolny termin sam, kiedy ma czas. Ty rano widzisz gotowy grafik.'},
+  {c:'light',k:'05',h2:'Odpowiada na <em>typowe pytania</em>',t:'Asystent AI na stronie zna cennik, godziny i dojazd. Uczciwie mówi, że jest AI, i przekazuje trudne sprawy Tobie.'},
+  {c:'',k:'Dlaczego teraz',h2:'Połowa małych i średnich firm <em>już używa agentów AI</em>',t:'Tak wynika z badania Salesforce wśród 3 100 liderów MŚP. 94% planuje wdrożenie w ciągu dwóch lat.',src:'Źródło: Salesforce, Small and Medium Business Trends Report, za isbtech.pl, grudzień 2026.'},
+  {c:'vio',k:'ODNOVA°studio',h2:'Która z tych rzeczy <em>oszczędziłaby Ci</em> najwięcej czasu?',t:'Napisz numer w komentarzu. Automatyzacje od 99 zł miesięcznie, z miesiąca na miesiąc. Także do obecnej strony.',end:1}
+ ],
+ news:[
+  {c:'',k:'AI w tym tygodniu',h1:'4 newsy o AI, które <em>dotyczą Twojej firmy</em>',t:'Grudzień 2026. Bez szumu, tylko to, co ma znaczenie dla małego biznesu.',sw:1},
+  {c:'light',k:'01 · Badanie',h2:'50% małych i średnich firm <em>używa agentów AI</em>',t:'A 94% planuje je wdrożyć w ciągu dwóch lat. Badanie objęło 3 100 liderów MŚP.',src:'Salesforce, Small and Medium Business Trends Report.'},
+  {c:'light',k:'02 · Polska',h2:'Asystentka AI Orange: <em>ok. 800 tys.</em> rozmów miesięcznie',t:'Orange Polska wdrożyło na infolinii generatywną AI. Duzi już to robią. Mała firma może zacząć od prostszej wersji na stronie.',src:'isbtech.pl, przegląd 14–18 grudnia 2026.'},
+  {c:'light',k:'03 · Polska',h2:'Ponad połowa firm używa AI, ale tylko <em>23% w całej firmie</em>',t:'Największa bariera: połączenie AI z systemami, które firma już ma (43% wskazań). Wniosek: zacznij od jednego procesu, nie od wszystkiego.',src:'Polcom, raport „Architekci cyfrowej transformacji”.'},
+  {c:'light',k:'04 · Prawo',h2:'AI Act: chatbot musi <em>mówić, że jest AI</em>',t:'Jeśli masz asystenta AI na stronie, sprawdź, czy wyraźnie się przedstawia. Od 2 grudnia 2026 dostawcy starszych narzędzi muszą też oznaczać treści generowane przez AI.',src:'sukcesai.com, AI Act od 2 grudnia 2026.'},
+  {c:'vio',k:'ODNOVA°studio',h2:'Chcesz takie newsy <em>co tydzień</em>?',t:'Obserwuj profil. Piszę o stronach, Google i AI dla małych firm, bez korpomowy.',end:1}
+ ],
+ booking:[
+  {c:'',k:'Hotele · pensjonaty · apartamenty',h1:'Ile naprawdę <em>oddajesz</em> Bookingowi?',t:'Policzmy jedną rezerwację: 3 noce po 300 zł.',sw:1},
+  {c:'light',k:'Jedna rezerwacja · 900 zł',tbl:[['Booking, prowizja 15%','765 zł'],['Booking, 18% z Preferred','738 zł'],['Booking + Genius 10%','688,50 zł'],['Twoja strona, ta sama cena','900 zł'],['Twoja strona, 5% taniej','855 zł']],hi:[3,4],h2:'Co <em>zostaje Tobie</em>',src:'Przykład z wpisu na blogu odnovastudio.com. Stawki orientacyjne: sprawdź swoją umowę i Extranet.'},
+  {c:'',k:'Najważniejsze',big:'+5%',h2:'Nawet <em>5% taniej</em> na własnej stronie daje Ci więcej',t:'Gość ma powód, żeby rezerwować u Ciebie, a Ty zarabiasz więcej niż na każdej rezerwacji z portalu.'},
+  {c:'light',k:'Od czego zacząć',h2:'3 kroki do rezerwacji <em>bez prowizji</em>',ul:['Strona z cenami i wolnymi terminami','Wizytówka Google z linkiem „Zarezerwuj”','Karteczka w pokoju: „następnym razem taniej u nas”']},
+  {c:'vio',k:'ODNOVA°studio',h2:'Pełne wyliczenie i 9 działań <em>na blogu</em>',t:'Link w bio: „Prowizja Booking”. A jeśli chcesz stronę, która zbiera rezerwacje bezpośrednie, napisz „AUDYT” w wiadomości.',end:1}
+ ]
+};
+const [set,i]=location.hash.slice(1).split('/');const d=K[set][+i];const tot=K[set].length;
+let h=`<div class="s ${d.c}"><div class="grid"></div><p class="k">${d.k}</p><span class="n">${+i+1}/${tot}</span>`;
+if(/^0\d/.test(d.k))h+=`<div class="ghost">${d.k.slice(0,2)}</div>`;
+if(d.big)h+=`<div class="big">${d.big}</div>`;
+if(d.h1)h+=`<h1>${d.h1}</h1>`;if(d.h2)h+=`<h2>${d.h2}</h2>`;
+if(d.tbl)h+=`<table>${d.tbl.map((r,j)=>`<tr class="${(d.hi||[]).includes(j)?'hi':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+if(d.ul)h+=`<ul>${d.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+if(d.t)h+=`<p class="t">${d.t}</p>`;
+if(d.end)h+=`<div><span class="btn">odnovastudio.com</span></div>`;
+if(d.src)h+=`<p class="src">${d.src}</p>`;
+h+=`<div class="foot"><span>@odnova.s.t.u.d.i.o</span>${d.sw?'<span class="swipe">przesuń →</span>':''}</div></div>`;
+document.getElementById('root').innerHTML=h;
+</script></body></html>
