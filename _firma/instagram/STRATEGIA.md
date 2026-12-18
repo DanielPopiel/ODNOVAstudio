@@ -1,5 +1,10 @@
 # Instagram @odnova.s.t.u.d.i.o — strategia i pierwsza paczka (18.12.2026)
 
+## Analiza konta (18.12.2026, dane z Windsor, ostatnie 30 dni)
+- 99 obserwujących, 118 obserwowanych, 14 postów. Bio: „Strony i Instagram dla lokalnych firm · Darmowy projekt strony albo audyt IG w 2–3 dni · Napisz „AUDYT” w DM”, link odnovastudio.com. Bio jest OK, nie ruszamy.
+- Wszystkie 14 postów wrzucone 7.12 jednego dnia (10 rano w 15 minut, 4 około 23:00), potem 11 dni ciszy. Zasięg postów 3–36 kont, prawie zero polubień, zero zapisów i udostępnień. Zasięg konta: 54 osoby 7.12, potem 0–6 dziennie.
+- Wnioski: (1) nie wrzucamy kilku postów naraz, 1 dziennie maks., stała pora ok. 18:30; (2) ciekawostki przeniesione z FB (404, lorem ipsum) nie działają, zostaje tylko najlepsza (404: 36 kont); (3) najlepiej poszedł reel z realizacją (dobrostan: 16 kont), więc filarem są metamorfozy; (4) jedno CTA: „AUDYT”, zgodne z bio.
+
 ## Cel
 Marka „strony, które robią wow, i AI, które robi robotę”. Mierzymy wiadomościami „PROJEKT” w DM i wejściami z bio, nie lajkami.
 
@@ -12,17 +17,17 @@ Marka „strony, które robią wow, i AI, które robi robotę”. Mierzymy wiado
 
 ## Rytm
 Pn: Reel metamorfoza · Śr: karuzela z bloga · Pt: newsy AI · Nd (opcjonalnie): Reel lub stories z ankietą.
-Godzina: 18:30 (Windsor nie planuje postów IG, publikacja następuje w chwili wywołania, więc zadanie musi startować o tej godzinie).
+Godzina: ok. 18:20–18:30. Windsor nie planuje postów IG z wyprzedzeniem, więc publikuje zaplanowane zadanie „ODNOVA – Instagram publikacja” z pliku KOLEJKA.md.
 
 ## Zasady
 - Hook w 1. sekundzie / 1. slajdzie, tekst na ekranie (większość ogląda bez dźwięku).
 - Reels bez muzyki z API; przy ręcznej publikacji dodaj modny dźwięk w aplikacji (zwykle pomaga w zasięgach).
-- CTA zawsze to samo: napisz „PROJEKT” w wiadomości / link w bio.
+- CTA zawsze to samo: napisz „AUDYT” w wiadomości (jak w bio).
 - Bez emoji-ozdobników, bez wspominania, że Daniel jest pilotem, bez nazw leadów, liczby tylko ze źródłem.
 - Narzędzia: Playwright (nagrania ekranu, slajdy z HTML), ffmpeg. Zero płatnych kredytów.
 
 ## Pierwsza paczka (gotowa, czeka na publikację)
-| # | Format | Temat | Podpis (skrót) |
+| # | Format | Temat | Podpis (skrót, pełne w KOLEJKA.md) |
 |---|---|---|---|
 | 1 | Reel 19 s | Warsztat: metamorfoza strony, rozkładany silnik | „Strona warsztatu z 2009 vs 2026. Który byś kliknął?” |
 | 2 | Karuzela 8 | 5 rzeczy, które AI zrobi za Twoją firmę | „Napisz numer w komentarzu” |
@@ -45,5 +50,5 @@ Godzina: 18:30 (Windsor nie planuje postów IG, publikacja następuje w chwili w
 **Reel budowlana:** Strona firmy budowlanej z 2010 roku kontra 2026. Realizacje, które sprzedają same. 3 projekty w 2–3 dni, płacisz za wybrany. Napisz „PROJEKT”. #firmabudowlana #budowadomu #remonty #stronawww #webdesign
 
 ## Do zrobienia przez Daniela
-- Podłączyć @odnova.s.t.u.d.i.o w Windsor.ai (connector Instagram, konto firmowe/twórcy połączone ze stroną ODNOVAstudio na FB).
-- Bio: „Strony, które robią wow · 3 projekty w 2–3 dni, płacisz za wybrany · AI dla małych firm” + link odnovastudio.com.
+- Zrobione 18.12: konto podłączone w Windsor.
+- Opcjonalnie: przy ręcznym otwarciu rolki dodać dźwięk z biblioteki IG.
