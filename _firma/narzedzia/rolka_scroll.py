@@ -11,15 +11,18 @@ Użycie:
 
 --ukryj: elementy do schowania (np. logo z nazwą firmy przy makietach leadów).
 """
-import argparse, io, math, os, subprocess, sys, time
+import argparse, io, math, os, shutil, subprocess, sys, time
+from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 W, H, FPS = 1080, 1920, 30
-FF = r"C:\Users\popek\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe"
-FD = r"D:\Claude AI Video\Testy\Montaroo-kopia\Program\silnik\fonts"
-PIX = r"C:\Users\popek\Documents\Claude\ODNOVA-Social\muzyka\pixabay"
+# Ścieżki: laptop Daniela (Windows) albo serwer JARVIS-a (agent kolejek, 18.12) – tam podaje je zmienne ROLKA_*.
+_FF_WIN = r"C:\Users\popek\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe"
+FF = os.environ.get("ROLKA_FFMPEG") or (_FF_WIN if os.path.exists(_FF_WIN) else shutil.which("ffmpeg") or "ffmpeg")
+FD = os.environ.get("ROLKA_FONTY") or r"D:\Claude AI Video\Testy\Montaroo-kopia\Program\silnik\fonts"
+PIX = os.environ.get("ROLKA_MUZYKA") or r"C:\Users\popek\Documents\Claude\ODNOVA-Social\muzyka\pixabay"
 FIOLET, MORSKI = (123, 92, 255), (0, 224, 180)
 
 
@@ -35,7 +38,7 @@ def font(path, px, wght=None):
 
 
 INTER = os.path.join(FD, "Inter.ttf")
-KURS = r"C:\Windows\Fonts\georgiai.ttf"
+KURS = os.environ.get("ROLKA_KURSYWA") or r"C:\Windows\Fonts\georgiai.ttf"
 
 
 def ease_io(x):
@@ -162,7 +165,7 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b", podmien=""
 
         hero = wyjscie + ".hero.jpg"
         pg.screenshot(path=hero, type="jpeg", quality=90)
-        hero_url = "file:///" + hero.replace("\\", "/")
+        hero_url = Path(hero).as_uri()
         # 1) hero z hakiem
         for i in range(kl_start):
             krok()
@@ -187,11 +190,11 @@ def nagraj(url, sek_scroll, hak, ukryj, wyjscie, muzyka, plansza="b", podmien=""
             ff.stdin.write(im.tobytes())
         ostatnia = im
         # 3) plansza końcowa (HTML w krojach marki), nagrywana tak samo: czas zatrzymany, krok 1/30 s
-        R = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
-        n = "file:///" + os.path.abspath(os.path.join(R, "..", "..", "nowa", "img")).replace("\\", "/") + "/"
+        R = Path(__file__).resolve().parent
+        n = (R.parent.parent / "nowa" / "img").as_uri() + "/"
         pl = ctx.new_page()
         pl.set_viewport_size({"width": 360, "height": 640})
-        pl.goto(f"file:///{R}/rolka_plansza.html?v={plansza}&img={hero_url}"
+        pl.goto(f"{(R / 'rolka_plansza.html').as_uri()}?v={plansza}&img={hero_url}"
                 f"&i1={n}dream-tel.jpg&i2={n}fundacja-tel.jpg&i3={n}dzwig-tel.jpg", wait_until="networkidle")
         pl.evaluate("document.fonts.ready")
         c2 = ctx.new_cdp_session(pl)
@@ -237,5 +240,5 @@ if __name__ == "__main__":
     ap.add_argument("--usun", default="", help="selektory do całkowitego usunięcia (display:none)")
     ap.add_argument("--plansza", default="b", help="a telefon, b portfolio (domyślna), c jasna")
     a = ap.parse_args()
-    url = a.url if a.url.startswith("http") else "file:///" + os.path.abspath(a.url).replace("\\", "/")
+    url = a.url if a.url.startswith("http") else Path(a.url).resolve().as_uri()
     nagraj(url, a.sek, a.hak.split("|"), a.ukryj, os.path.abspath(a.wyjscie), a.muzyka, a.plansza, a.podmien, a.usun)
