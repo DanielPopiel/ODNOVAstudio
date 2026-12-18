@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Na Luzie — szkoła jazdy w Mielcu · makieta W2</title>
+<meta name="description" content="Kurs prawa jazdy kategorii B w Mielcu. Hyundai i20, spokojny instruktor, jazdy po trasach egzaminacyjnych.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Na Luzie — szkoła jazdy w Mielcu (makieta W2 „Pas ruchu”)">
+<meta property="og:description" content="Prawo jazdy kat. B bez spiny. Makieta strony od ODNOVA Studio.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/naluzie-mielec-w2/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A63C4'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='%23fff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asf:#111316;--asf2:#1A1D22;--asf3:#23272E;--linia:#F2F1EC;--mgla:#A9AFB8;
+  --zolty:#F5C518;--zolty2:#E0B000;--blue:#0A63C4;--jasne:#ECEEF0;--tekst:#15181C;--szary:#4E5560;
+  --h:'Unbounded',system-ui,sans-serif;--t:'Golos Text',system-ui,sans-serif;
+  --hdr-h:72px;--wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--t);font-size:1.0625rem;line-height:1.6;color:var(--linia);background:var(--asf);accent-color:var(--zolty);caret-color:var(--zolty)}
+::selection{background:var(--zolty);color:var(--asf)}
+:focus-visible{outline:2px solid var(--zolty);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:var(--h);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.2}
+p{max-width:62ch}
+section[id]{scroll-margin-top:var(--hdr-h)}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:.75em 1.3em;border-radius:999px;font-weight:600;text-decoration:none;font-family:var(--t);font-size:1rem;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn-z{background:var(--zolty);color:#14120A}.btn-z:hover{background:#FFD43A;transform:translateY(-1px)}
+.btn-o{border:1.5px solid rgba(242,241,236,.5);color:var(--linia)}.btn-o:hover{border-color:var(--zolty)}
+.tel{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+
+/* nagłówek */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:rgba(17,19,22,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{font-family:var(--h);font-weight:600;font-size:1.15rem;display:block;line-height:1;white-space:nowrap}
+.logo small{display:block;font-size:.78rem;color:var(--mgla);margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-size:.97rem;color:#D6D8DC}.nav a:hover{color:var(--zolty)}
+.hdr .tel{font-weight:600;text-decoration:none}
+.mnav{display:none;margin-left:auto;position:relative}
+.mnav summary{list-style:none;min-height:44px;padding:0 16px;display:flex;align-items:center;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;cursor:pointer;font-weight:600}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav nav{position:absolute;right:0;top:calc(100% + 10px);background:var(--asf2);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px;display:grid;min-width:230px}
+.mnav nav a{padding:12px 14px;text-decoration:none;border-radius:8px}.mnav nav a:hover{background:var(--asf3)}
+
+/* przełącznik hero (tylko w makiecie) */
+.heropick{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;gap:4px;padding:5px;background:rgba(17,19,22,.88);border:1px solid rgba(255,255,255,.14);border-radius:999px;backdrop-filter:blur(8px);transition:opacity .3s,transform .3s}
+.heropick span{font-size:.8rem;color:var(--mgla);padding:0 10px 0 12px;align-self:center}
+.heropick button{font:600 .88rem var(--t);color:var(--linia);background:none;border:0;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer}
+.heropick button[aria-pressed=true]{background:var(--zolty);color:#14120A}
+body.past-hero .heropick{opacity:0;pointer-events:none;transform:translateY(20px)}
+.no-js .heropick,html:not(.js) .heropick{display:none}
+
+/* wspólne hero */
+.hero{position:relative;background:var(--asf)}
+.hero[hidden]{display:none}
+.pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.js .hero.scroll{height:380vh}
+.js .hero.scroll .pin{position:sticky;top:0}
+.htxt{position:absolute;z-index:3;left:0;right:0;bottom:clamp(28px,7vh,80px)}
+.htxt h1{font-size:clamp(2.3rem,5.4vw,4.6rem);max-width:12.5ch}
+.htxt .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#DADCE0;margin-top:18px;max-width:44ch}
+.htxt .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.scrim::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(17,19,22,.86) 0%,rgba(17,19,22,.55) 38%,rgba(17,19,22,0) 70%),linear-gradient(0deg,rgba(17,19,22,.75),rgba(17,19,22,0) 45%);pointer-events:none}
+.scn{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:.95rem;color:#E9EAEC}
+.scn i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--zolty);font-weight:600}
+.bar{position:absolute;z-index:4;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.1)}
+.bar b{display:block;height:100%;width:0;background:var(--zolty)}
+canvas.seq,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .ready .poster{opacity:0}
+.load{position:absolute;right:24px;top:calc(var(--hdr-h) + 16px);z-index:4;font-size:.8rem;color:var(--mgla)}
+
+/* A: plac */
+.plac{background:#1C1F24}
+.plac .tex{position:absolute;inset:0;background:url(img/plac-z-gory.webp) center/cover;opacity:.16;filter:grayscale(1)}
+.plac svg{position:absolute;inset:0;width:100%;height:100%}
+.plac .htxt{top:calc(var(--hdr-h) + 6vh);bottom:auto}
+.etapy{list-style:none;margin-top:30px;display:grid;gap:4px;max-width:340px}
+.etapy li{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.12);color:#8E949D;transition:color .3s}
+.etapy li i{font-style:normal;font-family:var(--h);font-size:.8rem;width:22px}
+.etapy li.on{color:var(--linia)}.etapy li.on i{color:var(--zolty)}
+
+/* C: orbita */
+.callouts{position:absolute;z-index:3;right:clamp(20px,5vw,72px);top:calc(var(--hdr-h) + 8vh);display:grid;gap:12px;max-width:330px}
+.callouts p{padding:14px 18px;border-radius:12px;background:rgba(17,19,22,.66);backdrop-filter:blur(6px);opacity:0;transform:translateX(14px);transition:opacity .45s,transform .45s;font-size:.98rem}
+.callouts p.on{opacity:1;transform:none}
+.callouts b{font-family:var(--h);font-weight:500;display:flex;align-items:center;gap:9px;font-size:1rem;margin-bottom:2px}.callouts b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--zolty);flex:none}
+
+/* D: lusterko */
+.lustro .kadr{position:absolute;inset:0;transform-origin:50% 24%;will-change:transform}
+.lustro .kadr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;opacity:0}
+.lustro .kadr img:first-child{opacity:1}
+.lustro .scrim::after{background:linear-gradient(0deg,rgba(17,19,22,.92) 0%,rgba(17,19,22,.5) 40%,rgba(17,19,22,0) 62%)}
+
+/* sekcje */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.jasna{background:var(--jasne);color:var(--tekst)}
+.jasna p{color:#353B44}
+.ciemna2{background:var(--asf2)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,96px);align-items:center}
+.lead2{font-size:1.15rem;margin-top:22px}
+.punkty{margin-top:34px;display:grid;gap:22px}
+.punkty p{padding-top:18px;border-top:1px solid rgba(21,24,28,.16)}
+.punkty b{font-family:var(--h);font-weight:500;font-size:1.02rem;color:var(--tekst)}
+.foto{border-radius:18px;overflow:hidden;position:relative}
+.foto img{width:100%;height:100%;object-fit:cover}
+.drift img{transform:scale(1.06);transition:transform .2s linear}
+
+/* droga z etapami */
+.droga{position:relative;margin-top:64px}
+.droga .pas{position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,rgba(242,241,236,.35) 0 28px,transparent 28px 52px)}
+.droga ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
+.droga li{padding-top:0}
+.droga .nr{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;background:var(--asf);border:2px solid rgba(242,241,236,.3);font-family:var(--h);font-weight:600;font-size:1.05rem;color:var(--mgla);transition:all .5s}
+.droga li.lit .nr{border-color:var(--zolty);color:var(--zolty);box-shadow:0 0 0 8px rgba(245,197,24,.08)}
+.droga h3{margin-top:22px;font-size:1.1rem}
+.droga p{margin-top:8px;color:var(--mgla);font-size:.98rem}
+
+/* cennik jako tabela */
+.kurs{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.spec{border-top:2px solid var(--tekst)}
+.spec div{display:grid;grid-template-columns:1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid rgba(21,24,28,.15);align-items:baseline}
+.spec dt{font-weight:600}
+.spec dd{color:#353B44;font-variant-numeric:tabular-nums;text-align:right}
+.cena{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:34px}
+.cena strong{font-family:var(--h);font-size:clamp(2.4rem,4.4vw,3.4rem);font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.cena span{color:var(--szary)}
+.dosz{margin-top:44px;padding-top:28px;border-top:1px solid rgba(21,24,28,.16)}
+.jasna .btn-o{color:var(--tekst);border-color:rgba(21,24,28,.35)}
+
+/* auto */
+.auto{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.auto ul{list-style:none;margin-top:28px;display:grid;gap:0}
+.auto li{padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+.auto li b{font-family:var(--h);font-weight:500;font-size:1rem;display:block}
+.auto li span{color:var(--mgla);font-size:.98rem}
+
+/* instruktor */
+.jacek{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:center}
+.jacek .foto{aspect-ratio:4/5}
+.cytat{font-family:var(--h);font-weight:500;font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.3;color:var(--tekst);max-width:22ch}
+.podpis{margin-top:22px;color:var(--szary)}
+.podpis b{color:var(--tekst)}
+
+/* trasy */
+.trasy{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden}
+.trasy .bg{position:absolute;inset:0}
+.trasy .bg img{width:100%;height:115%;object-fit:cover}
+.trasy::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,19,22,.95) 10%,rgba(17,19,22,.2) 70%)}
+.trasy .wrap{position:relative;z-index:2;padding-bottom:clamp(60px,9vw,120px)}
+.trasy p{margin-top:18px;color:#D9DBDF}
+
+/* faq */
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid rgba(21,24,28,.16)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--h);font-weight:500;font-size:1.1rem;position:relative;color:var(--tekst)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2px solid var(--tekst);border-bottom:2px solid var(--tekst);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 24px}
+
+/* kontakt */
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.duzy-tel{display:block;font-family:var(--h);font-weight:600;font-size:clamp(2rem,4.4vw,3.4rem);text-decoration:none;color:var(--zolty);margin-top:26px;font-variant-numeric:lining-nums tabular-nums}
+.dane{margin-top:30px;display:grid;gap:10px;color:var(--mgla)}
+.dane b{color:var(--linia);font-weight:600}
+form.plansza{background:var(--linia);color:var(--tekst);border-radius:20px;padding:clamp(24px,3.4vw,40px);display:grid;gap:16px}
+form label{display:grid;gap:6px;font-size:.95rem;font-weight:500}
+form input,form select,form textarea{font:inherit;padding:13px 14px;border:1.5px solid #C7CBD1;border-radius:10px;background:#fff;color:var(--tekst);min-height:48px}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,99,196,.18)}
+form .zgoda{display:flex;gap:10px;font-size:.86rem;font-weight:400;color:var(--szary);align-items:flex-start}
+form .zgoda input{min-height:auto;margin-top:4px}
+form .ok{display:none;padding:14px;border-radius:10px;background:#E9F4E6;color:#1E4D16}
+form.sent .ok{display:block}
+
+footer{padding:56px 0 110px;background:#0C0D10;color:var(--mgla);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--zolty)}
+
+.mbar{display:none}
+
+/* odsłanianie */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .word{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .55s,transform .55s;transition-delay:calc(var(--i)*70ms)}
+.js .in .word,.js .word.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .nav,.hdr .tel{display:none}.mnav{display:block}
+  .split,.kurs,.auto,.jacek,.kontakt{grid-template-columns:1fr}
+  .droga ol{grid-template-columns:1fr;gap:0}
+  .droga .pas{left:33px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(242,241,236,.35) 0 22px,transparent 22px 40px)}
+  .droga li{display:grid;grid-template-columns:68px 1fr;gap:0 20px;padding-bottom:28px}
+  .droga h3{margin-top:18px}.droga p{grid-column:2}
+  .callouts{left:20px;right:20px;top:auto;bottom:clamp(220px,34vh,320px);max-width:none}
+  .callouts p{padding:10px 14px;font-size:.9rem}
+  .plac .htxt{top:calc(var(--hdr-h) + 18px)}
+  .plac .htxt h1{font-size:clamp(1.9rem,7.6vw,2.6rem)}
+  .plac .etapy{display:none}
+  .plac svg{top:auto;bottom:64px;height:56%}
+  .jacek .foto{max-width:420px}
+}
+@media(max-width:440px){.hdr .btn-z{display:none}.logo small{white-space:nowrap}}
+@media(max-width:640px){
+  .heropick{bottom:12px;right:8px;left:8px;justify-content:center}
+  .heropick span{display:none}
+  .heropick button{padding:0 11px;font-size:.84rem}
+  .htxt .btn{flex:1 1 auto;justify-content:center}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(17,19,22,.94);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .35s}
+  .mbar .btn{justify-content:center}
+  body.past-hero .mbar{transform:none}
+  .js .rv{transform:translateY(10px)}
+  .spec dd{text-align:left}
+  .lustro .kadr img{object-position:50% 20%}
+  .spec div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .word{opacity:1;transform:none;transition:none}
+  .js .hero.scroll{height:auto}
+  .js .hero.scroll .pin{position:relative}
+}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="Na Luzie — szkoła jazdy, strona główna">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0A63C4"/><path d="M14 9h5v17h9v5H14z" fill="#fff"/></svg>
+      <span><b>Na Luzie</b><small>szkoła jazdy · Mielec</small></span>
+    </a>
+    <nav class="nav" aria-label="Główne">
+      <a href="#kurs">Kurs kat. B</a><a href="#auto">Auto</a><a href="#instruktor">Instruktor</a><a href="#pytania">Pytania</a>
+    </nav>
+    <a class="tel" href="tel:+48794959137">794 959 137</a>
+    <a class="btn btn-z" href="#kontakt">Zapisz się</a>
+    <details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne">
+      <a href="#kurs">Kurs kat. B</a><a href="#auto">Auto</a><a href="#instruktor">Instruktor</a><a href="#pytania">Pytania</a><a href="#kontakt">Zapisz się</a><a class="tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a>
+    </nav></details>
+  </div>
+</header>
+
+<main id="start">
+<!-- HERO A: plac manewrowy -->
+<section class="hero scroll plac" data-hero="plac" aria-label="Plac manewrowy">
+  <div class="pin">
+    <div class="tex" aria-hidden="true"></div>
+    <svg id="placSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><path id="trasa" d="M 720 900 L 720 560 C 720 400 800 300 960 300 C 1010 300 1030 240 1080 240 C 1140 240 1140 360 1200 360 C 1260 360 1260 240 1320 240 C 1420 240 1460 330 1460 450 L 1460 690"/></defs>
+      <g transform="translate(1440 880) scale(.82) translate(-1500 -900)">
+      <use href="#trasa" stroke="#F2F1EC" stroke-opacity=".9" stroke-width="150" fill="none" stroke-linejoin="round"/>
+      <use href="#trasa" stroke="#2A2E35" stroke-width="140" fill="none" stroke-linejoin="round"/>
+      <use id="slad" href="#trasa" stroke="#F5C518" stroke-width="3" fill="none" stroke-dasharray="22 18"/>
+      <g fill="none" stroke="#F2F1EC" stroke-width="5"><path d="M 1385 600 L 1385 790 L 1535 790 L 1535 600"/></g>
+      <g id="pacholki"><g transform="translate(1080 335)"><circle r="13" fill="#E8641C"/><circle r="5" fill="#fff"/></g><g transform="translate(1200 265)"><circle r="13" fill="#E8641C"/><circle r="5" fill="#fff"/></g><g transform="translate(1320 335)"><circle r="13" fill="#E8641C"/><circle r="5" fill="#fff"/></g></g>
+      <image id="autko" href="img/auto-z-gory.webp" width="78" height="143" x="-39" y="-71" transform="translate(720 830)"/>
+      </g>
+    </svg>
+    <div class="htxt"><div class="wrap">
+      <h1 class="slowa">Prawo jazdy w&nbsp;Mielcu. Na&nbsp;luzie.</h1>
+      <p class="lead">Kurs kategorii B bez krzyku i pośpiechu. Uczysz się na Hyundaiu i20, od pierwszego ruszenia na placu po trasy egzaminacyjne.</p>
+      <div class="cta"><a class="btn btn-z" href="#kontakt">Zapisz się na kurs</a><a class="btn btn-o tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a></div>
+      <ol class="etapy" aria-label="Etapy kursu">
+        <li class="on"><i>01</i>Pierwsze metry: ruszanie i hamowanie</li>
+        <li><i>02</i>Łuk do przodu i tyłem</li>
+        <li><i>03</i>Wyczucie auta między pachołkami</li>
+        <li><i>04</i>Parkowanie, które wychodzi za pierwszym razem</li>
+      </ol>
+    </div></div>
+    <div class="bar"><b></b></div>
+  </div>
+</section>
+
+<!-- HERO B: zapnij pasy -->
+<section class="hero scroll seqhero" data-hero="pasy" data-seq="pasy" data-n="113" hidden aria-label="Zapnij pasy">
+  <div class="pin scrim">
+    <img class="poster" src="seq/pasy/001.webp" alt="Kursant zapina pas w Hyundaiu i20" width="1280" height="720">
+    <canvas class="seq" aria-hidden="true"></canvas>
+    <div class="htxt"><div class="wrap">
+      <h1 class="slowa">Zapnij pasy. Resztę zrobimy razem.</h1>
+      <p class="lead">Kurs prawa jazdy kat. B w Mielcu. Spokojny instruktor, jedno auto przez cały kurs, jazdy po trasach egzaminacyjnych.</p>
+      <div class="cta"><a class="btn btn-z" href="#kontakt">Zapisz się na kurs</a><a class="btn btn-o tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a></div>
+      <p class="scn" aria-live="polite"><i>01 / 03</i><span>Klik. Pas zapięty.</span></p>
+    </div></div>
+    <div class="bar"><b></b></div>
+  </div>
+</section>
+
+<!-- HERO C: i20 360 -->
+<section class="hero scroll seqhero" data-hero="auto360" data-seq="orbita" data-n="73" hidden aria-label="Hyundai i20 dookoła">
+  <div class="pin scrim">
+    <img class="poster" src="seq/orbita/001.webp" alt="Biały Hyundai i20 z tablicą L" width="1280" height="720">
+    <canvas class="seq" aria-hidden="true"></canvas>
+    <div class="callouts" aria-hidden="true">
+      <p data-od="0.12"><b>Hyundai i20</b>Na nim uczysz się od pierwszej do ostatniej godziny.</p>
+      <p data-od="0.42"><b>Pedały po stronie instruktora</b>Gdy coś pójdzie nie tak, hamujemy razem.</p>
+      <p data-od="0.7"><b>Jedno auto przez cały kurs</b>Na egzaminie znasz już każdy jego odruch.</p>
+    </div>
+    <div class="htxt"><div class="wrap">
+      <h1 class="slowa">Twoje auto na cały kurs.</h1>
+      <p class="lead">Szkoła jazdy Na Luzie w Mielcu. Kategoria B, jazdy po placu i mieście, trasy egzaminacyjne.</p>
+      <div class="cta"><a class="btn btn-z" href="#kontakt">Zapisz się na kurs</a><a class="btn btn-o tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a></div>
+    </div></div>
+    <div class="bar"><b></b></div>
+  </div>
+</section>
+
+<!-- HERO D: lusterko -->
+<section class="hero scroll lustro" data-hero="lusterko" hidden aria-label="Lusterko">
+  <div class="pin scrim">
+    <div class="kadr">
+      <img src="img/lustro-0.webp" alt="Widok z wnętrza auta na lusterko wsteczne i ulicę" width="1800" height="1012">
+      <img src="img/lustro-1.webp" alt="" width="1800" height="1012">
+      <img src="img/lustro-2.webp" alt="" width="1800" height="1012">
+      <img src="img/lustro-3.webp" alt="" width="1800" height="1012">
+    </div>
+    <div class="htxt"><div class="wrap">
+      <h1 class="slowa">Stres zostaje w&nbsp;lusterku.</h1>
+      <p class="lead">Kurs prawa jazdy kat. B w Mielcu. Jeździmy tam, gdzie potem zdajesz: ronda, wieczory, deszcz i plac egzaminacyjny.</p>
+      <div class="cta"><a class="btn btn-z" href="#kontakt">Zapisz się na kurs</a><a class="btn btn-o tel" href="tel:+48794959137">Zadzwoń: 794 959 137</a></div>
+      <p class="scn" aria-live="polite"><i>01 / 04</i><span>Pierwsza jazda po osiedlu</span></p>
+    </div></div>
+    <div class="bar"><b></b></div>
+  </div>
+</section>
+
+<div class="heropick" role="group" aria-label="Wybór wersji hero (makieta)">
+  <span>Wersja hero</span>
+  <button type="button" data-pick="plac" aria-pressed="true">Plac</button>
+  <button type="button" data-pick="pasy" aria-pressed="false">Pasy</button>
+  <button type="button" data-pick="auto360" aria-pressed="false">i20 360°</button>
+  <button type="button" data-pick="lusterko" aria-pressed="false">Lusterko</button>
+</div>
+
+<!-- BEZ SPINY -->
+<section class="sec jasna" id="o-nas">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Nauka jazdy, przy której da się myśleć.</h2>
+      <p class="lead2">Na Luzie to nowa szkoła jazdy w Mielcu. Nazwa to obietnica: uczymy spokojnie, tłumaczymy dwa razy, jeśli trzeba, i nie podnosimy głosu.</p>
+      <div class="punkty">
+        <p><b>Jeden instruktor od początku do końca.</b> Nie zaczynasz co tydzień od nowa z kimś, kto nie wie, co już umiesz.</p>
+        <p><b>Jazdy tam, gdzie zdajesz.</b> Ćwiczymy ronda, skrzyżowania i manewry z tras egzaminacyjnych WORD.</p>
+        <p><b>Terminy pod szkołę i pracę.</b> Jazdy także popołudniami i w soboty, ustalane telefonicznie.</p>
+      </div>
+    </div>
+    <div class="foto drift rv" style="aspect-ratio:4/3"><img src="img/jazda-wnetrze.webp" alt="Kursantka prowadzi Hyundaia i20, obok instruktor tłumaczy" loading="lazy" width="1500" height="844"></div>
+  </div>
+</section>
+
+<!-- DROGA: etapy -->
+<section class="sec" id="etapy">
+  <div class="wrap">
+    <h2 class="rv">Od zapisu do prawa jazdy.</h2>
+    <div class="droga">
+      <div class="pas" aria-hidden="true"></div>
+      <ol>
+        <li><span class="nr">01</span><h3>Badanie i PKK</h3><p>Robisz badanie lekarskie i składasz wniosek w urzędzie. Pomożemy z formalnościami.</p></li>
+        <li><span class="nr">02</span><h3>Teoria</h3><p>30 godzin zajęć z przepisów i pierwszej pomocy, z testami jak na egzaminie.</p></li>
+        <li><span class="nr">03</span><h3>Plac</h3><p>Ruszanie, łuk, parkowanie. Najpierw powoli, potem do wyczucia.</p></li>
+        <li><span class="nr">04</span><h3>Miasto</h3><p>30 godzin jazd w sumie, w ruchu po Mielcu i po trasach egzaminacyjnych.</p></li>
+        <li><span class="nr">05</span><h3>Egzamin</h3><p>Egzamin wewnętrzny u nas, potem państwowy w WORD.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- KURS I CENA -->
+<section class="sec jasna" id="kurs">
+  <div class="wrap kurs">
+    <div>
+      <h2 class="rv">Kurs kategorii&nbsp;B.</h2>
+      <p class="lead2">Wszystko, czego wymaga przepis, i trochę więcej spokoju niż zwykle.</p>
+      <div class="cena rv"><strong class="tel">3 400 zł</strong><span>cały kurs, płatność w ratach</span></div>
+      <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-z" href="#kontakt">Zapisz się</a><a class="btn btn-o" href="tel:+48794959137">Zapytaj o termin</a></div>
+      <div class="dosz">
+        <h3>Jazdy doszkalające</h3>
+        <p style="margin-top:10px">Masz prawo jazdy, ale dawno nie siedziałeś za kierownicą? Albo egzamin za tydzień? Jeździmy tyle godzin, ile potrzebujesz. <b>140 zł za godzinę.</b></p>
+      </div>
+    </div>
+    <dl class="spec rv">
+      <div><dt>Zajęcia teoretyczne</dt><dd>30 h</dd></div>
+      <div><dt>Jazdy z instruktorem</dt><dd>30 h</dd></div>
+      <div><dt>Samochód</dt><dd>Hyundai i20</dd></div>
+      <div><dt>Plac manewrowy</dt><dd>w cenie</dd></div>
+      <div><dt>Egzamin wewnętrzny</dt><dd>w cenie</dd></div>
+      <div><dt>Pomoc z profilem kandydata (PKK)</dt><dd>tak</dd></div>
+      <div><dt>Odbiór spod szkoły lub domu</dt><dd>na terenie Mielca</dd></div>
+      <div><dt>Start kursu</dt><dd>3 miesiące przed 18. urodzinami</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- AUTO -->
+<section class="sec ciemna2" id="auto">
+  <div class="wrap auto">
+    <div class="foto drift rv" style="aspect-ratio:16/10"><img src="img/i20.webp" alt="Biały Hyundai i20 szkoły jazdy Na Luzie" loading="lazy" width="1800" height="1012"></div>
+    <div>
+      <h2 class="rv">Hyundai i20. Od pierwszej jazdy.</h2>
+      <ul>
+        <li><b>Nowoczesne, zwinne auto</b><span>Dobra widoczność i lekkie prowadzenie, łatwo wyczuć wymiary.</span></li>
+        <li><b>Dodatkowe pedały</b><span>Instruktor może zahamować w każdej chwili, więc możesz się skupić na jeździe.</span></li>
+        <li><b>Zawsze to samo auto</b><span>Nie przesiadasz się między samochodami w trakcie kursu.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUKTOR -->
+<section class="sec jasna" id="instruktor">
+  <div class="wrap jacek">
+    <div class="foto rv"><img src="img/jacek.webp" alt="Jacek, instruktor nauki jazdy Na Luzie, przy aucie" loading="lazy" width="799" height="1095"></div>
+    <div>
+      <p class="cytat rv">„Najwięcej błędów robi się ze stresu. Dlatego u mnie nikt się nie spieszy.”</p>
+      <p class="podpis"><b>Jacek</b>, instruktor i właściciel szkoły Na Luzie</p>
+      <p style="margin-top:26px">Odbieram telefon sam. Jeśli nie odbiorę od razu, jestem na jeździe i oddzwonię po zajęciach. Pierwszą rozmowę zaczynam od pytania, czego się boisz za kierownicą, bo od tego zależy, od czego zaczniemy.</p>
+      <div class="foto drift rv" style="aspect-ratio:16/9;margin-top:34px"><img src="img/teoria.webp" alt="Zajęcia teoretyczne w małej grupie" loading="lazy" width="1500" height="844"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRASY -->
+<section class="trasy" id="trasy">
+  <div class="bg"><img src="img/rondo-z-gory.webp" alt="Rondo w Mielcu z lotu ptaka" loading="lazy" width="1600" height="900"></div>
+  <div class="wrap">
+    <h2 class="rv">Ronda bez paniki.</h2>
+    <p class="rv">Egzamin praktyczny zdajesz w WORD, na przykład w Tarnobrzegu albo w Rzeszowie. Przed egzaminem jedziemy tam razem i przejeżdżamy trasy, po których jeżdżą egzaminatorzy.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec jasna" id="pytania">
+  <div class="wrap">
+    <h2 class="rv">Pytania przed zapisem.</h2>
+    <div class="faq" style="margin-top:40px">
+      <details><summary>Kiedy mogę zacząć kurs?</summary><p>Kurs na kategorię B można zacząć 3 miesiące przed 18. urodzinami. Egzamin państwowy zdajesz po ukończeniu 18 lat.</p></details>
+      <details><summary>Ile trwa cały kurs?</summary><p>Zwykle od 6 do 10 tygodni. Zależy od tego, jak często możesz jeździć. Terminy jazd ustalamy indywidualnie.</p></details>
+      <details><summary>Co to jest PKK i jak go zdobyć?</summary><p>Profil kandydata na kierowcę zakłada urząd, do którego składasz wniosek z badaniem lekarskim i zdjęciem. Podpowiemy, jak to załatwić krok po kroku.</p></details>
+      <details><summary>Czy mogę płacić w ratach?</summary><p>Tak, kurs można rozłożyć na raty. Szczegóły ustalimy przy zapisie.</p></details>
+      <details><summary>Nie zdałem egzaminu. Co dalej?</summary><p>Umawiamy się na jazdy doszkalające z tym, co nie wyszło, i jedziemy jeszcze raz trasą egzaminacyjną.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="sec" id="kontakt">
+  <div class="wrap kontakt">
+    <div>
+      <h2 class="rv">Zapisz się albo po prostu zadzwoń.</h2>
+      <p class="lead2" style="color:#D6D8DC">Powiedz, kiedy masz czas, a ustalimy start kursu i pierwsze jazdy.</p>
+      <a class="duzy-tel" href="tel:+48794959137">794 959 137</a>
+      <div class="dane">
+        <span><b>Jacek</b>, instruktor</span>
+        <span>Mielec, adres biura [uzupełnić]</span>
+        <span>e-mail [uzupełnić]</span>
+        <span>Telefon: pon.–sob. [godziny do uzupełnienia]</span>
+      </div>
+    </div>
+    <form class="plansza rv" onsubmit="event.preventDefault();this.classList.add('sent')">
+      <label>Imię<input name="imie" autocomplete="given-name" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Co Cię interesuje?<select name="co"><option>Kurs kat. B</option><option>Jazdy doszkalające</option><option>Pytanie o termin</option></select></label>
+      <label>Wiadomość (opcjonalnie)<textarea name="msg" rows="3"></textarea></label>
+      <label class="zgoda"><input type="checkbox" required><span>Zgadzam się na kontakt telefoniczny w sprawie kursu.</span></label>
+      <button class="btn btn-z" type="submit" style="justify-content:center">Wyślij, oddzwonię</button>
+      <p class="ok">Dziękujemy. W makiecie formularz niczego nie wysyła.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--linia);font-family:var(--h);font-weight:600">Na Luzie</b> · szkoła jazdy · Mielec<br>NIP [uzupełnić] · nr ośrodka szkolenia kierowców [uzupełnić]</div>
+    <nav><a href="#kurs">Kurs</a><a href="#auto">Auto</a><a href="#instruktor">Instruktor</a><a href="#pytania">Pytania</a><a href="#kontakt">Kontakt</a></nav>
+    <div>Makieta: ODNOVA Studio</div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-o tel" href="tel:+48794959137">Zadzwoń</a><a class="btn btn-z" href="#kontakt">Zapisz się</a></div>
+
+<script>
+(function(){
+const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hdr=document.getElementById('hdr');
+const setH=()=>document.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px');setH();addEventListener('resize',setH);addEventListener('load',setH);
+document.querySelectorAll('.mnav nav a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+// słowa w H1
+document.querySelectorAll('.slowa').forEach(h=>{const t=h.innerHTML.split(/ (?![^<]*>)/);h.innerHTML=t.map((w,i)=>'<span class="word" style="--i:'+i+'">'+w+'</span>').join(' ');requestAnimationFrame(()=>setTimeout(()=>h.classList.add('in'),120))});
+// odsłanianie
+const rv=[...document.querySelectorAll('.rv')];let fired=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fired=true;e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+rv.forEach(el=>io.observe(el));
+const sweep=()=>rv.forEach(el=>{if(!el.classList.contains('in')&&el.getBoundingClientRect().top<innerHeight*.95)el.classList.add('in')});
+let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sweep,140)},{passive:true});
+setTimeout(()=>{if(!fired)rv.forEach(el=>el.classList.add('in'))},4000);
+// etapy zapalane osobno
+document.querySelectorAll('.droga li').forEach(li=>{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){li.classList.add('lit');o.disconnect()}}),{rootMargin:'0px 0px -30% 0px'}).observe(li)});
+// dryf zdjęć
+const drift=[...document.querySelectorAll('.drift img')];
+// wybór hero
+const heroes=[...document.querySelectorAll('.hero')];const picks=[...document.querySelectorAll('[data-pick]')];
+let active;
+function pick(id){heroes.forEach(h=>h.hidden=h.dataset.hero!==id);picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===id));active=heroes.find(h=>h.dataset.hero===id);
+  if(active.dataset.seq)loadSeq(active);try{history.replaceState(null,'','#hero-'+id)}catch(e){}
+  scrollTo({top:0,behavior:'instant'});tick()}
+picks.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick)));
+// sekwencje klatek
+const small=Math.min(innerWidth,screen.width)*Math.min(devicePixelRatio||1,2)<=1000;
+function loadSeq(h){if(h._f)return;const name=h.dataset.seq,n=+h.dataset.n,c=h.querySelector('canvas');h._f=new Array(n);h._c=c;
+  const pre=(window.SEQ&&SEQ[name])||null;
+  for(let i=0;i<n;i++){const im=new Image();im.decoding='async';im.onload=()=>{h._f[i]=im;if(i===0||!h._drawn){h.classList.add('ready');draw(h,h._last||0)}};
+    im.src=pre?pre[i]:'seq/'+name+(small?'-m':'')+'/'+String(i+1).padStart(3,'0')+'.webp'}}
+function near(h,i){const f=h._f;for(let d=0;d<f.length;d++){if(f[i-d])return f[i-d];if(f[i+d])return f[i+d]}}
+function draw(h,i){h._last=i;const im=near(h,i);if(!im)return;h._drawn=true;const c=h._c,dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,ht=c.clientHeight;
+  if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(ht*dpr)}
+  const x=c.getContext('2d'),s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;
+  x.drawImage(im,(c.width-iw)/2,(c.height-ih)/2,iw,ih)}
+const prog=h=>{const r=h.getBoundingClientRect(),pin=h.querySelector('.pin');const span=r.height-pin.offsetHeight;return span>0?Math.min(1,Math.max(0,-r.top/span)):0};
+// plac
+const trasa=document.getElementById('trasa'),autko=document.getElementById('autko'),slad=document.getElementById('slad');const L=trasa.getTotalLength();
+const svg=document.getElementById('placSvg');
+function placVB(){const m=innerWidth<980;svg.setAttribute('viewBox',m?'740 230 740 650':'0 0 1600 900');svg.setAttribute('preserveAspectRatio',m?'xMidYMax meet':'xMidYMid slice')}placVB();addEventListener('resize',placVB);
+function plac(p){const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const s=Math.min(L-1,(.11+e*.89)*L);
+  const a=trasa.getPointAtLength(s),b=trasa.getPointAtLength(Math.min(L,s+2));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
+  autko.setAttribute('transform','translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+ang.toFixed(1)+')');
+  slad.setAttribute('stroke-dasharray',dashUpTo(Math.max(0,s-70)));
+  const k=Math.min(3,Math.floor(e*4));active.querySelectorAll('.etapy li').forEach((li,i)=>li.classList.toggle('on',i<=k))}
+function dashUpTo(len){let out=[],t=0;while(t<len){out.push(Math.min(22,len-t),18);t+=40}out.push(0,L*2);return out.join(' ')}
+// lusterko
+const scL=['Pierwsza jazda po osiedlu','Ronda bez nerwów','Wieczorem i w deszczu','Plac i trasa egzaminacyjna'];
+function lustro(h,p){const ims=h.querySelectorAll('.kadr img'),n=ims.length,x=p*(n-1)*1.0;ims.forEach((im,i)=>{im.style.opacity=i===0?1:Math.min(1,Math.max(0,(x-(i-1))*1.6-0.3))});
+  h.querySelector('.kadr').style.transform='scale('+(1+p*(innerWidth<760?.04:.14))+')';const k=Math.min(n-1,Math.round(x));const sc=h.querySelector('.scn');sc.querySelector('i').textContent='0'+(k+1)+' / 0'+n;sc.querySelector('span').textContent=scL[k]}
+const scP=[[0,'Klik. Pas zapięty.'],[46,'Ręce na kierownicy, lusterka ustawione.'],[66,'Ruszamy. Spokojnie, bez pośpiechu.']];
+function tick(){if(!active)return;const p=R?1:prog(active);active.querySelector('.bar b').style.width=(p*100)+'%';
+  const id=active.dataset.hero;
+  if(id==='plac')plac(R?0:p);
+  else if(id==='lusterko')lustro(active,p);
+  else{const n=+active.dataset.n,i=Math.min(n-1,Math.round(p*(n-1)));draw(active,i);
+    if(id==='pasy'){let k=0;scP.forEach((s,j)=>{if(i>=s[0])k=j});const sc=active.querySelector('.scn');sc.querySelector('i').textContent='0'+(k+1)+' / 03';sc.querySelector('span').textContent=scP[k][1]}
+    else active.querySelectorAll('.callouts p').forEach(c=>c.classList.toggle('on',p>=+c.dataset.od))}
+  const r=active.getBoundingClientRect();document.body.classList.toggle('past-hero',r.bottom<innerHeight*.5);
+  const pin=active.querySelector('.pin .htxt');if(pin){const t=r.bottom-innerHeight;pin.style.opacity=t<0?Math.max(0,1+t/(innerHeight*.5)):1}
+  drift.forEach(im=>{const q=im.getBoundingClientRect();if(q.bottom>0&&q.top<innerHeight){const v=(q.top+q.height/2-innerHeight/2)/innerHeight;im.style.transform='scale(1.06) translateY('+(v*-18).toFixed(1)+'px)'}})}
+let raf;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',()=>{if(active&&active._f)active._c.width=0;tick()});
+const want=(location.hash.match(/hero-(\w+)/)||[])[1];pick(heroes.some(h=>h.dataset.hero===want)?want:'plac');
+})();
+</script>
+</body>
+</html>
