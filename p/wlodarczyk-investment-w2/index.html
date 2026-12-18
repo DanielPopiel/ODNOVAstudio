@@ -93,7 +93,7 @@ p{margin:0 0 1em}
 .view{--fade:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 88%,transparent);position:relative;min-height:0;border-radius:4px}
 #gl,#film{position:absolute;left:0;top:0;width:100%;height:calc(100% - 46px);display:block}
 #gl{-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
-#film{z-index:1;opacity:0;transform-origin:0 0;border-radius:6px;will-change:transform,opacity}
+#film{z-index:1;opacity:0;transform-origin:50% 50%;border-radius:6px;will-change:transform,opacity}
 .poster{position:absolute;left:0;top:0;right:0;bottom:46px;border-radius:6px;background:url(img/kadr-koniec.jpg) 50% 50%/cover}
 .js:not(.rm) .poster{display:none}
 html:not(.js) #gl,html:not(.js) #film,.rm #gl,.rm #film{display:none}
@@ -636,17 +636,12 @@ function frame(now){
  const p=P, NG=!gl;
  if(DRAW!=null&&DRAW<1){const k=(now-t0-500)/2400; DRAW=k>0?eio(Math.min(1,k)):0}
  if(gl&&p<TM.v[0]+.02) gl.update(p,mx,my);
- // kartka ze zdjęciem: najpierw leży na podłodze salonu, potem unosi się i wypełnia kadr
- const ci=seg(p,...TM.ci), cl=eio(seg(p,...TM.cl));
- let op, tr='none', sh=0;
- if(NG){op=eo(seg(p,TM.ci[0],TM.cl[1]))}
- else{op=eo(ci);
-  if(cl<1&&W>0){const q=gl.floorQuad(W,Hh), xs=q.map(c=>c[0]), ys=q.map(c=>c[1]), k=1-cl;
-   const t=Math.max(0,Math.min(...ys))*k, l=Math.max(0,Math.min(...xs))*k, rr=Math.max(0,W-Math.max(...xs))*k, b=Math.max(0,Hh-Math.max(...ys))*k;
-   tr='inset('+t.toFixed(1)+'px '+rr.toFixed(1)+'px '+b.toFixed(1)+'px '+l.toFixed(1)+'px round 6px)'}}
- fc.style.clipPath=tr==='none'?'inset(0 round 6px)':tr; fc.style.opacity=(op*(1-T.dip)).toFixed(3);
+ // przejście: makieta znika do papieru, potem zdjęcie salonu wchodzi na cały kadr (bez nakładania)
+ const mid=(TM.cl[0]+TM.cl[1])/2, fi=eo(seg(p,NG?TM.ci[0]:mid,TM.cl[1]));
+ fc.style.clipPath='inset(0 round 6px)'; fc.style.transform=fi<1?'scale('+(1.05-.05*fi).toFixed(4)+')':'none';
+ fc.style.opacity=(fi*(1-T.dip)).toFixed(3);
  drawFilm(Math.round(frameAt(seg(p,...TM.v))));
- glc.style.opacity=((1-seg(p,TM.cl[0]+.01,(TM.cl[0]+TM.cl[1])/2+.01))*(1-T.dip)).toFixed(3); labels.style.opacity=1-T.dip;
+ glc.style.opacity=((1-eio(seg(p,TM.cl[0],mid)))*(1-T.dip)).toFixed(3); labels.style.opacity=1-T.dip;
  if(!MOB){bar.style.transform='scaleX('+p.toFixed(4)+')';
   let a=0; steps.forEach((li,i)=>{if(p>=+li.dataset.a-.001)a=i}); steps.forEach((li,i)=>li.classList.toggle('on',i===a))}
 }
