@@ -5,7 +5,8 @@ Zasada: publikuje JEDNĄ pozycję z dzisiejszą datą i statusem `[ ]`, potem zm
 Konto w Windsor: connector `instagram`, konto 17841479836815510. Media: https://www.odnovastudio.com/ig/…
 CTA wszędzie: „AUDYT” w wiadomości (tak jak w bio).
 
-## 2026-12-19 [ ] reel
+## 2026-12-19 [x] reel
+media_id: 18367643173219597
 plik: ig/2026-12/reel-warsztat.mp4
 podpis:
 Tak wygląda strona wielu warsztatów. A tak może wyglądać ta sama firma po metamorfozie: przewijasz, a silnik rozkłada się na części.
