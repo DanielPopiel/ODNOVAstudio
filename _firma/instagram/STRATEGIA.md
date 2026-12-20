@@ -42,3 +42,7 @@ Pełne podpisy, pliki i daty: `KOLEJKA.md`.
 ## Do zrobienia przez Daniela
 - Zrobione 18.12: konto podłączone w Windsor.
 - Opcjonalnie: przy ręcznym otwarciu rolki dodać dźwięk z biblioteki IG.
+
+## Dziennik wyników
+
+**20.12.2026 (tydzień 14–20.12):** 99 obserwujących (bez zmian od 18.12). Rolka warsztat (19.12): 3 konta zasięgu, 7 wyświetleń, 0 zapisów i udostępnień; karuzela z newsami AI wyszła dziś 20.12, wyników jeszcze brak. Za mało danych na wnioski o formatach: jedyny sygnał to nadal bardzo niski zasięg rolek bez dźwięku, więc warto, by Daniel przy rolce 23.12 dodał w aplikacji modny dźwięk, a w kolejnym tygodniu sprawdzamy, czy karuzele (zapisy) dają więcej niż rolki.

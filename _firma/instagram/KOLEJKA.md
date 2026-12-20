@@ -17,7 +17,8 @@ Napisz „AUDYT” w wiadomości.
 
 #stronawww #warsztatsamochodowy #mechanik #stronainternetowa #webdesign #metamorfoza #małafirma
 
-## 2026-12-20 [ ] karuzela
+## 2026-12-20 [x] karuzela
+media_id: 18108147038531473
 pliki: ig/2026-12/kar-news/01.jpg … 06.jpg
 podpis:
 4 newsy o AI z ostatnich dni, które dotyczą małych firm. Badanie Salesforce, asystentka AI w Orange, raport Polcom i przepisy AI Act. Źródło na każdym slajdzie.
@@ -44,6 +45,15 @@ Zrobię 3 projekty strony Twojego obiektu w 2–3 dni. Płacisz za ten, który w
 
 #pensjonat #noclegi #booking #rezerwacje #stronawww #agroturystyka #webdesign
 
+## 2026-12-25 [ ] karuzela
+pliki: ig/2026-12/kar-news2/01.jpg … 05.jpg
+podpis:
+3 newsy o AI z ostatniego tygodnia, które dotyczą małych firm. W Polsce AI używa już 18% firm od 10 osób, a w UE 33%. Źródło na każdym slajdzie.
+
+Od czego zacząć u siebie? Napisz „AUDYT” w wiadomości, podpowiem, co da najwięcej.
+
+#AI #sztucznainteligencja #automatyzacja #małafirma #biznes #MŚP
+
 ## 2026-12-28 [ ] karuzela
 pliki: ig/2026-12/kar-booking/01.jpg … 05.jpg
 podpis:
@@ -61,3 +71,21 @@ Strona firmy budowlanej sprzed lat kontra ta sama firma po metamorfozie. Realiza
 3 projekty Twojej strony w 2–3 dni, płacisz za wybrany. Napisz „AUDYT” w wiadomości.
 
 #firmabudowlana #budowadomu #remonty #stronawww #webdesign #metamorfoza
+
+## 2027-01-01 [ ] karuzela
+pliki: ig/2027-01/kar-biuro/01.jpg … 05.jpg
+podpis:
+Jedno kliknięcie w reklamę Google na frazę „biuro rachunkowe łódź” kosztuje ok. 32 zł, a „warszawa” ok. 24 zł (szacunki Ubersuggest). Kliknięcie to jeszcze nie klient, więc najpierw wizytówka Google i strona, potem reklama.
+
+Cały plan na 90 dni jest na blogu odnovastudio.com (wpis „Reklama biura rachunkowego”). Chcesz stronę, która zamienia kliknięcia w zapytania? Napisz „AUDYT” w wiadomości.
+
+#biurorachunkowe #księgowość #googleads #marketing #stronawww #małafirma
+
+## 2027-01-04 [ ] reel
+plik: ig/2027-01/reel-dzwig.mp4
+podpis:
+Firma dźwigowa z Suwałk i jej nowa strona. Telefon i realizacje od pierwszego ekranu, a dalej konkret: dźwigi, udźwig, obszar działania.
+
+Zrobię 3 projekty Twojej strony w 2–3 dni, płacisz za ten, który wybierzesz. Napisz „AUDYT” w wiadomości.
+
+#usługidźwigowe #stronawww #webdesign #realizacja #małafirma #suwałki #firmabudowlana
