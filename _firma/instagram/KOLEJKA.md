@@ -27,7 +27,8 @@ Zapisz, żeby wrócić, i wyślij komuś, kto prowadzi firmę.
 
 #AI #sztucznainteligencja #AIAct #automatyzacja #małafirma #biznes
 
-## 2026-12-21 [ ] karuzela
+## 2026-12-21 [x] karuzela
+media_id: 17972569923238197
 pliki: ig/2026-12/kar-ai/01.jpg … 08.jpg
 podpis:
 Nie musisz mieć działu IT, żeby AI pracowało w Twojej firmie. Opinie w Google, zapytania z kilku miejsc w jednej skrzynce, przypomnienia o wizytach, rezerwacje o 23:00 i odpowiedzi na typowe pytania.
