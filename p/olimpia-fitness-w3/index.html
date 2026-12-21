@@ -640,6 +640,10 @@ body{background:var(--bg)}
 .paper .plan li::before{background:#0a0a0a}
 :root{--chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7.5 12.3 3 3 6-6.3'/%3E%3C/svg%3E")}
 .plan>.btn{align-self:flex-start}
+.paper .plan .btn.g{border-color:#0a0a0a;color:#0a0a0a}
+.paper .plan .btn.g:hover{background:#0a0a0a;color:var(--acc);border-color:#0a0a0a}
+.plans .plans-note{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;margin:4px 0 0;padding:16px 20px;border-radius:var(--rad);background:#fff;border-left:4px solid var(--acc);font-size:.98rem;line-height:1.5;max-width:none}
+.plans-note .i{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#0a0a0a;color:var(--acc);display:grid;place-items:center;font-weight:700;font-style:normal;font-size:.85rem;font-family:Georgia,serif;margin-top:1px}
 .plans.set-a,.plans.set-b,.plans.set-c{display:grid}
 .plans.set-c{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.plans.set-c{grid-template-columns:1fr}}
@@ -1068,7 +1072,7 @@ body{background:var(--bg)}
 <li>możliwość zawieszenia na 14 dni</li>
 <li>gratis pierwszy pomiar składu ciała</li>
 </ul>
-<a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup Flex</a>
+<a class="btn g" href="#kontakt">Zapisz się w klubie</a>
 </article>
 <article class="wp-block-group plan top fx fx-up is-layout-flow wp-block-group-is-layout-flow">
 <p class="tag wp-block-paragraph" data-edytuj="tekst">Najczęściej wybierany</p>
@@ -1083,7 +1087,7 @@ body{background:var(--bg)}
 <li>gratis pierwszy pomiar składu ciała</li>
 <li>rabat 20%</li>
 </ul>
-<a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup Open</a>
+<a class="btn g" href="#kontakt">Zapisz się w klubie</a>
 </article>
 <article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
 <h3 class="wp-block-heading" data-edytuj="tekst">Month</h3>
@@ -1095,8 +1099,9 @@ body{background:var(--bg)}
 <li>ważny przez 30 dni</li>
 <li>bez umowy</li>
 </ul>
-<a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup Month</a>
+<a class="btn p" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup online</a>
 </article>
+<p class="plans-note wp-block-paragraph" data-edytuj="tekst"><span aria-hidden="true" class="i">i</span><span>Karnety <strong>OPEN</strong> i <strong>FLEX</strong> wymagają podpisania umowy w recepcji klubu, dlatego nie kupisz ich online. Przyjdź do Olimpia Fitness Club: zawrzemy umowę i od razu aktywujemy karnet.</span></p>
 </div>
 <div class="wp-block-group plans set-b is-layout-flow wp-block-group-is-layout-flow">
 <article class="wp-block-group plan fx fx-up is-layout-flow wp-block-group-is-layout-flow">
