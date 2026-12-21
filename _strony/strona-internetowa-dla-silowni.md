@@ -60,3 +60,5 @@ Jeśli masz więcej niż jeden klub, każda lokalizacja potrzebuje własnej pods
 Podajesz adres obecnej strony klubu albo profil na Facebooku lub Instagramie. Biorę cennik, zdjęcia i dane i w 2–3 dni przygotowuję trzy klikalne warianty — od jasnego i przyjaznego po ciemny, „treningowy”. Wybierasz, poprawiamy, płacisz dopiero za zaakceptowaną stronę.
 
 Orientacyjną cenę dla swojego klubu policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/). Więcej o kosztach przeczytasz we wpisie [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
+
+Jak ściągnąć do klubu nowych ludzi, gdy strona już działa (wizytówka Google, karty sportowe, reklamy w styczniu i we wrześniu, lista kontrolna), opisałem w poradniku [reklama siłowni: jak pozyskać klientów do klubu fitness](/blog/reklama-silowni/).
