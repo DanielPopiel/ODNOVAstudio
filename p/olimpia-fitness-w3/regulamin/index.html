@@ -12,6 +12,9 @@
 
 
 
+
+
+
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
@@ -529,10 +532,11 @@ html:not(.js) .qnav{display:none}
 .nw .btn{margin-top:18px;align-self:flex-start;min-height:44px;padding:8px 18px;font-size:1rem}
 @media(max-width:900px){.news{grid-template-columns:1fr}}
 /* partnerzy */
-.partn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px clamp(22px,3.2vw,44px);margin-top:30px}
+.partn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px clamp(20px,2.4vw,36px);margin-top:30px}
 .partn li{display:flex;align-items:center;min-height:44px;font:400 clamp(1.3rem,2.2vw,1.9rem)/1.2 var(--disp);text-transform:uppercase;color:#8f8a7e;transition:color .3s,transform .3s}
 .partn li img{display:block;height:clamp(24px,2.4vw,31px);width:auto;opacity:.6;transition:opacity .3s,filter .3s}
 .partn li img.pl-technogym{height:clamp(32px,3.2vw,42px)}
+.partn li img.pl-pzu-sport{height:clamp(30px,3vw,40px)}
 .partn li img.pl-medicover-sport{height:clamp(28px,2.8vw,36px)}
 .partn li:hover{color:var(--acc);transform:translateY(-3px)}
 .partn li:hover img{opacity:1;filter:brightness(0) saturate(100%) invert(77%) sepia(53%) saturate(749%) hue-rotate(352deg) brightness(101%) contrast(91%)}
@@ -624,6 +628,21 @@ body{background:var(--bg)}
 .plans .plans-note{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;margin:4px 0 0;padding:16px 20px;border-radius:var(--rad);background:#fff;border-left:4px solid var(--acc);font-size:.98rem;line-height:1.5;max-width:none}
 .plans-note .i{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#0a0a0a;color:var(--acc);display:grid;place-items:center;font-weight:700;font-style:normal;font-size:.85rem;font-family:Georgia,serif;margin-top:1px}
 .plans.set-a,.plans.set-b,.plans.set-c{display:grid}
+/* porównanie rocznego kosztu karnetów */
+.plans .porow{grid-column:1/-1;background:#0a0a0a;color:#f4f1ea;border-radius:var(--rad);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px clamp(24px,4vw,56px);align-items:center;margin-top:4px}
+.porow h3{font:400 clamp(1.7rem,3vw,2.5rem)/1.08 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.porow h3 em{font-style:normal;color:var(--acc);white-space:nowrap}
+.porow .por-t p{margin-top:10px;color:#b9b4a8}
+.por-l{display:grid;gap:12px}
+.por-w{display:grid;grid-template-columns:4.6rem minmax(0,1fr) 11.5rem;gap:14px;align-items:center}
+.por-w p{margin:0}
+.por-n{font:400 1.25rem/1 var(--disp);text-transform:uppercase}
+.por-b{--w:100%;width:var(--w);background:#3a372e;color:#f4f1ea;border-radius:4px;padding:10px 12px;font-size:1.05rem;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-open .por-b{--w:71.9%;background:var(--acc);color:#0a0a0a}.w-flex .por-b{--w:88%;background:#a88628;color:#0a0a0a}
+.por-o{font-weight:600;font-size:.98rem;color:#b9b4a8}.w-open .por-o,.w-flex .por-o{color:var(--acc)}
+.porow .por-s{grid-column:1/-1;margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);color:#b9b4a8;font-size:.95rem;line-height:1.5}
+@media(max-width:900px){.plans .porow{grid-template-columns:1fr}}
+@media(max-width:560px){.por-l{gap:18px}.por-w{grid-template-columns:auto 1fr;gap:6px 12px}.por-o{grid-row:1;grid-column:2;text-align:right}.por-b{grid-column:1/-1}}
 .plans.set-c{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.plans.set-c{grid-template-columns:1fr}}
 .tog{flex-wrap:wrap;justify-content:center}
@@ -715,10 +734,14 @@ body{background:var(--bg)}
 .hdr nav ul{flex-wrap:nowrap}.hdr nav a,.hdr p.tel a,.hdr .cta,.hdr .cta a,.regdd summary{white-space:nowrap}
 @media(max-width:1440px){.hdr nav ul{font-size:16px;gap:4px 18px}.regdd summary{font-size:16px}.hdr p.tel a{font-size:16px}}
 @media(max-width:1020px){.regdd{display:none}}
+.hdr .lang{display:inline-grid;place-items:center;min-width:44px;min-height:44px;font-weight:700;font-size:16px;text-decoration:none;border-radius:var(--rad);border:1.5px solid var(--line);transition:color .25s,border-color .25s}
+.hdr .lang:hover{color:var(--acc);border-color:var(--acc)}
+:lang(en) .reg-uwaga::before{content:"Note: "}:lang(en) .reg-shot::after{content:"Enlarge"}
 @media(max-width:760px){.hdr .logo img,.stuck .hdr .logo img{height:62px!important}.hdr .wrap,.stuck .hdr .wrap{min-height:70px}}
 /* stopka */
 .foot ul{padding:0;list-style:none}
 .foot .wrap{grid-template-columns:1.5fr 1fr 1fr}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr}.foot .flinks{grid-template-columns:1fr 1fr;gap:0 16px}}
 .foot p+p{margin-top:10px}
 .foot .fh3{font-family:var(--sans);text-transform:none;font-size:1rem;font-weight:700;color:var(--acc);margin:11px 0 6px}
 .fgodz li{padding:4px 0}.fgodz strong{font-variant-numeric:tabular-nums}
@@ -811,7 +834,7 @@ body{background:var(--bg)}
 
 
 <meta content="noindex,nofollow" name="robots"/><meta content="Regulamin Olimpia Fitness Club na Saskiej Kępie: karta klubowa, karnety, kaucje, zasady korzystania z klubu i dane osobowe." name="description"/><meta content="Olimpia Fitness Club — projekt strony, W3 „Ciężar”" property="og:title"/><meta content="Regulamin Olimpia Fitness Club na Saskiej Kępie: karta klubowa, karnety, kaucje, zasady korzystania z klubu i dane osobowe." property="og:description"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/assets/og.jpg" property="og:image"/><meta content="https://www.odnovastudio.com/p/olimpia-fitness-w3/regulamin/" property="og:url"/><meta content="website" property="og:type"/><meta content="pl_PL" property="og:locale"/><link href="data:image/png;base64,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" rel="icon" type="image/png"/></head>
-<body class="wp-singular page-template-default page page-id-50 wp-custom-logo wp-embed-responsive wp-theme-olimpia-w3">
+<body class="wp-singular page-template-default page page-id-51 wp-custom-logo wp-embed-responsive wp-theme-olimpia-w3">
 
 <div aria-hidden="true" class="pre"><div class="sq"><i></i><i></i></div></div>
 <a class="skip-link screen-reader-text" href="#wp--skip-link--target" id="wp-skip-link">Przejdź do treści</a><div class="wp-site-blocks"><div class="wp-block-template-part">
@@ -822,7 +845,7 @@ body{background:var(--bg)}
 <nav class="items-justified-center menu wp-block-navigation is-content-justification-center is-layout-flex wp-container-core-navigation-is-layout-d9a36c2f wp-block-navigation-is-layout-flex"><ul class="wp-block-navigation__container items-justified-center menu wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="../#uslugi"><span class="wp-block-navigation-item__label">Usługi</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="../#historia"><span class="wp-block-navigation-item__label">O klubie</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="../#cennik"><span class="wp-block-navigation-item__label">Cennik</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="../#zespol"><span class="wp-block-navigation-item__label">Zespół</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="../#kontakt"><span class="wp-block-navigation-item__label">Kontakt</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kalendarz-zajec" target="_blank"><span class="wp-block-navigation-item__label">Grafik zajęć</span></a></li></ul></nav>
 <p class="tel wp-block-paragraph" data-edytuj="tekst"><a href="tel:+48226738734">(+48) 22 673 87 34</a></p>
 <a class="btn p cta" href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/kup-karnet" rel="noopener" target="_blank">Kup karnet</a>
-<div class="regdd"><details><summary>Regulaminy</summary><div class="regdd-m"><a href="../regulamin/">Regulamin klubu</a><a href="../regulamin-zajec/">Regulamin zapisów na zajęcia fitness</a></div></details></div>
+<div class="regdd"><details><summary>Regulaminy</summary><div class="regdd-m"><a href="../regulamin/">Regulamin klubu</a><a href="../regulamin-zajec/">Regulamin zapisów na zajęcia fitness</a><a href="../regulamin-platnosci-online/">Regulamin płatności online</a></div></details></div><a class="lang" href="../en/club-rules/" hreflang="en" lang="en" title="English version">EN</a>
 </div>
 </header>
 </div>
@@ -832,7 +855,7 @@ body{background:var(--bg)}
 <p class="kat wp-block-paragraph" data-edytuj="tekst">Dokumenty klubu</p>
 <h1 class="h2 wp-block-post-title">Regulamin klubu</h1>
 <div class="entry-content wp-block-post-content is-layout-flow wp-block-post-content-is-layout-flow">
-<nav aria-label="Regulaminy klubu" class="reg-nav"><a aria-current="page" href="../regulamin/">Regulamin klubu</a><a href="../regulamin-zajec/">Zapisy na zajęcia fitness</a><a href="../polityka-prywatnosci/">Polityka prywatności</a><button class="reg-print" onclick="window.print()" type="button">Drukuj</button></nav>
+<nav aria-label="Regulaminy klubu" class="reg-nav"><a aria-current="page" href="../regulamin/">Regulamin klubu</a><a href="../regulamin-zajec/">Zapisy na zajęcia fitness</a><a href="../regulamin-platnosci-online/">Płatności online</a><a href="../polityka-prywatnosci/">Polityka prywatności</a><button class="reg-print" onclick="window.print()" type="button">Drukuj</button></nav>
 <p class="reg-intro wp-block-paragraph" data-edytuj="tekst">Olimpia Fitness Club (dalej: Klub) prowadzi NET TRADE Robert Lendzion, Al. Stanów Zjednoczonych 26A, 03-964 Warszawa. Każda osoba uczestnicząca w zajęciach na terenie Klubu jest zobowiązana przestrzegać poniższych zasad.</p>
 <div class="wp-block-group reg-skrot is-layout-flow wp-block-group-is-layout-flow">
 <div class="wp-block-group sk is-layout-flow wp-block-group-is-layout-flow">
@@ -933,13 +956,14 @@ body{background:var(--bg)}
 <li><a href="https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/Login/SystemLogin?returnurl=https://olimpiafitnessclub-warszawa.cms.efitness.com.pl/strefa-klienta" rel="noopener" target="_blank">Strefa klienta</a></li>
 <li><a href="../regulamin/">Regulamin klubu</a></li>
 <li><a href="../regulamin-zajec/">Zapisy na zajęcia</a></li>
+<li><a href="../regulamin-platnosci-online/">Płatności online</a></li>
 <li><a href="../polityka-prywatnosci/">Polityka prywatności</a></li>
 </ul>
 </div>
 <div class="wp-block-group legal is-layout-flow wp-block-group-is-layout-flow">
 <p class="wp-block-paragraph" data-edytuj="tekst">© 2026 NET TRADE Robert Lendzion</p>
 <p class="wp-block-paragraph" data-edytuj="tekst">NIP 524 256 40 68</p>
-<p class="wp-block-paragraph" data-edytuj="tekst">Akceptujemy wszystkie rodzaje kart i systemów partnerskich: Multisport, Fit Profit, Medicover Sport, a także popularne karty płatnicze.</p>
+<p class="wp-block-paragraph" data-edytuj="tekst">Akceptujemy wszystkie rodzaje kart i systemów partnerskich: Multisport, Fit Profit, Medicover Sport, PZU Sport, a także popularne karty płatnicze.</p>
 <p class="wp-block-paragraph" data-edytuj="tekst">Projekt strony: <a href="https://www.odnovastudio.com/" rel="noopener" target="_blank">ODNOVA Studio</a></p>
 </div>
 </div>
@@ -1020,12 +1044,12 @@ d.querySelectorAll('.tm').forEach(function(t){if(t.querySelector('figure'))retur
   var a=d.createElement('div');a.className='av';a.setAttribute('aria-hidden','true');a.innerHTML='<b>'+h.textContent.trim().charAt(0)+'</b>';t.insertBefore(a,t.firstChild)});
 /* 6. godziny: dzisiejszy dzień */
 d.querySelectorAll('.godz li, .fgodz li').forEach(function(li){var t=li.textContent.toLowerCase();
-  li.dataset.days=t.indexOf('sobota')>-1?'6':t.indexOf('niedziela')>-1?'0':'1,2,3,4,5'});
+  li.dataset.days=/sobota|saturday/.test(t)?'6':/niedziela|sunday/.test(t)?'0':'1,2,3,4,5'});
 })();
 
 }catch(e){}
 try{
-(function(){
+(function(){var EN=document.documentElement.lang.slice(0,2)==='en';
 var d=document,hdr=d.getElementById('top');
 function m(){d.documentElement.style.setProperty('--hdr-h',hdr.offsetHeight+'px')}
 m();addEventListener('resize',m);addEventListener('load',m);
@@ -1037,9 +1061,9 @@ addEventListener('scroll',ph,{passive:true});ph();
 var HRS={"1": [6, 23], "2": [6, 23], "3": [6, 23], "4": [6, 23], "5": [6, 23], "6": [8, 20], "0": [9, 20]};
 function st(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Warsaw',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
 var dm={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},dy=dm[p.weekday],t=(parseInt(p.hour,10)%24)+parseInt(p.minute,10)/60,c=HRS[dy];
-if(t>=c[0]&&t<c[1])return{day:dy,open:true,a:'Otwarte teraz',b:'do '+c[1]+':00'};
-if(t<c[0])return{day:dy,open:false,a:'Zamknięte',b:'otwieramy dziś o '+c[0]+':00'};
-return{day:dy,open:false,a:'Zamknięte',b:'otwieramy jutro o '+HRS[(dy+1)%7][0]+':00'}}
+if(t>=c[0]&&t<c[1])return{day:dy,open:true,a:(EN?'Open now':'Otwarte teraz'),b:(EN?'until ':'do ')+c[1]+':00'};
+if(t<c[0])return{day:dy,open:false,a:(EN?'Closed':'Zamknięte'),b:(EN?'we open today at ':'otwieramy dziś o ')+c[0]+':00'};
+return{day:dy,open:false,a:(EN?'Closed':'Zamknięte'),b:(EN?'we open tomorrow at ':'otwieramy jutro o ')+HRS[(dy+1)%7][0]+':00'}}
 try{var s=st();d.querySelectorAll('[data-live]').forEach(function(e){e.classList.add(s.open?'is-open':'is-closed');e.innerHTML='<i class="dot"></i><b>'+s.a+'</b><span>'+s.b+'</span>'});
 d.querySelectorAll('[data-days]').forEach(function(e){if(e.getAttribute('data-days').split(',').indexOf(String(s.day))>-1)e.classList.add('today')})}catch(e){}
 /* odsłanianie */
@@ -1051,6 +1075,10 @@ var tt;function sweep(){els.forEach(function(e){var r=e.getBoundingClientRect();
 addEventListener('scroll',function(){clearTimeout(tt);tt=setTimeout(sweep,160)},{passive:true});}else{els.forEach(function(e){e.classList.add('in')})}
 })();
 
+}catch(e){}
+try{if(document.documentElement.lang.slice(0,2)==='en'){var M={'Poprzedni kadr':'Previous slide','Następny kadr':'Next slide','Poprzednia opinia':'Previous review','Następna opinia':'Next review','Menu mobilne':'Mobile menu','Wróć na górę strony':'Back to top'};
+document.querySelectorAll('[aria-label]').forEach(function(e){var a=e.getAttribute('aria-label');if(M[a])e.setAttribute('aria-label',M[a]);else if(/^Kadr \d/.test(a))e.setAttribute('aria-label',a.replace('Kadr','Slide'))});
+var hr=document.querySelector('.hero');if(hr)hr.setAttribute('aria-roledescription','carousel')}
 }catch(e){}
 if(document.querySelector('.hero')){
 (function(){
