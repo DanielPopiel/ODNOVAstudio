@@ -68,6 +68,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Zamiast niej rumianek (kojarzony ze zdrowiem i pielęgnacją): film z darmowego Gemini (Veo, 1280×720, 10 s, rozkwit z pąka), 75 klatek wyciętych z tła do WebP z przezroczystością (`p/podoclinic/img/kwiat/00–74.webp`, 495×604, razem ok. 1,3 MB; telefon ładuje co drugą). Skrypt: `narzedzia/kwiat_wytnij.py` (uruchamiać w folderze z klatkami `k/*.png`; liczy ok. 15 min).
 - Ruch: po wejściu kwiat sam rozkwita do ok. 56% (komputer) albo do końca (telefon); przewijanie otwiera go do końca, obraca w perspektywie i odsuwa. Bez JS i przy „ogranicz ruch”: nieruchomy otwarty kwiat.
 
+### Runda 5e: nowy kwiat, karty zabiegów, płynność W8 (23.12.2026)
+- Daniel: płatki półprzezroczyste → film wygenerowany od nowa (Gemini/Veo) na ciemniejszym, jednolitym tle khaki, żeby biel dała się czysto wyciąć. Teraz 56 klatek 520×550 (`kwiat/00–55.webp`, ok. 1,9 MB), wycinanie w kilka sekund (`narzedzia/kwiat_wytnij.py`, OpenCV). Wniosek: biały obiekt generować na wyraźnie ciemniejszym tle.
+- Karty zabiegów (karuzela na komputerze): stopa została, ale przeniesiona do prawego górnego rogu i większa, w lewym rogu nazwa strefy (Paznokcie / Śródstopie / Pięta), karty nie nachodzą już na siebie (rozstaw 1,03 szerokości), środkowa karta ciemnooliwkowa z jasną stopą. Powód: wcześniej karty zasłaniały sobie nawzajem tytuły i stopy, wyglądało to na bałagan.
+- Płynność: ruch sterowany przewijaniem idzie za wygładzoną pozycją (dogania przewijanie zamiast skakać z każdym ruchem kółka), wjazdy `[data-t]` liczone z położenia w układzie strony (bez sprzężenia z własnym przesunięciem) i z łagodnym początkiem/końcem.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.

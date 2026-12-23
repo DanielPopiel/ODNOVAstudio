@@ -206,9 +206,9 @@ def bryla():
     def k(i): return '#%02x%02x%02x'%tuple(round(a[j]+(b[j]-a[j])*i/(n-1)) for j in range(3))
     return '<div class="bryla-w" aria-hidden="true"><div class="bryla">'+''.join(f'<svg viewBox="56 16 440 742" style="--z:{i}" fill="{k(i)}"><path d="{SLAD}"/>{"".join(palec(p,"p") for p in PALCE)}</svg>' for i in range(n))+'</div></div>'
 def kwiat(s):
-    w,h=WYM['kwiat/74.webp']; return f'<div class="kwiat" aria-hidden="true" data-src="{s.I}kwiat/" data-n="75"><canvas width="{w}" height="{h}"></canvas><img src="{s.I}kwiat/74.webp" alt="" width="{w}" height="{h}"></div>'
+    w,h=WYM['kwiat/55.webp']; return f'<div class="kwiat" aria-hidden="true" data-src="{s.I}kwiat/" data-n="56"><canvas width="{w}" height="{h}"></canvas><img src="{s.I}kwiat/55.webp" alt="" width="{w}" height="{h}"></div>'
 def w8(s):
-    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}">{stopa(z["strefa"])}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
+    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}"><span class="zn">{dict(paznokcie="Paznokcie",srodstopie="Śródstopie",pieta="Pięta")[z["strefa"]]}</span>{stopa(z["strefa"])}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
     pl=''.join(f'<div data-t="x" data-i="{i%3}"><dt>{ATUTY[j][0]}</dt><dd>{ATUTY[j][1]}</dd></div>' for i,j in enumerate([0,1,2,3,4,6]))
     return f'''<section class="hero scena"><div class="pin"><div class="wrap sc-g">{h1('w8',W['w8']['h1'])}<div class="sc-p"><p>{HASLO}</p>{cta()}</div></div>{kwiat(s)}
 <figure class="karta" data-t="x"><img src="{s.I}kamien-1.webp" srcset="{s.I}kamien-1-m.webp 1000w, {s.I}kamien-1.webp 2000w" sizes="(max-width:820px) 170vw, 100vw" alt="Bose stopy stojące na gładkim, jasnym kamieniu na kremowym tle" width="2000" height="1125" fetchpriority="high"></figure></div></section>
