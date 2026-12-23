@@ -85,6 +85,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Kolejność przy przewijaniu (scena 310vh): roślina dorasta przy ostrym napisie → napis gaśnie → zdjęcie wjeżdża od dołu i zakrywa roślinę. Usunięte rozmycie napisu.
 - Położenie rośliny liczone też od linku WhatsApp, żeby liście nie wchodziły na przyciski (komputer).
 
+### Runda 5h (23.12.2026): ryciny na kartach, logo, marynarka
+- Karty zabiegów W8: proste sylwetki stóp „zbyt proste” → rycina w stylu atlasu (Gemini, `img/stopa-spod.webp`, `img/stopa-gora.webp`, przez `stopy_atlas.py`) + okrągłe powiększenie z osobno narysowanym problemem dla każdego z 8 zabiegów (`stopy8.py`, SVG). Bez drastycznych zdjęć. Na telefonie samo powiększenie. W6 używa nadal starej `stopa()`.
+- Logo `logo-ciemne.webp` przyciemnione w tym samym złoto-brązowym odcieniu (#4c3f32 → #7a5d32, kontrast napisu z 2,1:1 na ok. 4,9:1); w W8 większe: 60 px, telefon 50 px. Poprzednie: `logo-ciemne-przed-r5h.webp`.
+- Portret: błękitna marynarka → szałwia (`portret_barwa.py`, lokalnie, twarz bez zmian). Wspólny plik dla wszystkich wersji; oryginał `portret-blekit-przed-r5h.webp`. Do akceptacji Natalii.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.

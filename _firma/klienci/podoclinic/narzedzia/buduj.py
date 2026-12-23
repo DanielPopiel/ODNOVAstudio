@@ -7,6 +7,7 @@ from html import escape as e
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 from tresc import *
+from stopy8 import rycina
 T=Path(__file__).parent; Z=T/'zrodla'; WYM=json.loads((T/'wymiary.json').read_text())
 DOM='https://www.podoclinicsuwalki.pl/'
 NAV=[('zabiegi','Zabiegi'),('cennik','Cennik'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]
@@ -209,7 +210,7 @@ def kwiat(s):
     n=ROSL_N; return f'<div class="rosl" aria-hidden="true" data-src="{s.I}rosl/" data-n="{n}"><img src="{s.I}rosl/{n-1:02d}.webp" alt="" width="1280" height="720"><canvas></canvas></div><div class="rosl2" aria-hidden="true"><canvas></canvas></div>'
 ROSL_N=60
 def w8(s):
-    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}"><span class="zn">{dict(paznokcie="Paznokcie",srodstopie="Śródstopie",pieta="Pięta")[z["strefa"]]}</span>{stopa(z["strefa"])}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
+    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}"><span class="zn">{dict(paznokcie="Paznokcie",srodstopie="Śródstopie",pieta="Pięta")[z["strefa"]]}</span>{rycina(z["slug"],s.I)}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
     pl=''.join(f'<div data-t="x" data-i="{i%3}"><dt>{ATUTY[j][0]}</dt><dd>{ATUTY[j][1]}</dd></div>' for i,j in enumerate([0,1,2,3,4,6]))
     return f'''<section class="hero scena"><div class="pin"><div class="wrap sc-g">{h1('w8',W['w8']['h1'])}<div class="sc-p"><p>{HASLO}</p>{cta()}</div></div>{kwiat(s)}
 <figure class="karta" data-t="x"><img src="{s.I}kamien-1.webp" srcset="{s.I}kamien-1-m.webp 1000w, {s.I}kamien-1.webp 2000w" sizes="(max-width:820px) 170vw, 100vw" alt="Bose stopy stojące na gładkim, jasnym kamieniu na kremowym tle" width="2000" height="1125" fetchpriority="high"></figure></div></section>
