@@ -80,6 +80,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Ruch: po wejściu roślina sama podrasta do ok. 55%, przewijanie dopowiada resztę; potem lekko odjeżdża w górę i gaśnie pod kartą ze zdjęciem. Telefon: roślina mniejsza, po prawej, za tekstem, bez przeplatania.
 - Pliki `img/kwiat/` usunięte.
 
+### Runda 5g: spokojniejsze hero W8 (23.12.2026)
+- Daniel: za dużo się dzieje, na starcie ma być sama szałwia. Zdjęcie stóp na starcie jest poza ekranem (też na telefonie: pierwszy ekran = napis, przyciski, szałwia u dołu).
+- Kolejność przy przewijaniu (scena 310vh): roślina dorasta przy ostrym napisie → napis gaśnie → zdjęcie wjeżdża od dołu i zakrywa roślinę. Usunięte rozmycie napisu.
+- Położenie rośliny liczone też od linku WhatsApp, żeby liście nie wchodziły na przyciski (komputer).
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
