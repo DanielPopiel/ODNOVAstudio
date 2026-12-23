@@ -37,7 +37,8 @@ Która z tych rzeczy oszczędziłaby Ci najwięcej czasu? Napisz numer w komenta
 
 #automatyzacja #AI #sztucznainteligencja #małafirma #biznes #opiniegoogle
 
-## 2026-12-23 [ ] reel
+## 2026-12-23 [x] reel
+media_id: 18119964740143286
 plik: ig/2026-12/reel-pensjonat.mp4
 podpis:
 Tak wygląda strona wielu pensjonatów. A tak może wyglądać strona, przez którą goście rezerwują bez prowizji portalu.
