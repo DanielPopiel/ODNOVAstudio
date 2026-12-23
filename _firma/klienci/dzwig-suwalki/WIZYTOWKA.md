@@ -1,5 +1,12 @@
 # Wizytówka Google: gotowe teksty (za darmo, wkleja Daniel albo Claude po „tak”)
 
+**STAN 23.12.2026 – wprowadzone w Google:**
+- Opis: zostawiony dotychczasowy (pełniejszy niż propozycja niżej), dopisana tylko Gołdap; zatwierdzony.
+- Usługi: dodane „Wynajem dźwigu 35 t z operatorem”, „Wynajem dźwigu 70 t z operatorem”, „Montaż wiązarów dachowych dźwigiem” (Google sprawdza do 1 dnia). Reszta już była.
+- Obszar: był kompletny, bez zmian.
+- Wpisy: nr 1 opublikowany 23.12; zaplanowane na 9:00: nr 2 – 30.12, nr 3 – 6.01, nr 4 – 13.01, nr 5 – 20.01. Zdjęcia taty z galerii (lokalnie: wizytowka/). Po 20.01 potrzebne nowe tematy.
+- Przy dodawaniu: Google pyta o skopiowanie wpisu do PODOCLINIC – pomijać. Sprawdzać, czy przycisk to „Więcej informacji”.
+
 **Obszar działania – dopisać:** Suwałki, Augustów, Sejny, Olecko, Gołdap, powiat suwalski.
 
 **Usługi:** wynajem dźwigu 35 t; wynajem dźwigu 70 t; montaż silosów i konstrukcji stalowych; przenoszenie domków i kontenerów; podnoszenie i wodowanie łodzi; pomoc drogowa z dźwigiem; montaż wiązarów dachowych; przeładunek maszyn.

@@ -23,7 +23,7 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 
 ## 3. Wizytówka Google (4,9 / 12 opinii)
 - Cel: ponad 28 opinii (tyle ma BUD-REM). Po zleceniu SMS z linkiem do opinii; bez rabatów za opinię (Google zabrania).
-- Uzupełnić usługi z opisami i obszar: Suwałki, Augustów, Sejny, Olecko, Gołdap.
+- ZROBIONE 23.12: usługi, opis, 5 wpisów (ostatni 20.01); stan w WIZYTOWKA.md.
 - Zdjęcia: `fotki wizytowka/` w repo strony; potem 1–2 świeże w tygodniu i wpis po ciekawym zleceniu.
 - Odpowiadać na każdą opinię, naturalnie wspominając usługę i miejscowość.
 
