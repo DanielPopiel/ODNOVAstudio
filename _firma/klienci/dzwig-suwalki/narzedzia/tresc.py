@@ -71,7 +71,7 @@ FAQ=[('Ile kosztuje wynajem dźwigu w Suwałkach?','Cenę ustalamy indywidualnie
 ('Co przygotować przed przyjazdem dźwigu?','Potrzebny jest dojazd dla dźwigu, utwardzone miejsce na podpory i wolna przestrzeń w zasięgu wysięgnika (uwaga na linie energetyczne). Warto znać masę i wymiary ładunku. Zdjęcie miejsca pracy bardzo ułatwia wycenę.'),
 ('Czy potrzebne jest pozwolenie, gdy dźwig stoi na drodze?','Jeśli dźwig ma stanąć na drodze publicznej lub chodniku, zwykle potrzebna jest zgoda zarządcy drogi na zajęcie pasa drogowego. Zapytaj nas przy wycenie, czy w Twoim przypadku jest wymagana.'),
 ('Jak szybko możecie przyjechać?','To zależy od bieżących zleceń. Zadzwoń, a od razu powiemy, kiedy mamy wolny termin.')]
-MIA=[('Dźwig Augustów','35 km','/dzwig-augustow/'),('Dźwig Sejny','35 km','/dzwig-sejny/'),('Dźwig Olecko','50 km','/dzwig-olecko/')]
+MIA=[('Dźwig Augustów','35 km','/dzwig-augustow/'),('Dźwig Sejny','35 km','/dzwig-sejny/'),('Dźwig Olecko','38 km','/dzwig-olecko/')]
 STR='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
 TE='<svg class="te" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>'
 ZNAK='<svg class="znak" viewBox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><rect x="6" y="100" width="34" height="14"/><path d="M11 97 95 17l8 8-78 86z"/><path d="M95 22h6v36h-6z"/></g><path d="M98 60v6a11 11 0 1 1-11 11" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>'
