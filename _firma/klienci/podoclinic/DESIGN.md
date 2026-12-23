@@ -63,6 +63,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Uwaga Daniela: logo wpadało w czerwień. W oryginale (`logo-2.png-522x163.png`) to przejście od szarobrązu #91827d do piaskowego złota #c7b299, a nasze `logo-ciemne.webp` było płaskie #704c3c. Odtworzone z oryginału z przezroczystością i gradientem; dotyczy wszystkich wersji z jasnym tłem. Nie przemalowywać logo na jeden kolor. Stary plik: `logo-ciemne-przed-r5c.webp`.
 - W8: dwa kadry z Gemini na ciepłym kremowym tle: `kamien-1` (karta na wejściu), `kamien-2` (przy haśle „Z sercem, wiedzą i empatią”, przechyla się przy przewijaniu). Prawdziwe zdjęcie Natalii przy lampie przeniesione do „Mój gabinet”.
 
+### Runda 5d: kwiat zamiast bryły stopy w W8 (23.12.2026)
+- Daniel: bryła stopy 3D „niezbyt dobrze wygląda”; chce czegoś jak kwiat na leandra-isler.ch, w naprawdę dobrej jakości. Odrzucone: bryła z warstw SVG (wygląda sztucznie). Nie wracać do brył składanych z CSS.
+- Zamiast niej rumianek (kojarzony ze zdrowiem i pielęgnacją): film z darmowego Gemini (Veo, 1280×720, 10 s, rozkwit z pąka), 75 klatek wyciętych z tła do WebP z przezroczystością (`p/podoclinic/img/kwiat/00–74.webp`, 495×604, razem ok. 1,3 MB; telefon ładuje co drugą). Skrypt: `narzedzia/kwiat_wytnij.py` (uruchamiać w folderze z klatkami `k/*.png`; liczy ok. 15 min).
+- Ruch: po wejściu kwiat sam rozkwita do ok. 56% (komputer) albo do końca (telefon); przewijanie otwiera go do końca, obraca w perspektywie i odsuwa. Bez JS i przy „ogranicz ruch”: nieruchomy otwarty kwiat.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
