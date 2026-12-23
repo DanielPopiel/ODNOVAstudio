@@ -317,13 +317,14 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg">
-    <video id="heroFilm" autoplay muted playsinline preload="auto" poster="hero-start.jpg" width="1280" height="720" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+    <video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="hero-start.jpg" width="1920" height="1080" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
       <source src="hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="hero.mp4" type="video/mp4">
     </video>
     <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
       (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
-      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();}})();</script>
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();return;}
+      if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}).observe(v);})();</script>
     <div class="hero-overlay"></div>
   </div>
   <div class="container hero-content">

@@ -18,14 +18,15 @@ r('<link rel="stylesheet" href="/assets/css/style.css">','<link rel="stylesheet"
 s=re.sub(r'href="/(?=[a-z])',f'href="{Z}/',s)
 r('content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','content="https://www.odnovastudio.com/p/dzwig-suwalki-w5/og.jpg">')
 r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>','<script src="script.js"></script>')
-# --- 1. film na górze (Gemini, z galeria-09; pliki hero.mp4, hero-m.mp4, hero-start.jpg leżą w p/dzwig-suwalki-w5/)
-r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">','''<video id="heroFilm" autoplay muted playsinline preload="auto" poster="hero-start.jpg" width="1280" height="720" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+# --- 1. film na górze (Gemini, z galeria-09; pętla tam i z powrotem: petla.py -> hero.mp4, hero-m.mp4, hero-start.jpg w p/dzwig-suwalki-w5/)
+r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">','''<video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="hero-start.jpg" width="1920" height="1080" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
       <source src="hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="hero.mp4" type="video/mp4">
     </video>
     <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
       (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
-      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();}})();</script>''')
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();return;}
+      if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}).observe(v);})();</script>''')
 r('</head>','<link rel="preload" as="image" href="hero-start.jpg" fetchpriority="high">\n</head>')
 # --- 2. ikony zamiast emoji
 def ik(d,k='ikona'):return f'<svg class="{k}" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
