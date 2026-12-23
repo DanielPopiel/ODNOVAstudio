@@ -39,8 +39,10 @@
     'third-party-summary': ['speed', 'Zewnętrzne dodatki spowalniają stronę', 'Czaty, piksele, widżety i mapy z innych serwisów ładują się razem ze stroną.', 1],
     'third-parties-insight': ['speed', 'Zewnętrzne dodatki spowalniają stronę', 'Czaty, piksele, widżety i mapy z innych serwisów ładują się razem ze stroną.', 1],
     'viewport': ['mobile', 'Strona nie jest przystosowana do telefonu', 'Bez tego ustawienia telefon pokazuje pomniejszoną wersję komputerową. Google ocenia strony w wersji mobilnej, więc to mocno szkodzi pozycji.', 3],
+    'viewport-insight': ['mobile', 'Strona nie jest przystosowana do telefonu', 'Bez tego ustawienia telefon pokazuje pomniejszoną wersję komputerową. Google ocenia strony w wersji mobilnej, więc to mocno szkodzi pozycji.', 3],
     'font-size': ['mobile', 'Tekst za mały na telefonie', 'Żeby przeczytać, trzeba powiększać palcami.', 2],
     'tap-targets': ['mobile', 'Przyciski i linki za małe na palec', 'Łatwo kliknąć obok albo w sąsiedni link.', 2],
+    'target-size': ['mobile', 'Przyciski i linki za małe na palec', 'Łatwo kliknąć obok albo w sąsiedni link.', 2],
     'color-contrast': ['mobile', 'Tekst słabo widoczny', 'Za mały kontrast koloru tekstu i tła — w słońcu na telefonie prawie nieczytelne.', 1],
     'image-alt': ['seo', 'Zdjęcia bez opisów', 'Google nie widzi, co jest na zdjęciach, więc nie pokaże ich w grafice. Czytniki ekranu też nie.', 1],
     'document-title': ['seo', 'Brak tytułu strony', 'Tytuł to niebieski link w wynikach Google. Bez niego Google wymyśla go sam.', 3],
@@ -90,7 +92,8 @@
     var lr = j.lighthouseResult, c = lr.categories, a = lr.audits;
     var perf = Math.round((c.performance.score || 0) * 100), seo = Math.round((c.seo.score || 0) * 100);
     var acc = c.accessibility ? Math.round((c.accessibility.score || 0) * 100) : perf;
-    var vp = a.viewport && a.viewport.score === 1, https = !a['is-on-https'] || a['is-on-https'].score === 1;
+    /* Lighthouse 13 zastąpił „viewport” audytem „viewport-insight”; brak danych nie może oznaczać błędu */
+    var vpa = a.viewport || a['viewport-insight'], vp = !vpa || vpa.score == null || vpa.score >= .9, https = !a['is-on-https'] || a['is-on-https'].score === 1;
     var cls = a['cumulative-layout-shift'] ? Math.round((a['cumulative-layout-shift'].score || 0) * 100) : 100;
     var mobile = Math.round(.4 * (vp ? 100 : 0) + .3 * acc + .3 * Math.round((perf + cls) / 2));
     if (!https) seo = Math.min(seo, 60);
