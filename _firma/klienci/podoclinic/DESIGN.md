@@ -90,6 +90,10 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Logo `logo-ciemne.webp` przyciemnione w tym samym złoto-brązowym odcieniu (#4c3f32 → #7a5d32, kontrast napisu z 2,1:1 na ok. 4,9:1); w W8 większe: 60 px, telefon 50 px. Poprzednie: `logo-ciemne-przed-r5h.webp`.
 - Portret: błękitna marynarka → szałwia (`portret_barwa.py`, lokalnie, twarz bez zmian). Wspólny plik dla wszystkich wersji; oryginał `portret-blekit-przed-r5h.webp`. Do akceptacji Natalii.
 
+### Runda 5i (23.12.2026): marynarka od nowa
+- Daniel: przebarwienie „słabe”, widać na włosach i przy dłoni. Powód: praca na małym pliku ze strony (652 px). Teraz z oryginału z aparatu (`DSC_0357.jpg`, folder „Strona Podoklinika/Zdjęcia”, 3224×4846): `portret_barwa.py` rozkłada każdy piksel na materiał + włos/skórę/ścianę i podmienia tylko materiał.
+- Plik `img/portret-2.webp` (1304×1960, ostrzejszy także na telefonie) zamiast `portret.webp` we wszystkich wersjach. Zasada: retusz zawsze zaczynać od największego oryginału.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
