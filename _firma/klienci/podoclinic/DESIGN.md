@@ -73,6 +73,13 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Karty zabiegów (karuzela na komputerze): stopa została, ale przeniesiona do prawego górnego rogu i większa, w lewym rogu nazwa strefy (Paznokcie / Śródstopie / Pięta), karty nie nachodzą już na siebie (rozstaw 1,03 szerokości), środkowa karta ciemnooliwkowa z jasną stopą. Powód: wcześniej karty zasłaniały sobie nawzajem tytuły i stopy, wyglądało to na bałagan.
 - Płynność: ruch sterowany przewijaniem idzie za wygładzoną pozycją (dogania przewijanie zamiast skakać z każdym ruchem kółka), wjazdy `[data-t]` liczone z położenia w układzie strony (bez sprzężenia z własnym przesunięciem) i z łagodnym początkiem/końcem.
 
+### Runda 5f: szałwia wpleciona w napis zamiast rumianku (23.12.2026)
+- Daniel: rumianek „pierdołowaty, tanie 3D”; na leandra-isler.ch roślina jest duża i przeplata się z napisem. Odrzucone: mały wycięty kwiat-naklejka obok napisu i obracanie go w perspektywie.
+- Teraz: duża szałwia (film z darmowego Gemini/Veo, rośnie od dołu kadru), 60 klatek 1280×720 w `p/podoclinic/img/rosl/` (ok. 1,1 MB). Tło filmu przeliczone dokładnie na kolor strony #ebe7d3 (`narzedzia/roslina_tlo.py`), więc nie ma wycinania ani obwódek: roślina wygląda jak sfotografowana na stronie.
+- Przeplatanie: liście są PRZED pierwszą linią napisu („Podolog”), a druga linia („w Suwałkach”) jest PRZED rośliną. Technicznie dwie warstwy płótna: tylna pod tekstem, przednia nad tekstem przycięta do wysokości pierwszej linii, z tłem usuwanym w przeglądarce. Położenie łodygi liczone od końca słowa „Podolog”, żeby liść nie zasłaniał liter na żadnej szerokości.
+- Ruch: po wejściu roślina sama podrasta do ok. 55%, przewijanie dopowiada resztę; potem lekko odjeżdża w górę i gaśnie pod kartą ze zdjęciem. Telefon: roślina mniejsza, po prawej, za tekstem, bez przeplatania.
+- Pliki `img/kwiat/` usunięte.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
