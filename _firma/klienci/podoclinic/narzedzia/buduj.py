@@ -2,12 +2,12 @@
   python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py                 -> p/podoclinic-w1..w6 (makiety, noindex)
   python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py --wdrozenie w2 KATALOG -> gotowa strona pod domenę klientki
 Treść: tresc.py. Wygląd i ruch: zrodla/."""
-import json,sys,shutil
+import json,re,sys,shutil
 from html import escape as e
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 from tresc import *
-from stopy8 import rycina
+from stopy8 import rycina_lekka
 T=Path(__file__).parent; Z=T/'zrodla'; WYM=json.loads((T/'wymiary.json').read_text())
 DOM='https://www.podoclinicsuwalki.pl/'
 NAV=[('zabiegi','Zabiegi'),('cennik','Cennik'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]
@@ -49,6 +49,21 @@ def schema(s,typ,z=None):
         if z: g.append({'@type':'MedicalProcedure','name':z['nazwa'],'description':z['co'],'howPerformed':'; '.join(z['kroki']),'provider':{'@id':DOM+'#gabinet'}} if 0 else {'@type':'Service','name':z['nazwa'],'description':z['co'],'areaServed':'Suwałki','provider':biz})
     return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False)+'</script>'
 
+def menu(s,nav):
+    ef=f'{nav}<a href="{s.R}efekty/">Efekty zabiegów</a>'
+    if s.v not in ('w7','w8'): return f'<details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne">{ef}<a href="tel:{TEL_L}">Zadzwoń: {TEL}</a></nav></details>'
+    return f'<details class="mnav pan"><summary><span class="mo">Menu</span><span class="mz">Zamknij</span></summary><nav aria-label="Menu"><div class="mn-l">{ef}</div><div class="mn-d"><a href="tel:{TEL_L}">{FON}{TEL}</a><p>{ADRES}</p></div></nav></details>'
+TLA={}
+def tla(s,h):  # maleńki rozmyty podgląd pod każdym zdjęciem: widać go od razu, zanim zdjęcie się pobierze
+    from PIL import Image; import base64,io
+    def f(m):
+        p=m[1]
+        if p not in TLA:
+            i=Image.open('p/podoclinic/img/'+p); TLA[p]=''
+            if i.mode=='RGB':
+                i.thumbnail((14,14)); b=io.BytesIO(); i.save(b,'WEBP',quality=35,method=6); TLA[p]=base64.b64encode(b.getvalue()).decode()
+        return f'<img style="background:url(data:image/webp;base64,{TLA[p]}) 50%/cover"{m[0][4:]}' if TLA[p] else m[0]
+    return re.sub(r'<img(?=[^>]*loading="lazy")[^>]*? src="'+re.escape(s.I)+r'([^"]+\.webp)"[^>]*>',f,h)
 def strona(s,sciezka,title,desc,cialo,sch,klasa=''):
     v=W[s.v]; R=s.R
     nav=''.join(f'<a href="{s.home if klasa else ""}#{i}">{t}</a>' for i,t in v['nav'])
@@ -68,7 +83,7 @@ def strona(s,sciezka,title,desc,cialo,sch,klasa=''):
 <body class="{s.v} {klasa or 'glowna'}"><a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="hdr"><a class="logo" href="{s.home}" aria-label="PodoClinic, strona główna"><img src="{s.I}logo-{'jasne' if s.v in ('w2','w3','w5') else 'ciemne'}.webp" alt="PodoClinic, gabinet podologiczny" width="522" height="163"></a>
 <nav class="nav" aria-label="Menu">{nav}</nav><a class="htel" href="tel:{TEL_L}">{TEL}</a><a class="btn hbtn" href="{s.home if klasa else ''}#kontakt">Umów wizytę</a>
-<details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne">{nav}<a href="{R}efekty/">Efekty zabiegów</a><a href="tel:{TEL_L}">Zadzwoń: {TEL}</a></nav></details></header>
+{menu(s,nav)}</header>
 <main id="tresc">{cialo}</main>
 <footer class="ftr"><div class="wrap"><div class="ftr-a"><img src="{s.I}logo-{"ciemne" if s.v in ("w4","w7") else "jasne"}.webp" alt="PodoClinic" width="522" height="163" loading="lazy"><p>{ADRES}<br><a href="tel:{TEL_L}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <nav aria-label="Zabiegi"><b>Zabiegi</b>{''.join(f'<a href="{zurl(s,z)}">{z["nazwa"]}</a>' for z in ZABIEGI)}</nav>
@@ -95,7 +110,9 @@ def kontakt(s,tyt,lead):
 <label>Kiedy Ci pasuje?<input name="k" type="text" placeholder="np. wtorek po 15" autocomplete="off"></label><button class="btn" type="submit">Otwórz WhatsApp z tą wiadomością</button><small>Wiadomość wysyłasz dopiero w WhatsAppie. Strona niczego nie zapisuje.</small></form></div>
 <div class="wrap doj"><div><h3>Jak dojechać?</h3><p>{DOJAZD}</p><p><a class="lnk" href="{MAPA}" target="_blank" rel="noopener">Otwórz trasę w Mapach Google {STRZ}</a></p></div>{mapa(s)}</div></section>'''
 def atuty(a): return '<dl class="atuty">'+''.join(f'<div><dt>{t}</dt><dd>{o}</dd></div>' for t,o in (ATUTY[i] for i in a))+'</dl>'
-def zdj(s,n,alt,szer): return f'<button type="button" data-lb="{s.I}galeria/{n}.webp" data-pod="{alt}"><img src="{s.I}galeria/{n}-m.webp" srcset="{s.I}galeria/{n}-m.webp {WYM[f"galeria/{n}-m.webp"][0]}w, {s.I}galeria/{n}.webp {WYM[f"galeria/{n}.webp"][0]}w" sizes="{szer}" alt="{alt}" width="{WYM[f"galeria/{n}.webp"][0]}" height="{WYM[f"galeria/{n}.webp"][1]}" loading="lazy" decoding="async"></button>'
+def zr(s,p,sz,alt,sufy=('-m','')):
+    w,h=WYM[p+'.webp'];return f'<img src="{s.I}{p}{sufy[0]}.webp" srcset="'+', '.join(f'{s.I}{p}{x}.webp {WYM[p+x+".webp"][0]}w' for x in sufy)+f'" sizes="{sz}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+def zdj(s,n,alt,szer): return f'<button type="button" data-lb="{s.I}{s.v}/galeria-{n}.webp" data-pod="{alt}">'+zr(s,f'{s.v}/galeria-{n}',szer,alt,('-s','-m',''))+'</button>'
 def pion(n): return WYM[f'galeria/{n}.webp'][1]>WYM[f'galeria/{n}.webp'][0]
 def przedpo(s): return '<ul class="pp">'+''.join(f'<li><button type="button" data-lb="{s.I}efekty/{i:02d}.webp" data-pod="{t}: przed zabiegiem i po zabiegu">{img(s,f"efekty/{i:02d}.webp",f"{t} przed zabiegiem i po zabiegu w gabinecie PodoClinic")}</button></li>' for i,t in PRZEDPO)+'</ul>'
 GWIAZDKI='<span class="gw" role="img" aria-label="5 na 5 gwiazdek">'+'<svg viewBox="0 0 20 19" aria-hidden="true"><path fill="currentColor" d="M10 0l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L10 15.2l-6.1 3.4 1.4-6.8L.2 7.1l6.9-.8z"/></svg>'*5+'</span>'
@@ -103,7 +120,7 @@ def cytat(o,kl=''): return f'<figure class="cyt{kl}"><blockquote><p>{o[1]}</p></
 def wszystkie(): return f'<a class="lnk" href="{MAPA}" target="_blank" rel="noopener">Wszystkie opinie w Google {STRZ}</a>'
 def mapa(s):
     if s.v not in ('w7','w8'): return f'<div class="mapa" data-src="{MAPA_EMBED}"><button type="button" class="btn">Pokaż mapę</button><small>Mapa ładuje się z Google po kliknięciu.</small></div>'
-    return f'<div class="mapa rys" data-src="{MAPA_EMBED}">{img(s,f"mapa-{s.v}.webp","Mapka okolic gabinetu: ulica Łokietka w Suwałkach, między Filipowską, Jagiełły i Bakałarzewską")}<a class="mpin" href="{MAPA}" target="_blank" rel="noopener"><span>PodoClinic</span></a><button type="button" class="btn">Włącz mapę Google</button><small>Dane mapy: © autorzy OpenStreetMap</small></div>'
+    return f'<div class="mp"><div class="mapa rys">{img(s,f"mapa-{s.v}.webp","Mapka okolic gabinetu: ulica Łokietka w Suwałkach, między Filipowską, Jagiełły i Bakałarzewską")}<a class="mpin" href="{MAPA}" target="_blank" rel="noopener"><span>PodoClinic</span></a></div><div class="mp-p"><div role="group" aria-label="Widok mapy"><button type="button" aria-pressed="true" data-m="">Plan</button><button type="button" aria-pressed="false" data-m="{MAPA_EMBED}">Mapa Google</button><button type="button" aria-pressed="false" data-m="{MAPA_EMBED.replace("z=15","z=18")}&amp;t=h">Satelita</button></div><small>Dane planu: © autorzy OpenStreetMap</small></div></div>'
 def efekty_zaj(s): return f'<a class="lnk" href="{s.R}efekty/">Zobacz 27 zdjęć przed i po {STRZ}</a>'
 
 # ---------- W1 „Pod lupą” ----------
@@ -204,11 +221,11 @@ def w7(s):
     sp=''.join(f'<li><a href="{zurl(s,z)}"><span>{z["problem"]}</span><b>{z["od"]}</b></a></li>' for z in [ZABIEGI[i] for i in KOL])
     return f'''<section class="hero"><img class="tlo" src="{s.I}stopy-1.webp" srcset="{s.I}stopy-1-m.webp 1000w, {s.I}stopy-1.webp 2000w" sizes="(max-width:820px) 380vw, 100vw" alt="Zadbane bose stopy skrzyżowane w kostkach na jasnym, szarozielonym tle" width="2000" height="1125" fetchpriority="high"><div class="hero-t">{h1('w7',W['w7']['h1'])}<p>{HASLO}</p></div><a class="dol" href="#witaj" aria-label="Przewiń niżej">{DOL}</a></section>
 <section id="witaj" class="mysl"><p class="odk">{BIO[5]}</p>{cta()}</section>
-<section id="o-mnie" class="para"><div class="wrap para-g"><figure class="odk">{img(s,'portret-2.webp','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</figure><div class="txt odk"><h2>Kilka słów o mnie</h2>{''.join(f'<p>{x}</p>' for i,x in enumerate(BIO) if i!=5)}<a class="lnk" href="{s.R}o-mnie/">Więcej o mnie i 15 certyfikatów {STRZ}</a></div></div></section>
+<section id="o-mnie" class="para"><div class="wrap para-g"><figure class="odk">{zr(s,'w7/portret','(max-width:820px) 74vw, 33vw','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</figure><div class="txt odk"><h2>Kilka słów o mnie</h2>{''.join(f'<p>{x}</p>' for i,x in enumerate(BIO) if i!=5)}<a class="lnk" href="{s.R}o-mnie/">Więcej o mnie i 15 certyfikatów {STRZ}</a></div></div></section>
 <section id="zabiegi" class="para odw"><div class="wrap para-g"><figure class="odk">{img(s,'stopy-2.webp','Bose stopy wspięte na palce, widziane od tyłu')}</figure><div class="txt odk"><h2>W czym pomagam</h2><ul class="spis">{sp}</ul></div></div></section>
 <section id="cennik" class="cen"><div class="wask"><h2 class="srod odk">Cennik</h2>{grupy()}</div></section>
-<section class="para"><div class="wrap para-g"><figure class="odk"><img class="nat" src="{s.I}gabinet.webp" srcset="{s.I}gabinet-m.webp 1000w, {s.I}gabinet.webp 2000w" sizes="(max-width:820px) 150vw, 70vw" alt="Podolog Natalia Złotorzyńska ogląda stopę pacjenta pod lampą z lupą w gabinecie PodoClinic w Suwałkach" width="2000" height="1331" loading="lazy" decoding="async"></figure><div class="txt odk"><h2>Mój gabinet</h2>{atuty([0,1,2,3,4,6])}</div></div></section>
-<section id="galeria" class="gal"><div class="wrap"><h2 class="srod odk">Galeria</h2><ul class="gal-g">{''.join(f'<li class="odk{" pi" if pion(n) else ""}">{zdj(s,n,a,"(max-width:820px) 100vw, 60vw")}</li>' for n,a in (GALERIA[i] for i in (0,1,5,2,4,6)))}</ul><div class="pp-h odk"><h3>Przed i po</h3>{efekty_zaj(s)}</div>{przedpo(s)}</div></section>
+<section class="para"><div class="wrap para-g"><figure class="odk">{zr(s,'w7/gabinet','(max-width:820px) 74vw, 33vw','Podolog Natalia Złotorzyńska ogląda stopę pacjenta pod lampą z lupą w gabinecie PodoClinic w Suwałkach')}</figure><div class="txt odk"><h2>Mój gabinet</h2>{atuty([0,1,2,3,4,6])}</div></div></section>
+<section id="galeria" class="gal"><div class="wrap"><h2 class="srod odk">Galeria</h2><ul class="gal-g">{''.join(f'<li class="odk{" pi" if pion(n) else ""}">{zdj(s,n,a,"(max-width:820px) 62vw, 55vw")}</li>' for n,a in (GALERIA[i] for i in (0,1,5,2,4,6)))}</ul><div class="pp-h odk"><h3>Przed i po</h3>{efekty_zaj(s)}</div>{przedpo(s)}</div></section>
 <section class="pas"><img src="{s.I}stopy-3.webp" srcset="{s.I}stopy-3-m.webp 1000w, {s.I}stopy-3.webp 1800w" sizes="(max-width:820px) 180vw, 100vw" alt="Osoba siedząca na drewnianym stołku, bose stopy oparte o podłogę" width="1800" height="1012" loading="lazy" decoding="async"><div class="pas-t odk"><h2>{ATUTY[5][0]}</h2><p>{ATUTY[5][1]}</p><a class="lnk" href="#kontakt">Zapytaj o dojazd {STRZ}</a></div></section>
 <section id="faq" class="pyt"><div class="wask"><h2 class="srod odk">Najczęściej zadawane pytania</h2>{faq()}</div></section>
 <section id="opinie" class="opi"><div class="wask"><h2 class="sr">Opinie pacjentów</h2><p class="oc odk"><b>{OCENA}</b>{GWIAZDKI}<span>{ILE_OPINII} opinie w Google</span></p><div class="cyty odk" aria-live="polite">{''.join(cytat(o,' akt' if i==0 else '') for i,o in enumerate(OPINIE))}</div><div class="opi-n odk"><button type="button" aria-label="Poprzednia opinia">{STRZ}</button><button type="button" aria-label="Następna opinia">{STRZ}</button></div><p class="opi-w">{wszystkie()}</p></div></section>
@@ -218,20 +235,20 @@ def bryla():
     def k(i): return '#%02x%02x%02x'%tuple(round(a[j]+(b[j]-a[j])*i/(n-1)) for j in range(3))
     return '<div class="bryla-w" aria-hidden="true"><div class="bryla">'+''.join(f'<svg viewBox="56 16 440 742" style="--z:{i}" fill="{k(i)}"><path d="{SLAD}"/>{"".join(palec(p,"p") for p in PALCE)}</svg>' for i in range(n))+'</div></div>'
 def kwiat(s):
-    n=ROSL_N; return f'<div class="rosl" aria-hidden="true" data-src="{s.I}rosl/" data-n="{n}"><img src="{s.I}rosl/{n-1:02d}.webp" alt="" width="1280" height="720"><canvas></canvas></div><div class="rosl2" aria-hidden="true"><canvas></canvas></div>'
+    n=ROSL_N; return f'<div class="rosl" aria-hidden="true" data-src="{s.I}szalwia/" data-n="{n}" data-b="{",".join(map(str,WYM["szalwia"]))}"><img src="{s.I}rosl/{n-1:02d}.webp" alt="" width="1280" height="720"><canvas></canvas></div><div class="rosl2" aria-hidden="true"><canvas></canvas></div>'
 ROSL_N=60
 def w8(s):
-    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}"><span class="zn">{dict(paznokcie="Paznokcie",srodstopie="Śródstopie",pieta="Pięta")[z["strefa"]]}</span>{rycina(z["slug"],s.I)}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
+    ka=''.join(f'<li><a class="kf" data-t="x" data-i="{i%4}" href="{zurl(s,z)}"><span class="zn">{dict(paznokcie="Paznokcie",srodstopie="Śródstopie",pieta="Pięta")[z["strefa"]]}</span>{rycina_lekka(z["slug"],s.I,WYM)}<h3>{z["problem"]}</h3><small>{z["nazwa"]}</small><span class="kf-d"><b>{z["od"]}</b>{STRZ}</span></a></li>' for i,z in enumerate(ZABIEGI[i] for i in KOL))
     pl=''.join(f'<div data-t="x" data-i="{i%3}"><dt>{ATUTY[j][0]}</dt><dd>{ATUTY[j][1]}</dd></div>' for i,j in enumerate([0,1,2,3,4,6]))
     return f'''<section class="hero scena"><div class="pin"><div class="wrap sc-g">{h1('w8',W['w8']['h1'])}<div class="sc-p"><p>{HASLO}</p>{cta()}</div></div>{kwiat(s)}
 <figure class="karta" data-t="x"><img src="{s.I}kamien-1.webp" srcset="{s.I}kamien-1-m.webp 1000w, {s.I}kamien-1.webp 2000w" sizes="(max-width:820px) 170vw, 100vw" alt="Bose stopy stojące na gładkim, jasnym kamieniu na kremowym tle" width="2000" height="1125" fetchpriority="high"></figure></div></section>
 <section class="witaj"><div class="wrap"><p>{BIO[1]}</p><hr></div></section>
 <section id="zabiegi" class="tor"><div class="tor-pin"><div class="wrap"><div class="tor-h"><h2>W czym pomagam</h2><a class="lnk" href="#cennik">Cały cennik {STRZ}</a></div><ul class="karty">{ka}</ul></div></div></section>
 <section class="haslo3"><p><span class="rz" style="--k:-1">Z sercem,</span><span class="rz" style="--k:1">wiedzą</span><span class="rz" style="--k:-1">i empatią</span></p><p class="po wrap">zadbam o zdrowie Twoich stóp.</p><figure class="h3f">{img(s,'kamien-2.webp','Bosa stopa oparta na trzech gładkich, jasnych kamieniach')}</figure></section>
-<section id="o-mnie" class="sek om"><div class="wrap om-g"><figure><div data-t="y">{img(s,'portret-2.webp','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</div></figure><div><h2>Kilka słów o mnie</h2>{''.join(f'<p>{x}</p>' for i,x in enumerate(BIO) if i not in (1,5))}<a class="lnk" href="{s.R}o-mnie/">Więcej o mnie i 15 certyfikatów {STRZ}</a></div></div></section>
+<section id="o-mnie" class="sek om"><div class="wrap om-g"><figure><div data-t="y">{zr(s,'w8/portret','(max-width:820px) 90vw, 40vw','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</div></figure><div><h2>Kilka słów o mnie</h2>{''.join(f'<p>{x}</p>' for i,x in enumerate(BIO) if i not in (1,5))}<a class="lnk" href="{s.R}o-mnie/">Więcej o mnie i 15 certyfikatów {STRZ}</a></div></div></section>
 <section id="cennik" class="sek cen"><div class="wrap os"><h2>Cennik</h2><div>{grupy()}<div class="mob"><div><h3>Mobilna wizyta</h3><p>{ATUTY[5][1]}</p></div><a class="btn" href="tel:{TEL_L}">{FON}Zapytaj o dojazd</a></div></div></div></section>
-<section class="sek"><div class="wrap"><h2>Mój gabinet</h2><figure class="gab" data-t="x"><img src="{s.I}gabinet.webp" srcset="{s.I}gabinet-m.webp 1000w, {s.I}gabinet.webp 2000w" sizes="(max-width:820px) 150vw, 100vw" alt="Podolog Natalia Złotorzyńska ogląda stopę pacjenta pod lampą z lupą w gabinecie PodoClinic w Suwałkach" width="2000" height="1331" loading="lazy" decoding="async"></figure><dl class="plusy">{pl}</dl></div></section>
-<section id="galeria" class="gal"><div class="wrap"><h2>Galeria</h2></div>{''.join('<ul class="tasma" data-k="%d" tabindex="0" aria-label="Zdjęcia z gabinetu, przesuń w bok">%s</ul>'%(k,''.join(f'<li>{zdj(s,n,a,"(max-width:820px) 90vw, 42vw")}</li>' for n,a in g)) for k,g in ((1,GALERIA[:4]),(-1,GALERIA[4:])))}<div class="wrap"><div class="pp-h"><h3>Przed i po</h3>{efekty_zaj(s)}</div>{przedpo(s)}</div></section>
+<section class="sek"><div class="wrap"><h2>Mój gabinet</h2><figure class="gab" data-t="x">{zr(s,'w8/gabinet','(max-width:820px) 130vw, (max-width:1320px) 92vw, 1210px','Podolog Natalia Złotorzyńska ogląda stopę pacjenta pod lampą z lupą w gabinecie PodoClinic w Suwałkach',('-s','-m',''))}</figure><dl class="plusy">{pl}</dl></div></section>
+<section id="galeria" class="gal"><div class="wrap"><h2>Galeria</h2></div>{''.join('<ul class="tasma" data-k="%d" tabindex="0" aria-label="Zdjęcia z gabinetu, przesuń w bok">%s</ul>'%(k,''.join(f'<li>{zdj(s,n,a,"(max-width:820px) 60vw, 42vw")}</li>' for n,a in g)) for k,g in ((1,GALERIA[:4]),(-1,GALERIA[4:])))}<div class="wrap"><div class="pp-h"><h3>Przed i po</h3>{efekty_zaj(s)}</div>{przedpo(s)}</div></section>
 <section id="faq" class="sek pyt"><div class="wrap os"><h2>Najczęściej zadawane pytania</h2>{faq()}</div></section>
 <section id="opinie" class="sek opi"><div class="wrap"><div class="opi-h"><h2>{OCENA}</h2><div>{GWIAZDKI}<p>{ILE_OPINII} opinie w Google</p>{wszystkie()}</div></div><div class="cyty">{''.join(f'<div data-t="x" data-i="{i%3}">{cytat(o)}</div>' for i,o in enumerate(OPINIE))}</div></div></section>
 {kontakt(s,'Umów wizytę','Zadzwoń albo ułóż wiadomość w kilku kliknięciach. Skierowanie nie jest potrzebne.')}'''
@@ -259,7 +276,7 @@ def buduj(v,cel,wdr=False):
     cel=Path(cel); cel.mkdir(parents=True,exist_ok=True); mapa=[]
     def zapisz(sc,R,title,desc,f,typ,klasa,z=None):
         s=S(v,R,wdr); d=cel/sc; d.mkdir(parents=True,exist_ok=True); mapa.append(sc)
-        (d/'index.html').write_text(strona(s,sc,title,desc,f(s),schema(s,typ,z),klasa),encoding='utf8',newline='\n')
+        (d/'index.html').write_text((lambda h:tla(s,h) if v in ('w7','w8') else h)(strona(s,sc,title,desc,f(s),schema(s,typ,z),klasa)),encoding='utf8',newline='\n')
     zapisz('','','Podolog Suwałki, gabinet PodoClinic | Natalia Złotorzyńska',OPIS,globals()[v],'home','')
     for z in ZABIEGI: zapisz(f'zabiegi/{z["slug"]}/','../../',z['title'],z['desc'],lambda s,z=z:zabieg(s,z),'zabieg','podstrona',z)
     zapisz('o-mnie/','../','Natalia Złotorzyńska, podolog Suwałki | O mnie | PodoClinic','Podolog i kosmetolog po Uniwersytecie Medycznym w Białymstoku, 15 certyfikatów i zaświadczeń. Poznaj Natalię Złotorzyńską z gabinetu PodoClinic w Suwałkach.',omnie,'o-mnie','podstrona')

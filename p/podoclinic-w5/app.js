@@ -2,7 +2,7 @@
 var d=document,$=function(s,r){return(r||d).querySelector(s)},A=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
 var hdr=$('.hdr'),m=function(){d.documentElement.style.setProperty('--hdr',hdr.offsetHeight+'px')};m();addEventListener('resize',m);
 var mn=$('.mnav');mn.addEventListener('click',function(e){if(e.target.closest('a'))mn.open=false});
-d.addEventListener('click',function(e){if(mn.open&&!mn.contains(e.target))mn.open=false});
+d.addEventListener('click',function(e){if(mn.open&&!mn.contains(e.target)){mn.open=false;e.preventDefault()}});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')mn.open=false});
 var h=$('.hero,.k0,.pod-h');function sc(){hdr.classList.toggle('zj',scrollY>20);d.body.classList.toggle('za-hero',!h||h.getBoundingClientRect().bottom<innerHeight*.5)}sc();addEventListener('scroll',sc,{passive:true});
 // WhatsApp
@@ -11,6 +11,10 @@ A('.wa').forEach(function(f){f.addEventListener('submit',function(e){e.preventDe
  wa(f.dataset.tel,'Dzień dobry, chcę umówić wizytę '+f.g.value+'.'+(p?' Problem: '+p+'.':'')+(k?' Pasuje mi: '+k+'.':''))})});
 // mapa po kliknięciu
 A('.mapa button').forEach(function(b){b.addEventListener('click',function(){var o=b.parentNode,i=d.createElement('iframe');i.src=o.dataset.src;i.title='Mapa dojazdu do gabinetu PodoClinic';i.loading='lazy';o.textContent='';o.appendChild(i)})});
+// W7, W8: plan / mapa Google / satelita (Google ładuje się dopiero po kliknięciu)
+A('.mp').forEach(function(o){var B=A('.mp-p button',o),r=$('.mapa',o);B.forEach(function(b){b.addEventListener('click',function(){var f=$('iframe',r),u=b.dataset.m;B.forEach(function(x){x.setAttribute('aria-pressed',x===b)});o.classList.toggle('gg',!!u);if(f)f.remove();if(u){f=d.createElement('iframe');f.src=u;f.title=b.textContent+': dojazd do gabinetu PodoClinic';r.appendChild(f)}})})});
+// po wczytaniu strony zdjęcia z dalszych sekcji pobierają się w tle po kolei, żeby były gotowe przed przewinięciem
+addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;setTimeout(function(){var L=A('img[loading=lazy]');function n(){var i;while((i=L.shift())&&i.complete&&i.naturalWidth);if(!i)return;i.addEventListener('load',n,{once:true});i.addEventListener('error',n,{once:true});i.loading='eager'}n();n()},500)});
 // powiększanie zdjęć
 var lb=$('.lb');A('[data-lb]').forEach(function(b){b.addEventListener('click',function(){var i=$('img',lb);i.src=b.dataset.lb;i.alt=$('img',b).alt;$('p',lb).textContent=b.dataset.pod;lb.showModal()})});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('button'))lb.close()});

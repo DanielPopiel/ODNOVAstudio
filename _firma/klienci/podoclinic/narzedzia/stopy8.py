@@ -1,5 +1,5 @@
 """Ryciny na kartach zabiegów W8: cała stopa + okrągłe powiększenie z konkretnym problemem. Współrzędne w jednostkach ryciny (750x1000)."""
-import math,random
+import math,re,random
 T='#34392b';G='#b1603f';C='#7c3a26';O='#c4943a'
 # obrysy paznokci zdjęte z ryciny (od palucha do małego palca)
 PAZ='M228 155C238 149 248 147 257 147C269 147 281 150 289 159C293 163 293 170 292 177L288 196C286 205 281 210 274 213C264 217 250 218 240 215C229 212 223 206 222 194C221 182 223 168 225 160C226 157 227 156 228 155Z'
@@ -102,3 +102,8 @@ def rycina(slug,I):
     lk=f'<path class="lk" d="M{cx+dx/d*r:.1f} {cy+dy/d*r:.1f}L{LX-dx/d*LR:.1f} {LY-dy/d*LR:.1f}"/>' if d>r+LR+3 else ''
     img=f'<image href="{I}{im}.webp" x="{x}" y="{y}" width="{w}" height="{h}"/>'
     return f'''<span class="ryc" aria-hidden="true"><svg viewBox="0 0 320 268"><defs>{GR.replace('@',i)}<clipPath id="l{i}"><circle cx="{LX}" cy="{LY}" r="{LR}"/></clipPath><g id="s{i}">{img}{f().replace('@',i)}</g></defs><use href="#s{i}" transform="translate({ox:.1f} {oy:.1f}) scale({s})"/><circle class="cel" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/>{lk}<circle class="tl" cx="{LX}" cy="{LY}" r="{LR}"/><g clip-path="url(#l{i})"><use href="#s{i}" transform="translate({LX-tx*z:.1f} {LY-ty*z:.1f}) scale({z})"/></g><circle class="ob" cx="{LX}" cy="{LY}" r="{LR}"/></svg></span>'''
+
+def rycina_lekka(slug,I,wym):
+    """Rysunek jako gotowy obrazek (wypal.py), na wierzchu tylko linie, które zmieniają kolor na aktywnej karcie."""
+    h=rycina(slug,I);lin=''.join(re.findall(r'<circle class="(?:cel|ob)"[^>]*/>|<path class="lk"[^>]*/>',h));w,k=wym[f'w8/ryc-{slug}.webp']
+    return f'<span class="ryc" aria-hidden="true"><img src="{I}w8/ryc-{slug}.webp" alt="" width="{w}" height="{k}" loading="lazy" decoding="async"><svg viewBox="0 0 320 268">{lin}</svg></span>'

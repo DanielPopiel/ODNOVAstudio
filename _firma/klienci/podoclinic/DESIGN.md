@@ -101,6 +101,12 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Mapka: własny rysunek w palecie wersji z danych OpenStreetMap (`mapa.py`, podpis obowiązkowy), Google dopiero po kliknięciu. Link i współrzędne wskazują teraz wizytówkę PodoClinic (wcześniej sam adres, punkt ok. 170 m obok).
 - Klasa pinezki to `.mpin`, bo `.pin` to scena hero w W8.
 
+### Runda 5k (23.12.2026): menu, barwy zdjęć, płynność, satelita (W7 i W8)
+- Menu: Daniel odrzucił białą kartę („zwykłe, nie pasuje do stylu”). Teraz panel z prawej (telefon: cały ekran), duże linki krojem nagłówków między cienkimi liniami, telefon i adres na dole. W7 kamienny i ostre krawędzie, W8 ciemna oliwka i zaokrąglenia (widoczne ≤ 1080 px).
+- Zdjęcie gabinetu w W8 było za chłodne do kremu: `narzedzia/barwy.py` ociepla ściany i gasi róż, skóra bez zmian. Ta sama korekta w galerii i portrecie W8; W7 ma swoją, przygaszoną, zapisaną w plikach zamiast filtra CSS.
+- Mapka: przełącznik Plan / Mapa Google / Satelita pod mapą, Google ładuje się dopiero po kliknięciu. W7 cienka ramka z marginesem jak passe-partout, W8 bez ramki.
+- Płynność: `lekkie.py` (zdjęcia w 2–3 rozmiarach, klatki szałwii z gotową przezroczystością w `img/szalwia/`), `wypal.py` (ryciny stóp jako obrazki zamiast SVG; uruchomić po zmianie `stopy8.py`), potem `buduj.py`. Zdjęcia mają rozmyty podgląd od razu, a dalsze dociągają się w tle po wczytaniu strony. W8 przy procesorze 4× wolniejszym: karuzela z 19 do 50 kl./s, hero z 39 do 59 (pomiar przed i po zmianach w tej rundzie). Nie wracać do filtrów CSS na zdjęciach, `getImageData` w pętli i dużych SVG na ruchomych kartach.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
