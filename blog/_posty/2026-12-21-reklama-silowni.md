@@ -6,6 +6,7 @@ description: "Reklama siłowni krok po kroku: wizytówka Google, strona z cennik
 lead: "Krótka odpowiedź: reklama siłowni działa najlepiej lokalnie. Nowi klubowicze to prawie zawsze ludzie, którzy mieszkają albo pracują kilka minut od Ciebie i w danym tygodniu wpisują w Google „siłownia” z nazwą dzielnicy. Najpierw ustaw wizytówkę Google i stronę z cennikiem, kartami sportowymi i zapisem na pierwszy trening. Dopiero potem płać za reklamy na Facebooku, Instagramie i w Google, najmocniej w styczniu i we wrześniu. Niżej masz tabelę kanałów, kalendarz kampanii i listę kontrolną."
 date: 2026-12-21
 cluster: strony
+akcja: audyt
 keywords: [reklama siłowni, jak pozyskać klientów na siłownię, marketing klubu fitness, reklama klubu fitness, wizytówka Google siłownia, karty sportowe w klubie]
 faq:
   - q: "Jaka reklama siłowni działa najlepiej?"

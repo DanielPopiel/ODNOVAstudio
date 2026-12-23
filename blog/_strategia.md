@@ -61,6 +61,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [ ] B ile trwa zrobienie strony internetowej
 
 ### Klaster: Google (`cluster: google`)
+- [ ] A audyt wizytówki Google — jak sprawdzić i poprawić profil firmy (Trends: „wizytówka google” ok. 1,6× „tworzenie stron internetowych”)
 - [x] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku) → `/blog/jak-zalozyc-wizytowke-google/`
 - [ ] A jak wypozycjonować firmę lokalnie (Mapy Google + strona)
 - [ ] A ile kosztuje pozycjonowanie strony dla małej firmy
@@ -131,3 +132,12 @@ Search Console → Skuteczność → filtr strony `/blog/`: wyświetlenia, klikn
 - Wynik: szybkość 30%, telefon 25%, SEO 25%, wizytówka 20% (z odpowiedzi użytkownika). Lista problemów: słownik `T` w audyt.js.
 - Lead: web3forms → kontakt@, temat „Audyt: domena — XX/100 · chce 3 makiety” albo „Audyt RĘCZNY: domena”. W treści pełna lista punktów i link do PageSpeed.
 - Link w menu (podstrony i blog) i stopce. Linkuj z wpisów: „sprawdź swoją stronę w darmowym audycie”. Można podawać adres w linku: `/darmowy-audyt-strony/?url=firma.pl` (pole wypełni się samo — przydatne w cold mailach).
+
+## Popyt i akcja po wejściu (badanie 23.12.2026)
+Google Trends, Polska, 12 mies., średnia względem „tworzenie stron internetowych” = 100: pozycjonowanie stron ~470, wizytówka google ~160, projektowanie stron ~45, audyt seo ~28, automatyzacja procesów ~15, audyt strony ~4, audyt strony internetowej, automatyzacja firmy i chatbot na stronę ~0. „Agent ai” (~900) i „opinie google” (~2 500) to głównie zapytania informacyjne albo kupowanie opinii.
+- **Ruch ściągamy** na: tworzenie stron (miasta, cena, branże) i wizytówkę Google. „Pozycjonowanie stron” zbyt trudne przy obecnej domenie.
+- **Audyt i automatyzacje nie są źródłem ruchu**, tylko akcją po wejściu. Nie pisać wpisów pod „automatyzacja firmy” ani „chatbot na stronę”.
+- Strona główna: wybór nad formularzem (nowa strona / klienci z Google → audyt / mniej ręcznej pracy → analiza). Link z gotowym wyborem: `/?co=google`, `/?co=automat`, `/?co=strona&url=firma.pl`.
+- `/automatyzacje/`: natychmiastowa analiza (`/automat.js`): rozpoznaje narzędzia na stronie z PageSpeed `network-requests`, reguły w `pick()`, ceny w `K` muszą się zgadzać z klockami w `_strony/automatyzacje.html`.
+- Audyt startuje sam z `?start=1&url=firma.pl` (cold maile: bez `start=1` tylko wypełnia pole).
+- Wpisy: pole `akcja:` w front matter (`makieta` / `audyt` / `automat`); bez niego decyduje klaster. Każdy nowy wpis ustawia akcję pasującą do intencji czytelnika.

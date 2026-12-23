@@ -267,5 +267,9 @@
   });
 
   var pre = new URLSearchParams(location.search).get('url');
-  if (pre) { $('auUrl').value = clean(pre); }
+  if (pre) {
+    $('auUrl').value = clean(pre).slice(0, 120);
+    /* start=1: ktoś wpisał adres już na stronie głównej albo we wpisie, więc nie każ mu klikać drugi raz */
+    if (new URLSearchParams(location.search).get('start') === '1' && /\.[a-z]{2,}/i.test(clean(pre))) audit('https://' + clean(pre).slice(0, 120));
+  }
 })();

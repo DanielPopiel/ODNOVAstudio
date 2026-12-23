@@ -7,6 +7,7 @@ lead: "Krótka odpowiedź: od 1 stycznia 2025 r. lekarz dentysta może informowa
 date: 2026-12-10
 updated: 2026-12-23
 cluster: strony
+akcja: audyt
 keywords: [reklama gabinetu stomatologicznego, reklama gabinetu dentystycznego, jak reklamować gabinet dentystyczny, marketing gabinetu stomatologicznego, czy dentysta może się reklamować, kodeks etyki lekarskiej reklama, jak pozyskać pacjentów do gabinetu stomatologicznego, strona gabinetu stomatologicznego]
 faq:
   - q: "Czy gabinet stomatologiczny może się reklamować?"

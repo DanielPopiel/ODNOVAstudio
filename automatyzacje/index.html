@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/blog/blog.css?v=5">
+<link rel="stylesheet" href="/blog/blog.css?v=6">
 <link rel="stylesheet" href="/nav.css?v=1">
 <script src="/odnova.js" defer></script>
 <script src="/nav.js?v=1" defer></script>
@@ -44,11 +44,26 @@
 <main id="tresc" class="svc">
 <div class="wrap">
 <nav class="crumbs" aria-label="Ścieżka"><a href="/">ODNOVA°studio</a> / <a href="/#oferta">Oferta</a> / <span>Automatyzacje</span></nav>
-<section class="svc-hero">
+<section class="svc-hero am-hero" id="amHero">
 <div class="svc-txt">
 <h1>Strona to dopiero początek. <em>Reszta może pracować za Ciebie.</em></h1>
-<p class="lead">Dokładam do strony rzeczy, które zbierają opinie, pilnują zapytań i przypominają klientom o wizytach. Wybierasz tylko to, czego potrzebujesz. Każdy element działa też bez nowej strony.</p>
-<p class="b"><a class="btn" href="#sprawdz">Sprawdź, co da się zautomatyzować</a></p>
+<p class="lead">Wpisz adres strony i odpowiedz na trzy pytania. Od razu zobaczysz, co warto zautomatyzować w Twojej firmie, w jakiej kolejności i za ile.</p>
+<form class="am-form" id="amForm" novalidate>
+<label class="am-url"><span>Adres strony <small>(puste, jeśli jej nie masz)</small></span><input id="amUrl" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl"></label>
+<fieldset><legend>Klienci umawiają się na konkretny termin?</legend><div class="seg">
+<label><input type="radio" name="termin" value="tak" checked><span>tak</span></label><label><input type="radio" name="termin" value="nie"><span>nie</span></label></div></fieldset>
+<fieldset><legend>Ile nowych zapytań masz w tygodniu?</legend><div class="seg">
+<label><input type="radio" name="zap" value="0"><span>do 5</span></label><label><input type="radio" name="zap" value="6" checked><span>6–20</span></label><label><input type="radio" name="zap" value="20"><span>ponad 20</span></label></div></fieldset>
+<fieldset><legend>Ile firma ma opinii w Google?</legend><div class="seg">
+<label><input type="radio" name="rev" value="0"><span>poniżej 10</span></label><label><input type="radio" name="rev" value="10" checked><span>10–49</span></label><label><input type="radio" name="rev" value="50"><span>50+</span></label></div></fieldset>
+<button class="btn" type="submit">Pokaż, co zautomatyzować</button>
+</form>
+<section class="au-run" id="amRun" aria-labelledby="amRunH" tabindex="-1" hidden>
+<h2 class="au-site" id="amRunH">Zaglądam na <span id="amSite"></span></h2>
+<div class="au-bar"><i id="amProg"></i></div>
+<ol class="au-steps"><li>Otwieram stronę na symulowanym telefonie</li><li>Szukam czatu, rezerwacji, pomiaru i opinii</li><li>Dobieram klocki do Twoich odpowiedzi</li></ol>
+<p class="hint">Trwa <span id="amSec">0 s</span>, zwykle 15–30 s. <button class="lnk" type="button" id="amStop">Przerwij i popraw</button></p>
+</section>
 <ul class="trust"><li>Bez rocznej umowy</li><li>Rezygnujesz z miesiąca na miesiąc</li><li>Działa z narzędziami, których już używasz</li></ul>
 </div>
 <figure class="feed" aria-label="Przykład: co dzieje się w firmie, gdy działają automatyzacje">
@@ -60,6 +75,32 @@
 <li><span class="ic w">!</span><div><b>Przypomnienie: 2 osoby czekają na odpowiedź</b><small>Zapytania z wczoraj, bez kontaktu od 24 h</small></div><time>16:30</time></li>
 </ol>
 </figure>
+</section>
+
+<section class="am-res" id="amRes" aria-labelledby="amTitle" tabindex="-1" hidden>
+<div class="am-top"><p id="amHost"></p><h1 id="amTitle"></h1><p class="lead" id="amSum"></p></div>
+<div class="am-cols">
+<div>
+<ol class="am-list" id="amList"></ol>
+<p class="am-cost" id="amCost"></p>
+<div class="am-few" id="amFew" hidden><p><b>Czemu klienci nie trafiają na stronę?</b> Pomiar trwa około 30 sekund. <a href="/darmowy-audyt-strony/" id="amAudit">Sprawdź za darmo, co blokuje Twoją stronę</a>.</p></div>
+<div class="am-loss" id="amLossBox"><h2>Ile kosztują Cię puste terminy?</h2>
+<p class="am-calc"><label>Nieobecności w miesiącu<input id="amN" type="number" inputmode="numeric" min="0" max="999" value="4"></label><label>Wartość wizyty (zł)<input id="amV" type="number" inputmode="numeric" min="0" max="99999" step="10" value="200"></label></p>
+<p class="am-out" aria-live="polite"><b id="amLoss"></b> <span id="amLossT"></span></p></div>
+</div>
+<div>
+<form class="ask-form am-mail" id="amMail" novalidate>
+<h2>Chcesz konkretną propozycję?</h2>
+<p>Odpiszę w ciągu 24 h: zakres, dokładna cena i termin. Bez zobowiązań.</p>
+<div class="svc-form"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Co jeszcze zajmuje Ci czas? (opcjonalnie)<input name="uwagi" type="text" maxlength="400" placeholder="np. faktury, raporty, przepisywanie danych"></label></div>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Poproś o propozycję</button>
+<p class="note">Twoje dane służą tylko do odpowiedzi. <a href="/polityka-prywatnosci.html">Polityka prywatności</a>.</p>
+</form>
+<div class="am-see" id="amSeeBox"><h2>Co widzę na Twojej stronie</h2><ul id="amSee"></ul><p class="hint" id="amSeeN"></p></div>
+</div>
+</div>
+<p class="am-again"><button class="lnk" type="button" id="amAgain">Zmień odpowiedzi albo adres</button></p>
 </section>
 
 <section class="blocks" aria-labelledby="klocki">
@@ -129,8 +170,8 @@
 
 <section class="ask" id="sprawdz" aria-labelledby="sprawdz-h">
 <div>
-<h2 id="sprawdz-h">Sprawdź, co da się zautomatyzować</h2>
-<p>Zaznacz, co Cię dotyczy. Odpiszę w ciągu 24 h z konkretną propozycją, bez zobowiązań.</p>
+<h2 id="sprawdz-h">Wiesz już, czego chcesz?</h2>
+<p>Zaznacz, co Cię dotyczy, i wyślij. Odpiszę w ciągu 24 h z konkretną propozycją, bez zobowiązań.</p>
 <p>Wolisz porozmawiać? <a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20zapyta%C4%87%20o%20automatyzacje%20w%20mojej%20firmie" target="_blank" rel="noopener">Napisz na WhatsAppie</a>.</p>
 </div>
 <form class="ask-form" id="autoForm" data-zrodlo="automatyzacje" novalidate>
@@ -182,6 +223,7 @@ f.addEventListener('submit',function(e){
 });
 })();
 </script>
+<script src="/automat.js?v=1" defer></script>
 <footer><div class="wrap">
 <p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
 <p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>

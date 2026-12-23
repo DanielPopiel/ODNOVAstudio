@@ -7,6 +7,7 @@ lead: "Krótka odpowiedź: firma budowlana najwięcej zleceń z internetu dostaj
 date: 2026-12-09
 updated: 2026-12-23
 cluster: strony
+akcja: audyt
 keywords: [marketing firmy budowlanej, reklama firmy budowlanej, jak zdobyć zlecenia budowlane, marketing dla firm remontowych, strona firmy budowlanej, wizytówka Google firma budowlana]
 faq:
   - q: "Od czego zacząć marketing firmy budowlanej?"

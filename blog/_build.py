@@ -100,7 +100,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/blog/blog.css?v=5">
+<link rel="stylesheet" href="/blog/blog.css?v=6">
 <link rel="stylesheet" href="/nav.css?v=1">
 <script src="/odnova.js" defer></script>
 <script src="/nav.js?v=1" defer></script>
@@ -129,6 +129,44 @@ CTA = f"""<aside class="cta">
 <p>Podeślij adres obecnej strony (albo nazwę firmy, jeśli strony nie masz). W 2–3 dni dostaniesz trzy klikalne warianty — na telefon i komputer. Płacisz tylko za ten, który zaakceptujesz.</p>
 <p class="b"><a class="btn" href="/#zamow">Zamów darmową makietę</a> <a class="ghost" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsAppie</a></p>
 </aside>"""
+
+
+# Akcja we wpisie zamiast samego linku. Wybór: pole `akcja:` w front matter wpisu (makieta / audyt / automat) albo wg klastra.
+AKCJA_KLASTRA = {"strony": "makieta", "google": "audyt", "marketing": "audyt", "automatyzacje": "automat"}
+_POLE = '<input class="domain" name="url" type="text" inputmode="url" autocomplete="url" aria-label="Adres Twojej strony" placeholder="twojafirma.pl" required>'
+AKCJE = {
+    "makieta": ("Zobacz swoją nową stronę, zanim zapłacisz",
+                "Podaj adres obecnej strony. W 2–3 dni dostaniesz trzy klikalne warianty na telefon i komputer. Płacisz tylko za ten, który zaakceptujesz.",
+                f'''<form class="act" action="/" method="get"><input type="hidden" name="co" value="strona">{_POLE}<button class="btn" type="submit">Zamów 3 makiety</button></form>'''),
+    "audyt": ("Sprawdź, czy Google i klienci dobrze widzą Twoją stronę",
+              "Wpisz adres. W około 30 sekund zobaczysz wynik: szybkość, telefon i Google, razem z listą rzeczy do poprawy.",
+              f'''<form class="act" action="/darmowy-audyt-strony/" method="get"><input type="hidden" name="start" value="1">{_POLE}<button class="btn" type="submit">Sprawdź stronę</button></form>'''),
+    "automat": ("Zobacz, co da się zautomatyzować w Twojej firmie",
+                "Wpisz adres strony i odpowiedz na trzy pytania. Dostaniesz kolejność i ceny, od razu na ekranie.",
+                f'''<form class="act" action="/automatyzacje/" method="get">{_POLE}<button class="btn" type="submit">Zrób analizę</button></form>'''),
+}
+
+
+def akcja(p):
+    k = p.get("akcja") or AKCJA_KLASTRA.get(p["cluster"], "makieta")
+    if k not in AKCJE:
+        raise SystemExit(f"BŁĄD wpis {p['slug']}: akcja „{k}” nie istnieje (makieta / audyt / automat)")
+    return k
+
+
+def akcja_w_tresci(p):
+    """Wstawia akcję przed trzecim H2, czyli po pierwszych konkretach, a nie na samym starcie."""
+    t, d, f = AKCJE[akcja(p)]
+    box = f'<aside class="inl"><p class="t">{t}</p><p>{d}</p>{f}</aside>\n'
+    m = list(re.finditer(r"<h2", p["html"]))
+    return p["html"] if len(m) < 4 else p["html"][:m[2].start()] + box + p["html"][m[2].start():]
+
+
+def cta_akcja(k):
+    t, d, f = AKCJE[k]
+    inne = "" if k == "makieta" else '<a href="/#zamow">Zamów 3 darmowe makiety nowej strony</a> albo '
+    return (f'<aside class="cta"><p class="t">{t}</p><p>{d}</p>{f}'
+            f'<p class="note">{inne}<a href="{WA}" target="_blank" rel="noopener">{"n" if inne else "N"}apisz na WhatsAppie</a>.</p></aside>')
 
 
 def render_post(p, posts):
@@ -169,10 +207,10 @@ def render_post(p, posts):
 <p class="meta">Daniel Popiel · <time datetime="{p['date'].isoformat()}">{pl_date(p['date'])}</time>{upd} · {p['minutes']} min czytania</p>
 {'<nav class="toc" aria-label="Spis treści"><p>W tym wpisie</p><ol>' + toc + '</ol></nav>' if len(p['toc']) > 2 else ''}
 <article class="prose">
-{p['html']}
+{akcja_w_tresci(p)}
 </article>
 {faq_html}
-{CTA}
+{cta_akcja(akcja(p))}
 {rel_html}
 </div>
 </main>
@@ -424,7 +462,7 @@ def render_audyt():
         faq_ld,
     ]
     ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
-          '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js?v=4" defer></script>')
+          '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js?v=5" defer></script>')
     body = (USLUGI / "audyt.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
     return head("Darmowy audyt strony internetowej w 60 sekund | ODNOVA Studio",
                 "Sprawdź za darmo swoją stronę: szybkość na telefonie, wersja mobilna, SEO i wizytówka Google. Wynik od razu, plan poprawek na e-mail.",

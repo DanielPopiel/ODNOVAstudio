@@ -81,6 +81,16 @@ form.order label{display:grid;gap:6px;font-size:.875rem;color:var(--muted)}
 form.order input{min-height:54px;padding:0 18px;border-radius:14px;border:1px solid #D9D9D2;background:var(--panel);color:#0E0F14;font:500 1.03rem var(--body);transition:border-color .2s}
 form.order input:focus{outline:none;border-color:var(--accent)}
 form.order input::placeholder{color:#8C8DA0}
+/* wybór potrzeby nad formularzem: nowa strona / Google (audyt) / automatyzacje */
+.co{display:grid;grid-template-columns:repeat(3,auto);margin:0 0 4px;padding:4px;border:1px solid #D9D9D2;border-radius:16px;background:#EFEFEA}
+.co-q{margin:0 0 -4px;font-size:.875rem;color:var(--muted)}
+form.order .co label{display:block;position:relative;cursor:pointer}
+form.order .co input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.co span{display:grid;place-items:center;min-height:44px;padding:4px 10px;border-radius:12px;font:600 .92rem/1.2 var(--body);color:#33354A;text-align:center;transition:background .25s,color .25s,box-shadow .25s}
+.co label:hover span{color:#0E0F14}.co input:checked+span{background:#fff;color:#0E0F14;box-shadow:0 1px 2px rgba(14,15,20,.12),0 6px 16px -10px rgba(14,15,20,.35)}
+.co input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+#coMail[hidden]{display:none}#coMail[hidden]+.btn{flex:1 1 100%}
+@media (max-width:420px){.co span{font-size:.84rem;padding:4px 6px}}
 .row2{display:flex;flex-wrap:wrap;gap:12px}
 .row2 label{flex:1 1 200px}
 .row2 .btn{flex:1 1 180px;align-self:end;min-height:54px;white-space:nowrap;padding:0 16px}
@@ -538,7 +548,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </style>
 </head>
 <body>
-<script>try{if(sessionStorage.getItem("odnIntro")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash)document.documentElement.classList.add("no-intro");else document.documentElement.classList.add("intro-on")}catch(e){document.documentElement.classList.add("no-intro")}</script>
+<script>try{if(sessionStorage.getItem("odnIntro")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||/[?&](co|url)=/.test(location.search))document.documentElement.classList.add("no-intro");else document.documentElement.classList.add("intro-on")}catch(e){document.documentElement.classList.add("no-intro")}</script>
 <div id="intro" aria-hidden="true"></div>
 
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -561,10 +571,12 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="wrap">
 <div class="hero-text">
 <h1 class="float"><span class="w wi" style="--i:0">Zobacz</span> <span class="w wi" style="--i:1">swoją</span> <span class="w wi" style="--i:2">nową</span> <span class="w wi" style="--i:3">stronę,</span> <em class="w wi" style="--i:4">zanim</em> <em class="w wi" style="--i:5">zapłacisz.</em></h1>
-<p class="lead rv" style="--d:.3s">Wpisz adres obecnej strony. W 2–3 dni dostaniesz trzy klikalne warianty — z Twoimi treściami, na telefon i komputer.</p>
+<p class="lead rv" id="coLead" style="--d:.3s">Wpisz adres obecnej strony. W 2–3 dni dostaniesz trzy klikalne warianty — z Twoimi treściami, na telefon i komputer.</p>
 <form class="order rv" id="zamow" style="--d:.4s" action="mailto:kontakt@odnovastudio.com" method="get">
+<p class="co-q" id="coQ">Czego teraz potrzebujesz?</p>
+<div class="co" role="radiogroup" aria-labelledby="coQ"><label><input type="radio" name="co" value="strona" checked><span>Nowej strony</span></label><label><input type="radio" name="co" value="google"><span>Klientów z Google</span></label><label><input type="radio" name="co" value="automat"><span>Mniej ręcznej pracy</span></label></div>
 <label>Adres Twojej strony<input class="domain" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl" required></label>
-<div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Przygotuj 3 warianty</button></div>
+<div class="row2"><label id="coMail">E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Przygotuj 3 warianty</button></div>
 <p class="note">Nie spodoba się żaden — nic nie płacisz.</p>
 </form>
 <ul class="trust rv" style="--d:.5s" aria-label="W skrócie"><li><b>4</b> wdrożone strony w ostatnim miesiącu</li><li><b>2–3 dni</b> do pierwszych makiet</li><li><b>0 zł</b> zaliczki</li></ul>
@@ -1514,8 +1526,23 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     var slug=dom.replace(/^www\./i,'').replace(/\.[a-z]+$/i,'').replace(/[^a-z0-9ąćęłńóśźż]+/gi,'-').toLowerCase()||'twojakancelaria';
     d.querySelectorAll('.slug').forEach(function(e){e.textContent=slug});d.querySelectorAll('.domain-out').forEach(function(e){e.textContent=dom});
   })});
+  /* hero: „Czego potrzebujesz?” podmienia opis i przycisk; adres w linku (?co=google, ?url=firma.pl) ustawia wybór z góry */
+  (function(){var f=d.getElementById('zamow'),L=d.getElementById('coLead'),M=d.getElementById('coMail');if(!f||!L)return;
+    var em=M.querySelector('input'),u=f.querySelector('input.domain'),bt=f.querySelector('button'),nt=f.querySelector('.note');
+    var T={strona:[L.textContent,bt.textContent,nt.textContent],
+      google:['Wpisz adres strony. W około 30 sekund zobaczysz, co przeszkadza jej w Google i na telefonie, razem z listą poprawek.','Sprawdź stronę za darmo','Wynik od razu na ekranie, bez podawania e-maila.'],
+      automat:['Wpisz adres strony i odpowiedz na trzy pytania. Od razu zobaczysz, co warto zautomatyzować, w jakiej kolejności i za ile.','Zobacz, co zautomatyzować','Nie masz strony? Zostaw pole puste.']};
+    function set(k){if(f.classList.contains('sent'))return;var t=T[k]||T.strona,x=k!=='strona'&&T[k];
+      if(x)f.dataset.co=k;else delete f.dataset.co;L.textContent=t[0];bt.textContent=t[1];nt.textContent=t[2];M.hidden=em.disabled=!!x;u.required=k!=='automat'}
+    f.querySelectorAll('[name=co]').forEach(function(r){r.addEventListener('change',function(){set(r.value)})});
+    var q=new URLSearchParams(location.search),k=q.get('co'),v=q.get('url');
+    if(k&&T[k]){f.querySelector('[name=co][value='+k+']').checked=true;set(k)}
+    if(v){u.value=clean(v).slice(0,120);u.dispatchEvent(new Event('input'));if(!k||k==='strona')setTimeout(function(){f.scrollIntoView({block:'center'});em.focus({preventScroll:true})},900)}
+    addEventListener('pageshow',function(){var c=f.querySelector('[name=co]:checked');c&&set(c.value)});
+  })();
   d.querySelectorAll('form.order').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
-    var v=clean(f.querySelector('input.domain').value);if(!v){f.querySelector('input.domain').focus();return}
+    var v=clean(f.querySelector('input.domain').value);if(!v&&f.dataset.co!=='automat'){f.querySelector('input.domain').focus();return}
+    if(f.dataset.co){window.ODNOVA&&ODNOVA.track('wybor_hero',{co:f.dataset.co});location.href=f.dataset.co==='google'?'/darmowy-audyt-strony/?start=1&url='+encodeURIComponent(v):'/automatyzacje/'+(v?'?url='+encodeURIComponent(v):'');return}
     var em=f.querySelector('input[type=email]'),btn=f.querySelector('button'),note=f.querySelector('.note');
     if(em&&!em.value){em.focus();em.reportValidity&&em.reportValidity();return}
     var mail='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Makieta dla '+v)+'&body='+encodeURIComponent('Dzień dobry,\n\nproszę o trzy warianty nowej strony dla: '+v+'\n\n');

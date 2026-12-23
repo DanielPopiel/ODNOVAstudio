@@ -7,6 +7,7 @@ lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, m
 date: 2026-12-07
 updated: 2026-12-23
 cluster: strony
+akcja: audyt
 keywords: [reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
 faq:
   - q: "Czy zakaz reklamy adwokatów nadal obowiązuje?"
