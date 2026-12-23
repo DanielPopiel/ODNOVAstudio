@@ -1,3 +1,4 @@
+# UWAGA (23.12.2026): do maili z makietami używaj nowego wzoru – jarvis/narzedzia/mail_obrazki.py (osobna grafika każdej wersji).
 # Grafika podglądu do maila (laptop + telefon + QR), wklejana w treść maila pod linkiem.
 # Wzór: Knap-Druk 8.12.2026 (Daniel: „fajnie to wyszło”, robić tak w każdym mailu z podglądem).
 #
