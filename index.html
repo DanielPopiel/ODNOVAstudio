@@ -484,78 +484,81 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
 #stage .browser,#stage .phone{cursor:pointer}
 /* „Nudna robota robi się sama”: pięć kafelków z animowanymi scenkami. JS dokłada klasy s1, s2… w rytmie z data-t; bez JS i przy ograniczonym ruchu widać stan końcowy. */
-.ax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
-.ax-t{position:relative;grid-column:span 4;display:flex;flex-direction:column;min-width:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(14,15,20,.08);color:var(--muted);text-decoration:none;transition:box-shadow .45s}
-.ax-t:nth-child(1){grid-column:span 7}.ax-t:nth-child(2){grid-column:span 5}
-.ax-t:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (hover:hover){.ax-t:hover{box-shadow:0 0 0 1px rgba(14,15,20,.1),0 34px 60px -36px rgba(14,15,20,.4)}.ax-t:hover h3 svg{transform:translateX(4px)}}
-.ax-v{position:relative;height:290px;padding:24px;overflow:hidden;font:500 .8rem/1.4 var(--body);color:#33354A;user-select:none}
-.ax-t:nth-child(n+3) .ax-v{height:262px}
-.ax-x{flex:1;display:flex;flex-direction:column;padding:22px 24px 24px}
-.ax-x h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 1.22rem/1.25 var(--display);color:#0E0F14}.ax-x h3 svg{flex:none;color:var(--accent);transition:transform .3s}
-.ax-x p{margin:0;font-size:.97rem;line-height:1.55}.ax-x small{display:block;margin-top:auto;padding-top:12px;font-size:.88rem;font-weight:600;color:#0E0F14}
+.ax{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:20px 28px;align-items:stretch}
+html:not(.js) .ax{display:block}html:not(.js) .ax-tabs{display:none}html:not(.js) .ax-t+.ax-t{margin-top:18px}
+.ax-tabs{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.ax-tabs button{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:44px;padding:10px 20px;border:0;border-radius:18px;background:none;text-align:left;cursor:pointer;color:#55576A;font:400 .97rem/1.4 var(--body);transition:background .3s,box-shadow .3s}
+.ax-tabs b{font:600 1.22rem/1.25 var(--display);color:#0E0F14}
+.ax-tabs button[aria-selected=true]{background:#fff;box-shadow:0 0 0 1px rgba(14,15,20,.08),0 20px 34px -26px rgba(14,15,20,.45)}.ax-tabs button[aria-selected=true] b{color:var(--accent)}
+@media (hover:hover){.ax-tabs button:hover:not([aria-selected=true]){background:rgba(14,15,20,.045)}}
+.ax-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ax-stage{display:grid;min-width:0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(14,15,20,.08)}
+.js .ax-t{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}.js .ax-t.on{visibility:visible;opacity:1;transition:opacity .35s}
+.ax-t{display:flex;flex-direction:column;min-width:0;background:#fff;color:#4A4C5E}
+.ax-v{position:relative;height:356px;padding:28px max(28px,calc(50% - 330px));overflow:hidden;font:500 .95rem/1.4 var(--body);color:#33354A;user-select:none}
+.ax-x{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:end;padding:24px 28px 26px}
+.ax-x h3{grid-column:1/-1;margin:0;font:600 1.4rem/1.25 var(--display);color:#0E0F14}
+.ax-x p{margin:0;max-width:56ch;font-size:1.02rem;line-height:1.55;align-self:start}
+.ax-x div{text-align:right;white-space:nowrap}.ax-x small{display:block;font-size:.95rem;font-weight:600;color:#0E0F14}
+.ax-x a,.ax-x a:hover{display:inline-flex;align-items:center;min-height:44px;color:#4326C9;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .ax-v *{box-sizing:border-box}.ax-v b{font-weight:600;color:#0E0F14}
 .ax-v .e{transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),max-height .6s cubic-bezier(.2,.8,.2,1),margin .6s,padding .6s,background .4s,color .4s,border-color .4s}
 .ax-ok{display:inline-flex;align-items:center;gap:5px;color:#0B7A5A;font-weight:600}
-/* 1. maile (ciemny) */
-.ax-m{background:#0E0F14;color:#B9BAC8}.ax-m .ax-x h3,.ax-m .ax-x small{color:#fff}.ax-m .ax-x h3 svg{color:#8FE9CF}
-.ax-m .ax-v{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;color:#B9BAC8}.ax-m .ax-v b{color:#fff}
-.ax-in{display:grid;align-content:start;gap:7px}
-.ax-in>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;max-height:60px;padding:8px 13px;border-radius:13px;background:#1A1B23;overflow:hidden}
-.ax-in p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem}
-.ax-in i{grid-row:1/3;grid-column:2;padding:4px 9px;border-radius:99px;font:600 .72rem var(--body);font-style:normal}
-.ax-in .q{background:#8FE9CF;color:#06382B}.ax-in .f{background:#B9A8FF;color:#21145E}.ax-in .z{background:#FFD58A;color:#4A3000}.ax-in .r{background:#2C2D38;color:#A5A6B5}
-.ax-re{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:16px;background:#fff;color:#33354A}.ax-m .ax-re b{color:#0E0F14}
-.ax-re p{margin:8px 0 14px;min-height:7.6em;font-size:.84rem;line-height:1.5}
-.ax-re span{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:99px;background:#0E0F14;color:#fff;font-weight:600}
+/* 1. maile */
+.ax-m .ax-v{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:center;background:#ECEEF5}
+.ax-in{display:grid;align-content:start;gap:8px}
+.ax-in>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center;max-height:68px;padding:10px 14px;border-radius:14px;background:#fff;overflow:hidden}
+.ax-in p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88rem;color:#55576A}
+.ax-in i{grid-row:1/3;grid-column:2;padding:4px 10px;border-radius:99px;font:600 .78rem var(--body);font-style:normal}
+.ax-in .q{background:#D5F4E8;color:#06513D}.ax-in .f{background:#E6E0FF;color:#3A22A8}.ax-in .z{background:#FFE6B8;color:#5C3C00}.ax-in .r{background:#E9EAF0;color:#55576A}
+.ax-re{display:flex;flex-direction:column;align-items:flex-start;padding:18px;border-radius:18px;background:#fff;box-shadow:0 22px 40px -28px rgba(14,15,20,.55)}
+.ax-re p{margin:8px 0 14px;min-height:9em;font-size:.94rem;line-height:1.5}
+.ax-re span{margin-top:auto;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:99px;background:#0E0F14;color:#fff;font-weight:600}
 .ax-re span u{text-decoration:none}.ax-re .y{display:none}
 .js .ax-m:not(.s1) .n,.js .ax-m:not(.s1) .n i{max-height:0;padding-block:0;margin-bottom:-8px;opacity:0;transform:translateY(-14px)}
 .js .ax-m:not(.s2) .q,.js .ax-m:not(.s3) .f,.js .ax-m:not(.s4) .r,.js .ax-m:not(.s4) .z{opacity:0;transform:scale(.7)}
-.js .ax-m.s4 .ad{opacity:.38}.js .ax-m:not(.s5) .ax-re{opacity:0;transform:translateY(16px)}
+.js .ax-m:not(.s5) .ax-re{opacity:0;transform:translateY(16px)}
+.ax-m.s4 .ad,html:not(.js) .ax-m .ad{background:#F5F6FA}.ax-m.s4 .ad b,html:not(.js) .ax-m .ad b{color:#6A6C7D}
 .ax-m.s7 .ax-re span,html:not(.js) .ax-m .ax-re span{background:#0B7A5A}.ax-m.s7 .ax-re .x,html:not(.js) .ax-m .ax-re .x{display:none}.ax-m.s7 .ax-re .y,html:not(.js) .ax-m .ax-re .y{display:inline}
 /* 2. zapytania */
-.ax-c .ax-v{background:linear-gradient(180deg,#ECE8FF,#F6F4FF)}
-.ax-src{display:flex;justify-content:space-between;gap:8px}.ax-src span{flex:1;padding:9px 6px;border-radius:12px;background:#fff;text-align:center;font-weight:600;color:#33354A;box-shadow:0 1px 0 rgba(14,15,20,.06)}
-.ax-c svg.w{display:block;width:100%;height:40px;color:#C9BEF7}.ax-c svg.w path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .4s}
-.ax-li{padding:6px 14px;border-radius:16px;background:#fff;box-shadow:0 18px 30px -22px rgba(64,40,160,.5)}
-.ax-li div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;border-top:1px solid #EFEDF8}.ax-li div:first-child{border:0}
-.ax-li em{font-style:normal;padding:4px 10px;border-radius:99px;background:#F0ECFF;color:#5136D6;font-weight:600;font-size:.74rem}
+.ax-c .ax-v{background:#EFECFF}
+.ax-src{display:flex;justify-content:space-between;gap:10px}.ax-src span{flex:1;padding:11px 6px;border-radius:13px;background:#fff;text-align:center;font-weight:600;color:#33354A}
+.ax-c svg.w{display:block;width:100%;height:46px;color:#C9BEF7}.ax-c svg.w path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .4s}
+.ax-li{padding:6px 18px;border-radius:18px;background:#fff;box-shadow:0 22px 36px -26px rgba(64,40,160,.5)}
+.ax-li div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;border-top:1px solid #EFEDF8;font-size:1rem}.ax-li div:first-child{border:0}
+.ax-li em{font-style:normal;padding:5px 12px;border-radius:99px;background:#F0ECFF;color:#5136D6;font-weight:600;font-size:.84rem}
 .js .ax-c:not(.s1) .l1,.js .ax-c:not(.s2) .l2,.js .ax-c:not(.s3) .l3{opacity:0;transform:translateY(-12px)}
 .ax-c.s1:not(.s2) .a1,.ax-c.s2:not(.s3) .a2,.ax-c.s3:not(.s4) .a3{background:#6E4DFF;color:#fff}.ax-c.s1:not(.s2) .p1,.ax-c.s2:not(.s3) .p2,.ax-c.s3:not(.s4) .p3{stroke:#6E4DFF}
 .ax-c.s4 .l1 em,html:not(.js) .ax-c .l1 em{background:#E0F5EC;color:#0B7A5A}.ax-li em u{text-decoration:none}.ax-li em .y{display:none}.ax-c.s4 .l1 .x,html:not(.js) .ax-c .l1 .x{display:none}.ax-c.s4 .l1 .y,html:not(.js) .ax-c .l1 .y{display:inline}
 /* 3. faktury */
-.ax-f .ax-v{background:#E6F0FA;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}
-.ax-doc{position:relative;height:148px;padding:14px 12px;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 18px 30px -20px rgba(18,48,79,.5)}
-.ax-doc s{display:block;height:6px;margin:0 0 9px;border-radius:3px;background:#DCE4EC}.ax-doc s:nth-child(1){width:46%;background:#12304F;margin-bottom:16px}.ax-doc s:nth-child(3){width:70%}.ax-doc s:nth-child(5){width:55%}.ax-doc s:nth-child(6){width:40%;margin:18px 0 0 auto;height:9px;background:#3F9FD8}
-.ax-doc::after{content:"";position:absolute;left:0;right:0;top:-46px;height:44px;border-bottom:2px solid #3F9FD8;background:linear-gradient(180deg,rgba(63,159,216,0),rgba(63,159,216,.24))}
-.ax-f.s1 .ax-doc::after{transform:translateY(196px);transition:transform 1.7s cubic-bezier(.5,0,.4,1)}
-.ax-fi{display:grid;gap:7px;margin:0}.ax-fi div{display:flex;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid #CBDCEB}.ax-fi b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ax-fo{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 14px;border-radius:13px;background:#fff;white-space:nowrap}
+.ax-f .ax-v{background:#E6F0FA;display:grid;grid-template-columns:150px 1fr;gap:18px 34px;align-content:center;align-items:center}
+.ax-doc{position:relative;height:204px;padding:20px 17px;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 22px 36px -24px rgba(18,48,79,.5)}
+.ax-doc s{display:block;height:8px;margin:0 0 12px;border-radius:4px;background:#DCE4EC}.ax-doc s:nth-child(1){width:46%;background:#12304F;margin-bottom:24px}.ax-doc s:nth-child(3){width:70%}.ax-doc s:nth-child(5){width:55%}.ax-doc s:nth-child(6){width:40%;margin:22px 0 0 auto;background:#12304F}
+.ax-doc::after{content:"";position:absolute;left:0;right:0;top:-62px;height:60px;border-bottom:2px solid #3F9FD8;background:linear-gradient(180deg,rgba(63,159,216,0),rgba(63,159,216,.24))}
+.ax-f.s1 .ax-doc::after{transform:translateY(272px);transition:transform 1.7s cubic-bezier(.5,0,.4,1)}
+.ax-fi{display:grid;gap:14px;font-size:1.05rem}.ax-fi div{display:flex;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid #CBDCEB}.ax-fi b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ax-fo{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 18px;border-radius:15px;background:#fff;white-space:nowrap}
 .js .ax-f:not(.s2) .d1,.js .ax-f:not(.s3) .d2,.js .ax-f:not(.s4) .d3{opacity:0;transform:translateX(-14px)}.js .ax-f:not(.s5) .ax-fo{opacity:0;transform:translateY(14px)}
 /* 4. czat */
-.ax-h .ax-v{background:#E2F5EE;display:flex;flex-direction:column;gap:8px}
-.ax-h .tm{align-self:center;font-size:.76rem;color:#4C6B61}
-.ax-h .ax-v p{margin:0;max-width:84%;padding:9px 13px;border-radius:16px;font-size:.86rem}.ax-h .me{align-self:flex-end;background:#0B7A5A;color:#fff;border-bottom-right-radius:5px}.ax-h .bo{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
-.ax-dots{display:none;gap:4px;padding:12px 14px!important}.ax-dots i{width:6px;height:6px;border-radius:50%;background:#7FA697;animation:axd 1s infinite}.ax-dots i:nth-child(2){animation-delay:.15s}.ax-dots i:nth-child(3){animation-delay:.3s}
-@keyframes axd{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
-.js .ax-h:not(.s1) .h1,.js .ax-h:not(.s3) .h2,.js .ax-h:not(.s4) .h3,.js .ax-h:not(.s5) .h4{opacity:0;transform:translateY(12px)}
-.js .ax-h.s2:not(.s3) .ax-dots{display:flex;position:absolute;left:24px;top:92px}
+.ax-h .ax-v{background:#E2F5EE;display:flex;flex-direction:column;justify-content:center;gap:10px;padding-inline:max(28px,calc(50% - 240px))}
+.ax-h .tm{align-self:center;font-size:.86rem;color:#3F5C53}
+.ax-h .ax-v p{margin:0;max-width:84%;padding:12px 17px;border-radius:19px;font-size:1rem}.ax-h .me{align-self:flex-end;background:#0B7A5A;color:#fff;border-bottom-right-radius:5px}.ax-h .bo{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}
+.js .ax-h:not(.s1) .h1,.js .ax-h:not(.s2) .h2,.js .ax-h:not(.s3) .h3,.js .ax-h:not(.s4) .h4{opacity:0;transform:translateY(12px)}
 /* 5. wizyty */
-.ax-w .ax-v{background:#FFF1DC}
-.ax-day{display:grid;gap:8px}.ax-day>div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px;font-variant-numeric:tabular-nums;color:#7A5B22;font-weight:600}
-.ax-day p{position:relative;margin:0;height:46px;border-radius:13px;background:#fff;overflow:hidden;color:#33354A;font-weight:500}
-.ax-day p>span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 14px}
+.ax-w .ax-v{background:#FFF1DC;display:flex;flex-direction:column;justify-content:center}
+.ax-day{display:grid;gap:10px}.ax-day>div{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;font-variant-numeric:tabular-nums;color:#6F511B;font-weight:600}
+.ax-day p{position:relative;margin:0;height:56px;border-radius:15px;background:#fff;overflow:hidden;color:#33354A;font-weight:500}
+.ax-day p>span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 18px}
 .ax-w .no{color:#A8431F;font-weight:600}.ax-w .in{background:#E7F6EE}
-.ax-st{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:11px 14px;border-radius:13px;background:#0E0F14;color:#fff}.ax-st b{color:#FFC94D;letter-spacing:2px;font-size:.95rem}
-.ax-st svg{display:block}
+.ax-st{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:14px 18px;border-radius:15px;background:#0E0F14;color:#fff}.ax-st b{color:#FFC94D;letter-spacing:2px;font-size:1.05rem}
 .js .ax-w:not(.s1) .ok1,.js .ax-w:not(.s2) .ok3,.js .ax-w:not(.s3) .no{opacity:0}.js .ax-w:not(.s4) .in{transform:translateY(105%)}.js .ax-w:not(.s5) .ax-st{opacity:0;transform:translateY(14px)}
-.ax-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:32px}
-.ax-b .btn{min-height:54px;padding:0 26px}.ax-p{min-height:44px;padding:0;border:0;background:none;color:var(--soft);font:500 .92rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:1100px) and (min-width:761px){.ax-t,.ax-t:nth-child(2){grid-column:span 6}.ax-t:nth-child(1){grid-column:1/-1}}
-@media (max-width:760px){.ax{display:flex;gap:14px;margin:0 -24px;padding:2px 24px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.ax::-webkit-scrollbar{display:none}
-.ax-t{flex:0 0 86%;scroll-snap-align:center}.ax-v,.ax-t:nth-child(n+3) .ax-v{height:300px;padding:20px}.ax-m .ax-v{display:block}.ax-in>div:nth-child(n+4){display:none!important}.ax-m .ax-re{position:absolute;left:20px;right:20px;bottom:18px;padding:13px 14px;box-shadow:0 -20px 40px 10px #0E0F14}.ax-re p{min-height:4.6em;margin:4px 0 10px}
-.ax-b{justify-content:center;margin-top:12px}}
-@media (prefers-reduced-motion:reduce){.ax-v .e,.ax-t *{transition:none!important;animation:none!important}.ax-p{display:none}}
+.ax-b{margin-top:30px;text-align:center}.ax-b .btn{min-height:54px;padding:0 26px}
+@media (max-width:1000px){.ax{grid-template-columns:minmax(0,1fr)}.ax-tabs{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}.ax-tabs button{flex:0 0 auto;padding:8px 18px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px rgba(14,15,20,.12)}.ax-tabs span{display:none}.ax-tabs b{font-size:1rem}
+.ax-tabs button[aria-selected=true]{background:#0E0F14;box-shadow:none}.ax-tabs button[aria-selected=true] b{color:#fff}}
+@media (max-width:620px){.ax-v,.ax-h .ax-v{height:330px;padding:20px 18px}.ax-x{display:block;padding:20px 20px 14px}.ax-x p{margin:8px 0 12px}.ax-x div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;text-align:left}
+.ax-m .ax-v{display:block}.ax-in>div:nth-child(n+4){display:none}.ax-in>div{padding:8px 13px}.ax-m .ax-re{position:absolute;left:18px;right:18px;bottom:16px;padding:14px 16px}.ax-re p{min-height:6em;margin:4px 0 10px;font-size:.9rem}.ax-in>div{transition:opacity .4s}.js .ax-m.s5 .ax-in>div:nth-child(n+2),html:not(.js) .ax-in>div:nth-child(n+2){opacity:0}.ax-m .ax-re{bottom:auto;top:92px}
+.ax-f .ax-v{grid-template-columns:104px 1fr;gap:16px 18px}.ax-doc{height:176px;padding:16px 13px}.ax-fi{font-size:.95rem}.ax-src span{font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){.ax-v .e,.ax-t,.ax-t *,.ax-doc::after{transition:none!important;animation:none!important}}
 /* „W czym Ci pomóc?”: jedna lista usług, każdy wiersz prowadzi do swojej akcji */
 .help{list-style:none;margin:0;padding:0;border-top:1px solid #D9D9D2}
 .help li{border-bottom:1px solid #D9D9D2}
@@ -731,15 +734,24 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <section class="block" id="automaty">
 <div class="wrap">
 <p class="eyebrow rv ctr">Automatyzacje</p>
-<div class="head rv"><h2 class="wave">Nudna robota robi się sama</h2><p>Maile, zapytania, faktury i terminy. Podłączam to do programów, których już używasz, także bez nowej strony.</p></div>
+<div class="head rv"><h2 class="wave">Nudna robota robi się sama</h2><p>Wybierz, co zabiera Ci najwięcej czasu. Podłączam to do programów, których już używasz, także bez nowej strony.</p></div>
 <div class="ax rv" id="ax">
-<a class="ax-t ax-m" href="/automatyzacje/#na-zamowienie" data-t="700,1500,2000,2500,3300,3700,7400"><div class="ax-v" aria-hidden="true"><div class="ax-in"><div class="n e"><b>Marek Zieliński</b><p>Ile kosztuje remont łazienki?</p><i class="q e">Zapytanie</i></div><div><b>Hurtownia Płytek</b><p>Faktura za grudzień w załączniku</p><i class="f e">Faktura</i></div><div class="ad e"><b>Newsletter</b><p>Ostatnia szansa! Rabat tylko dziś</p><i class="r e">Reklama</i></div><div><b>Biuro rachunkowe</b><p>Proszę o wyciąg do piątku</p><i class="z e">Na piątek</i></div></div><div class="ax-re e"><b>Gotowa odpowiedź</b><p data-type="Dzień dobry, Panie Marku. Chętnie przyjadę na wycenę. Mam wolny czwartek o 10:00 albo piątek o 14:00. Który termin Panu pasuje?">Dzień dobry, Panie Marku. Chętnie przyjadę na wycenę. Mam wolny czwartek o 10:00 albo piątek o 14:00. Który termin Panu pasuje?</p><span class="e"><u class="x">Zatwierdź i wyślij</u><u class="y">Wysłane</u></span></div></div><div class="ax-x"><h3>Maile czytają się same <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>System rozpoznaje, co przyszło, odkłada reklamy i pisze odpowiedź. Ty tylko zatwierdzasz.</p><small>wycena po bezpłatnej rozmowie</small></div></a>
-<a class="ax-t ax-c" href="/automatyzacje/#zapytania" data-t="700,1900,3100,4700"><div class="ax-v" aria-hidden="true"><div class="ax-src"><span class="a1 e">Formularz</span><span class="a2 e">WhatsApp</span><span class="a3 e">Facebook</span></div><svg class="w" viewBox="0 0 300 40" preserveAspectRatio="none"><path class="p1" d="M50 0C50 26 150 14 150 40"/><path class="p2" d="M150 0V40"/><path class="p3" d="M250 0C250 26 150 14 150 40"/></svg><div class="ax-li"><div class="l1 e"><b>Marek, łazienka</b><em class="e"><u class="x">Nowe</u><u class="y">Oddzwonione</u></em></div><div class="l2 e"><b>Ola, dach 120 m²</b><em>Nowe</em></div><div class="l3 e"><b>Piotr, elewacja</b><em>Nowe</em></div></div></div><div class="ax-x"><h3>Prosty CRM <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>Zapytania z każdego miejsca na jednej liście. Po 24 godzinach przypomina, do kogo oddzwonić.</p><small>od 49 zł / mies.</small></div></a>
-<a class="ax-t ax-f" href="/automatyzacje/#na-zamowienie" data-t="600,1200,1600,2000,3200"><div class="ax-v" aria-hidden="true"><div class="ax-doc"><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="ax-fi"><div class="d1 e">Numer<b>FV 12/2026</b></div><div class="d2 e">Kwota<b>1 230,00 zł</b></div><div class="d3 e">Termin<b>14 dni</b></div></div><div class="ax-fo e"><span class="ax-ok"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>W programie</span><span>pilnuje terminu</span></div></div><div class="ax-x"><h3>Faktury i KSeF <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>Dane z faktury same trafiają do programu, a system pilnuje terminów i przypomina o płatności.</p><small>wycena po bezpłatnej rozmowie</small></div></a>
-<a class="ax-t ax-h" href="/automatyzacje/#asystent" data-t="600,1500,2900,4300,5300"><div class="ax-v" aria-hidden="true"><span class="tm">sobota, 23:14</span><p class="me h1 e">Macie wolny termin w poniedziałek?</p><p class="bo ax-dots"><i></i><i></i><i></i></p><p class="bo h2 e">Tak, o 10:00 i o 12:30. Która godzina pasuje?</p><p class="me h3 e">10:00</p><p class="bo h4 e"><span class="ax-ok"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zapisane, do zobaczenia</span></p></div><div class="ax-x"><h3>Czat, który odpowiada <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>Zna Twoją ofertę i cennik. Odpowiada też w nocy i zostawia Ci numer klienta.</p><small>od 59 zł / mies.</small></div></a>
-<a class="ax-t ax-w" href="/automatyzacje/#wizyty" data-t="700,1300,2300,3500,5000"><div class="ax-v" aria-hidden="true"><div class="ax-day"><div>9:00<p><span>Ola<em class="ax-ok ok1 e" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>potwierdza</em></span></p></div><div>10:00<p><span>Marek<em class="no e" style="font-style:normal">odwołuje</em></span><span class="in e"><b>Ewa z listy</b><em class="ax-ok" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>zajęte</em></span></p></div><div>11:00<p><span>Piotr<em class="ax-ok ok3 e" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>potwierdza</em></span></p></div></div><div class="ax-st e"><span>Nowa opinia w Google</span><svg width="88" height="16" viewBox="0 0 88 16" fill="#FFC94D" aria-hidden="true"><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(0 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(18 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(36 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(54 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(72 0)"/></svg></div></div><div class="ax-x"><h3>Rezerwacje i SMS-y <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><p>Klient potwierdza wizytę SMS-em. Gdy odwoła, termin dostaje następna osoba.</p><small>od 79 zł / mies.</small></div></a>
+<div class="ax-tabs" role="tablist" aria-label="Co można zautomatyzować">
+<button type="button" role="tab" id="axt-m" aria-controls="axp-m" aria-selected="true"><b>Maile</b><span>odpowiedź gotowa do wysłania</span></button>
+<button type="button" role="tab" id="axt-c" aria-controls="axp-c" aria-selected="false" tabindex="-1"><b>Klienci</b><span>wszyscy na jednej liście</span></button>
+<button type="button" role="tab" id="axt-f" aria-controls="axp-f" aria-selected="false" tabindex="-1"><b>Faktury</b><span>dane same w programie i KSeF</span></button>
+<button type="button" role="tab" id="axt-h" aria-controls="axp-h" aria-selected="false" tabindex="-1"><b>Czat</b><span>odpowiada też w nocy</span></button>
+<button type="button" role="tab" id="axt-w" aria-controls="axp-w" aria-selected="false" tabindex="-1"><b>Wizyty</b><span>mniej pustych terminów</span></button>
 </div>
-<div class="ax-b rv"><a class="btn btn-acc" href="/automatyzacje/">Sprawdź, co zautomatyzować u Ciebie</a><button class="ax-p" type="button" id="axP" aria-pressed="false">Zatrzymaj animacje</button></div>
+<div class="ax-stage">
+<div class="ax-t ax-m on" role="tabpanel" id="axp-m" aria-labelledby="axt-m" data-t="500,1000,1300,1700,2200,2400,4900"><div class="ax-v" aria-hidden="true"><div class="ax-in"><div class="n e"><b>Marek Zieliński</b><p>Ile kosztuje remont łazienki?</p><i class="q e">Zapytanie</i></div><div><b>Hurtownia Płytek</b><p>Faktura za grudzień w załączniku</p><i class="f e">Faktura</i></div><div class="ad e"><b>Newsletter</b><p>Ostatnia szansa! Rabat tylko dziś</p><i class="r e">Reklama</i></div><div><b>Biuro rachunkowe</b><p>Proszę o wyciąg do piątku</p><i class="z e">Na piątek</i></div></div><div class="ax-re e"><b>Gotowa odpowiedź</b><p data-type="Dzień dobry, Panie Marku. Chętnie przyjadę na wycenę. Mam wolny czwartek o 10:00 albo piątek o 14:00. Który termin Panu pasuje?">Dzień dobry, Panie Marku. Chętnie przyjadę na wycenę. Mam wolny czwartek o 10:00 albo piątek o 14:00. Który termin Panu pasuje?</p><span class="e"><u class="x">Zatwierdź i wyślij</u><u class="y">Wysłane</u></span></div></div><div class="ax-x"><h3>Maile czytają się same</h3><p>System rozpoznaje, co przyszło, odkłada reklamy i pisze odpowiedź. Ty tylko zatwierdzasz.</p><div><small>wycena po bezpłatnej rozmowie</small><a href="/automatyzacje/#na-zamowienie">Zobacz, jak to działa</a></div></div></div>
+<div class="ax-t ax-c" role="tabpanel" id="axp-c" aria-labelledby="axt-c" data-t="500,1500,2500,3900"><div class="ax-v" aria-hidden="true"><div class="ax-src"><span class="a1 e">Formularz</span><span class="a2 e">WhatsApp</span><span class="a3 e">Facebook</span></div><svg class="w" viewBox="0 0 300 40" preserveAspectRatio="none"><path class="p1" d="M50 0C50 26 150 14 150 40"/><path class="p2" d="M150 0V40"/><path class="p3" d="M250 0C250 26 150 14 150 40"/></svg><div class="ax-li"><div class="l1 e"><b>Marek, łazienka</b><em class="e"><u class="x">Nowe</u><u class="y">Oddzwonione</u></em></div><div class="l2 e"><b>Ola, dach 120 m²</b><em>Nowe</em></div><div class="l3 e"><b>Piotr, elewacja</b><em>Nowe</em></div></div></div><div class="ax-x"><h3>Żadne zapytanie nie zginie</h3><p>Formularz, WhatsApp i Facebook na jednej liście. Po 24 godzinach przypomina, do kogo oddzwonić. Fachowo to prosty CRM.</p><div><small>od 49 zł / mies.</small><a href="/automatyzacje/#zapytania">Zobacz, jak to działa</a></div></div></div>
+<div class="ax-t ax-f" role="tabpanel" id="axp-f" aria-labelledby="axt-f" data-t="400,900,1300,1700,2700"><div class="ax-v" aria-hidden="true"><div class="ax-doc"><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="ax-fi"><div class="d1 e">Numer<b>FV 12/2026</b></div><div class="d2 e">Kwota<b>1 230,00 zł</b></div><div class="d3 e">Termin<b>14 dni</b></div></div><div class="ax-fo e"><span class="ax-ok"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>W programie</span><span>pilnuje terminu</span></div></div><div class="ax-x"><h3>Faktury i KSeF bez przepisywania</h3><p>Dane z faktury same trafiają do programu, a system pilnuje terminów i przypomina o płatności.</p><div><small>wycena po bezpłatnej rozmowie</small><a href="/automatyzacje/#na-zamowienie">Zobacz, jak to działa</a></div></div></div>
+<div class="ax-t ax-h" role="tabpanel" id="axp-h" aria-labelledby="axt-h" data-t="400,1600,2900,3900"><div class="ax-v" aria-hidden="true"><span class="tm">sobota, 23:14</span><p class="me h1 e">Macie wolny termin w poniedziałek?</p><p class="bo h2 e">Tak, o 10:00 i o 12:30. Która godzina pasuje?</p><p class="me h3 e">10:00</p><p class="bo h4 e"><span class="ax-ok"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Zapisane, do zobaczenia</span></p></div><div class="ax-x"><h3>Czat, który odpowiada za Ciebie</h3><p>Zna Twoją ofertę i cennik. Odpowiada też w nocy i zostawia Ci numer klienta.</p><div><small>od 59 zł / mies.</small><a href="/automatyzacje/#asystent">Zobacz, jak to działa</a></div></div></div>
+<div class="ax-t ax-w" role="tabpanel" id="axp-w" aria-labelledby="axt-w" data-t="500,900,1700,2800,4100"><div class="ax-v" aria-hidden="true"><div class="ax-day"><div>9:00<p><span>Ola<em class="ax-ok ok1 e" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>potwierdza</em></span></p></div><div>10:00<p><span>Marek<em class="no e" style="font-style:normal">odwołuje</em></span><span class="in e"><b>Ewa z listy</b><em class="ax-ok" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>zajęte</em></span></p></div><div>11:00<p><span>Piotr<em class="ax-ok ok3 e" style="font-style:normal"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>potwierdza</em></span></p></div></div><div class="ax-st e"><span>Nowa opinia w Google</span><svg width="88" height="16" viewBox="0 0 88 16" fill="#FFC94D" aria-hidden="true"><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(0 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(18 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(36 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(54 0)"/><path d="M8 1.6l1.95 4.1 4.45.55-3.3 3.1.87 4.45L8 11.6l-3.97 2.2.87-4.45-3.3-3.1 4.45-.55z" transform="translate(72 0)"/></svg></div></div><div class="ax-x"><h3>Rezerwacje i SMS-y</h3><p>Klient potwierdza wizytę SMS‑em. Gdy odwoła, termin dostaje następna osoba.</p><div><small>od 79 zł / mies.</small><a href="/automatyzacje/#wizyty">Zobacz, jak to działa</a></div></div></div>
+</div>
+</div>
+<div class="ax-b rv"><a class="btn btn-acc" href="/automatyzacje/">Sprawdź, co zautomatyzować u Ciebie</a></div>
 </div>
 </section>
 
@@ -1661,19 +1673,20 @@ function f(){var past=scrollY>(hero?hero.offsetHeight*.55:400);var on=past&&!foo
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(mn)new MutationObserver(f).observe(mn,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']});f()})();
 </script>
 <script>
-/* kafelki automatyzacji: data-t = czasy (ms) dokładania klas s1, s2…; po ostatnim kroku pauza i od nowa. Działają tylko, gdy je widać. */
+/* automatyzacje: lista + jedna scena. data-t = czasy (ms) dokładania klas s1, s2… Animacja gra raz, po wybraniu, i zostaje na gotowym wyniku. */
 (function(){
-var W=document.getElementById('ax');if(!W)return;var T=[].slice.call(W.children),K=['s1','s2','s3','s4','s5','s6','s7'],off=false;
-function full(t){K.forEach(function(k){t.classList.add(k)})}
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){T.forEach(full);return}
-function stop(t){(t._t||[]).forEach(clearTimeout);t._t=[];clearInterval(t._i)}
-function type(t){var p=t.querySelector('[data-type]');if(!p)return;var s=p.dataset.type,n=0;clearInterval(t._i);p.textContent='';t._i=setInterval(function(){n+=2;p.textContent=s.slice(0,n);if(n>=s.length)clearInterval(t._i)},48)}
-function run(t){stop(t);if(off||!t._v)return;t.classList.remove.apply(t.classList,K);var a=t.dataset.t.split(',').map(Number),p=t.querySelector('[data-type]');if(p)p.textContent='';
-  a.forEach(function(ms,i){t._t.push(setTimeout(function(){t.classList.add(K[i]);if(i===5)type(t)},ms))});
-  t._t.push(setTimeout(function(){run(t)},a[a.length-1]+3600))}
-var io=new IntersectionObserver(function(e){e.forEach(function(x){var t=x.target,v=x.isIntersecting;if(v===t._v)return;t._v=v;if(v)t._t=[setTimeout(function(){run(t)},T.indexOf(t)*260)];else stop(t)})},{threshold:.35});
-T.forEach(function(t){io.observe(t)});
-document.getElementById('axP').addEventListener('click',function(){off=!off;this.setAttribute('aria-pressed',off);this.textContent=off?'Włącz animacje':'Zatrzymaj animacje';T.forEach(function(t){if(off){stop(t);var p=t.querySelector('[data-type]');if(p)p.textContent=p.dataset.type;full(t)}else run(t)})});
+var W=document.getElementById('ax');if(!W)return;var B=[].slice.call(W.querySelectorAll('[role=tab]')),T=[].slice.call(W.querySelectorAll('.ax-t')),K=['s1','s2','s3','s4','s5','s6','s7'],q=[],iv,cur=0,seen=false;
+var still=!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stop(){q.forEach(clearTimeout);q=[];clearInterval(iv)}
+function play(){stop();var t=T[cur],p=t.querySelector('[data-type]');
+  if(still){K.forEach(function(k){t.classList.add(k)});return}
+  t.classList.remove.apply(t.classList,K);if(p)p.textContent='';if(!seen)return;
+  t.dataset.t.split(',').forEach(function(ms,i){q.push(setTimeout(function(){t.classList.add(K[i]);
+    if(p&&i===5){var s=p.dataset.type,n=0;iv=setInterval(function(){n+=3;p.textContent=s.slice(0,n);if(n>=s.length)clearInterval(iv)},48)}},+ms))})}
+function pick(i,f){cur=i;B.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});T.forEach(function(t,j){t.classList.toggle('on',j===i)});if(f)B[i].focus();play()}
+B.forEach(function(b,i){b.addEventListener('click',function(){seen=true;pick(i)});b.addEventListener('keydown',function(e){var k=e.key,n=B.length,j=k==='ArrowDown'||k==='ArrowRight'?(i+1)%n:k==='ArrowUp'||k==='ArrowLeft'?(i+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;if(j<0)return;e.preventDefault();seen=true;pick(j,true)})});
+play();if(still)return;
+var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();if(!seen){seen=true;play()}}},{threshold:.45});io.observe(W.querySelector('.ax-stage'));
 })();
 </script>
 </body>
