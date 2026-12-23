@@ -1,0 +1,6 @@
+// spokojny ruch: zdjęcie w hero lekko rośnie, treść wyłania się raz, małe stopy w rogu „idą” razem z przewijaniem
+(function(){var d=document,h=d.querySelector('.hero'),k=d.querySelector('.kroki'),t=0,o=[].slice.call(d.querySelectorAll('.odk'));
+function f(){t=0;var y=scrollY;if(y<innerHeight*1.2)h.style.setProperty('--p',Math.min(1,y/innerHeight).toFixed(3));k&&k.classList.toggle('b',Math.floor(y/220)%2===1)}
+addEventListener('scroll',function(){t||(t=requestAnimationFrame(f))},{passive:true});f();
+if(!('IntersectionObserver'in window)){o.forEach(function(x){x.classList.add('in')});return}
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});o.forEach(function(x){io.observe(x)})})();

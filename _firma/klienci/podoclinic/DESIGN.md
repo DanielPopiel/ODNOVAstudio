@@ -46,6 +46,14 @@ Uwaga: „Kamienie” nie najgorsza, ale porozrzucana, bez składu i ładu; zrob
 - Wnioski: jeden motyw na całą stronę (Integrated: jedno zdjęcie stóp i jedno zdanie); wejście przez objaw, nie nazwę zabiegu (Tia „Symptoms we treat”); nagłówek stoi z lewej, treść w liniach z prawej (Dębski); bardzo duży, krótki nagłówek (Leandra Isler); 2 kolory na ekran. Odstrasza: Anderson (5 kolorów, dużo kształtów, wyskakujące okna).
 - Zmiany: usunięte kolorowe plamy-zabiegi, zdjęcia w obłych kształtach, kafle cennika w 4 kolorach, brąz i khaki. Zostaje jeden motyw: stopa w hero + ta sama stopa przy liście zabiegów podświetla palce / śródstopie / piętę. Siatka 4 + 8 kolumn wszędzie, promień 20 px, kolory szałwia + oliwka.
 
+## Runda 5: W7 i W8 według dwóch inspiracji Daniela (23.12.2026)
+Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekty przy przewijaniu); chce dwóch wersji „pod podologię”.
+- W7 „Dobre ręce” (wzór: Integrated Podiatry): zdjęcie na cały ekran z dużym szeryfowym napisem, potem jedna myśl na środku, dalej pary zdjęcie + tekst, cennik w rozwijanych grupach. Kroje: Gilda Display + Instrument Sans (tylko przyciski). Tło #ecedea. Zdjęcia stonowane filtrem (saturate .4–.62), w menu tylko telefon i „Menu”, małe stopy w rogu „idą” przy przewijaniu.
+- W8 „Głębia” (wzór: Leandra Isler): Host Grotesk, tło khaki #ebe7d3, oliwka #676c58, ciemny #2f3327. Ruch 3D: bryła śladu stopy (16 warstw SVG) obraca się przy przewijaniu i od kursora; zdjęcie podnosi się z pochylonej karty na cały ekran; słowa akapitu zapalają się po kolei; zabiegi jako karuzela w głąb (na telefonie zwykła lista z wjazdem); wielkie hasło w trzech rzędach; kafle z plusem.
+- Na telefonie i przy „ogranicz ruch” sceny przypięte są wyłączone, zostaje lekki wjazd. Bez JS wszystko widoczne.
+- Zdjęcia tylko prawdziwe (Natalii). Do decyzji: czy dorobić w Gemini spokojne zdjęcia stóp w stylu studyjnym (wtedy W7 będzie bliżej wzoru).
+- Odrzucony krój: Rosarivo (zepsute polskie znaki).
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
