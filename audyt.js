@@ -68,14 +68,20 @@
   function sec(ms) { return (ms / 1000).toFixed(1).replace('.', ','); }
   function track(n, p) { if (window.ODNOVA) ODNOVA.track(n, p); }
 
-  function show(el) { [run, res, fail].forEach(function (x) { x.hidden = x !== el; }); }
+  /* Jeden widok naraz: formularz → pomiar → wynik albo błąd. Pomiar pojawia się w miejscu formularza. */
+  function show(el) { [form, run, res, fail].forEach(function (x) { x.hidden = x !== el; }); }
+  function backToForm(empty) {
+    show(form); if (empty) $('auUrl').value = '';
+    $('auUrl').focus({ preventScroll: true }); if (!empty) $('auUrl').select();
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 
   function progress() {
     var t0 = Date.now(), steps = run.querySelectorAll('li');
     clearInterval(timer);
     timer = setInterval(function () {
       var s = (Date.now() - t0) / 1000, p = Math.min(95, 100 * (1 - Math.exp(-s / 16)));
-      $('auProg').style.transform = 'scaleX(' + p / 100 + ')';
+      $('auProg').style.transform = 'scaleX(' + p / 100 + ')'; $('auSec').textContent = Math.floor(s) + ' s';
       var k = s < 3 ? 0 : s < 14 ? 1 : s < 24 ? 2 : 3;
       steps.forEach(function (li, i) { li.className = i < k ? 'done' : i === k ? 'now' : ''; });
     }, 300);
@@ -174,6 +180,7 @@
 
   function audit(url) {
     show(run); $('auSite').textContent = url.replace(/^https?:\/\//, ''); progress();
+    run.focus({ preventScroll: true }); run.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     var q = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&locale=pl&url=' + encodeURIComponent(url) +
       ['performance', 'seo', 'accessibility', 'best-practices'].map(function (c) { return '&category=' + c; }).join('') + (PSI_KEY ? '&key=' + PSI_KEY : '');
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctl && ctl.abort(); }, 90000);
@@ -209,7 +216,8 @@
   $('auUrl').addEventListener('input', function () { this.setCustomValidity(''); });
   form.querySelectorAll('[name=gbp]').forEach(function (i) { i.addEventListener('change', function () { $('auRev').disabled = form.querySelector('[name=gbp]:checked').value !== 'tak'; }); });
   $('auRev').disabled = true;
-  $('auAgain').addEventListener('click', function () { res.hidden = true; $('auUrl').value = ''; $('auUrl').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('auAgain').addEventListener('click', function () { backToForm(true); });
+  $('auEdit').addEventListener('click', function () { backToForm(false); });
   $('auRetry').addEventListener('click', function () { audit(last.url); });
   $('auPrint').addEventListener('click', function () { track('audyt_pdf'); window.print(); });
 

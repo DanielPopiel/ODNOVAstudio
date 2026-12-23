@@ -33,16 +33,16 @@
 <p class="hint">Pomiar robi Google PageSpeed na symulowanym telefonie, tak jak ocenia Twoją stronę wyszukiwarka. Nic nie instaluję i nic nie zmieniam na stronie.</p>
 </form>
 
-<section class="au-run" id="auRun" hidden aria-live="polite">
-<p class="au-site" id="auSite"></p>
+<section class="au-run" id="auRun" hidden tabindex="-1" aria-labelledby="auRunH">
+<h2 class="au-site" id="auRunH">Sprawdzam <span id="auSite"></span></h2>
+<div class="au-bar"><i id="auProg"></i></div>
 <ol class="au-steps">
 <li data-s="0">Łączę się ze stroną</li>
 <li data-s="1">Ładuję ją jak telefon na zwykłym LTE</li>
 <li data-s="2">Sprawdzam, co widzi Google</li>
 <li data-s="3">Liczę wynik i szukam rzeczy do poprawy</li>
 </ol>
-<div class="au-bar"><i id="auProg"></i></div>
-<p class="hint">Zwykle 20–40 sekund. Wolne strony mierzą się dłużej, co już coś mówi.</p>
+<p class="hint">Trwa <span id="auSec">0 s</span>, zwykle 20–40 s. Nie zamykaj tej karty, wynik pojawi się tutaj.</p>
 </section>
 
 <section class="au-res" id="auRes" hidden>
@@ -92,7 +92,7 @@
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 <p class="note"></p>
 </form>
-<p class="b"><button class="ghost" type="button" id="auRetry">Spróbuj jeszcze raz</button></p>
+<p class="b"><button class="ghost" type="button" id="auRetry">Spróbuj jeszcze raz</button> <button class="ghost" type="button" id="auEdit">Popraw adres</button></p>
 </section>
 
 <section class="au-what">

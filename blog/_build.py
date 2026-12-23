@@ -432,7 +432,7 @@ def render_audyt():
         faq_ld,
     ]
     ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
-          '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js?v=3" defer></script>')
+          '\n<link rel="preconnect" href="https://www.googleapis.com">\n<script src="/audyt.js?v=4" defer></script>')
     body = (USLUGI / "audyt.html").read_text(encoding="utf-8").replace("__FAQ__", faq_html + CTA)
     return head("Darmowy audyt strony internetowej w 60 sekund | ODNOVA Studio",
                 "Sprawdź za darmo swoją stronę: szybkość na telefonie, wersja mobilna, SEO i wizytówka Google. Wynik od razu, plan poprawek na e-mail.",
