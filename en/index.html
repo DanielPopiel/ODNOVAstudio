@@ -502,59 +502,29 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 .zoom{margin-top:88px;scroll-margin-top:100px}.zoom h3{margin:0 0 28px;text-align:center;font:700 clamp(1.4rem,2.6vw,1.95rem)/1.2 var(--display);letter-spacing:-.015em;color:#0E0F14;text-wrap:balance}
 @media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}.help-l{justify-content:center}.zoom{margin-top:64px}}
 @media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
-/* „Jedna firma. Trzy różne strony.”: harmonijka, aktywna strona w całości, pozostałe jako wąskie pasy (skrypt: „harmonijka”) */
+/* „Krok 2”: trzy prawdziwe wersje strony Olimpia Fitness. Aktywna w całości i sama się przewija, pozostałe jako wąskie pasy (skrypt: „harmonijka”) */
 .tri{--n:104px;--g:12px;--w:calc(100% - 2*(var(--n) + var(--g)));display:flex;gap:var(--g);container-type:inline-size}
 .tri>div{flex:0 0 var(--n);min-width:0;transition:flex-basis .9s cubic-bezier(.65,0,.15,1)}
 .tri>.on{flex-basis:var(--w)}
-.tri-p{position:relative;height:calc((100cqw - 232px)*.6);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(14,15,20,.1);transition:box-shadow .6s}
-.tri .on .tri-p{box-shadow:0 40px 70px -40px rgba(14,15,20,.5)}
-.tri-p button{position:absolute;inset:0;z-index:5;width:100%;border:0;border-radius:18px;background:none;box-shadow:inset 0 0 0 1px rgba(14,15,20,.12);cursor:pointer}.tri .on button{cursor:default}
-.tri-p button:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.tri-p{position:relative;display:block;height:calc((100cqw - 232px)*.6);border-radius:18px;overflow:hidden;background:#17181D;box-shadow:0 0 0 1px rgba(14,15,20,.1);transition:box-shadow .6s}
+.tri .on .tri-p{box-shadow:0 0 0 1px rgba(14,15,20,.1),0 40px 70px -40px rgba(14,15,20,.55)}
+.tri-p:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .tri-s{position:absolute;top:0;bottom:0;left:50%;width:calc(100cqw - 232px);margin-left:calc(var(--off)*(100cqw - 232px));container-type:size;transition:left .9s cubic-bezier(.65,0,.15,1),margin .9s cubic-bezier(.65,0,.15,1)}
 .tri .on .tri-s{left:0;margin-left:0}
-.tri-s>div{position:absolute;inset:0;overflow:hidden;text-align:left;user-select:none}.tri-s p{margin:0;max-width:none}.tri-s img{display:block;object-fit:cover;object-position:50% 60%}
-.tri-c{margin:16px 0 0;font-size:.95rem;line-height:1.45;color:var(--soft);white-space:nowrap}.tri-c b{display:block;font:600 1.05rem var(--display);color:var(--soft);transition:color .4s}.tri-c span{opacity:0;transition:opacity .4s}
-.tri .on .tri-c b{color:#0E0F14}.tri .on .tri-c span{opacity:1;transition-delay:.45s}
-.tri-m{margin:30px auto 0;max-width:62ch;text-align:center;font-size:.92rem;line-height:1.65;color:var(--soft)}.tri-m a{color:var(--accent)}
-/* 1. Spokojna */
-.sa{background:#FBFAF6;color:#23211C;font-family:'Brygada 1918',Georgia,serif}
-.sa-n{position:absolute;left:5cqw;right:5cqw;top:3.4cqw;display:flex;justify-content:space-between;align-items:baseline;z-index:1}
-.sa-n b{font-weight:600;font-size:2.6cqw}.sa-n span{font:500 1.45cqw 'Inter',sans-serif;color:#6B675D;word-spacing:1.4cqw}
-.sa-t{position:absolute;left:5cqw;top:16cqw;width:41cqw}.sa-h{font-size:5.6cqw;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;color:#23211C}
-.sa-p{padding-top:2.4cqw;font-size:1.95cqw;line-height:1.5;color:#5C584E}
-.sa-b{display:inline-block;margin-top:3cqw;padding-bottom:.5cqw;border-bottom:.18cqw solid currentColor;font-size:1.95cqw;font-weight:600;color:#7A4B1E}
-.sa img{position:absolute;right:5cqw;top:11cqw;width:42cqw;height:49cqw}
-/* 2. Odważna */
-.sb{background:#0D0D0C;color:#fff;font-family:'Sofia Sans Extra Condensed',Impact,sans-serif}
-.sb img{position:absolute;inset:0;width:100%;height:100%}
-.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.6),rgba(8,8,8,.1) 32%,rgba(8,8,8,.62) 66%,rgba(8,8,8,.88))}
-.sb>:not(img){z-index:1}
-.sb-n{position:absolute;left:4cqw;right:4cqw;top:3cqw;display:flex;justify-content:space-between;align-items:center;font:600 1.5cqw 'Inter',sans-serif;word-spacing:1.4cqw}
-.sb-n i{font-style:normal;word-spacing:0;padding:1.2cqw 2.1cqw;background:#FFC42E;color:#0D0D0C}
-.sb-t{position:absolute;left:4cqw;right:4cqw;bottom:3.4cqw}.sb-h{padding-bottom:2.4cqw;font-size:5.2cqw;line-height:1;font-weight:700;color:#FFC42E}
-.sb-big{display:block;font-size:var(--big);font-weight:900;line-height:.84;text-transform:uppercase;white-space:nowrap}
-/* 3. Przyjazna */
-.sc{display:flex;flex-direction:column;padding:3cqw 4cqw 0;background:#CFE1F5;color:#12304F;font-family:'Gabarito',system-ui,sans-serif}
-.sc-n{flex:none;display:flex;justify-content:space-between;align-items:center}
-.sc-n b{font-weight:800;font-size:2.6cqw}.sc-n span{font-weight:500;font-size:1.65cqw;word-spacing:1.4cqw}
-.sc-t{flex:none;margin:3.2cqw 0 2.8cqw;display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;align-items:end}
-.sc-h{font-size:5.6cqw;line-height:1.02;font-weight:700;letter-spacing:-.02em;color:#12304F}.sc-p{font-size:1.85cqw;line-height:1.45;color:#12304F}
-.sc-i{flex:1;min-height:0;border-radius:4cqw 4cqw 0 0;overflow:hidden}.sc-i img{width:100%;height:100%}
-.sc-c{position:absolute;right:7cqw;bottom:4cqw;padding:2.2cqw;border-radius:2.6cqw;background:#fff;color:#1B1B1B;box-shadow:0 1.6cqw 4cqw -1.4cqw rgba(0,0,0,.4)}
-.sc-c p{font-size:1.95cqw;font-weight:700;color:#1B1B1B}.sc-c div{display:flex;gap:.8cqw;margin-top:1.4cqw}
-.sc-c i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:1.3cqw;background:#F1F0EC;font-style:normal;font-size:1.55cqw;font-weight:600}.sc-c .d{background:#12304F;color:#fff}
+.tri-s img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.65,0,.15,1)}
+.tri.go .on img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s cubic-bezier(.45,.05,.4,.95) 1.3s}
+.tri-c{display:flex;justify-content:space-between;gap:20px;margin:16px 0 0;font-size:.95rem;line-height:1.45;color:var(--soft);white-space:nowrap}
+.tri-c b{display:block;font:600 1.05rem var(--display);color:var(--soft);transition:color .4s}.tri-c span,.tri-c a{opacity:0;transition:opacity .4s}.tri-c a{align-self:center;color:var(--accent);font-weight:500;visibility:hidden}
+.tri .on .tri-c b{color:#0E0F14}.tri .on .tri-c :is(span,a){opacity:1;visibility:visible;transition-delay:.45s}
+.tri-m{margin:30px auto 0;max-width:62ch;text-align:center;line-height:1.65;color:var(--muted)}
 @media (max-width:760px){
-.tri{container-type:normal;gap:14px;margin:0 -24px;padding:0 24px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.tri::-webkit-scrollbar{display:none}
-.tri>div,.tri>.on{flex:0 0 82%;scroll-snap-align:center;transition:none}
-.tri-p{height:auto;aspect-ratio:4/5;box-shadow:0 24px 40px -28px rgba(14,15,20,.5)!important}.tri-p button{display:none}
-.tri-s,.tri .on .tri-s{left:0;margin-left:0;width:100%;transition:none}
-.tri-c{white-space:normal}.tri-c b{color:#0E0F14}.tri-c span{opacity:1}.tri-m{margin-top:0}
-.sa-n span,.sb-n span,.sc-n span{display:none}.sa-n{top:5cqw}.sa-n b,.sc-n b{font-size:5.4cqw}
-.sa-t{top:18cqw;width:88cqw}.sa-h{font-size:10.4cqw}.sa-p,.sa-b{font-size:4.3cqw}.sa img{left:0;right:0;top:auto;bottom:0;width:100%;height:54cqw}
-.sb-n{justify-content:flex-end;top:4cqw;font-size:3.6cqw}.sb-n i{padding:2.6cqw 4cqw}.sb-h{font-size:10cqw}.sb-t{bottom:5cqw}.sb-big{font-size:var(--bigm)}
-.sc{padding:5cqw 6cqw 0}.sc-t{margin:7cqw 0 6cqw;grid-template-columns:1fr;gap:3cqw}.sc-h{font-size:10cqw}.sc-p{font-size:4.2cqw}.sc-i{border-radius:7cqw 7cqw 0 0}
-.sc-c{right:10cqw;bottom:7cqw;padding:4cqw;border-radius:5cqw}.sc-c p{font-size:4.4cqw}.sc-c i{width:9cqw;height:9cqw;border-radius:2.6cqw;font-size:3.4cqw}.sc-c div{gap:1.6cqw;margin-top:2.6cqw}}
-@media (prefers-reduced-motion:reduce){.tri>div,.tri-s,.tri-c span{transition:none}}
+.tri{container-type:normal;gap:14px;margin:0 -24px;padding:2px 24px 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.tri::-webkit-scrollbar{display:none}
+.tri>div,.tri>.on{flex:0 0 80%;scroll-snap-align:center;transition:none}
+.tri-p{height:auto;aspect-ratio:4/5.6;box-shadow:0 0 0 1px rgba(14,15,20,.1),0 24px 40px -28px rgba(14,15,20,.55)!important}
+.tri-s,.tri .on .tri-s{left:0;margin-left:0;width:100%;transition:none}.tri.go .on:not(.sw) img{transform:none}
+.tri .sw img{transform:translateY(calc(-100% + 100cqh));transition:transform 9s cubic-bezier(.45,.05,.4,.95) 1.3s}
+.tri-c{white-space:normal}.tri-c b{color:#0E0F14}.tri-c span,.tri-c a{opacity:1;visibility:visible}.tri-c a{white-space:nowrap}.tri-m{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.tri>div,.tri-s,.tri-c :is(span,a){transition:none}.tri img{transform:none!important;transition:none!important}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "413acd6c7a474e03884ec30fd05763a9"}'></script>
 </head>
@@ -698,20 +668,20 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="flow-line" aria-hidden="true"><i id="flowFill"></i></div>
 <ol class="steps">
 <li class="rv"><span class="num">1</span><div class="vis v-link" aria-hidden="true"><div class="url"><span class="lock"></span><span class="typed">yourcompany.com</span><span class="caret"></span></div><div class="send">Send</div></div><p class="when">DAY 0</p><h3>You send a link</h3><p>Your website address or Google Business profile.</p></li>
-<li class="rv" style="--d:.1s"><span class="num">2</span><div class="vis v-vars" aria-hidden="true"><img src="/nowa/img/kanc-w1-t.jpg" alt=""><img src="/nowa/img/kanc-w2-t.jpg" alt=""><img src="/nowa/img/kanc-w3-t.jpg" alt=""></div><p class="when">DAY 2–3</p><h3>3 versions</h3><p>Your page with the mockups and QR codes for your phone.</p></li>
+<li class="rv" style="--d:.1s"><span class="num">2</span><div class="vis v-vars" aria-hidden="true"><img src="/nowa/img/trzy-1t.webp" alt=""><img src="/nowa/img/trzy-2t.webp" alt=""><img src="/nowa/img/trzy-3t.webp" alt=""></div><p class="when">DAY 2–3</p><h3>3 versions</h3><p>Your page with the mockups and QR codes for your phone.</p></li>
 <li class="rv" style="--d:.2s"><span class="num">3</span><div class="vis v-talk" aria-hidden="true"><div class="b you">Bigger logo?</div><div class="b me">Done ✓</div><div class="b you">Add a team photo</div></div><p class="when">NEXT DAYS</p><h3>Refinement</h3><p>Changes based on your feedback, with no limit on rounds.</p></li>
 <li class="rv" style="--d:.3s"><span class="num">4</span><div class="vis v-live" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>yourcompany.com</span></div><div class="pg"><span class="dot"></span>Website live<small>+ Google Business profile</small></div></div><p class="when">START</p><h3>You pay, we go live</h3><p>The site on your domain, your Google profile set up.</p></li>
 </ol>
 </div>
 <p class="flow-note rv">You can say “no, thank you” at any stage — the mockups cost you nothing.</p>
 <div class="zoom" id="warianty">
-<h3 class="rv">A closer look at step 2: one company, three different websites</h3>
+<h3 class="rv">A closer look at step 2: one club, three different websites</h3>
 <div class="tri rv" id="tri">
-<div class=on><div class="tri-p"><button type="button" aria-label="Show version: Calm" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sa-t"><p class="sa-h">A home starts with a&nbsp;conversation</p><p class="sa-p">House building, from foundations to keys.</p><span class="sa-b">Get a quote</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Calm</b><span>plenty of light, a classic typeface</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Show version: Bold" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Projects Services Contact</span><i>Get a quote</i></div><div class="sb-t"><p class="sb-h">We build it to the end</p><b class="sb-big" style="--big:18.3cqw;--bigm:18.4cqw">Nowak Homes</b></div></div></div></div><p class="tri-c"><b>Bold</b><span>full-screen photo, huge name</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Show version: Friendly" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sc-t"><p class="sc-h">Your home,<br>step by step</p><p class="sc-p">House building, from foundations to keys.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Get a quote</p><div><i>Mo</i><i>Tu</i><i class=d>We</i><i>Th</i><i>Fr</i></div></div></div></div></div><p class="tri-c"><b>Friendly</b><span>colour and booking at hand</span></p></div>
+<div class=on><a class="tri-p" href="/p/olimpia-fitness-w1/" target="_blank" rel="noopener" aria-label="Olimpia Fitness website version: Classic"><span class="tri-s" style="--off:-.5"><picture><source media="(max-width:760px)" srcset="/nowa/img/trzy-1m.webp"><img src="/nowa/img/trzy-1d.webp" alt="" width="1200" height="2880" loading="lazy" decoding="async"></picture></span></a><div class="tri-c"><div><b>Classic</b><span>warm photo, gold and cream</span></div><a href="/p/olimpia-fitness-w1/" target="_blank" rel="noopener" tabindex="-1">Open ↗</a></div></div>
+<div><a class="tri-p" href="/p/olimpia-fitness-w2/" target="_blank" rel="noopener" aria-label="Olimpia Fitness website version: Practical"><span class="tri-s" style="--off:-.76"><picture><source media="(max-width:760px)" srcset="/nowa/img/trzy-2m.webp"><img src="/nowa/img/trzy-2d.webp" alt="" width="1200" height="2880" loading="lazy" decoding="async"></picture></span></a><div class="tri-c"><div><b>Practical</b><span>light, opening hours right at the top</span></div><a href="/p/olimpia-fitness-w2/" target="_blank" rel="noopener" tabindex="-1">Open ↗</a></div></div>
+<div><a class="tri-p" href="/p/olimpia-fitness-w3/" target="_blank" rel="noopener" aria-label="Olimpia Fitness website version: Strong"><span class="tri-s" style="--off:-.53"><picture><source media="(max-width:760px)" srcset="/nowa/img/trzy-3m.webp"><img src="/nowa/img/trzy-3d.webp" alt="" width="1200" height="2880" loading="lazy" decoding="async"></picture></span></a><div class="tri-c"><div><b>Strong</b><span>black and yellow, chosen by the club</span></div><a href="/p/olimpia-fitness-w3/" target="_blank" rel="noopener" tabindex="-1">Open ↗</a></div></div>
 </div>
-<p class="tri-m rv">A sample company. Yours are designed from scratch, from your photos and copy. Want to click around? See three full versions for a law firm (in Polish): <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maxims</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Paper</a> and <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Agreement</a>.</p>
+<p class="tri-m rv">Olimpia Fitness Club, Warsaw. They got several versions and chose the black and yellow one. Click to open and explore each in full (in Polish).</p>
 </div>
 </div>
 </section>
@@ -1631,19 +1601,20 @@ function f(){var past=scrollY>(hero?hero.offsetHeight*.55:400);var on=past&&!foo
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(mn)new MutationObserver(f).observe(mn,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']});f()})();
 </script>
 <script>
-/* harmonijka „Jedna firma. Trzy różne strony.”: sama pokazuje kolejne wersje, dopóki ktoś nie najedzie lub nie kliknie. Kroje pobierane z podzbiorem liter (text=), więc po zmianie tekstu podmień też adresy. */
+/* harmonijka „krok 2”: klik w wąski pas rozwija wersję, klik w rozwiniętą otwiera stronę. Sama pokazuje kolejne, dopóki ktoś nie najedzie lub nie kliknie. */
 (function(){
 var W=document.getElementById('tri');if(!W)return;
-var P=[].slice.call(W.children),B=P.map(function(p){return p.querySelector('button')}),cur=0,tm=0,auto=true,vis=false,wide=matchMedia('(min-width:761px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches;
-function go(i){if(i===cur)return;cur=i;P.forEach(function(p,j){p.classList.toggle('on',j===i);B[j].setAttribute('aria-pressed',j===i)})}
-function tick(){clearTimeout(tm);if(auto&&vis&&!rm&&wide.matches)tm=setTimeout(function(){go((cur+1)%3);tick()},3800)}
+var P=[].slice.call(W.children),A=P.map(function(p){return p.querySelector('.tri-p')}),cur=0,tm=0,auto=true,vis=false,wide=matchMedia('(min-width:761px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches,at=0;
+function go(i){if(i===cur)return;cur=i;at=Date.now();P.forEach(function(p,j){p.classList.toggle('on',j===i)})}
+function tick(){clearTimeout(tm);if(auto&&vis&&!rm&&wide.matches)tm=setTimeout(function(){go((cur+1)%3);tick()},10800)}
 function stop(){auto=false;clearTimeout(tm)}
-B.forEach(function(b,i){var h=0;b.addEventListener('click',function(){stop();go(i)});b.addEventListener('focus',function(){if(b.matches(':focus-visible')){stop();go(i)}});
-  if(fine){b.addEventListener('mouseenter',function(){stop();h=setTimeout(function(){go(i)},90)});b.addEventListener('mouseleave',function(){clearTimeout(h)})}});
-function fonts(){['https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;600&text=%20%2C.AGHNabcdefghiklmnoqrstuvwy&display=swap','https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&text=%20AEHKMNOSWabdehiklmnostuw&display=swap','https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&text=%20%2C.CFGHMNPSTWYabcdefghijklmnopqrstuvwy&display=swap'].forEach(function(u){var l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)})}
-if(!('IntersectionObserver' in window)){fonts();return}
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fonts();o.disconnect()}},{rootMargin:'800px'}).observe(W);
-new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?tick():clearTimeout(tm)},{threshold:.45}).observe(W);
+A.forEach(function(a,i){var h=0;
+  a.addEventListener('click',function(e){if(wide.matches&&(i!==cur||Date.now()-at<450)){e.preventDefault();stop();go(i)}});
+  a.addEventListener('focus',function(){if(a.matches(':focus-visible')){stop();go(i)}});
+  if(fine){a.addEventListener('mouseenter',function(){stop();h=setTimeout(function(){go(i)},90)});a.addEventListener('mouseleave',function(){clearTimeout(h)})}});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis){W.classList.add('go');tick()}else clearTimeout(tm)},{threshold:.45}).observe(W);
+/* telefon: przewija się ta wersja, którą widać */
+if('IntersectionObserver' in window&&!wide.matches){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('sw');io.unobserve(x.target)}})},{threshold:.7});P.forEach(function(p){io.observe(p)})}
 })();
 </script>
 </body>
