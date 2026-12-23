@@ -13,7 +13,7 @@ for f in ['index','page2','page3','page5','page6']:
         for z in re.split(r'(?<=[.!?])\s+|\s\|\s',l):
             if len(n(z))>3: br.append((f,z.strip()))
 br=list(dict.fromkeys(br));print('fragmentów na obecnej stronie:',len(br))
-for v in ['w1','w2','w3']:
+for v in ['w1','w2','w3','w4','w5','w6']:
     P=Path(f'p/podoclinic-{v}');pl=sorted(P.rglob('index.html'));cal=n(' '.join(tekst(p.read_text(encoding='utf8')) for p in pl))
     print('\n==',v,len(pl),'stron; brakuje:');[print('  ',f,'|',z) for f,z in br if n(z) not in cal]
     dom=tekst((P/'index.html').read_text(encoding='utf8'))

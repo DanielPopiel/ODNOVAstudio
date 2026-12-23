@@ -1,5 +1,5 @@
-"""Buduje 3 warianty strony PodoClinic. Z katalogu repo ODNOVAStudio:
-  python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py                 -> p/podoclinic-w1..w3 (makiety, noindex)
+"""Buduje warianty w1–w6 strony PodoClinic. Z katalogu repo ODNOVAStudio:
+  python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py                 -> p/podoclinic-w1..w6 (makiety, noindex)
   python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py --wdrozenie w2 KATALOG -> gotowa strona pod domenę klientki
 Treść: tresc.py. Wygląd i ruch: zrodla/."""
 import json,sys,shutil
@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).parent))
 from tresc import *
 T=Path(__file__).parent; Z=T/'zrodla'; WYM=json.loads((T/'wymiary.json').read_text())
 DOM='https://www.podoclinicsuwalki.pl/'
+NAV=[('zabiegi','Zabiegi'),('cennik','Cennik'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]
 W={
  'w1':dict(n='Pod lupą',font='family=Bona+Nova:wght@400;700&family=Reddit+Sans:wght@400;500;600',kolor='#fbf9fb',h1=['Twój podolog','w Suwałkach.','Patrzę z bliska.'],
    nav=[('co-dolega','Co Ci dolega'),('cennik','Cennik'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]),
@@ -16,6 +17,9 @@ W={
    nav=[('mapa','Mapa stopy'),('cennik','Cennik'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]),
  'w3':dict(n='Brzeg',font='family=Livvic:wght@400;500;600;700',kolor='#0f5257',h1=['Podolog w Suwałkach.','Stopy niosą Cię','całe życie.'],
    nav=[('zabiegi','Zabiegi'),('cennik','Policz koszt'),('o-mnie','O mnie'),('faq','Pytania'),('kontakt','Kontakt')]),
+ 'w4':dict(n='Cisza',font='family=Fahkwang:wght@300;400;500',kolor='#ffffff',h1=['Podolog w\u00a0Suwałkach'],nav=NAV),
+ 'w5':dict(n='Przy boku',font='family=Taviraj:wght@400;500&family=Proza+Libre:wght@400;500;600',kolor='#676c58',h1=['Podolog','w Suwałkach.','Spokojnie, dokładnie.'],nav=NAV),
+ 'w6':dict(n='Kamienie',font='family=Marmelad&family=Ancizar+Sans:wght@400;500;600',kolor='#edefeb',h1=['Podolog','w Suwałkach','dla lżejszego kroku.'],nav=NAV),
 }
 OPIS='Gabinet podologiczny w Suwałkach: wrastające paznokcie, odciski, modzele, pękające pięty, brodawki, grzybica paznokci. Cennik i wizyty domowe. Tel. 606 457 876.'
 STRZ='<svg class="strz" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
@@ -59,11 +63,11 @@ def strona(s,sciezka,title,desc,cialo,sch,klasa=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{v['font']}&display=swap">
 <link rel="stylesheet" href="{R}style.css">{sch}</head>
 <body class="{s.v} {klasa or 'glowna'}"><a class="skip" href="#tresc">Przejdź do treści</a>
-<header class="hdr"><a class="logo" href="{s.home}" aria-label="PodoClinic, strona główna"><img src="{s.I}logo-{'jasne' if s.v!='w1' else 'ciemne'}.webp" alt="PodoClinic, gabinet podologiczny" width="522" height="163"></a>
+<header class="hdr"><a class="logo" href="{s.home}" aria-label="PodoClinic, strona główna"><img src="{s.I}logo-{'jasne' if s.v in ('w2','w3','w5') else 'ciemne'}.webp" alt="PodoClinic, gabinet podologiczny" width="522" height="163"></a>
 <nav class="nav" aria-label="Menu">{nav}</nav><a class="htel" href="tel:{TEL_L}">{TEL}</a><a class="btn hbtn" href="{s.home if klasa else ''}#kontakt">Umów wizytę</a>
 <details class="mnav"><summary>Menu</summary><nav aria-label="Menu mobilne">{nav}<a href="{R}efekty/">Efekty zabiegów</a><a href="tel:{TEL_L}">Zadzwoń: {TEL}</a></nav></details></header>
 <main id="tresc">{cialo}</main>
-<footer class="ftr"><div class="wrap"><div class="ftr-a"><img src="{s.I}logo-jasne.webp" alt="PodoClinic" width="522" height="163" loading="lazy"><p>{ADRES}<br><a href="tel:{TEL_L}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
+<footer class="ftr"><div class="wrap"><div class="ftr-a"><img src="{s.I}logo-{"ciemne" if s.v=="w4" else "jasne"}.webp" alt="PodoClinic" width="522" height="163" loading="lazy"><p>{ADRES}<br><a href="tel:{TEL_L}">{TEL}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <nav aria-label="Zabiegi"><b>Zabiegi</b>{''.join(f'<a href="{zurl(s,z)}">{z["nazwa"]}</a>' for z in ZABIEGI)}</nav>
 <nav aria-label="Gabinet"><b>Gabinet</b><a href="{R}o-mnie/">O mnie i certyfikaty</a><a href="{s.home}#cennik">Cennik</a><a href="{R}efekty/">Efekty zabiegów</a><a href="{FB}" rel="noopener" target="_blank">Facebook</a><a href="{IG}" rel="noopener" target="_blank">Instagram</a></nav></div>
 <p class="wrap cop">© Natalia Złotorzyńska, PodoClinic Suwałki</p></footer>
@@ -141,6 +145,42 @@ def w3(s):
 <section id="faq" class="pyt"><div class="wrap"><h2>Najczęściej zadawane pytania</h2>{faq()}</div></section>
 {kontakt(s,'Umów wizytę','Najszybciej telefonicznie. Możesz też wysłać gotową wiadomość.')}'''
 
+# ---------- W4–W6: kolory obecnej strony ----------
+KOL=(5,3,0,1,2,4,6,7)
+def poz(p): return ''.join(f'<div class="poz"><h4>{n}</h4><b>{c}</b>{opis(o)}</div>' for n,c,o in p)
+def bio(): return ''.join(f'<p>{x}</p>' for x in BIO)
+def w4(s):
+    sp=''.join(f'<li><a href="{zurl(s,z)}"><h3>{z["problem"]}</h3><b>{z["od"]}</b><small>{z["nazwa"]}</small></a></li>' for z in [ZABIEGI[i] for i in KOL])
+    return f'''<section class="hero"><div class="wrap">{h1('w4',W['w4']['h1'])}<div class="hero-p"><p>{HASLO}</p>{cta()}</div></div><div class="kadr"><img src="{s.I}gabinet.webp" srcset="{s.I}gabinet-m.webp 1000w, {s.I}gabinet.webp 2000w" sizes="(max-width:820px) 160vw, 100vw" alt="Podolog Natalia Złotorzyńska ogląda stopę pacjenta pod lampą z lupą w gabinecie PodoClinic w Suwałkach" width="2000" height="1331" fetchpriority="high"></div></section>
+<section id="zabiegi" class="sek"><div class="wrap dwa"><h2>W czym pomagam</h2><ul class="spis">{sp}</ul></div></section>
+<section id="o-mnie" class="sek om"><div class="wrap dwa"><div class="lew">{img(s,'portret.webp','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</div><div class="txt"><h2>Kilka słów o mnie</h2>{bio()}<a class="lnk" href="{s.R}o-mnie/">Moja droga i 15 certyfikatów {STRZ}</a></div></div></section>
+<section id="cennik" class="sek"><div class="wrap dwa"><h2>Cennik</h2><div>{''.join(f'<div class="grupa"><h3>{k}</h3>{poz(p)}</div>' for k,p in CENNIK)}</div></div></section>
+<section class="sek"><div class="wrap dwa"><h2>Jak pracuję</h2><div>{atuty(range(7))}</div></div></section>
+<section id="faq" class="sek"><div class="wrap dwa"><div class="lew"><h2>Najczęściej zadawane pytania</h2><p>{efekty_zaj(s)}</p></div>{faq()}</div></section>
+{kontakt(s,'Umów wizytę','Zadzwoń albo napisz. Skierowanie nie jest potrzebne.')}'''
+def w5(s):
+    kr=''.join(f'<li><a href="{zurl(s,z)}"><h3>{z["problem"]}</h3><b>{z["od"]}</b><p>{z["cel"]}</p></a></li>' for z in [ZABIEGI[i] for i in KOL])
+    return f'''<section class="hero"><div class="hero-t">{h1('w5',W['w5']['h1'])}<p>{HASLO}</p>{cta()}</div><figure>{img(s,'cazki.webp','Podolog Natalia Złotorzyńska patrzy przez cążki podologiczne trzymane w różowej rękawiczce',lazy=False)}</figure></section>
+<section id="zabiegi" class="sek"><div class="wrap"><h2>Z czym możesz przyjść</h2><ul class="kraty">{kr}</ul></div></section>
+<section id="cennik" class="sek jasny"><div class="wrap"><h2>Cennik</h2><div class="zak"><div class="zak-m" role="tablist" aria-label="Kategorie cennika">{''.join(f'<button type="button" role="tab" id="zk{i}" aria-controls="kt{i}" aria-selected="{"true" if i==0 else "false"}">{k}</button>' for i,(k,_) in enumerate(CENNIK))}</div><div>{''.join(f'<div class="karta" role="tabpanel" id="kt{i}" aria-labelledby="zk{i}"><h3>{k}</h3>{poz(p)}</div>' for i,(k,p) in enumerate(CENNIK))}</div></div></div></section>
+<section id="o-mnie" class="om"><div class="om-g"><figure>{img(s,'portret.webp','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</figure><div class="om-t"><h2>Kilka słów o mnie</h2>{bio()}<a class="lnk" href="{s.R}o-mnie/">Pełna historia i 15 certyfikatów {STRZ}</a></div></div></section>
+<section class="sek jak"><div class="wrap"><h2>Jak pracuję</h2><div class="jak-g">{atuty(range(7))}<figure>{img(s,'gabinet2.webp','Zabieg podologiczny pod lampą z lupą, gabinet PodoClinic Suwałki')}{img(s,'sterylizacja.webp','Narzędzia podologiczne wkładane do autoklawu')}</figure></div></div></section>
+<section id="faq" class="sek"><div class="wrap pyt-g"><div><h2>Najczęściej zadawane pytania</h2>{efekty_zaj(s)}</div>{faq()}</div></section>
+{kontakt(s,'Umów wizytę','Najszybciej telefonicznie. Możesz też wysłać gotową wiadomość.')}'''
+SLAD='M84 300C84 218 178 186 288 192C412 199 478 274 462 380C450 456 408 500 397 572C386 650 362 746 272 746C178 746 160 660 178 582C196 500 84 420 84 300Z'
+def w6(s):
+    ka=''.join(f'<li><a href="{zurl(s,z)}"><h3>{z["problem"]}</h3><span>{z["nazwa"]}</span><b>{z["od"]}</b></a></li>' for z in [ZABIEGI[i] for i in KOL])
+    pal=''.join(f'<g class="k" data-g="{g}" style="--i:{i}"><g><ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" transform="rotate({o} {x} {y})" fill="{c}"/></g></g>' for i,(x,y,rx,ry,o,c,g) in enumerate([(246,104,42,58,-2,'#676c58',22),(331,113,36,49,6,'#bdb486',28),(403,151,31,41,16,'#7a5c4c',34),(459,211,26,34,24,'#a6a99c',40)],2))
+    return f'''<section class="hero"><div class="wrap hero-g"><div>{h1('w6',W['w6']['h1'])}<p>{HASLO}</p>{cta()}</div>
+<svg class="slad" viewBox="50 14 450 740" role="img" aria-label="Ślad stopy, a w nim podolog Natalia Złotorzyńska przy pracy w gabinecie"><defs><clipPath id="cs"><path d="{SLAD}"/></clipPath><clipPath id="cp"><ellipse cx="132" cy="112" rx="64" ry="84" transform="rotate(-8 132 112)"/></clipPath></defs>
+<g class="k" data-g="12" style="--i:0"><g clip-path="url(#cs)"><image href="{s.I}gabinet.webp" x="-318" y="190" width="841" height="560"/></g></g><g class="k" data-g="20" style="--i:1"><g clip-path="url(#cp)"><image href="{s.I}gabinet-m.webp" x="0" y="16" width="505" height="336"/></g></g>{pal}</svg></div></section>
+<section id="zabiegi" class="sek"><div class="wrap"><h2>Gdzie uwiera?</h2><ul class="kam">{ka}</ul></div></section>
+<section id="o-mnie" class="sek om"><div class="wrap om-g"><figure>{img(s,'portret.webp','Natalia Złotorzyńska, podolog i kosmetolog, z zielonym kubkiem w dłoniach')}</figure><div><h2>Kilka słów o mnie</h2>{bio()}<a class="lnk" href="{s.R}o-mnie/">Więcej o mnie i 15 certyfikatów {STRZ}</a></div></div></section>
+<section id="cennik" class="sek cen"><div class="wrap"><h2>Cennik</h2><div class="stos">{''.join(f'<section><h3>{k}</h3>{poz(p)}</section>' for k,p in CENNIK)}<section class="mob"><h3>Mobilna wizyta</h3><p>{ATUTY[5][1]}</p><a class="btn" href="tel:{TEL_L}">{FON}Zapytaj o dojazd</a></section></div></div></section>
+<section class="sek gab"><div class="wrap gab-g"><div><h2>Mój gabinet</h2>{atuty([0,1,2,3,4,6])}</div><div class="duo">{img(s,'zabieg.webp','Podolog w różowych rękawiczkach nakłada preparat na paznokieć stopy')}{img(s,'sterylizacja.webp','Narzędzia podologiczne wkładane do autoklawu')}</div></div></section>
+<section id="faq" class="sek pyt"><div class="wrap"><div class="pyt-g"><h2>Najczęściej zadawane pytania</h2>{faq()}{efekty_zaj(s)}</div></div></section>
+{kontakt(s,'Umów wizytę','Zadzwoń albo ułóż wiadomość w kilku kliknięciach. Skierowanie nie jest potrzebne.')}'''
+
 # ---------- podstrony ----------
 def okr(s,t): return f'<nav class="okr" aria-label="Okruszki"><a href="{s.home}">PodoClinic</a> / <span>{t}</span></nav>'
 def zabieg(s,z):
@@ -151,7 +191,7 @@ def zabieg(s,z):
 <section class="pod"><div class="wrap pod-g"><article><h2>Dla kogo</h2><p>{z["dla"]}</p><h2>Na czym polega</h2><p>{z["co"]}</p><h2>Przebieg zabiegu</h2><ol class="proc">{"".join(f"<li>{x}</li>" for x in z["kroki"])}</ol>{ex}<h2>Zanim przyjdziesz</h2>{faq(wyb=[0,2,3,6,8])}</article>
 <aside><h2>Cena</h2><dl class="mc">{"".join(f"<div><dt>{n}</dt><dd>{c}</dd></div>" for n,c in pozycje(z))}</dl><a class="lnk" href="{s.home}#cennik">Cały cennik {STRZ}</a><h2>Inne zabiegi</h2><nav class="inne" aria-label="Inne zabiegi">{inne}</nav></aside></div></section>'''
 def omnie(s):
-    f={'w1':('cazki.webp','Natalia Złotorzyńska patrzy przez cążki podologiczne'),'w2':('portret.webp','Natalia Złotorzyńska, podolog'),'w3':('portret.webp','Natalia Złotorzyńska, podolog')}[s.v]
+    f={'w1':('cazki.webp','Natalia Złotorzyńska patrzy przez cążki podologiczne'),'w2':('portret.webp','Natalia Złotorzyńska, podolog'),'w3':('portret.webp','Natalia Złotorzyńska, podolog')}.get(s.v,('cazki.webp','Natalia Złotorzyńska patrzy przez cążki podologiczne') if s.v!='w5' else ('natalia-frezarka.webp','Natalia Złotorzyńska z frezarką podologiczną'))
     return f'''<section class="pod-h f3"><div class="wrap">{okr(s,"O mnie")}<h1>Natalia Złotorzyńska, podolog w Suwałkach</h1><p class="lead">Dyplomowany podolog i kosmetolog, Uniwersytet Medyczny w Białymstoku.</p></div></section>
 <section class="pod"><div class="wrap pod-g omp"><article>{''.join(f'<p>{x}</p>' for x in O_MNIE)}</article><aside><figure>{img(s,*f,lazy=False)}</figure></aside></div></section>
 <section class="cer"><div class="wrap"><h2>Certyfikaty i szkolenia</h2>{certy(s)}</div></section>'''
@@ -180,11 +220,11 @@ def buduj(v,cel,wdr=False):
             (cel/f'{st}.html').write_text(f'<!DOCTYPE html><html lang="pl"><meta charset="utf-8"><title>PodoClinic</title><link rel="canonical" href="{DOM}{no.split("#")[0]}"><meta http-equiv="refresh" content="0;url=/{no}"><a href="/{no}">Przejdź dalej</a></html>',encoding='utf8')
 
 def wybor():
-    op={'w1':('Pod lupą','Jasna i osobista. Na wejściu Ty przy pracy, a po stronie wędruje szklana lupa, która naprawdę powiększa zdjęcie i napisy. Dalej lista dolegliwości: pacjent wybiera swoją i od razu widzi cenę.','Gdy najważniejsze ma być zaufanie do osoby.'),
-     'w2':('Mapa stopy','Ciemna i nowoczesna. Stopa z tysięcy ruchomych pinów 3D, które uginają się pod kursorem. Przewijanie prowadzi od palców do pięty i przy każdym miejscu pokazuje zabiegi z cenami. Cennik ma wyszukiwarkę.','Gdy strona ma robić największe wrażenie.'),
-     'w3':('Brzeg','Spokojna, jak spacer nad jeziorem. Ślady stóp pojawiają się na mokrym piasku, a fala je zmywa. W cenniku zaznacza się zabiegi, strona liczy orientacyjny koszt i składa wiadomość na WhatsApp.','Gdy pacjent ma się poczuć swobodnie i szybko znać koszt.')}
-    b=''.join(f'<article><a href="../podoclinic-{v}/"><img src="img/og-{v}.jpg" width="1200" height="630" alt="Podgląd wersji {t}"></a><div><h2>{t}</h2><p>{o}</p><p><b>{k}</b></p><a class="b" href="../podoclinic-{v}/">Otwórz wersję</a></div></article>' for v,(t,o,k) in op.items())
-    Path('p/podoclinic/index.html').write_text(f'''<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PodoClinic: 3 propozycje nowej strony</title><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="PodoClinic: 3 propozycje nowej strony"><meta property="og:image" content="https://www.odnovastudio.com/p/podoclinic/img/og-w2.jpg"><link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&display=swap"><style>*{{box-sizing:border-box}}body{{margin:0;background:#f4f4f2;color:#1d2022;font:1.1rem/1.6 "Reddit Sans",system-ui,sans-serif}}main{{max-width:1180px;margin:auto;padding:clamp(36px,6vw,84px) 20px}}h1{{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}}main>p{{max-width:62ch;margin:0}}article{{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(44px,6vw,76px)}}img{{width:100%;height:auto;display:block;border-radius:16px}}h2{{font-size:2rem;margin:0 0 10px;line-height:1.1}}article p{{margin:0 0 12px}}.b{{display:inline-block;margin-top:8px;padding:13px 24px;background:#1d2022;color:#fff;border-radius:99px;text-decoration:none;font-weight:600}}.b:hover{{background:#444a4e}}@media(max-width:760px){{article{{grid-template-columns:1fr}}}}</style></head><body><main><h1>PodoClinic: trzy pomysły na nową stronę</h1><p>W każdej są te same opisy, cały cennik, pytania, certyfikaty i zdjęcia efektów z obecnej strony. Różnią się wyglądem i tym, jak prowadzą pacjenta. Otwórz je na telefonie i na komputerze.</p>{b}</main></body></html>''',encoding='utf8',newline='\n')
+    op={'w4':('Cisza','Minimalistyczna','Biel, jeden krój pisma i dużo powietrza. Jedno duże zdjęcie z gabinetu, które przy przewijaniu rozszerza się do krawędzi ekranu. Reszta to czytelne listy: zabiegi, cennik, pytania.'),
+     'w5':('Przy boku','Średnia','Oliwkowy panel z menu i numerem telefonu stoi z boku przez cały czas, więc umówienie wizyty jest zawsze pod ręką. Cennik podzielony na zakładki.'),
+     'w6':('Kamienie','Bogatsza','Ślad stopy z logo ułożony z gładkich kamieni, a w środku Ty przy pracy. Zabiegi też są kamieniami, które zmieniają kształt po najechaniu.')}
+    b=''.join(f'<article><a href="../podoclinic-{v}/"><img src="img/og-{v}.jpg" width="1200" height="630" alt="Podgląd wersji {t}"></a><div><h2>{t}</h2><p><b>{o}</b></p><p>{k}</p><a class="b" href="../podoclinic-{v}/">Otwórz wersję</a></div></article>' for v,(t,o,k) in op.items())
+    Path('p/podoclinic/index.html').write_text(f'''<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PodoClinic: 3 propozycje nowej strony</title><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="PodoClinic: 3 propozycje nowej strony"><meta property="og:image" content="https://www.odnovastudio.com/p/podoclinic/img/og-w6.jpg"><link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;600&family=Taviraj&display=swap"><style>*{{box-sizing:border-box}}body{{margin:0;background:#edefeb;color:#33372b;font:1.1rem/1.6 "Proza Libre",system-ui,sans-serif}}main{{max-width:1180px;margin:auto;padding:clamp(36px,6vw,84px) 20px}}h1,h2{{font-family:Taviraj,serif;font-weight:400}}.st{{margin-top:80px}}.st a{{color:inherit;display:inline-block;padding:8px 0}}h1{{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}}main>p{{max-width:62ch;margin:0}}article{{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(44px,6vw,76px)}}img{{width:100%;height:auto;display:block;border-radius:16px}}h2{{font-size:2rem;margin:0 0 10px;line-height:1.1}}article p{{margin:0 0 12px}}.b{{display:inline-block;margin-top:8px;padding:13px 24px;background:#676c58;color:#fff;border-radius:99px;text-decoration:none;font-weight:600}}.b:hover{{background:#4b503f}}@media(max-width:760px){{article{{grid-template-columns:1fr}}}}</style></head><body><main><h1>PodoClinic: trzy pomysły na nową stronę</h1><p>Wszystkie w kolorach obecnej strony: oliwka, szałwia, khaki i brąz z logo. W każdej są te same opisy, cały cennik, pytania, certyfikaty i zdjęcia efektów. Otwórz je na telefonie i na komputerze.</p>{b}<p class="st">Wcześniejsze propozycje: <a href="../podoclinic-w1/">Pod lupą</a>, <a href="../podoclinic-w2/">Mapa stopy</a>, <a href="../podoclinic-w3/">Brzeg</a>.</p></main></body></html>''',encoding='utf8',newline='\n')
 if __name__=='__main__':
     if '--wdrozenie' in sys.argv: i=sys.argv.index('--wdrozenie'); buduj(sys.argv[i+1],sys.argv[i+2],True)
     else:

@@ -3,7 +3,7 @@
 ## Klient
 - Gabinet podologiczny, Suwałki, siostra Daniela. Obecna strona: podoclinicsuwalki.pl (Mobirise, repo `Documents/GitHub/podoclinic`, NIE ruszane).
 - Zlecenie (23.12.2026): 3 propozycje, nowocześnie, 3D/animacja, lepsze SEO; cennik i opisy muszą zostać.
-- Status: 3 makiety gotowe, wybór po stronie Natalii.
+- Status: W1–W3 odrzucone przez Daniela (23.12: „nic mi nie wpadło w oko”). Runda 3: W4–W6 w kolorach obecnej strony, czekają na wybór.
 
 ## Warianty
 | Wariant | Pomysł | Kroje | Hero / ruch | Główna sekcja |
@@ -28,6 +28,17 @@
 - W2: certyfikaty reagują na mysz i mają stałe podpisy; strefy mieszczą się na laptopie; stopa-obraz bez WebGL2; prostsza scena na słabym sprzęcie; podstrony pokazują właściwą część stopy; scena 3D w osobnej warstwie `.scena-t` (wcześniej nachodziła na cennik).
 - W3: odciski lewy/prawy we właściwej kolejności; czytelny link WhatsApp; zabiegi jako lista z cenami zamiast kafli; kalkulator: kontrola i opatrunek nie zerują konsultacji, sama wizyta mobilna prosi o wybór zabiegu.
 - Brodawki: przy nazwie „od 130 zł” (cennik bez zmian, 130 zł za 1 sztukę).
+
+## Runda 3: W4–W6 (23.12.2026)
+Prośba Daniela: zachować kolorystykę obecnej strony, inne kroje niż na stronach „z AI”, trzy poziomy: minimalistyczna, średnia, bogatsza, ze smakiem, bez fajerwerków.
+Paleta wspólna (z CSS podoclinicsuwalki.pl i logo): oliwka #676c58 (ciemniejsza od #757b62, żeby biały tekst był czytelny), szałwia #edefeb, khaki #bdb486, brąz logo #7a5c4c, tekst #33382a.
+| Wariant | Kroje | Pomysł |
+|---|---|---|
+| w4 „Cisza” (minimalistyczna) | Fahkwang (jedyny krój) | biel, listy z cienką linią, zdjęcie z gabinetu rozszerza się do krawędzi przy przewijaniu |
+| w5 „Przy boku” (średnia) | Taviraj + Proza Libre | stały oliwkowy panel z menu i telefonem, cennik w zakładkach |
+| w6 „Kamienie” (bogatsza) | Marmelad + Ancizar Sans | ślad stopy z logo ułożony z kamieni, w środku zdjęcie; zabiegi jako kamienie |
+- Kroje odrzucone w próbie: Laila (błędne „ó” w pliku, wygląda jak „ò”), Niramit (dziury przy „j”), Philosopher (zastępcze „ł”).
+- Strona wyboru p/podoclinic/ pokazuje W4–W6, W1–W3 są tylko linkami na dole.
 
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
