@@ -40,6 +40,12 @@ Paleta wspólna (z CSS podoclinicsuwalki.pl i logo): oliwka #676c58 (ciemniejsza
 - Kroje odrzucone w próbie: Laila (błędne „ó” w pliku, wygląda jak „ò”), Niramit (dziury przy „j”), Philosopher (zastępcze „ł”).
 - Strona wyboru p/podoclinic/ pokazuje W4–W6, W1–W3 są tylko linkami na dole.
 
+## Runda 4: W6 po uwadze Daniela i researchu (23.12.2026)
+Uwaga: „Kamienie” nie najgorsza, ale porozrzucana, bez składu i ładu; zrobić research najlepszych stron gabinetów.
+- Obejrzane na zrzutach: Integrated Podiatry (AU), Dębski Clinic (PL), Praxis Leandra Isler (CH), Tia, One Medical, Parsley Health, Midi, Heyday, Skin Laundry, Bespoke Podiatry, Anderson Podiatry, Kindbody, MyHealthPrac, Podologmed.
+- Wnioski: jeden motyw na całą stronę (Integrated: jedno zdjęcie stóp i jedno zdanie); wejście przez objaw, nie nazwę zabiegu (Tia „Symptoms we treat”); nagłówek stoi z lewej, treść w liniach z prawej (Dębski); bardzo duży, krótki nagłówek (Leandra Isler); 2 kolory na ekran. Odstrasza: Anderson (5 kolorów, dużo kształtów, wyskakujące okna).
+- Zmiany: usunięte kolorowe plamy-zabiegi, zdjęcia w obłych kształtach, kafle cennika w 4 kolorach, brąz i khaki. Zostaje jeden motyw: stopa w hero + ta sama stopa przy liście zabiegów podświetla palce / śródstopie / piętę. Siatka 4 + 8 kolumn wszędzie, promień 20 px, kolory szałwia + oliwka.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.

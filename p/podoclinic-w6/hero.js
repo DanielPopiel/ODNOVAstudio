@@ -1,4 +1,6 @@
-// kamienie lekko uciekają od kursora, każdy na swojej głębokości
-(function(){var h=document.querySelector('.hero'),k=[].slice.call(document.querySelectorAll('.slad .k'));if(!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-h.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;k.forEach(function(g){var s=+g.dataset.g;g.style.translate=(-x*s).toFixed(1)+'px '+(-y*s).toFixed(1)+'px'})});
-h.addEventListener('pointerleave',function(){k.forEach(function(g){g.style.translate='0px 0px'})})})();
+// stopa obok listy pokazuje miejsce, o którym czytasz (najechanie, klawiatura albo przewijanie)
+(function(){var d=document,m=d.querySelector('.gdzie .st'),g=[].slice.call(d.querySelectorAll('.str')),t=0,rec=false;if(!m)return;
+function u(x){m.dataset.on=x.dataset.z}
+function f(){t=0;if(rec)return;var s=innerHeight*.5,b=g[0];g.forEach(function(x){if(x.getBoundingClientRect().top<s)b=x});u(b)}
+g.forEach(function(x){x.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){rec=true;u(x)}});x.addEventListener('pointerleave',function(){rec=false;f()});x.addEventListener('focusin',function(){u(x)})});
+addEventListener('scroll',function(){rec=false;t||(t=requestAnimationFrame(f))},{passive:true});f()})();
