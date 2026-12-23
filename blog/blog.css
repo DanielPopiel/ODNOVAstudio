@@ -7,16 +7,9 @@ a{color:inherit}img{max-width:100%;height:auto}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .narrow{max-width:780px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-.top{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:24px;height:66px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.05rem/1 var(--display);letter-spacing:.02em}
-.sfx{font-weight:500;color:var(--soft)}
-.nav{display:flex;gap:4px;margin-left:auto}.nav a{text-decoration:none;font:500 .92rem var(--body);color:var(--muted);padding:8px 12px;border-radius:99px}
-.nav a:hover,.nav a[aria-current]{color:var(--text);background:#ECECE6}
 .btn{display:inline-block;text-decoration:none;font:600 .92rem var(--body);color:#fff;background:var(--text);padding:11px 18px;border-radius:99px;transition:transform .2s}
 .btn:hover{transform:translateY(-1px)}
 .ghost{font:600 .92rem var(--body);color:var(--text);text-decoration:none;padding:11px 6px;border-bottom:1px solid currentColor}
-@media(max-width:720px){.top .btn{display:none}.nav{gap:0}.nav a{padding:8px}}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.15}
 .k{font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 /* indeks */
@@ -62,8 +55,8 @@ footer{margin-top:80px;padding:56px 0 40px;border-top:1px solid var(--line)}
 .big{font:700 clamp(1.5rem,3.4vw,2.4rem)/1.2 var(--display);margin:0 0 18px;max-width:22ch}
 .hl{background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fl{color:var(--muted);font-size:.95rem}.fl a{color:var(--text)}.fb{color:var(--soft);font-size:.82rem}
-@media(max-width:560px){.nav a:not([href^="/darmowy"]):not([href^="/kalkulator"]){display:none}.nx{display:none}.top .wrap{gap:12px}
-.prose table{font-size:.82rem;display:table}.prose th,.prose td{padding:9px 8px}}
+@media(max-width:560px){
+.prose table{font-size:.82rem;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.prose th,.prose td{padding:9px 8px}}
 .fx{margin-top:18px;font-size:.88rem;line-height:1.9}
 /* podstrony usług */
 .svc{padding:clamp(28px,5vw,56px) 0 40px}

@@ -10,6 +10,7 @@ Katalogi z "_" są ignorowane przez GitHub Pages (Jekyll), więc źródła nie w
 import html, json, re, sys, datetime as dt
 from pathlib import Path
 import markdown, yaml
+import _nav
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
@@ -27,12 +28,6 @@ CLUSTERS = {
     "automatyzacje": "Automatyzacje i AI",
 }
 WA = "https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20"
-
-LOGO = ('<svg width="26" height="28" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0">'
-        '<stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs>'
-        '<path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="#D9D9D2" stroke-width="6" stroke-linejoin="round"/>'
-        '<path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#lg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="38" cy="42" r="7" fill="url(#lg)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span>')
 
 
 def pl_date(d):
@@ -81,7 +76,6 @@ def slugify(value, sep="-"):
 
 
 def head(title, desc, url, og_type="website", extra="", current="blog"):
-    cur = lambda k: ' aria-current="page"' if k == current else ""
     return f"""<!doctype html>
 <html lang="pl">
 <head>
@@ -106,18 +100,16 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/blog/blog.css?v=5">
+<link rel="stylesheet" href="/nav.css?v=1">
 <script src="/odnova.js" defer></script>
+<script src="/nav.js?v=1" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "413acd6c7a474e03884ec30fd05763a9"}}'></script>
 {extra}
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
-<header class="top"><div class="wrap">
-<a class="logo" href="/" aria-label="ODNOVA studio — strona główna">{LOGO}</a>
-<nav class="nav" aria-label="Menu"><a href="/#realizacje">Realizacje</a><a href="/automatyzacje/"{cur("auto")}>Automatyzacje</a><a href="/darmowy-audyt-strony/"{cur("audyt")}>Audyt<span class="nx"> strony</span></a><a href="/kalkulator-strony-internetowej/"{cur("kalk")}>Cennik</a><a href="/blog/"{cur("blog")}>Blog</a></nav>
-<a class="btn" href="/#zamow">Zamów darmową makietę</a>
-</div></header>
+{_nav.header(current)}
 """
 
 
@@ -565,6 +557,9 @@ def zglos_indexnow(before):
 
 def main():
     before = snapshot()
+    _nav.inject(ROOT / "index.html", home=True)
+    _nav.inject(ROOT / "klienci-z-google" / "index.html", current="oferta")
+    _nav.inject(ROOT / "polityka-prywatnosci.html")
     posts = load_posts()
     live = {p["slug"] for p in posts}
     for p in posts:

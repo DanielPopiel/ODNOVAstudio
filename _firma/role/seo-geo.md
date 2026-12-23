@@ -13,3 +13,7 @@
 **Blog z AI nie rośnie?** Najpierw Search Console: czy wpisy są zaindeksowane, na jakie frazy mają wyświetlenia, czy nie kanibalizują się nawzajem. Dopiero potem nowe wpisy.
 
 **Zasada:** nie obiecuj miejsca w odpowiedzi AI; sprzedawaj diagnozę i poprawki.
+
+## Menu i nagłówek
+
+Nagłówek jest jeden dla całej polskiej wersji: `blog/_nav.py` (pozycje w `ITEMS`), style `/nav.css`, skrypt `/nav.js`. Zmiana = edycja `ITEMS` i `python blog/_build.py`; generator sam podmienia go na stronie głównej, podstronach i blogu. Nie poprawiać nagłówka ręcznie w plikach HTML (fragment między `NAV:start` i `NAV:end` jest nadpisywany). Po zmianie nav.css, nav.js lub blog.css podbić `?v=` w `_build.py`, `klienci-z-google/index.html` i `polityka-prywatnosci.html`.
