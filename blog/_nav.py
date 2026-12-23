@@ -8,8 +8,8 @@ import re
 
 # (klucz, etykieta, adres, w menu na komputerze)
 ITEMS = [
-    ("realizacje", "Realizacje", "/#realizacje", True),
     ("oferta", "Oferta", "/#oferta", True),
+    ("realizacje", "Realizacje", "/#realizacje", True),
     ("auto", "Automatyzacje", "/automatyzacje/", True),
     ("audyt", "Audyt strony", "/darmowy-audyt-strony/", True),
     ("kalk", "Cennik", "/kalkulator-strony-internetowej/", True),

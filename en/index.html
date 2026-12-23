@@ -158,16 +158,6 @@ h2{margin:0;font:700 clamp(1.9rem,3.4vw,2.9rem)/1.1 var(--display);letter-spacin
 .mock .body{padding:28px}
 .mock .for{margin:0 0 4px;font-size:.875rem;color:var(--soft)}
 .mock .for-name{margin:0 0 24px;font:700 1.6rem var(--display);color:#0E0F14;overflow-wrap:anywhere}
-.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.vars a{display:block;text-decoration:none;color:var(--text)}
-.vars .scr{aspect-ratio:4/3;border-radius:10px;transition:transform .5s var(--ease)}
-.vars .scr img,.cgrid .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.vars a:hover .scr{transform:none}
-.vars a.rec .scr{background:var(--grad);box-shadow:0 14px 30px -16px rgba(14,15,20,.35)}
-.vars a.rec .scr .slide{inset:3px;border-radius:8px;overflow:hidden}
-.vars .cap{margin-top:8px;font-size:.875rem;color:var(--soft)}
-.vars .cap b{color:#0E0F14}
-.vars .rec .cap span{color:#6E4DFF;background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:48px}
 .head p{margin:0;max-width:620px;color:var(--muted)}
@@ -234,23 +224,7 @@ html.rc-focus .top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .plogo.round{border-radius:50%}
 .plogo.sq{width:28px;height:28px;border-radius:6px;padding:4px;background:#F2B705}
 .ph small{display:block;text-align:center;margin-top:4px;font-size:.875rem;color:var(--soft)}
-.concepts{margin-top:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.concepts h3{margin:0;font:600 1.4rem var(--display);color:#0E0F14}
-.concepts p{margin:0;color:var(--soft);font-size:.875rem}
-.concepts .clead{margin:8px auto 0;max-width:640px;font-size:1rem;line-height:1.6;color:var(--muted)}
-.cgrid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.cgrid a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .4s}
-.cgrid a:hover{border-color:#C9C9C2;box-shadow:0 30px 60px -20px rgba(14,15,20,.22)}
-.cgrid .scr{aspect-ratio:16/10}
-.cgrid .cvid,.vars .cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s linear}
-.cgrid .cvid.on,.vars .cvid.on{opacity:1}
-.cgrid .scr::after{content:"▶ hover to play";position:absolute;left:12px;bottom:12px;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(14,15,20,.62);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;transition:opacity .3s}
-.cgrid a:hover .scr::after{opacity:0}
 @media (hover:none){.cgrid .scr::after{content:"▶ playing"}}
-.cgrid .cap{padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:600}
-.cgrid .cn small{display:block;margin-top:3px;font-weight:400;font-size:.8rem;color:var(--soft)}
-.cgrid .cap > span:last-child{font-weight:500;color:var(--accent);font-size:.875rem;white-space:nowrap}
-.cgrid .cap .cn{color:#0E0F14}
 
 .steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px}
 .steps li{border-top:2px solid #7C5CFF;padding-top:20px;text-align:center}
@@ -259,16 +233,6 @@ html.rc-focus .top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .steps h3{margin:0 0 8px;font:600 1.25rem var(--display);color:#0E0F14}
 .steps p:last-child{margin:0;color:var(--muted)}
 
-.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
-.of{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;transition:transform .5s var(--ease),box-shadow .5s}
-.of:hover{transform:translateY(-5px);box-shadow:0 30px 60px -22px rgba(14,15,20,.22)}
-.of-k{margin:0 0 18px;font:600 .8rem var(--display);color:var(--accent)}
-.of h3{margin:0 0 6px;font:600 1.3rem var(--display);color:#0E0F14}
-.of-p{margin:0 0 16px;font:700 1.25rem var(--display);color:#0E0F14}
-.of-p small{font:500 .85rem var(--body);color:var(--soft)}
-.of > p:not(.of-k):not(.of-p){margin:0 0 18px;color:var(--muted);font-size:.95rem;line-height:1.6}
-.of ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--muted)}
-.of li{padding-left:18px;position:relative}.of li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
 .about{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .about-photo{flex:1 1 300px;max-width:420px;aspect-ratio:4/5;border-radius:18px;background:#E6E6E0;object-fit:cover;display:block;box-shadow:0 30px 60px -30px rgba(14,15,20,.35)}
 .about > div:last-child{flex:1 1 420px}
@@ -462,7 +426,6 @@ section[id]{scroll-margin-top:84px}
 .about-facts li,.steps .vis,.vars a .scr,.offer .of{transition:box-shadow .5s ease,border-color .4s ease}
 .about-facts li.fl-on{box-shadow:0 14px 28px -20px rgba(14,15,20,.35);border-color:#DCDCD5}
 .steps .vis.fl-on{box-shadow:0 26px 40px -26px rgba(14,15,20,.4)}
-.offer .of.fl-on{box-shadow:0 26px 46px -30px rgba(14,15,20,.35)}
 
 /* menu mobilne */
 .mobile-nav.open{padding:10px 18px 18px;box-shadow:0 30px 60px -30px rgba(14,15,20,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -521,8 +484,25 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (max-width:760px){.wa{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.85rem;padding:5px 14px 5px 5px}.wa-c{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
 #stage .browser,#stage .phone{cursor:pointer}
+/* „W czym Ci pomóc?”: jedna lista usług, każdy wiersz prowadzi do swojej akcji */
+.help{list-style:none;margin:0;padding:0;border-top:1px solid #D9D9D2}
+.help li{border-bottom:1px solid #D9D9D2}
+.help a{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.62fr) 44px;gap:10px 36px;align-items:center;padding:26px 0;color:var(--muted);text-decoration:none;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.help a::before{content:"";position:absolute;inset:0 -28px;z-index:-1;border-radius:18px;background:#F2F2ED;opacity:0;transition:opacity .25s}
+.help h3{margin:0;font:600 clamp(1.25rem,2vw,1.6rem)/1.2 var(--display);letter-spacing:-.01em;color:#0E0F14}
+.help p{margin:0;font-size:1rem;line-height:1.55}.help p b{font-weight:600;color:#0E0F14}
+.help .pr{font-size:.92rem;line-height:1.4}.help .pr b{display:block;font:700 1.12rem var(--display)}
+.help svg{justify-self:end;padding:10px;width:44px;height:44px;border-radius:50%;border:1px solid #D9D9D2;color:#0E0F14;transition:background .25s,color .25s,border-color .25s}
+@media (hover:hover){.help a:hover::before{opacity:1}.help a:hover svg{background:#0E0F14;border-color:#0E0F14;color:#fff}}
+.help a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+#oferta .wrap{isolation:isolate}#oferta .head{margin-bottom:40px}
+.help-l{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;font-size:.95rem}.help-l a{color:var(--accent)}
+.more-s{margin:14px 0 0;font-size:.92rem;color:var(--soft)}.more-s a{color:var(--accent)}
+.demo-l{margin:36px auto 0;text-align:center;color:var(--muted);max-width:62ch}.demo-l a{color:var(--accent)}
+.zoom{margin-top:88px;scroll-margin-top:100px}.zoom h3{margin:0 0 28px;text-align:center;font:700 clamp(1.4rem,2.6vw,1.95rem)/1.2 var(--display);letter-spacing:-.015em;color:#0E0F14;text-wrap:balance}
+@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}.help-l{justify-content:center}.zoom{margin-top:64px}}
+@media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
 /* „Jedna firma. Trzy różne strony.”: harmonijka, aktywna strona w całości, pozostałe jako wąskie pasy (skrypt: „harmonijka”) */
-.tri-h{max-width:720px;margin:0 auto 44px;text-align:center}.tri-h .eyebrow{justify-content:center}.tri-h h2{margin:0 0 14px}.tri-h p:last-child{margin:0 auto;max-width:54ch;font-size:1.06rem;color:var(--muted)}
 .tri{--n:104px;--g:12px;--w:calc(100% - 2*(var(--n) + var(--g)));display:flex;gap:var(--g);container-type:inline-size}
 .tri>div{flex:0 0 var(--n);min-width:0;transition:flex-basis .9s cubic-bezier(.65,0,.15,1)}
 .tri>.on{flex-basis:var(--w)}
@@ -564,7 +544,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 .sc-c p{font-size:1.95cqw;font-weight:700;color:#1B1B1B}.sc-c div{display:flex;gap:.8cqw;margin-top:1.4cqw}
 .sc-c i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:1.3cqw;background:#F1F0EC;font-style:normal;font-size:1.55cqw;font-weight:600}.sc-c .d{background:#12304F;color:#fff}
 @media (max-width:760px){
-.tri-h{margin-bottom:28px}
 .tri{container-type:normal;gap:14px;margin:0 -24px;padding:0 24px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.tri::-webkit-scrollbar{display:none}
 .tri>div,.tri>.on{flex:0 0 82%;scroll-snap-align:center;transition:none}
 .tri-p{height:auto;aspect-ratio:4/5;box-shadow:0 24px 40px -28px rgba(14,15,20,.5)!important}.tri-p button{display:none}
@@ -587,12 +566,12 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <header class="top" id="top">
 <div class="wrap">
 <a class="logo" href="#top" aria-label="ODNOVA studio — home"><svg width="26" height="28" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="navLogoG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="#D9D9D2" stroke-width="6" stroke-linejoin="round"/><path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#navLogoG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="42" r="7" fill="url(#navLogoG)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span></a>
-<nav class="nav" aria-label="Main menu"><span class="npill" aria-hidden="true"></span><a href="#warianty">3 versions</a><a href="#realizacje">Work</a><a href="#jak">How it works</a><a href="#oferta">Services</a><a href="#omnie">About</a></nav>
+<nav class="nav" aria-label="Main menu"><span class="npill" aria-hidden="true"></span><a href="#oferta">Services</a><a href="#realizacje">Work</a><a href="#jak">How it works</a><a href="#omnie">About</a></nav>
 <a class="lang" href="/" hreflang="pl" lang="pl" aria-label="Wersja polska"><svg class="flag" viewBox="0 0 16 10" width="18" height="12" aria-hidden="true"><path fill="#fff" d="M0 0h16v5H0z"/><path fill="#DC143C" d="M0 5h16v5H0z"/></svg><span>PL</span></a>
 <a class="btn btn-acc" href="#zamow">Get a free mockup</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="#0E0F14" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
-<nav class="mobile-nav" id="mnav" aria-label="Mobile menu"><a href="#warianty" style="--i:0"><span class="mn-n">01</span><span class="mn-t">3 versions</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#realizacje" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Work</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#jak" style="--i:2"><span class="mn-n">03</span><span class="mn-t">How it works</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#oferta" style="--i:3"><span class="mn-n">04</span><span class="mn-t">Services</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:4"><span class="mn-n">05</span><span class="mn-t">About</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#pytania" style="--i:5"><span class="mn-n">06</span><span class="mn-t">FAQ</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="mn-foot" style="--i:6"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Get a free mockup<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20a%20free%20website%20mockup%20for%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/" hreflang="pl" lang="pl"><svg class="flag" viewBox="0 0 16 10" width="18" height="12" aria-hidden="true"><path fill="#fff" d="M0 0h16v5H0z"/><path fill="#DC143C" d="M0 5h16v5H0z"/></svg> Wersja polska →</a></div></nav>
+<nav class="mobile-nav" id="mnav" aria-label="Mobile menu"><a href="#oferta" style="--i:0"><span class="mn-n">01</span><span class="mn-t">Services</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#realizacje" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Work</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#jak" style="--i:2"><span class="mn-n">03</span><span class="mn-t">How it works</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:3"><span class="mn-n">04</span><span class="mn-t">About</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#pytania" style="--i:5"><span class="mn-n">06</span><span class="mn-t">FAQ</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="mn-foot" style="--i:6"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Get a free mockup<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20a%20free%20website%20mockup%20for%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/" hreflang="pl" lang="pl"><svg class="flag" viewBox="0 0 16 10" width="18" height="12" aria-hidden="true"><path fill="#fff" d="M0 0h16v5H0z"/><path fill="#DC143C" d="M0 5h16v5H0z"/></svg> Wersja polska →</a></div></nav>
 </header>
 
 <main id="tresc">
@@ -607,6 +586,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Prepare 3 versions</button></div>
 <p class="note">Don’t like any of them? You pay nothing.</p>
 </form>
+<p class="more-s rv" style="--d:.45s">Looking for something else? <a href="#oferta">Google profile, SEO, ads</a></p>
 <ul class="trust rv" style="--d:.5s" aria-label="At a glance"><li><b>4</b> websites launched in the last month</li><li><b>2–3 days</b> to the first mockups</li><li><b>€0</b> upfront</li></ul>
 </div>
 
@@ -677,15 +657,17 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </section>
 
-<section class="block band" id="warianty">
+<section class="block band" id="oferta">
 <div class="wrap">
-<div class="tri-h rv"><p class="eyebrow">Your preview</p><h2 class="wave">One company. Three different websites.</h2><p>This is what you get in 2–3 days, under one link. Open it on your phone, show it to your partner and pick one.</p></div>
-<div class="tri rv" id="tri">
-<div class=on><div class="tri-p"><button type="button" aria-label="Show version: Calm" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sa-t"><p class="sa-h">A home starts with a&nbsp;conversation</p><p class="sa-p">House building, from foundations to keys.</p><span class="sa-b">Get a quote</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Calm</b><span>plenty of light, a classic typeface</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Show version: Bold" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Projects Services Contact</span><i>Get a quote</i></div><div class="sb-t"><p class="sb-h">We build it to the end</p><b class="sb-big" style="--big:18.3cqw;--bigm:18.4cqw">Nowak Homes</b></div></div></div></div><p class="tri-c"><b>Bold</b><span>full-screen photo, huge name</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Show version: Friendly" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sc-t"><p class="sc-h">Your home,<br>step by step</p><p class="sc-p">House building, from foundations to keys.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Get a quote</p><div><i>Mo</i><i>Tu</i><i class=d>We</i><i>Th</i><i>Fr</i></div></div></div></div></div><p class="tri-c"><b>Friendly</b><span>colour and booking at hand</span></p></div>
-</div>
-<p class="tri-m rv">A sample company. Yours are designed from scratch, from your photos and copy. Want to click around? See three full versions for a law firm (in Polish): <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maxims</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Paper</a> and <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Agreement</a>.</p>
+<p class="eyebrow rv ctr">Services</p>
+<div class="head rv"><h2 class="wave">What do you need?</h2><p>Pick one. You can always add the rest later.</p></div>
+<ul class="help">
+<li class="rv" style="--d:0.00s"><a href="#zamow"><h3>I need a website</h3><p><b>New website.</b> You get three free versions first and pay only for the one you choose. You own the code and domain.</p><p class="pr"><b>from €350</b>net</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.06s"><a href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20a%20Google%20Business%20profile%20for%3A%20" target=_blank rel=noopener><h3>I’m not on Google Maps</h3><p><b>Google Business profile.</b> I set up and verify it: details, opening hours, photos, services. Included with every new website.</p><p class="pr"><b>€85</b>net, on its own</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.12s"><a href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20to%20talk%20about%20local%20SEO%20for%3A%20" target=_blank rel=noopener><h3>I can’t be found on Google</h3><p><b>Local SEO.</b> Local keywords, content for them and a monthly results report. No yearly contract.</p><p class="pr"><b>from €49</b>per month</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.18s"><a href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20to%20talk%20about%20ads%20for%3A%20" target=_blank rel=noopener><h3>I want ads</h3><p><b>Google and Meta ads.</b> Campaigns, graphics, short videos and copy. One person for everything.</p><p class="pr"><b>custom</b>quote</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+
 </div>
 </section>
 
@@ -703,12 +685,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <p class="rc-hint">Arrows or dragging turn the phones · the mouse wheel scrolls the site on the front screen</p>
 </div>
 <script>window.RC_DATA=[{"href": "https://www.odnovastudio.com/p/olimpia-fitness-w3/en/", "img": "/nowa/img/olimpia-tel.jpg", "alt": "Olimpia Fitness Club on a phone"}, {"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
-<div class="concepts rv"><div><h3>Concepts: what else a website can do</h3><p class="clead">Showcase projects for fictional businesses. See what a website can look like with animation, scroll-driven storytelling, 3D effects and video. Click to open.</p></div></div>
-<div class="cgrid">
-<a class="rv" href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/warsztat-f0.jpg" alt="Concept: car repair shop" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-warsztat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Car repair shop<small>animated 3D engine · online price list and quote</small></span><span>Open ↗</span></p></a>
-<a class="rv" style="--d:.1s" href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/budowa-f0.jpg" alt="Concept: construction company" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-budowa.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Construction company<small>cinematic hero · scroll-driven project gallery</small></span><span>Open ↗</span></p></a>
-<a class="rv" style="--d:.2s" href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/pensjonat-f0.jpg" alt="Concept: mountain guesthouse" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-pensjonat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Mountain guesthouse<small>photo revealed by the cursor · atmospheric background</small></span><span>Open ↗</span></p></a>
-</div>
+<p class="demo-l rv">Animated showcase sites: <a href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener">car workshop</a>, <a href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener">construction company</a>, <a href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener">mountain guesthouse</a>.</p>
 </div>
 </section>
 
@@ -727,6 +704,15 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </ol>
 </div>
 <p class="flow-note rv">You can say “no, thank you” at any stage — the mockups cost you nothing.</p>
+<div class="zoom" id="warianty">
+<h3 class="rv">A closer look at step 2: one company, three different websites</h3>
+<div class="tri rv" id="tri">
+<div class=on><div class="tri-p"><button type="button" aria-label="Show version: Calm" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sa-t"><p class="sa-h">A home starts with a&nbsp;conversation</p><p class="sa-p">House building, from foundations to keys.</p><span class="sa-b">Get a quote</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Calm</b><span>plenty of light, a classic typeface</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Show version: Bold" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Projects Services Contact</span><i>Get a quote</i></div><div class="sb-t"><p class="sb-h">We build it to the end</p><b class="sb-big" style="--big:18.3cqw;--bigm:18.4cqw">Nowak Homes</b></div></div></div></div><p class="tri-c"><b>Bold</b><span>full-screen photo, huge name</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Show version: Friendly" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sc-t"><p class="sc-h">Your home,<br>step by step</p><p class="sc-p">House building, from foundations to keys.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Get a quote</p><div><i>Mo</i><i>Tu</i><i class=d>We</i><i>Th</i><i>Fr</i></div></div></div></div></div><p class="tri-c"><b>Friendly</b><span>colour and booking at hand</span></p></div>
+</div>
+<p class="tri-m rv">A sample company. Yours are designed from scratch, from your photos and copy. Want to click around? See three full versions for a law firm (in Polish): <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maxims</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Paper</a> and <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Agreement</a>.</p>
+</div>
 </div>
 </section>
 
@@ -747,18 +733,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </section>
 
-<section class="block" id="oferta">
-<div class="wrap">
-<p class="eyebrow rv ctr">Services</p>
-<div class="head rv"><h2 class="wave">A website is just the start. Then customers need to find you.</h2><p>I can set up every site in Google right away and keep looking after it. You choose only what you need.</p></div>
-<div class="offer">
-<article class="of rv"><p class="of-k">01</p><h3>New website</h3><p class="of-p">from €350 <small>net</small></p><p>A business card site of up to 4 pages, or a larger site from €690 net: project gallery, forms, copy written for your customers and for Google. We start with three free versions.</p><ul><li>fully mobile-ready</li><li>SSL, speed, essential SEO</li><li>you own the code and domain</li></ul></article>
-<article class="of rv" style="--d:.08s"><p class="of-k">02</p><h3>Google Business profile</h3><p class="of-p">included with every website</p><p>Your business profile on Google Maps: details, opening hours, photos, services and first reviews. For local businesses it often matters more than the website itself.</p><ul><li>profile setup and verification</li><li>photos and description matched to searches</li><li>on its own: €85 net</li></ul></article>
-<article class="of rv" style="--d:.16s"><p class="of-k">03</p><h3>Local SEO</h3><p class="of-p">from €49 <small>/ month</small></p><p>So your site shows up for searches like “crane hire Suwałki” or “interior architect Warsaw”, not just your company name. No yearly contract.</p><ul><li>local keywords and content for them</li><li>monthly results report</li><li>technical care and backups</li></ul></article>
-<article class="of rv" style="--d:.24s"><p class="of-k">04</p><h3>Marketing</h3><p class="of-p">custom quote</p><p>Once the website and Google are working, it’s time for traffic: Google and Meta ads, posts, social media content, email campaigns.</p><ul><li>Google Ads and Meta campaigns</li><li>graphics, short videos, copy</li><li>one contact for everything</li></ul></article>
-</div>
-</div>
-</section>
 
 <section class="block" id="pytania">
 <div class="wrap faq">

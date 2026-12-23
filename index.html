@@ -81,16 +81,6 @@ form.order label{display:grid;gap:6px;font-size:.875rem;color:var(--muted)}
 form.order input{min-height:54px;padding:0 18px;border-radius:14px;border:1px solid #D9D9D2;background:var(--panel);color:#0E0F14;font:500 1.03rem var(--body);transition:border-color .2s}
 form.order input:focus{outline:none;border-color:var(--accent)}
 form.order input::placeholder{color:#8C8DA0}
-/* wybór potrzeby nad formularzem: nowa strona / Google (audyt) / automatyzacje */
-.co{display:grid;grid-template-columns:repeat(3,auto);margin:0 0 4px;padding:4px;border:1px solid #D9D9D2;border-radius:16px;background:#EFEFEA}
-.co-q{margin:0 0 -4px;font-size:.875rem;color:var(--muted)}
-form.order .co label{display:block;position:relative;cursor:pointer}
-form.order .co input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
-.co span{display:grid;place-items:center;min-height:44px;padding:4px 10px;border-radius:12px;font:600 .92rem/1.2 var(--body);color:#33354A;text-align:center;transition:background .25s,color .25s,box-shadow .25s}
-.co label:hover span{color:#0E0F14}.co input:checked+span{background:#fff;color:#0E0F14;box-shadow:0 1px 2px rgba(14,15,20,.12),0 6px 16px -10px rgba(14,15,20,.35)}
-.co input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
-#coMail[hidden]{display:none}#coMail[hidden]+.btn{flex:1 1 100%}
-@media (max-width:420px){.co span{font-size:.84rem;padding:4px 6px}}
 .row2{display:flex;flex-wrap:wrap;gap:12px}
 .row2 label{flex:1 1 200px}
 .row2 .btn{flex:1 1 180px;align-self:end;min-height:54px;white-space:nowrap;padding:0 16px}
@@ -165,7 +155,6 @@ h2{margin:0;font:700 clamp(1.9rem,3.4vw,2.9rem)/1.1 var(--display);letter-spacin
 .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .split > div:first-child{flex:1 1 380px}
 .split p{font-size:1.1rem;line-height:1.6;color:var(--muted)}
-.vars .scr img,.cgrid .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:48px}
 .head p{margin:0;max-width:620px;color:var(--muted)}
@@ -232,23 +221,6 @@ html.rc-focus .top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .plogo.round{border-radius:50%}
 .plogo.sq{width:28px;height:28px;border-radius:6px;padding:4px;background:#F2B705}
 .ph small{display:block;text-align:center;margin-top:4px;font-size:.875rem;color:var(--soft)}
-.concepts{margin-top:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.concepts h3{margin:0;font:600 1.4rem var(--display);color:#0E0F14}
-.concepts p{margin:0;color:var(--soft);font-size:.875rem}
-.concepts .clead{margin:8px auto 0;max-width:640px;font-size:1rem;line-height:1.6;color:var(--muted)}
-.cgrid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.cgrid a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .4s}
-.cgrid a:hover{border-color:#C9C9C2;box-shadow:0 30px 60px -20px rgba(14,15,20,.22)}
-.cgrid .scr{aspect-ratio:16/10}
-.cgrid .cvid,.vars .cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s linear}
-.cgrid .cvid.on,.vars .cvid.on{opacity:1}
-.cgrid .scr::after{content:"▶ najedź, żeby zobaczyć";position:absolute;left:12px;bottom:12px;font-size:.72rem;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(14,15,20,.62);backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px;transition:opacity .3s}
-.cgrid a:hover .scr::after{opacity:0}
-@media (hover:none){.cgrid .scr::after{content:"▶ odtwarzanie"}}
-.cgrid .cap{padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:600}
-.cgrid .cn small{display:block;margin-top:3px;font-weight:400;font-size:.8rem;color:var(--soft)}
-.cgrid .cap > span:last-child{font-weight:500;color:var(--accent);font-size:.875rem;white-space:nowrap}
-.cgrid .cap .cn{color:#0E0F14}
 
 .steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px}
 .steps li{border-top:2px solid #7C5CFF;padding-top:20px;text-align:center}
@@ -258,23 +230,6 @@ html.rc-focus .top{transform:translateY(-130%);opacity:0;pointer-events:none}
 .steps p:last-child{margin:0;color:var(--muted)}
 
 .calc-link{text-align:center;margin:28px 0 0;font-weight:600}.calc-link a{text-decoration:none;border-bottom:1px solid currentColor}
-.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
-.of{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;transition:transform .5s var(--ease),box-shadow .5s}
-.of:hover{transform:translateY(-5px);box-shadow:0 30px 60px -22px rgba(14,15,20,.22)}
-.of-k{margin:0 0 18px;font:600 .8rem var(--display);color:var(--accent)}
-.of h3{margin:0 0 6px;font:600 1.3rem var(--display);color:#0E0F14}
-.of-p{margin:0 0 16px;font:700 1.25rem var(--display);color:#0E0F14}
-.of-p small{font:500 .85rem var(--body);color:var(--soft)}
-.of > p:not(.of-k):not(.of-p){margin:0 0 18px;color:var(--muted);font-size:.95rem;line-height:1.6}
-.of ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.9rem;color:var(--muted)}
-.of li{padding-left:18px;position:relative}.of li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
-.of-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:28px;align-items:start;border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--grad) border-box;border-width:1.5px}
-.of-wide > p:not(.of-k):not(.of-p){margin:0}
-.of-wide .of-p{margin-bottom:6px}
-.of-wide .ow-t{margin:0;font-size:.82rem;color:var(--soft)}
-.of-new{margin-left:8px;font:600 .66rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:#0B7A5A;background:#E7F5EF;padding:3px 8px;border-radius:99px;vertical-align:2px}
-.of-wide .ow-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font-size:.9rem;font-weight:600}
-.of-wide .ow-l a{color:var(--accent);text-decoration:none}.of-wide .ow-l a:hover{text-decoration:underline}
 @media(max-width:900px){.of-wide{grid-template-columns:1fr;gap:16px}}
 .about{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .about-photo{flex:1 1 300px;max-width:420px;aspect-ratio:4/5;border-radius:18px;background:#E6E6E0;object-fit:cover;display:block;box-shadow:0 30px 60px -30px rgba(14,15,20,.35)}
@@ -469,7 +424,6 @@ section[id]{scroll-margin-top:84px}
 .about-facts li,.steps .vis,.vars a .scr,.offer .of{transition:box-shadow .5s ease,border-color .4s ease}
 .about-facts li.fl-on{box-shadow:0 14px 28px -20px rgba(14,15,20,.35);border-color:#DCDCD5}
 .steps .vis.fl-on{box-shadow:0 26px 40px -26px rgba(14,15,20,.4)}
-.offer .of.fl-on{box-shadow:0 26px 46px -30px rgba(14,15,20,.35)}
 
 /* menu mobilne */
 .mobile-nav.open{padding:10px 18px 18px;box-shadow:0 30px 60px -30px rgba(14,15,20,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -529,8 +483,25 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (max-width:760px){.wa{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.85rem;padding:5px 14px 5px 5px}.wa-c{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
 #stage .browser,#stage .phone{cursor:pointer}
+/* „W czym Ci pomóc?”: jedna lista usług, każdy wiersz prowadzi do swojej akcji */
+.help{list-style:none;margin:0;padding:0;border-top:1px solid #D9D9D2}
+.help li{border-bottom:1px solid #D9D9D2}
+.help a{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.62fr) 44px;gap:10px 36px;align-items:center;padding:26px 0;color:var(--muted);text-decoration:none;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.help a::before{content:"";position:absolute;inset:0 -28px;z-index:-1;border-radius:18px;background:#F2F2ED;opacity:0;transition:opacity .25s}
+.help h3{margin:0;font:600 clamp(1.25rem,2vw,1.6rem)/1.2 var(--display);letter-spacing:-.01em;color:#0E0F14}
+.help p{margin:0;font-size:1rem;line-height:1.55}.help p b{font-weight:600;color:#0E0F14}
+.help .pr{font-size:.92rem;line-height:1.4}.help .pr b{display:block;font:700 1.12rem var(--display)}
+.help svg{justify-self:end;padding:10px;width:44px;height:44px;border-radius:50%;border:1px solid #D9D9D2;color:#0E0F14;transition:background .25s,color .25s,border-color .25s}
+@media (hover:hover){.help a:hover::before{opacity:1}.help a:hover svg{background:#0E0F14;border-color:#0E0F14;color:#fff}}
+.help a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+#oferta .wrap{isolation:isolate}#oferta .head{margin-bottom:40px}
+.help-l{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;font-size:.95rem}.help-l a{color:var(--accent)}
+.more-s{margin:14px 0 0;font-size:.92rem;color:var(--soft)}.more-s a{color:var(--accent)}
+.demo-l{margin:36px auto 0;text-align:center;color:var(--muted);max-width:62ch}.demo-l a{color:var(--accent)}
+.zoom{margin-top:88px;scroll-margin-top:100px}.zoom h3{margin:0 0 28px;text-align:center;font:700 clamp(1.4rem,2.6vw,1.95rem)/1.2 var(--display);letter-spacing:-.015em;color:#0E0F14;text-wrap:balance}
+@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}.help-l{justify-content:center}.zoom{margin-top:64px}}
+@media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
 /* „Jedna firma. Trzy różne strony.”: harmonijka, aktywna strona w całości, pozostałe jako wąskie pasy (skrypt: „harmonijka”) */
-.tri-h{max-width:720px;margin:0 auto 44px;text-align:center}.tri-h .eyebrow{justify-content:center}.tri-h h2{margin:0 0 14px}.tri-h p:last-child{margin:0 auto;max-width:54ch;font-size:1.06rem;color:var(--muted)}
 .tri{--n:104px;--g:12px;--w:calc(100% - 2*(var(--n) + var(--g)));display:flex;gap:var(--g);container-type:inline-size}
 .tri>div{flex:0 0 var(--n);min-width:0;transition:flex-basis .9s cubic-bezier(.65,0,.15,1)}
 .tri>.on{flex-basis:var(--w)}
@@ -572,7 +543,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 .sc-c p{font-size:1.95cqw;font-weight:700;color:#1B1B1B}.sc-c div{display:flex;gap:.8cqw;margin-top:1.4cqw}
 .sc-c i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:1.3cqw;background:#F1F0EC;font-style:normal;font-size:1.55cqw;font-weight:600}.sc-c .d{background:#12304F;color:#fff}
 @media (max-width:760px){
-.tri-h{margin-bottom:28px}
 .tri{container-type:normal;gap:14px;margin:0 -24px;padding:0 24px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.tri::-webkit-scrollbar{display:none}
 .tri>div,.tri>.on{flex:0 0 82%;scroll-snap-align:center;transition:none}
 .tri-p{height:auto;aspect-ratio:4/5;box-shadow:0 24px 40px -28px rgba(14,15,20,.5)!important}.tri-p button{display:none}
@@ -595,12 +565,12 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <header class="top" id="top">
 <div class="wrap">
 <a class="logo" href="#top" aria-label="ODNOVA studio — strona główna"><svg width="26" height="28" viewBox="0 0 76 84" aria-hidden="true"><defs><linearGradient id="navLogoG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#3f9fd8"/><stop offset="1" stop-color="#00e5b0"/></linearGradient></defs><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="#D9D9D2" stroke-width="6" stroke-linejoin="round"/><path d="M38 4 L72 23 L72 61 L38 80" fill="none" stroke="url(#navLogoG)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="42" r="7" fill="url(#navLogoG)"/></svg><span>ODNOVA<span class="sfx">°studio</span></span></a>
-<nav class="nav" aria-label="Główne menu"><span class="npill" aria-hidden="true"></span><a href="#realizacje">Realizacje</a><a href="#oferta">Oferta</a><a href="/automatyzacje/">Automatyzacje</a><a href="/darmowy-audyt-strony/">Audyt strony</a><a href="/kalkulator-strony-internetowej/">Cennik</a><a href="/blog/">Blog</a><a href="#omnie">O mnie</a></nav>
+<nav class="nav" aria-label="Główne menu"><span class="npill" aria-hidden="true"></span><a href="#oferta">Oferta</a><a href="#realizacje">Realizacje</a><a href="/automatyzacje/">Automatyzacje</a><a href="/darmowy-audyt-strony/">Audyt strony</a><a href="/kalkulator-strony-internetowej/">Cennik</a><a href="/blog/">Blog</a><a href="#omnie">O mnie</a></nav>
 <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukca"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukta"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukca)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukta)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>EN</span></a>
 <a class="btn btn-acc" href="#zamow">Zamów darmową makietę</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="#0E0F14" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
-<nav class="mobile-nav" id="mnav" aria-label="Menu mobilne"><a href="#realizacje" style="--i:0"><span class="mn-n">01</span><span class="mn-t">Realizacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#oferta" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Oferta</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/automatyzacje/" style="--i:2"><span class="mn-n">03</span><span class="mn-t">Automatyzacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/darmowy-audyt-strony/" style="--i:3"><span class="mn-n">04</span><span class="mn-t">Audyt strony</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/kalkulator-strony-internetowej/" style="--i:4"><span class="mn-n">05</span><span class="mn-t">Cennik</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/blog/" style="--i:5"><span class="mn-n">06</span><span class="mn-t">Blog</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:6"><span class="mn-n">07</span><span class="mn-t">O mnie</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="mn-foot" style="--i:7"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Zamów darmową makietę<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukcb"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uktb"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukcb)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uktb)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg> English version →</a></div></nav>
+<nav class="mobile-nav" id="mnav" aria-label="Menu mobilne"><a href="#oferta" style="--i:0"><span class="mn-n">01</span><span class="mn-t">Oferta</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#realizacje" style="--i:1"><span class="mn-n">02</span><span class="mn-t">Realizacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/automatyzacje/" style="--i:2"><span class="mn-n">03</span><span class="mn-t">Automatyzacje</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/darmowy-audyt-strony/" style="--i:3"><span class="mn-n">04</span><span class="mn-t">Audyt strony</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/kalkulator-strony-internetowej/" style="--i:4"><span class="mn-n">05</span><span class="mn-t">Cennik</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/blog/" style="--i:5"><span class="mn-n">06</span><span class="mn-t">Blog</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#omnie" style="--i:6"><span class="mn-n">07</span><span class="mn-t">O mnie</span><svg class="mn-ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="mn-foot" style="--i:7"><a class="mn-cta" href="#zamow"><span class="mn-dot" aria-hidden="true"></span>Zamów darmową makietę<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="mn-mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a class="mn-mail" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a class="mn-lang" href="/en/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 60 30" width="18" height="12" aria-hidden="true"><clipPath id="ukcb"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="uktb"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukcb)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uktb)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg> English version →</a></div></nav>
 </header>
 <!-- NAV:end -->
 
@@ -610,14 +580,13 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="wrap">
 <div class="hero-text">
 <h1 class="float"><span class="w wi" style="--i:0">Zobacz</span> <span class="w wi" style="--i:1">swoją</span> <span class="w wi" style="--i:2">nową</span> <span class="w wi" style="--i:3">stronę,</span> <em class="w wi" style="--i:4">zanim</em> <em class="w wi" style="--i:5">zapłacisz.</em></h1>
-<p class="lead rv" id="coLead" style="--d:.3s">Wpisz adres obecnej strony. W 2–3 dni dostaniesz trzy klikalne warianty — z Twoimi treściami, na telefon i komputer.</p>
+<p class="lead rv" style="--d:.3s">Wpisz adres obecnej strony. W 2–3 dni dostaniesz trzy klikalne warianty — z Twoimi treściami, na telefon i komputer.</p>
 <form class="order rv" id="zamow" style="--d:.4s" action="mailto:kontakt@odnovastudio.com" method="get">
-<p class="co-q" id="coQ">Czego teraz potrzebujesz?</p>
-<div class="co" role="radiogroup" aria-labelledby="coQ"><label><input type="radio" name="co" value="strona" checked><span>Nowej strony</span></label><label><input type="radio" name="co" value="google"><span>Klientów z Google</span></label><label><input type="radio" name="co" value="automat"><span>Mniej ręcznej pracy</span></label></div>
 <label>Adres Twojej strony<input class="domain" type="text" inputmode="url" autocomplete="url" placeholder="twojafirma.pl" required></label>
-<div class="row2"><label id="coMail">E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Przygotuj 3 warianty</button></div>
+<div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Przygotuj 3 warianty</button></div>
 <p class="note">Nie spodoba się żaden — nic nie płacisz.</p>
 </form>
+<p class="more-s rv" style="--d:.45s">Szukasz czegoś innego? <a href="#oferta">Wizytówka, Google, reklama, automatyzacje</a></p>
 <ul class="trust rv" style="--d:.5s" aria-label="W skrócie"><li><b>4</b> wdrożone strony w ostatnim miesiącu</li><li><b>2–3 dni</b> do pierwszych makiet</li><li><b>0 zł</b> zaliczki</li></ul>
 </div>
 
@@ -688,15 +657,18 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </section>
 
-<section class="block band" id="warianty">
+<section class="block band" id="oferta">
 <div class="wrap">
-<div class="tri-h rv"><p class="eyebrow">Twój podgląd</p><h2 class="wave">Jedna firma. Trzy różne strony.</h2><p>Taki zestaw dostajesz po 2–3 dniach, pod jednym linkiem. Otwierasz na telefonie, pokazujesz wspólnikowi i wybierasz jedną.</p></div>
-<div class="tri rv" id="tri">
-<div class=on><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Spokojna" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Domy</b><span>Realizacje Oferta Kontakt</span></div><div class="sa-t"><p class="sa-h">Dom zaczyna się od&nbsp;rozmowy</p><p class="sa-p">Budowa domów od fundamentów po klucze.</p><span class="sa-b">Wyceń budowę</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Spokojna</b><span>dużo światła i klasyczny krój</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Odważna" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Realizacje Oferta Kontakt</span><i>Wyceń budowę</i></div><div class="sb-t"><p class="sb-h">Budujemy do końca</p><b class="sb-big" style="--big:19.8cqw;--bigm:19.9cqw">Nowak Domy</b></div></div></div></div><p class="tri-c"><b>Odważna</b><span>zdjęcie na cały ekran i wielka nazwa</span></p></div>
-<div><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Przyjazna" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Domy</b><span>Realizacje Oferta Kontakt</span></div><div class="sc-t"><p class="sc-h">Twój dom,<br>krok po kroku</p><p class="sc-p">Budowa domów od fundamentów po klucze.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Wyceń budowę</p><div><i>Pn</i><i>Wt</i><i class=d>Śr</i><i>Cz</i><i>Pt</i></div></div></div></div></div><p class="tri-c"><b>Przyjazna</b><span>kolor i rezerwacja pod ręką</span></p></div>
-</div>
-<p class="tri-m rv">To przykładowa firma. Twoje wersje projektuję od zera, z Twoich zdjęć i treści. Chcesz poklikać? Zobacz trzy pełne wersje kancelarii: <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maksymy</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Papier</a> i <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Porozumienie</a>.</p>
+<p class="eyebrow rv ctr">Oferta</p>
+<div class="head rv"><h2 class="wave">W czym Ci pomóc?</h2><p>Wybierz jedno. Resztę zawsze możesz dołożyć później.</p></div>
+<ul class="help">
+<li class="rv" style="--d:0.00s"><a href="#zamow"><h3>Potrzebuję strony</h3><p><b>Nowa strona.</b> Najpierw dostajesz trzy darmowe wersje, płacisz za tę, którą wybierzesz. Kod i domena są Twoje.</p><p class="pr"><b>od 1 500 zł</b>netto</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.06s"><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20wizyt%C3%B3wk%C4%99%20Google%20dla%3A%20" target=_blank rel=noopener><h3>Nie ma mnie w Mapach Google</h3><p><b>Wizytówka Google.</b> Zakładam i weryfikuję profil: dane, godziny, zdjęcia, usługi. W cenie każdej nowej strony.</p><p class="pr"><b>349 zł</b>netto, osobno</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.12s"><a href="/darmowy-audyt-strony/"><h3>Nie widać mnie w Google</h3><p><b>Pozycjonowanie.</b> Prowadzę stronę, wizytówkę i opinie. Zacznij od darmowego audytu, wynik w około 30 sekund.</p><p class="pr"><b>od 249 zł</b>miesięcznie</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.18s"><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20porozmawia%C4%87%20o%20reklamie%20dla%3A%20" target=_blank rel=noopener><h3>Chcę reklamy</h3><p><b>Reklamy Google i Meta.</b> Kampanie, grafiki, krótkie filmy i teksty. Jedna osoba do wszystkiego.</p><p class="pr"><b>wycena</b>indywidualna</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li class="rv" style="--d:0.24s"><a href="/automatyzacje/"><h3>Mam za dużo ręcznej pracy</h3><p><b>Automatyzacje.</b> Opinie, zapytania i przypomnienia o wizytach robią się same. Trzy pytania i wiesz, od czego zacząć.</p><p class="pr"><b>od 99 zł</b>miesięcznie</p><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+<p class="help-l rv"><a href="/kalkulator-strony-internetowej/">Policz cenę strony</a><a href="/klienci-z-google/">Pakiety dla firm budowlanych</a><a href="/opinie-google/">Opinie Google</a></p>
 </div>
 </section>
 
@@ -714,12 +686,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <p class="rc-hint">Strzałki lub przeciągnięcie obracają telefony · kółkiem myszy przewijasz stronę na głównym ekranie</p>
 </div>
 <script>window.RC_DATA=[{"href": "https://www.odnovastudio.com/p/olimpia-fitness-w3/", "img": "/nowa/img/olimpia-tel.jpg", "alt": "Olimpia Fitness Club na telefonie"}, {"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
-<div class="concepts rv"><div><h3>Koncepty: co jeszcze potrafi strona</h3><p class="clead">Projekty pokazowe dla fikcyjnych firm. Zobacz, jak może wyglądać strona z animacją, przewijaniem sterowanym scrollem, efektami 3D i wideo. Kliknij, żeby otworzyć.</p></div></div>
-<div class="cgrid">
-<a class="rv" href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/warsztat-f0.jpg" alt="Koncept: warsztat samochodowy" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-warsztat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Warsztat samochodowy<small>animowany silnik 3D · cennik i wycena online</small></span><span>Otwórz ↗</span></p></a>
-<a class="rv" style="--d:.1s" href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/budowa-f0.jpg" alt="Koncept: firma budowlana" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-budowa.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Firma budowlana<small>filmowe hero · galeria realizacji sterowana przewijaniem</small></span><span>Otwórz ↗</span></p></a>
-<a class="rv" style="--d:.2s" href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/pensjonat-f0.jpg" alt="Koncept: pensjonat górski" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-pensjonat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Pensjonat górski<small>zdjęcie odsłaniane kursorem · nastrojowe tło</small></span><span>Otwórz ↗</span></p></a>
-</div>
+<p class="demo-l rv">Strony pokazowe z animacją: <a href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener">warsztat samochodowy</a>, <a href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener">firma budowlana</a>, <a href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener">pensjonat górski</a>.</p>
 </div>
 </section>
 
@@ -738,6 +705,15 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </ol>
 </div>
 <p class="flow-note rv">Na każdym etapie możesz powiedzieć „nie, dziękuję” — za warianty nic nie płacisz.</p>
+<div class="zoom" id="warianty">
+<h3 class="rv">Tak wygląda krok 2: jedna firma, trzy różne strony</h3>
+<div class="tri rv" id="tri">
+<div class=on><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Spokojna" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Domy</b><span>Realizacje Oferta Kontakt</span></div><div class="sa-t"><p class="sa-h">Dom zaczyna się od&nbsp;rozmowy</p><p class="sa-p">Budowa domów od fundamentów po klucze.</p><span class="sa-b">Wyceń budowę</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Spokojna</b><span>dużo światła i klasyczny krój</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Odważna" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Realizacje Oferta Kontakt</span><i>Wyceń budowę</i></div><div class="sb-t"><p class="sb-h">Budujemy do końca</p><b class="sb-big" style="--big:19.8cqw;--bigm:19.9cqw">Nowak Domy</b></div></div></div></div><p class="tri-c"><b>Odważna</b><span>zdjęcie na cały ekran i wielka nazwa</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Pokaż wersję: Przyjazna" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Domy</b><span>Realizacje Oferta Kontakt</span></div><div class="sc-t"><p class="sc-h">Twój dom,<br>krok po kroku</p><p class="sc-p">Budowa domów od fundamentów po klucze.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Wyceń budowę</p><div><i>Pn</i><i>Wt</i><i class=d>Śr</i><i>Cz</i><i>Pt</i></div></div></div></div></div><p class="tri-c"><b>Przyjazna</b><span>kolor i rezerwacja pod ręką</span></p></div>
+</div>
+<p class="tri-m rv">To przykładowa firma. Twoje wersje projektuję od zera, z Twoich zdjęć i treści. Chcesz poklikać? Zobacz trzy pełne wersje kancelarii: <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maksymy</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Papier</a> i <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Porozumienie</a>.</p>
+</div>
 </div>
 </section>
 
@@ -758,21 +734,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </section>
 
-<section class="block" id="oferta">
-<div class="wrap">
-<p class="eyebrow rv ctr">Oferta</p>
-<div class="head rv"><h2 class="wave">Strona to początek. Potem klienci muszą Cię znaleźć.</h2><p>Każdą stronę mogę od razu ustawić w Google i prowadzić dalej. Wybierasz tylko to, czego potrzebujesz.</p></div>
-<div class="offer">
-<article class="of rv"><p class="of-k">01</p><h3>Nowa strona</h3><p class="of-p">od 1 500 zł <small>netto</small></p><p>Wizytówka do 4 podstron albo rozbudowana strona od 2 900 zł netto: galeria realizacji, formularze, teksty pisane pod klienta i Google. Zaczynamy od trzech darmowych wariantów.</p><ul><li>pełna wersja mobilna</li><li>SSL, szybkość, podstawowe SEO</li><li>kod i domena na własność</li></ul></article>
-<article class="of rv" style="--d:.08s"><p class="of-k">02</p><h3>Wizytówka Google</h3><p class="of-p">w cenie każdej strony</p><p>Profil firmy w Mapach Google: dane, godziny, zdjęcia, usługi i pierwsze opinie. Dla firm lokalnych to często ważniejsze niż sama strona.</p><ul><li>założenie i weryfikacja profilu</li><li>zdjęcia i opis dopasowane do wyszukiwań</li><li>osobno: 349 zł netto</li></ul></article>
-<article class="of rv" style="--d:.16s"><p class="of-k">03</p><h3>Klienci z Google</h3><p class="of-p">od 249 zł <small>/ mies.</small></p><p>Prowadzę Twoją wizytówkę, opinie i pozycjonowanie, żeby firma wyświetlała się na „dźwig Suwałki” czy „remont łazienki Warszawa”. 0 zł na start, umowa miesięczna, 30 dni gwarancji zwrotu.</p><ul><li>Wizytówka: 249 zł / mies.</li><li>Wizytówka + strona: 549 zł / mies.</li><li>Pełny pakiet z reklamami: 990 zł / mies.</li></ul><p style="margin:14px 0 0;font-size:.9rem;font-weight:600"><a href="/klienci-z-google/" style="color:var(--accent);text-decoration:none">Zobacz pakiety →</a></p></article>
-<article class="of rv" style="--d:.24s"><p class="of-k">04</p><h3>Marketing</h3><p class="of-p">wycena indywidualna</p><p>Gdy strona i Google działają, czas na ruch: reklamy Google i Meta, posty, materiały do social mediów, mailingi do klientów.</p><ul><li>kampanie Google Ads i Meta</li><li>grafiki, krótkie filmy, teksty</li><li>jeden kontakt do wszystkiego</li></ul></article>
-<article class="of of-wide rv" style="--d:.32s"><div class="ow-a"><p class="of-k">05 <span class="of-new">nowość</span></p><h3>Automatyzacje</h3><p class="of-p">od 99 zł <small>/ mies.</small></p><p class="ow-t">Bez rocznej umowy · z miesiąca na miesiąc</p></div><p>Dokładam do strony rzeczy, które pracują za Ciebie: zbierają opinie w Google, pilnują zapytań i przypominają klientom o wizytach. Każdą można zamówić osobno, także do obecnej strony.</p><div class="ow-c"><ul><li>opinie Google na autopilocie</li><li>zapytania z formularza, WhatsAppa i Meta w jednym miejscu</li><li>przypomnienia SMS o wizytach i rezerwacje</li></ul><p class="ow-l"><a href="/automatyzacje/">Zobacz wszystkie automatyzacje →</a><a href="/opinie-google/">Opinie Google →</a></p></div></article>
-
-</div>
-<p class="calc-link rv"><a href="/kalkulator-strony-internetowej/">Policz orientacyjną cenę swojej strony w kalkulatorze →</a></p>
-</div>
-</section>
 
 <section class="block" id="pytania">
 <div class="wrap faq">
@@ -1554,23 +1515,11 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     var slug=dom.replace(/^www\./i,'').replace(/\.[a-z]+$/i,'').replace(/[^a-z0-9ąćęłńóśźż]+/gi,'-').toLowerCase()||'twojakancelaria';
     d.querySelectorAll('.slug').forEach(function(e){e.textContent=slug});d.querySelectorAll('.domain-out').forEach(function(e){e.textContent=dom});
   })});
-  /* hero: „Czego potrzebujesz?” podmienia opis i przycisk; adres w linku (?co=google, ?url=firma.pl) ustawia wybór z góry */
-  (function(){var f=d.getElementById('zamow'),L=d.getElementById('coLead'),M=d.getElementById('coMail');if(!f||!L)return;
-    var em=M.querySelector('input'),u=f.querySelector('input.domain'),bt=f.querySelector('button'),nt=f.querySelector('.note');
-    var T={strona:[L.textContent,bt.textContent,nt.textContent],
-      google:['Wpisz adres strony. W około 30 sekund zobaczysz, co przeszkadza jej w Google i na telefonie, razem z listą poprawek.','Sprawdź stronę za darmo','Wynik od razu na ekranie, bez podawania e-maila.'],
-      automat:['Wpisz adres strony i odpowiedz na trzy pytania. Od razu zobaczysz, co warto zautomatyzować, w jakiej kolejności i za ile.','Zobacz, co zautomatyzować','Nie masz strony? Zostaw pole puste.']};
-    function set(k){if(f.classList.contains('sent'))return;var t=T[k]||T.strona,x=k!=='strona'&&T[k];
-      if(x)f.dataset.co=k;else delete f.dataset.co;L.textContent=t[0];bt.textContent=t[1];nt.textContent=t[2];M.hidden=em.disabled=!!x;u.required=k!=='automat'}
-    f.querySelectorAll('[name=co]').forEach(function(r){r.addEventListener('change',function(){set(r.value)})});
-    var q=new URLSearchParams(location.search),k=q.get('co'),v=q.get('url');
-    if(k&&T[k]){f.querySelector('[name=co][value='+k+']').checked=true;set(k)}
-    if(v){u.value=clean(v).slice(0,120);u.dispatchEvent(new Event('input'));if(!k||k==='strona')setTimeout(function(){f.scrollIntoView({block:'center'});em.focus({preventScroll:true})},900)}
-    addEventListener('pageshow',function(){var c=f.querySelector('[name=co]:checked');c&&set(c.value)});
-  })();
+  /* ?url=firma.pl (np. z wpisu na blogu) wypełnia adres i przenosi do e-maila */
+  (function(){var f=d.getElementById('zamow'),v=new URLSearchParams(location.search).get('url');if(!f||!v)return;var u=f.querySelector('input.domain');
+    u.value=clean(v).slice(0,120);u.dispatchEvent(new Event('input'));setTimeout(function(){f.scrollIntoView({block:'center'});f.querySelector('input[type=email]').focus({preventScroll:true})},900)})();
   d.querySelectorAll('form.order').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
-    var v=clean(f.querySelector('input.domain').value);if(!v&&f.dataset.co!=='automat'){f.querySelector('input.domain').focus();return}
-    if(f.dataset.co){window.ODNOVA&&ODNOVA.track('wybor_hero',{co:f.dataset.co});location.href=f.dataset.co==='google'?'/darmowy-audyt-strony/?start=1&url='+encodeURIComponent(v):'/automatyzacje/'+(v?'?url='+encodeURIComponent(v):'');return}
+    var v=clean(f.querySelector('input.domain').value);if(!v){f.querySelector('input.domain').focus();return}
     var em=f.querySelector('input[type=email]'),btn=f.querySelector('button'),note=f.querySelector('.note');
     if(em&&!em.value){em.focus();em.reportValidity&&em.reportValidity();return}
     var mail='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Makieta dla '+v)+'&body='+encodeURIComponent('Dzień dobry,\n\nproszę o trzy warianty nowej strony dla: '+v+'\n\n');
