@@ -59,6 +59,10 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Prawdziwe zdjęcia zostają tam, gdzie mowa o Natalii i gabinecie: portret w „Kilka słów o mnie”, zdjęcie przy lampie w „Mój gabinet”. Zdjęcia zabiegu i autoklawu zeszły ze strony głównej W7 (są na podstronach).
 - Do powiedzenia Natalii: trzy zdjęcia stóp są poglądowe (wygenerowane), przy wdrożeniu można je zastąpić sesją w gabinecie.
 
+### Runda 5c: logo i zdjęcia w W8 (23.12.2026)
+- Uwaga Daniela: logo wpadało w czerwień. W oryginale (`logo-2.png-522x163.png`) to przejście od szarobrązu #91827d do piaskowego złota #c7b299, a nasze `logo-ciemne.webp` było płaskie #704c3c. Odtworzone z oryginału z przezroczystością i gradientem; dotyczy wszystkich wersji z jasnym tłem. Nie przemalowywać logo na jeden kolor. Stary plik: `logo-ciemne-przed-r5c.webp`.
+- W8: dwa kadry z Gemini na ciepłym kremowym tle: `kamien-1` (karta na wejściu), `kamien-2` (przy haśle „Z sercem, wiedzą i empatią”, przechyla się przy przewijaniu). Prawdziwe zdjęcie Natalii przy lampie przeniesione do „Mój gabinet”.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
