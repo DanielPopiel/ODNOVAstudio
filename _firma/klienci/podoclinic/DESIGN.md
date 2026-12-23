@@ -54,6 +54,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Zdjęcia tylko prawdziwe (Natalii). Do decyzji: czy dorobić w Gemini spokojne zdjęcia stóp w stylu studyjnym (wtedy W7 będzie bliżej wzoru).
 - Odrzucony krój: Rosarivo (zepsute polskie znaki).
 
+### Runda 5b: zdjęcia studyjne w W7 (23.12.2026)
+- Daniel: „Dorób zdjęcia”. Trzy kadry z darmowego Gemini (szarozielone tło, lniane spodnie, bez twarzy): `stopy-1` (wejście), `stopy-2` (przy „W czym pomagam”), `stopy-3` (pas „Mobilna wizyta”). Źródła 2688 px tylko lokalnie; w repo WebP.
+- Prawdziwe zdjęcia zostają tam, gdzie mowa o Natalii i gabinecie: portret w „Kilka słów o mnie”, zdjęcie przy lampie w „Mój gabinet”. Zdjęcia zabiegu i autoklawu zeszły ze strony głównej W7 (są na podstronach).
+- Do powiedzenia Natalii: trzy zdjęcia stóp są poglądowe (wygenerowane), przy wdrożeniu można je zastąpić sesją w gabinecie.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
