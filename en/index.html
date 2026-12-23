@@ -102,6 +102,7 @@ form.order input::placeholder{color:#8C8DA0}
 .clogo .txt{font:600 .8rem var(--display);color:#0E0F14;white-space:nowrap}
 .address{flex:1;min-width:0;padding:6px 12px;border-radius:8px;background:#F1F1EC;font-size:.78rem;color:#4A4C5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live{font-size:.72rem;font-weight:600;color:var(--mint);flex:none}
+.live.soon{color:var(--soft)}
 .scr{position:relative;overflow:hidden;background:#F1F1EC}
 .scr.desk{aspect-ratio:16/10}
 .scr .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;overflow:hidden}
@@ -132,7 +133,7 @@ section.block{padding:104px 0;position:relative}
 .clients .wrap{display:flex;align-items:center;gap:32px;padding-top:24px;padding-bottom:24px}
 .clients .eyebrow{flex:none}
 .marq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;align-items:center;gap:0;width:max-content;animation:marq 70s linear infinite}
+.track{display:flex;align-items:center;gap:0;width:max-content;animation:marq 88s linear infinite}
 .track .cl{flex:none}
 @keyframes marq{to{transform:translateX(calc(-100% / 3))}}
 .marq:hover .track{animation-play-state:paused}
@@ -315,10 +316,10 @@ footer .big{margin-left:auto;margin-right:auto;max-width:980px}
   section.block{padding:80px 0}
   .browser{margin-right:0}.phone{right:6px;bottom:10px;width:30%}.shell{padding-bottom:0}.stage-meta{padding-right:0;margin-top:14px}
 }
-@media (max-width:520px){.clogo .txt{display:none}.scr.desk{aspect-ratio:4/3}}
+@media (max-width:520px){.clogo .txt{display:none}.stage-meta .dots{gap:0;margin-left:-8px}.stage-meta .dots button{width:27px}.stage-meta .dots button[aria-current="true"] span{width:20px}.scr.desk{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){
   .wave .w{animation:none;color:#0E0F14}
-  .track{animation:none;flex-wrap:wrap;width:auto}.track .cl:nth-child(n+5){display:none}.marq{mask-image:none;-webkit-mask-image:none}
+  .track{animation:none;flex-wrap:wrap;width:auto}.track .cl:nth-child(n+6){display:none}.marq{mask-image:none;-webkit-mask-image:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .wi{opacity:1;transform:none}
@@ -560,11 +561,12 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="bar">
 <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
 <span class="clogo" id="clogo"></span>
-<span class="address" id="addr">fundacjadrzewiecki.pl</span>
-<span class="live">online</span>
+<span class="address" id="addr">olimpiafitness.pl</span>
+<span class="live soon" id="slive">soon</span>
 </div>
 <div class="scr desk" id="deskScr" aria-label="Desktop website preview">
-<div class="slide on"><img src="/nowa/img/fundacja.jpg" data-full="/nowa/img/fundacja-full.jpg" alt="Stefan Drzewiecki Foundation — home page" fetchpriority="high"></div>
+<div class="slide on"><img src="/nowa/img/olimpia.jpg" data-full="/nowa/img/olimpia-full.jpg" alt="Olimpia Fitness Club — home page" fetchpriority="high"></div>
+<div class="slide"><img src="/nowa/img/fundacja.jpg" data-full="/nowa/img/fundacja-full.jpg" alt="Stefan Drzewiecki Foundation — home page" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dream.jpg" data-full="/nowa/img/dream-full.jpg" alt="Dream Solution — home page" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dzwig.jpg" data-full="/nowa/img/dzwig-full.jpg" alt="Popiel Crane Services — home page" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dobrostan.jpg" data-full="/nowa/img/dobrostan-full.jpg" alt="dobrostanSTUDIO — home page" loading="lazy"></div>
@@ -572,7 +574,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 <div class="phone dev" aria-hidden="true">
 <div class="scr" id="phoneScr">
-<div class="slide on"><img src="/nowa/img/fundacja-tel.jpg" alt=""></div>
+<div class="slide on"><img src="/nowa/img/olimpia-tel.jpg" alt=""></div>
+<div class="slide"><img src="/nowa/img/fundacja-tel.jpg" alt="" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dream-tel.jpg" alt="" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dzwig-tel.jpg" alt="" loading="lazy"></div>
 <div class="slide"><img src="/nowa/img/dobrostan-tel.jpg" alt="" loading="lazy"></div>
@@ -580,9 +583,10 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </div>
 </div>
 <div class="stage-meta">
-<div aria-live="polite"><p class="name" id="sname">Stefan Drzewiecki Foundation</p><p class="tag" id="stag">Foundation · PL / EN website <a id="slink" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Open ↗</a></p></div>
+<div aria-live="polite"><p class="name" id="sname">Olimpia Fitness Club</p><p class="tag" id="stag">Fitness club · WordPress · PL / EN <a id="slink" href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener">Open ↗</a></p></div>
 <div class="dots" role="group" aria-label="Choose a project">
-<button type="button" aria-current="true" aria-label="Fundacja im. Stefana Drzewieckiego"><span></span></button>
+<button type="button" aria-current="true" aria-label="Olimpia Fitness Club"><span></span></button>
+<button type="button" aria-label="Fundacja im. Stefana Drzewieckiego"><span></span></button>
 <button type="button" aria-label="Dream Solution"><span></span></button>
 <button type="button" aria-label="Usługi Dźwigowe Popiel"><span></span></button>
 <button type="button" aria-label="dobrostanSTUDIO"><span></span></button>
@@ -598,14 +602,17 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <p class="eyebrow" style="margin:0">Clients</p>
 <div class="marq" aria-hidden="false">
 <div class="track">
+<a class="cl" href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener"><img src="/nowa/img/logo-olimpia.png" alt=""><span>Olimpia Fitness Club</span></a>
 <a class="cl" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-fundacja.png" alt=""><span>Stefan Drzewiecki Foundation</span></a>
 <a class="cl" href="https://dreamsolution.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-dream.svg" alt=""><span style="letter-spacing:.12em">DREAM SOLUTION</span></a>
 <a class="cl" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener"><img class="sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><span>Popiel Crane Services</span></a>
 <a class="cl" href="https://dobrostanstudio.com" target="_blank" rel="noopener"><span class="dbs lg"><i>dobrostan</i>STUDIO*</span></a>
+<a class="cl" href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener"><img src="/nowa/img/logo-olimpia.png" alt=""><span>Olimpia Fitness Club</span></a>
 <a class="cl" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-fundacja.png" alt=""><span>Stefan Drzewiecki Foundation</span></a>
 <a class="cl" href="https://dreamsolution.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-dream.svg" alt=""><span style="letter-spacing:.12em">DREAM SOLUTION</span></a>
 <a class="cl" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener"><img class="sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><span>Popiel Crane Services</span></a>
 <a class="cl" href="https://dobrostanstudio.com" target="_blank" rel="noopener"><span class="dbs lg"><i>dobrostan</i>STUDIO*</span></a>
+<a class="cl" href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener"><img src="/nowa/img/logo-olimpia.png" alt=""><span>Olimpia Fitness Club</span></a>
 <a class="cl" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-fundacja.png" alt=""><span>Stefan Drzewiecki Foundation</span></a>
 <a class="cl" href="https://dreamsolution.pl" target="_blank" rel="noopener"><img src="/nowa/img/logo-dream.svg" alt=""><span style="letter-spacing:.12em">DREAM SOLUTION</span></a>
 <a class="cl" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener"><img class="sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><span>Popiel Crane Services</span></a>
@@ -647,11 +654,11 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <button class="rc-arrow prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="rc-arrow next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<div class="rc-caps" aria-live="polite"><a class="rc-cap on" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener" data-i="0" tabindex="0"><span class="pname"><img class="plogo round" src="/nowa/img/logo-fundacja.png" alt=""><b>Drzewiecki Foundation ↗</b></span><small>Foundation · PL / EN website</small></a><a class="rc-cap" href="https://dreamsolution.pl" target="_blank" rel="noopener" data-i="1" tabindex="-1"><span class="pname"><img class="plogo" src="/nowa/img/logo-dream.svg" alt=""><b>Dream Solution ↗</b></span><small>Premium logistics · B2B</small></a><a class="rc-cap" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener" data-i="2" tabindex="-1"><span class="pname"><img class="plogo sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><b>Popiel Cranes ↗</b></span><small>Local services · website + SEO</small></a><a class="rc-cap" href="https://dobrostanstudio.com" target="_blank" rel="noopener" data-i="3" tabindex="-1"><span class="pname"><b><span class="dbs lg"><i>dobrostan</i>STUDIO*</span> ↗</b></span><small>Interior architecture</small></a></div>
-<div class="rc-dots"><button type="button" aria-label="Show project 1" aria-current="true"></button><button type="button" aria-label="Show project 2"></button><button type="button" aria-label="Show project 3"></button><button type="button" aria-label="Show project 4"></button></div>
+<div class="rc-caps" aria-live="polite"><a class="rc-cap on" href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener" data-i="0" tabindex="0"><span class="pname"><img class="plogo" src="/nowa/img/logo-olimpia.png" alt=""><b>Olimpia Fitness ↗</b></span><small>Fitness club · WordPress</small></a><a class="rc-cap" href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener" data-i="1" tabindex="-1"><span class="pname"><img class="plogo round" src="/nowa/img/logo-fundacja.png" alt=""><b>Drzewiecki Foundation ↗</b></span><small>Foundation · PL / EN website</small></a><a class="rc-cap" href="https://dreamsolution.pl" target="_blank" rel="noopener" data-i="2" tabindex="-1"><span class="pname"><img class="plogo" src="/nowa/img/logo-dream.svg" alt=""><b>Dream Solution ↗</b></span><small>Premium logistics · B2B</small></a><a class="rc-cap" href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener" data-i="3" tabindex="-1"><span class="pname"><img class="plogo sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><b>Popiel Cranes ↗</b></span><small>Local services · website + SEO</small></a><a class="rc-cap" href="https://dobrostanstudio.com" target="_blank" rel="noopener" data-i="4" tabindex="-1"><span class="pname"><b><span class="dbs lg"><i>dobrostan</i>STUDIO*</span> ↗</b></span><small>Interior architecture</small></a></div>
+<div class="rc-dots"><button type="button" aria-label="Show project 1" aria-current="true"></button><button type="button" aria-label="Show project 2"></button><button type="button" aria-label="Show project 3"></button><button type="button" aria-label="Show project 4"></button><button type="button" aria-label="Show project 5"></button></div>
 <p class="rc-hint">Arrows or dragging turn the phones · the mouse wheel scrolls the site on the front screen</p>
 </div>
-<script>window.RC_DATA=[{"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
+<script>window.RC_DATA=[{"href": "https://www.odnovastudio.com/p/olimpia-fitness-w3/en/", "img": "/nowa/img/olimpia-tel.jpg", "alt": "Olimpia Fitness Club on a phone"}, {"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
 <div class="concepts rv"><div><h3>Concepts: what else a website can do</h3><p class="clead">Showcase projects for fictional businesses. See what a website can look like with animation, scroll-driven storytelling, 3D effects and video. Click to open.</p></div></div>
 <div class="cgrid">
 <a class="rv" href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/warsztat-f0.jpg" alt="Concept: car repair shop" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/koncept-warsztat.mp4" aria-hidden="true"></video></div></div><p class="cap"><span class="cn">Car repair shop<small>animated 3D engine · online price list and quote</small></span><span>Open ↗</span></p></a>
@@ -729,7 +736,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <a class="mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a>
 <div class="fcols">
 <div><p class="fh">Services</p><a href="#oferta">New website</a><a href="#oferta">Google Business profile</a><a href="#oferta">Local SEO</a><a href="#oferta">Marketing</a></div>
-<div><p class="fh">Work</p><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Drzewiecki Foundation</a><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Popiel Cranes</a><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></div>
+<div><p class="fh">Work</p><a href="https://www.odnovastudio.com/p/olimpia-fitness-w3/en/" target="_blank" rel="noopener">Olimpia Fitness Club</a><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Drzewiecki Foundation</a><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Popiel Cranes</a><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></div>
 <div><p class="fh">Contact</p><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a href="https://wa.me/48503511148?text=Hello%2C%20I%E2%80%99d%20like%20a%20free%20website%20mockup%20for%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><span>Warsaw, Poland · working remotely worldwide</span><span>I reply within 48 h</span></div>
 </div>
 <div class="fbar"><p>© 2026 ODNOVA°studio · Daniel Popiel · <span style="white-space:nowrap">VAT ID PL8442349301</span></p><p><a href="/en/privacy-policy.html">Privacy policy</a></p></div>
@@ -1191,12 +1198,15 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
   function pw(){d.querySelectorAll('.phone').forEach(function(p){p.style.setProperty('--pw',(p.offsetWidth+3)+'px')})} pw(); addEventListener('resize',pw);
   /* loga klientów w pasku przeglądarki */
   var LOGOS={
+    olimpia:'<img class="mark" src="/nowa/img/logo-olimpia.png" alt="" style="height:30px"><span class="txt">Olimpia Fitness Club</span>',
     fundacja:'<img class="mark round" src="/nowa/img/logo-fundacja.png" alt=""><span class="txt">Fundacja im. S. Drzewieckiego</span>',
     dream:'<img class="mark" src="/nowa/img/logo-dream.svg" alt="" style="height:24px"><span class="txt" style="letter-spacing:.12em">DREAM SOLUTION</span>',
     dzwig:'<img class="mark sq" src="/nowa/img/logo-dzwig-dark.svg" alt=""><span class="txt">POPIEL CRANE SERVICES</span>',
     dobrostan:'<span class="dbs"><i>dobrostan</i>STUDIO*</span>'
   };
+  /* soon:1 = nowa strona jeszcze nie stoi na domenie klienta; po wdrożeniu zmień h na https://olimpiafitness.pl i usuń soon */
   var S=[
+    {k:'olimpia',n:'Olimpia Fitness Club',u:'olimpiafitness.pl',h:'https://www.odnovastudio.com/p/olimpia-fitness-w3/en/',t:'Fitness club · WordPress · PL / EN',soon:1},
     {k:'fundacja',n:'Stefan Drzewiecki Foundation',u:'fundacjadrzewiecki.pl',h:'https://www.fundacjadrzewiecki.pl',t:'Foundation · PL / EN website'},
     {k:'dream',n:'Dream Solution',u:'dreamsolution.pl',h:'https://dreamsolution.pl',t:'Premium logistics · B2B'},
     {k:'dzwig',n:'Popiel Crane Services',u:'dzwigsuwalki.pl',h:'https://www.dzwigsuwalki.pl',t:'Local services · website + SEO'},
@@ -1210,6 +1220,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     dots.forEach(function(e,j){e.setAttribute('aria-current',j===k?'true':'false')});
     d.getElementById('clogo').innerHTML=LOGOS[S[k].k];
     d.getElementById('addr').textContent=S[k].u;
+    var lv=d.getElementById('slive');lv.textContent=S[k].soon?'soon':'online';lv.classList.toggle('soon',!!S[k].soon);
     d.getElementById('sname').textContent=S[k].n;
     d.getElementById('stag').firstChild.nodeValue=S[k].t+' ';
     d.getElementById('slink').href=S[k].h;
@@ -1323,7 +1334,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
       if(!FLAT)h+='<i class="btn" style="left:-3px;top:112px;height:28px;transform:translateZ(-'+(TH/2)+'px)"></i><i class="btn" style="left:-3px;top:156px;height:48px;transform:translateZ(-'+(TH/2)+'px)"></i><i class="btn" style="left:-3px;top:214px;height:48px;transform:translateZ(-'+(TH/2)+'px)"></i><i class="btn" style="right:-3px;top:170px;height:70px;transform:translateZ(-'+(TH/2)+'px)"></i>';
       h+='<div class="front"><div class="scr3"><img alt="'+s.alt+'" src="'+s.img+'"></div><span class="glass"></span></div><span class="shade"></span></div>';
       el.className='p3';el.innerHTML=h;ring.appendChild(el);
-      P.push({el:el,img:el.querySelector('img'),scr:el.querySelector('.scr3'),body:el.querySelector('.body'),shade:el.querySelector('.shade'),i:i,y:0,tg:0,v:0,dir:1,hold:1.2,wt:0});
+      P.push({k:i%N,el:el,img:el.querySelector('img'),scr:el.querySelector('.scr3'),body:el.querySelector('.body'),shade:el.querySelector('.shade'),i:i,y:0,tg:0,v:0,dir:1,hold:1.2,wt:0});
     }
     function front(){return P[mod(idx,COUNT)]}
     function rel(p){return mod(p.i-idx+COUNT/2,COUNT)-COUNT/2}
@@ -1332,7 +1343,10 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
       if(FLAT)return;
       P.forEach(function(p){p.el.style.transform='rotateY('+(p.i*ANG)+'deg) translateZ('+R+'px)'});
     }
+    /* bęben ma 8 telefonów, realizacji może być dowolnie wiele: telefon dostaje treść wg pozycji, zanim wyjdzie zza bębna */
+    function fill(){P.forEach(function(p){var r=rel(p),k=mod(idx+r,N);if(p.k===k)return;p.k=k;p.img.src=D[k].img;p.img.alt=D[k].alt;p.y=p.tg=p.v=0;p.img.style.transform='translateY(0px)'})}
     function layout(){
+      fill();
       if(!FLAT)ring.style.transform='translateZ('+(-R)+'px) rotateY('+(-idx*ANG)+'deg)';
       var sI=mod(idx,N);
       if(FLAT)P.forEach(function(p){var rr=rel(p),a=Math.abs(rr);p.el.style.display=a>2?'none':'';p.el.style.transform='translateX('+(rr*74)+'%) scale('+(a===0?1:.8)+')';p.el.style.opacity=a===0?1:a===1?.55:0;p.el.style.zIndex=10-a;p.shade.style.opacity=0;p.el.classList.toggle('front-on',a===0)});
@@ -1345,7 +1359,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     d.querySelector('.rc-arrow.next').addEventListener('click',function(){go(1)});
     dots.forEach(function(b,j){b.addEventListener('click',function(){var diff=mod(j-mod(idx,N)+N/2,N)-N/2;go(diff)})});
     var moved=false;
-    P.forEach(function(p){p.el.addEventListener('click',function(){if(moved)return;var r=rel(p);if(r===0){window.open(D[p.i%N].href,'_blank','noopener')}else go(r)})});
+    P.forEach(function(p){p.el.addEventListener('click',function(){if(moved)return;var r=rel(p);if(r===0){window.open(D[p.k].href,'_blank','noopener')}else go(r)})});
     d.getElementById('rc').addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
     stage.addEventListener('mouseenter',function(){hov=true});
     stage.addEventListener('mouseleave',function(){hov=false;t0=performance.now()-3000});
