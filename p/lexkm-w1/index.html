@@ -151,21 +151,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:8px 0;displ
 :root{interpolate-size:allow-keywords}
 .swiatlo::details-content{height:0;overflow:clip;transition:height .55s var(--ease),content-visibility .55s allow-discrete}.swiatlo[open]::details-content{height:auto}
 .swiatlo{position:relative}
-.swiatlo summary{position:relative}.swiatlo summary::before{content:"";position:absolute;inset:0 -14px 0 0;background:linear-gradient(90deg,rgba(243,168,60,.34),rgba(243,168,60,0) 78%);clip-path:polygon(7px 50%,7px 50%,100% 50%,100% 50%);opacity:0;transition:clip-path .7s var(--ease),opacity .4s;pointer-events:none}
-.swiatlo summary:hover::before,.swiatlo[open] summary::before{clip-path:polygon(7px 46%,7px 54%,100% 100%,100% 0);opacity:1}
 .swiatlo summary>*{position:relative}
 .js .lista .swiatlo{opacity:0;transform:translateX(26px);transition:opacity .7s calc(var(--i)*90ms),transform .9s calc(var(--i)*90ms) var(--ease)}.js .lista.in .swiatlo{opacity:1;transform:none}
-.blask{position:absolute;z-index:1;left:71%;top:46%;width:74vmin;height:74vmin;margin:-37vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.62),rgba(255,160,50,.22) 34%,rgba(255,150,40,0) 68%);animation:obrot 6s ease-in-out infinite;pointer-events:none}
-@keyframes obrot{0%,100%{opacity:.12;transform:translateX(-9%) scale(.72)}50%{opacity:1;transform:translateX(5%) scale(1.12)}}
 .nazwiska li{position:relative;overflow:hidden}
 .js .nazwiska li{color:rgba(10,37,44,.2);transition:color .9s calc(var(--i)*260ms + 250ms)}.js .nazwiska.in li{color:var(--atrament)}
-.js .nazwiska li::after{content:"";position:absolute;inset:0 auto 0 0;width:60%;background:linear-gradient(100deg,rgba(243,168,60,0),rgba(243,168,60,.42) 55%,rgba(243,168,60,0));transform:translateX(-110%)}
-.js .nazwiska.in li::after{transform:translateX(280%);transition:transform 1.7s calc(var(--i)*260ms) cubic-bezier(.45,.05,.4,1)}
 .kurs li{position:relative;border-top-color:rgba(10,37,44,.18)!important}
 .kurs li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--kopula);transform-origin:0 0}
-.kurs li::after{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--lampa);box-shadow:0 1px 5px rgba(120,70,0,.4)}
 .js .kurs li::before{transform:scaleX(0);transition:transform .9s calc(var(--i)*800ms) ease-in-out}.js .kurs .in li::before{transform:none}
-.js .kurs li::after{opacity:0;transition:opacity .3s calc(var(--i)*800ms)}.js .kurs .in li::after{opacity:1}
 .js .kurs li>*{opacity:.15;transition:opacity .7s calc(var(--i)*800ms + 150ms)}.js .kurs .in li>*{opacity:1}
 .js .pas i,.js .pas b{transform:scaleX(0);transform-origin:0 50%;transition:transform .9s calc(var(--i)*70ms) var(--ease)}.js .zegar.in .pas i,.js .zegar.in .pas b{transform:none}
 
@@ -180,7 +172,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:8px 0;displ
 .kadr>img{object-position:69% 40%}
 .kadr::after{background:linear-gradient(0deg,rgba(4,18,23,.72),rgba(4,18,23,0) 70%)}
 .akt1{bottom:34px}.akt2{top:auto;bottom:44px}.akt1 p{margin:16px 0 22px}
-.swiatlo summary{grid-template-columns:22px 1fr;padding:20px 0;gap:4px 12px}.kto{grid-column:2}.swiatlo summary::before{inset:14px 0 auto 0;height:44px}.tresc{padding-left:34px}
+.swiatlo summary{grid-template-columns:22px 1fr;padding:20px 0;gap:4px 12px}.kto{grid-column:2}.tresc{padding-left:34px}
 .soczewka{min-height:0}.soczewka img{position:relative;inset:auto;height:76vw;grid-row:1}.soczewka::after{background:linear-gradient(180deg,rgba(4,16,20,0) 30vw,var(--noc) 76vw)}.soczewka div{padding-top:0;margin-top:-30px;z-index:2}
 .nazwiska li{padding:.3em 0}
 .adresy{grid-template-columns:1fr}
@@ -229,7 +221,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:8px 0;displ
 
 <section class="soczewka">
   <img id="socz" src="img/soczewka.webp" srcset="img/soczewka-m.webp 1100w,img/soczewka.webp 2200w" sizes="100vw" alt="Szklana soczewka latarni z zapaloną żarówką" loading="lazy">
-  <span class="blask" aria-hidden="true"></span><div><h2 class="zapal" id="zapal">Najpierw rozmowa z drugą stroną. Sąd, gdy rozmowa nie wystarczy.</h2><p>Spór rozwiązany przy stole kończy się szybciej i zostawia mniej szkód, w rodzinie i w firmie. Zanim cokolwiek zrobimy, mówimy, co mogą Państwo zyskać i czym ryzykują.</p></div>
+  <div><h2 class="zapal" id="zapal">Najpierw rozmowa z drugą stroną. Sąd, gdy rozmowa nie wystarczy.</h2><p>Spór rozwiązany przy stole kończy się szybciej i zostawia mniej szkód, w rodzinie i w firmie. Zanim cokolwiek zrobimy, mówimy, co mogą Państwo zyskać i czym ryzykują.</p></div>
 </section>
 
 <section class="ludzie" id="kancelaria">
@@ -302,8 +294,8 @@ float an=abs(atan(y,max(x,1e-4))),ha=.085+.5*pow(1.-K,2.);
 float m=step(0.,x)*smoothstep(ha,ha*.12,an)*smoothstep(1.15*K+.12,.0,x)*smoothstep(.0,.03,x)*smoothstep(.06,.5,K)*z;
 float dl=length(q),mg=.7+.6*no(u*vec2(14.,26.)+vec2(t*.5,0.));float R=(deszcz(s*vec2(r.x/r.y,1.),70.)+.6*deszcz(s*vec2(r.x/r.y,1.)+3.7,120.))*on*on;
 vec3 o=mix(N,D*vec3(1.3,.9,.55),m*.8*on);o+=vec3(1.,.6,.2)*m*.36*mg*on;
-o+=vec3(1.,.7,.32)*(exp(-dl*46.)*(.35+.5*K)+f*(exp(-dl*9.)*.55+exp(-dl*34.)*1.3))*on;
-o=mix(o,D,w);o+=R*.72*(vec3(.075,.095,.1)+vec3(.55,.36,.14)*m);o+=(hh(gl_FragCoord.xy+t)-.5)*.022*on;gl_FragColor=vec4(o,1.);}`;
+o+=vec3(1.,.7,.32)*(exp(-dl*46.)*(.35+.5*K)+f*(exp(-dl*9.)*.28+exp(-dl*34.)*.8))*on;
+o=mix(o,D,w);o+=R*.4*(vec3(.075,.095,.1)+vec3(.55,.36,.14)*m);o+=(hh(gl_FragCoord.xy+t)-.5)*.022*on;gl_FragColor=vec4(o,1.);}`;
 function start(){const g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});if(!g)return;
   const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o};
   const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);
@@ -311,7 +303,7 @@ function start(){const g=cv.getContext('webgl',{antialias:false,alpha:false,powe
   const U=k=>g.getUniformLocation(P,k),u={};for(const x of 'ndkcrbfwtz')u[x]=U(x);const m=innerWidth<=700?'-m':'';
   const im=(s,i)=>new Promise((ok,no)=>{const o=new Image;o.onload=()=>{const t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,o);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(k=>g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);ok()};o.onerror=no;o.src=s});
   Promise.all([im(`img/noc${m}.webp`,0),im(`img/dzien${m}.webp`,1),im('img/maska.webp',2)]).then(()=>{g.uniform1i(u.n,0);g.uniform1i(u.d,1);g.uniform1i(u.k,2);cv.classList.add('gra');let t0=performance.now(),A=2.2,cz=0,bx=-.6,by=.03;
-    let cel=null,ost=-1e9;if(matchMedia('(hover:hover)').matches)kadr.addEventListener('pointermove',e=>{const q=kadr.getBoundingClientRect(),x=(crop[0]+(e.clientX-q.left)/W*crop[2]-LX)*AR,y=crop[1]+(e.clientY-q.top)/H*crop[3]-LY,l=Math.hypot(x,y);if(l>.05){cel=[x/l,y/l];ost=performance.now()}});kadr.addEventListener('pointerleave',()=>ost=-1e9);
+    const ZA_KURSOREM=false;let cel=null,ost=-1e9;if(ZA_KURSOREM&&matchMedia('(hover:hover)').matches)kadr.addEventListener('pointermove',e=>{const q=kadr.getBoundingClientRect(),x=(crop[0]+(e.clientX-q.left)/W*crop[2]-LX)*AR,y=crop[1]+(e.clientY-q.top)/H*crop[3]-LY,l=Math.hypot(x,y);if(l>.05){cel=[x/l,y/l];ost=performance.now()}});kadr.addEventListener('pointerleave',()=>ost=-1e9);
     const krok=t=>{const dt=Math.min(60,t-t0);t0=t;if(sc.getBoundingClientRect().bottom>0&&!document.hidden){
       cz+=dt/1000;const reka=cel&&t-ost<2600;if(window.__kat!=null)A=window.__kat;else if(!reka)A+=dt/1000*(Math.cos(A)<-.45?.42:.95);
       const C=Math.cos(A),S=Math.sin(A),tx=reka?cel[0]:C,ty=reka?cel[1]:.05*Math.abs(C),s=1-Math.exp(-dt/(reka?170:120));bx+=(tx-bx)*s;by+=(ty-by)*s;if(reka)A=cel[0]<0?2.75:.4;

@@ -67,15 +67,30 @@ section[id],article[id],.stos{scroll-margin-top:var(--hdr-h)}
 @media(min-width:1000px) and (min-height:680px){.stos .plansza{position:sticky;top:var(--hdr-h)}}
 
 /* środek */
-.maksyma{padding:clamp(90px,13vw,200px) var(--g);display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,7vw,120px);align-items:end;position:relative;background:#fff}
-.maksyma h2{font-size:clamp(2.1rem,4.4vw,4.2rem)}
-.maksyma p+p{margin-top:14px}.maksyma p{font-size:1.12rem}
+.maksyma{background:var(--czern);color:#f4efe9;padding:clamp(60px,7vw,108px) var(--g);position:relative}
+.gora{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,6vw,100px);align-items:end}
+.maksyma h2{font-size:clamp(1.9rem,3.3vw,3.1rem)}
+.lac{display:block;font:400 1.02rem/1.4 var(--b);letter-spacing:0;color:#c2b8b0;margin-top:14px}
+.gora p{font-size:1.08rem}.maksyma .gora p{color:#e0d8d1}
+.wymiana{list-style:none;padding:0;margin-top:clamp(30px,4vw,58px);border-top:1px solid #4a413c}
+.wymiana li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:8px 24px;padding:21px 0;border-bottom:1px solid #4a413c}
+.wymiana .nagl{font-weight:600;color:#c2b8b0;padding:13px 0}
+.wymiana b{font:300 clamp(1.15rem,1.6vw,1.45rem)/1.35 var(--t);letter-spacing:-.04em}
+.wymiana svg{width:56px;height:16px;color:#d9a032}
+.wymiana li>span{font-size:1.08rem}
+.js .wymiana path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s calc(var(--i)*170ms + 200ms)}.js .wymiana.in path{stroke-dashoffset:0}
+.js .wymiana li:not(.nagl)>span{opacity:0;transform:translateX(-10px);transition:opacity .6s calc(var(--i)*170ms + 650ms),transform .8s calc(var(--i)*170ms + 650ms) var(--ease)}.js .wymiana.in li>span{opacity:1;transform:none}
 
-.kto{padding:0 var(--g) clamp(90px,12vw,180px);background:#fff;position:relative}
-.kto ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.kto li{background:var(--k);color:var(--c,#fff);min-height:clamp(220px,25vw,400px);padding:24px;display:flex;align-items:end;font:300 clamp(1.7rem,3vw,2.9rem)/1.08 var(--t);letter-spacing:-.04em}
-.kto li:nth-child(2){margin-top:clamp(0px,5vw,76px);margin-bottom:calc(-1*clamp(0px,5vw,76px))}
-.kto p{max-width:44rem;margin-top:clamp(48px,10vw,150px);font-size:1.12rem}
+.kto{padding:clamp(60px,7vw,108px) var(--g);background:#fff;position:relative}
+.kto .gora{grid-template-columns:5fr 7fr;margin-bottom:clamp(28px,3.6vw,52px)}
+.kto h2{font-size:clamp(1.8rem,2.9vw,2.7rem)}.kto .gora p{max-width:40rem}
+.kto ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.kto figure{aspect-ratio:4/5;overflow:hidden;background:var(--k);position:relative}
+.kto img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block;transition:transform 1.4s var(--ease)}
+.kto li:hover img{transform:scale(1.04)}
+.kto figcaption{position:absolute;left:14px;top:14px;background:#fff;color:var(--czern);font-size:.94rem;font-weight:600;padding:7px 11px}
+.kto h3{font-size:clamp(1.25rem,1.8vw,1.65rem);margin-top:14px}
+.uw{margin-top:20px;color:var(--szary);font-size:.98rem}
 
 /* karta sprawy */
 .karta{background:#39594e;color:#fff;padding:clamp(64px,7.5vw,116px) var(--g);display:grid;grid-template-columns:4fr 7fr;gap:clamp(36px,5vw,84px);align-items:start}
@@ -110,13 +125,14 @@ footer{background:var(--czern);color:#d8d0ca;padding:32px var(--g);display:flex;
 .mnav div{position:absolute;right:0;top:100%;width:min(80vw,310px);background:var(--czern);color:#fff;padding:8px 22px 14px}.mnav div a{display:block;padding:14px 0;text-decoration:none;font-weight:500;font-size:1.1rem;border-bottom:1px solid #4a413c}.mnav div a:last-child{border:0}
 .plansza{display:block;min-height:0}.plansza img{position:static;display:block;width:100%;height:92vw;max-height:620px;object-position:50% 82%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 .plansza .txt,.P .txt{padding:6px var(--g) 74px}
-.maksyma,.karta{grid-template-columns:1fr}.karta>div{display:contents}.karta>div>*{order:1}.karta>div>br{display:none}.karta{gap:0}.karta .nr{margin:20px 0 0}.karta form{order:2;margin-top:30px}.karta .miejsca{order:3}
+.gora,.kto .gora,.karta{grid-template-columns:1fr}.karta>div{display:contents}.karta>div>*{order:1}.karta>div>br{display:none}.karta{gap:0}.karta .nr{margin:20px 0 0}.karta form{order:2;margin-top:30px}.karta .miejsca{order:3}
 .glowa{grid-template-columns:1fr}.glowa h1{font-size:clamp(1.85rem,8.4vw,4.4rem)}.glowa p{max-width:none;padding:0}
 .pasy{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}
 .pasy img{height:104%}.pasy a{padding:11px 10px}.pasy b{font-size:.86rem;letter-spacing:-.04em}.pasy span{display:none}}
 @media(max-width:700px){
 .hero{min-height:560px}.glowa{grid-template-columns:1fr;padding:12px var(--g) 18px;gap:10px}.glowa h1{font-size:clamp(1.85rem,8.6vw,2.6rem)}.glowa p{font-size:1rem;padding:0;max-width:none}
-.kto ul{grid-template-columns:1fr}.kto li{min-height:128px;padding:20px;font-size:1.9rem}.kto li:nth-child(2){margin:0}
+.kto ul{grid-template-columns:1fr;gap:14px}.kto li{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center}.kto figcaption{display:none}.kto h3{margin:0}
+.wymiana li{grid-template-columns:34px 1fr;gap:8px 12px;padding:18px 0}.wymiana b{grid-column:1/-1}.wymiana svg{width:30px}.wymiana .nagl{display:none}
 form{grid-template-columns:1fr;clip-path:polygon(30px 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%,0 30px)}.wyb{grid-template-columns:repeat(3,1fr);gap:12px 8px}.pol{grid-column:1/-1}
 .znak{font-size:.98rem;gap:10px}.znak small{font-size:.82rem}.znak svg{width:36px;height:43px}
 .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:19;background:var(--cegla);color:#fff;transform:translateY(110%);transition:transform .35s}
@@ -158,9 +174,11 @@ form{grid-template-columns:1fr;clip-path:polygon(30px 0,calc(100% - 30px) 0,100%
 <article class="plansza P" id="cywilne" style="--k:#553639"><img src="img/dzbanek.webp" srcset="img/dzbanek-m.webp 760w,img/dzbanek.webp 1500w" sizes="(max-width:999px) 100vw,62vw" alt="Porcelanowy dzbanek z papierową zawieszką" loading="lazy"><div class="txt"><h2>Prawo cywilne</h2><p class="fakt">Dzbanek jest jeden, a spadkobierców czworo.</p><p>Zajmujemy się spadkami, zasiedzeniem, zniesieniem współwłasności, zaległymi płatnościami, odszkodowaniami i umowami. Bierzemy też sprawy, których nie da się od razu nazwać.</p><a href="#kontakt" data-t="5">Opisz swoją sprawę</a></div></article>
 </div>
 
-<section class="maksyma" id="kancelaria"><h2>„Daj mi fakt, a&nbsp;dam ci prawo”</h2><div><p>Tę rzymską zasadę mamy na stronie od lat, bo dobrze opisuje podział pracy. Państwo mówią, co się wydarzyło. My sprawdzamy, co z tego wynika.</p><p>Zanim zrobimy pierwszy krok, dostają Państwo plan: co można zyskać i czym się ryzykuje.</p></div></section>
+<section class="maksyma" id="kancelaria"><div class="gora"><h2>„Daj mi fakt, a&nbsp;dam ci prawo”<span class="lac" lang="la">Da mihi factum, dabo tibi ius</span></h2><p>Tę rzymską zasadę mamy na stronie od lat, bo dobrze opisuje podział pracy. Państwo mówią, co się wydarzyło. My sprawdzamy, co z tego wynika.</p></div>
+  <ul class="wymiana" id="wymiana"><li class="nagl"><span>Państwo przynoszą</span><i></i><span>My dajemy</span></li><li style="--i:0"><b>Pismo z sądu i datę doręczenia</b><svg viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M1 8h53M47 2l7 6-7 6"/></svg><span>Termin na odpowiedź i sposób, w jaki ją złożyć</span></li><li style="--i:1"><b>Umowę i historię wpłat</b><svg viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M1 8h53M47 2l7 6-7 6"/></svg><span>Podstawę, na której można żądać zapłaty</span></li><li style="--i:2"><b>Opis tego, co się wydarzyło</b><svg viewBox="0 0 56 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M1 8h53M47 2l7 6-7 6"/></svg><span>Plan: co można zyskać i czym się ryzykuje</span></li></ul></section>
 
-<section class="kto"><ul><li style="--k:#1f4a3c">Krystian Mroczek</li><li style="--k:#a93a29">Radosław Nosowski</li><li style="--k:#553639">Edyta Konarska</li></ul><p>Zespołem radców prawnych i adwokatów kierują trzy osoby. Gdy sprawa wymaga kogoś spoza prawa, dołączają doradcy podatkowi, księgowi, audytorzy, mediatorzy, nadzorcy restrukturyzacyjni i rzeczoznawcy.</p></section>
+<section class="kto"><div class="gora"><h2>Zespołem kierują trzy osoby</h2><p>Pracują z nimi radcowie prawni i adwokaci. Gdy sprawa wymaga kogoś spoza prawa, dołączają doradcy podatkowi, księgowi, audytorzy, mediatorzy, nadzorcy restrukturyzacyjni i rzeczoznawcy.</p></div>
+  <ul><li><figure style="--k:#39594e"><img src="img/krzeslo-1.webp" alt="" loading="lazy"><figcaption>Miejsce na portret</figcaption></figure><h3>Krystian Mroczek</h3></li><li><figure style="--k:#a23626"><img src="img/krzeslo-2.webp" alt="" loading="lazy"><figcaption>Miejsce na portret</figcaption></figure><h3>Radosław Nosowski</h3></li><li><figure style="--k:#553639"><img src="img/krzeslo-3.webp" alt="" loading="lazy"><figcaption>Miejsce na portret</figcaption></figure><h3>Edyta Konarska</h3></li></ul><p class="uw">Portrety dodamy po sesji zdjęciowej w kancelarii.</p></section>
 
 <section class="karta" id="kontakt">
   <div><h2>Proszę dać nam fakty</h2><p class="wst">Przeczytamy, oddzwonimy i powiemy, co można zrobić. W pilnej sprawie najlepiej zadzwonić.</p><a class="nr" href="tel:+48501219214">501 219 214</a><br><a class="ml" href="mailto:biuro@lexkm.pl">biuro@lexkm.pl</a>
@@ -187,7 +205,7 @@ if(szer.matches){setTimeout(()=>{if(!reka)ust(0)},RM?0:1700);if(!RM)setInterval(
 const p=()=>document.body.classList.toggle('dalej',$('#hero').getBoundingClientRect().bottom<innerHeight*.5);p();addEventListener('scroll',p,{passive:true});
 const m=()=>document.documentElement.style.setProperty('--hdr-h',$('#hdr').offsetHeight+'px');m();addEventListener('resize',m);
 const P=[...document.querySelectorAll('.plansza')],K=[...document.querySelectorAll('#kolory i')],N=[...document.querySelectorAll('.hdr nav a')];
-const poz=()=>{const l=innerHeight*.5;let a=-1;P.forEach((e,i)=>{const q=e.getBoundingClientRect();if(q.top<l&&q.bottom>l)a=i;if(q.top<innerHeight*.8)e.classList.add('in')});K.forEach((e,i)=>e.classList.toggle('on',i===a));let u=null;N.forEach(e=>{if($(e.hash).getBoundingClientRect().top<l)u=e});N.forEach(e=>e.classList.toggle('tu',e===u))};poz();addEventListener('scroll',poz,{passive:true});
+const poz=()=>{const l=innerHeight*.5;let a=-1;P.forEach((e,i)=>{const q=e.getBoundingClientRect();if(q.top<l&&q.bottom>l)a=i;if(q.top<innerHeight*.8)e.classList.add('in')});const wy=$('#wymiana');if(wy.getBoundingClientRect().top<innerHeight*.82)wy.classList.add('in');K.forEach((e,i)=>e.classList.toggle('on',i===a));let u=null;N.forEach(e=>{if($(e.hash).getBoundingClientRect().top<l)u=e});N.forEach(e=>e.classList.toggle('tu',e===u))};poz();addEventListener('scroll',poz,{passive:true});
 document.querySelectorAll('[data-t]').forEach(a=>a.onclick=()=>{document.querySelectorAll('[name=t]')[a.dataset.t].checked=true});
 $('#f').onsubmit=e=>{e.preventDefault();$('#ok').hidden=false};
 document.querySelectorAll('.mnav a').forEach(a=>a.onclick=()=>{a.closest('details').open=false});
