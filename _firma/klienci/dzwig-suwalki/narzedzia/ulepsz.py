@@ -3,7 +3,7 @@
 import re,os,html,sys,shutil,glob
 from PIL import Image
 from tresc import GAL,Z
-H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=H+'/oryginal';ZYWO='--na-zywo' in sys.argv;V='20261223'
+H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=H+'/oryginal';ZYWO='--na-zywo' in sys.argv;V='20261223b'
 O=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki') if ZYWO else P+'/dzwig-suwalki-w5';os.makedirs(O,exist_ok=True)
 rd=lambda f:open(f,encoding='utf8').read()
 def zap(f,t):open(f'{O}/{f}','w',encoding='utf8',newline='\n').write(t)
@@ -74,6 +74,14 @@ r('''      <a href="#o-firmie">O firmie</a>
 r('<a href="#o-firmie" class="scroll-down"','<a href="#uslugi" class="scroll-down"')
 # --- 6. pasek „Zadzwoń” z numerem na telefonie
 r('<!-- ===== LIGHTBOX ===== -->','<a class="call-bar" href="tel:604079734">'+ik(KI['📞'])+'Zadzwoń: 604 079 734</a>\n\n<!-- ===== LIGHTBOX ===== -->')
+# --- 8. Gołdap, koszt i poradnik (podstrony.py)
+if ZYWO:
+    r('Dźwig Olecko</strong><span>odległość od bazy (ok.)</span></a>','Dźwig Olecko</strong><span>odległość od bazy (ok.)</span></a>\n      <a class="area-card" href="/dzwig-goldap/"><b class="area-km">55 km</b><strong>Dźwig Gołdap</strong><span>odległość od bazy (ok.)</span></a>')
+    r('          <li><a href="/dzwig-olecko/">Dźwig Olecko</a></li>\n','          <li><a href="/dzwig-olecko/">Dźwig Olecko</a></li>\n          <li><a href="/dzwig-goldap/">Dźwig Gołdap</a></li>\n')
+    r('          <li><a href="/pomoc-drogowa-dzwig/">Pomoc drogowa z dźwigiem</a></li>\n','          <li><a href="/pomoc-drogowa-dzwig/">Pomoc drogowa z dźwigiem</a></li>\n          <li><a href="/ile-kosztuje-wynajem-dzwigu/">Ile kosztuje wynajem</a></li>\n          <li><a href="/poradnik/">Poradnik</a></li>\n')
+    PO=[('ile-kosztuje-wynajem-dzwigu','Ile kosztuje wynajem dźwigu'),('poradnik/jak-przygotowac-miejsce-dla-dzwigu','Jak przygotować miejsce dla dźwigu'),('poradnik/dzwig-35-czy-70-ton','Dźwig 35 czy 70 ton'),('poradnik/przeniesienie-domku-letniskowego','Przeniesienie domku letniskowego'),('poradnik/dzwig-na-budowie-domu','Dźwig na budowie domu'),('poradnik','Cały poradnik')]
+    i=s.index('<!-- ===== CENNIK');k=s.rindex('</section>',0,i)
+    s=s[:k]+'  <div class="container home-guide">\n    <h3>Poradnik przed zamówieniem dźwigu</h3>\n    <div class="related-grid">\n'+''.join(f'      <a class="related-card" href="/{h}/"><span>{t}</span><span class="arrow">→</span></a>\n' for h,t in PO)+'    </div>\n  </div>\n'+s[k:]
 zap('index.html',s)
 # --- skrypt
 j=rd(R+'/assets/js/script.js')

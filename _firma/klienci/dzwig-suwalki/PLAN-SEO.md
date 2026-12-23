@@ -15,6 +15,7 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 - Już zrobione w makietach: godziny i usługi w danych dla Google, pytania i odpowiedzi, poprawne opisy zdjęć, lżejsze zdjęcia (stara strona ściąga 9,6 MB, nowe na starcie 0,5–0,9 MB).
 
 ## 2. Nowe podstrony (kolejność)
+**ZROBIONE 23.12: 1 i 2 oraz /poradnik/ z 4 artykułami.** Budowa: ulepsz.py --na-zywo, potem podstrony.py. Decyzja Daniela 23.12: tylko darmowe działania, bez reklam płatnych (punkt 5 odpada) i bez SMS-ów o opinie. Teksty do wizytówki: WIZYTOWKA.md.
 1. /dzwig-goldap/ – słaba konkurencja.
 2. /ile-kosztuje-wynajem-dzwigu/ – ludzie pytają o to w Google. Kwoty tylko od taty; bez nich opisać, od czego zależy cena.
 3. /dzwig-augustow/ – dopisać prawdziwe zlecenia i zdjęcia stamtąd (jachty).
