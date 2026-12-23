@@ -1,4 +1,4 @@
-"""Buduje W1–W3 -> p/dzwig-suwalki-wN/index.html. python -X utf8 buduj.py"""
+"""Buduje W1–W4 -> p/dzwig-suwalki-wN/index.html. python -X utf8 buduj.py"""
 import os,sys
 sys.path.insert(0,os.path.dirname(__file__))
 from tresc import *
@@ -70,7 +70,29 @@ def w3():
 <section class="opi"><div class="w"><div>{OPI}</div>{img("g38","Bery, pies firmowy, w okularach ochronnych przy dźwigu")}</div></section>
 <section id="kontakt" class="czer"><div class="w ko"><div><h2>Wycena indywidualna, od ręki</h2><p class="wst">{WY}</p>{KON}</div>{MAP}</div></section>"""
     zapisz(3,'Plan podnoszenia','#14181b',b,'<script src="../dzwig-suwalki/js/plan.js" defer></script>',['BarlowCondensed-latin','BarlowCondensed-latin-ext','RadioCanada-latin'])
+def w4():
+    # kolejność galerii: na początku zdjęcia, których nie ma w innych sekcjach
+    kol='g01 g09 g05 g27 g08 g14 g21 g36 g06 g35 g02 g40'.split();stare=GAL[:];GAL.sort(key=lambda x:kol.index(x[0]) if x[0] in kol else 99)
+    us=''
+    for t,o,h,n,a in USL:
+        if n=='g13':n,a='g07','Oba dźwigi samojezdne firmy Popiel na placu w bazie pod Suwałkami'
+        im=img(n,a,sizes="(max-width:480px) 100vw, (max-width:1120px) 50vw, 25vw")
+        us+='<li>'+(f'<a class="f" href="{Z+h}" tabindex="-1" aria-hidden="true">{im}</a>' if h else f'<div class="f">{im}</div>')+'<h3>'+(f'<a href="{Z+h}">{t}</a>' if h else t)+f'</h3><p>{o}</p>'+(f'<a class="wiec" href="{Z+h}" aria-label="Więcej: {t}">Więcej {STR}</a>' if h else '')+'</li>'
+    dz=lambda n,a,m,t,o:f'<article>{img(n,a)}<h3>Liebherr {m} <b>{t}</b></h3><p>{o}</p></article>'
+    gl=lambda t,p='':f'<div class="gl"><h2>{t}</h2>'+(f'<p>{p}</p>' if p else '')+'</div>'
+    b=f"""<section class="hero" id="hero"><div class="w"><h1>Usługi dźwigowe Suwałki</h1><div class="pod"><p>Dźwig na każdą okazję. Wynajem dwóch dźwigów samojezdnych Liebherr <b>35&nbsp;t i&nbsp;70&nbsp;t</b> z&nbsp;operatorem: montaż konstrukcji, przeładunek, łodzie, domki i pomoc drogowa w Suwałkach i całym regionie.</p><div class="cta">{dzwon()}<a class="btn btn2" href="#realizacje">Zobacz realizacje</a></div></div></div>{img("g13","Dźwig samojezdny Liebherr 70 t firmy Popiel przy montażu stalowej konstrukcji",eager=True,sizes="100vw")}</section>
+<section id="uslugi"><div class="w">{gl("Usługi dźwigowe w Suwałkach")}<ul class="us">{us}</ul></div></section>
+<section id="dzwigi" class="ciem"><div class="w">{gl("Park dźwigowy")}<div class="dz">{dz("fleet-35t","Dźwig samojezdny 35 t firmy Popiel z Suwałk","LTM 1035","35 t",D35)}{dz("g10","Dźwig samojezdny Liebherr 70 t przy montażu estakady","LTM 1070","70 t",D70)}</div></div></section>
+<section id="realizacje"><div class="w">{gl("Realizacje","Wybór zdjęć z naszej codziennej pracy, od montażu silosów po podnoszenie łodzi. Kliknij zdjęcie, aby zobaczyć je w większym rozmiarze.")}{galeria(12)}</div></section>
+<section class="ciem" id="firma"><div class="w"><div class="fi"><div><h2>Lokalna firma rodzinna, na której można polegać</h2>{"".join(f"<p>{x}</p>" for x in OF)}</div><figure>{img("g11","Bery, pies firmowy, w kabinie dźwigu")}<figcaption class="cap">Bery, nasz pies i stały członek załogi</figcaption></figure></div>
+<div class="his">{gl("Wiele lat doświadczenia w tym fachu",HI)}<ul>{hist("25vw")}</ul></div></div></section>
+<section id="obszar"><div class="w ob"><div>{gl("Dźwig w Suwałkach i okolicach",OB)}<div class="gm">{GM}</div></div><div class="odl"><p><span>Dźwig Suwałki</span><span>baza</span></p>{"".join(f'<a href="{Z+h}"><span>{a}</span><span>ok. {k}</span></a>' for a,k,h in MIA)}</div></div></section>
+<section class="ciem op"><h2 class="skip">Opinie klientów</h2><div class="w">{OPI}</div></section>
+<section id="faq"><div class="w fq"><div class="gl"><h2>Najczęstsze pytania o wynajem dźwigu</h2><p>Nie ma tu Twojego pytania? Zadzwoń, odpowiemy od razu.</p>{dzwon("btn btn2")}</div>{faq()}</div></section>
+<section id="kontakt" class="ko"><div class="w"><div>{gl("Wycena indywidualna",WY)}{KON}</div><div class="map2"><iframe src="{EMB}" loading="lazy" title="Mapa dojazdu: Krzywólka 24A, Suwałki"></iframe><a href="{MAPA}" target="_blank" rel="noopener">Zobacz na mapie Google {STR}</a></div></div></section>"""
+    b=b.replace(TEL,TEL.replace(" ","&nbsp;"));GAL[:]=stare
+    zapisz(4,'Porządek','#14130f',b,'',['PathwayExtreme-latin','PathwayExtreme-latin-ext'])
 if __name__=='__main__':
-    ktore=sys.argv[1:] or ['1','2','3']
+    ktore=sys.argv[1:] or ['1','2','3','4']
     for k in ktore:
         if 'w'+k in globals():globals()['w'+k]()
