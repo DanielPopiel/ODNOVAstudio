@@ -1,0 +1,37 @@
+# Dźwig Suwałki: plan SEO, wizytówki i reklamy (23.12.2026)
+
+Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersonalizowany). Liczby wyszukiwań nieznane: limit Ubersuggest wyczerpany.
+
+| Fraza | Gdzie jesteśmy | Kto przed nami |
+|---|---|---|
+| dźwig Suwałki, usługi dźwigowe Suwałki | 1. miejsce w wynikach i na mapie | nikt (nad wynikami reklamy Oferteo i OLX) |
+| wynajem dźwigu Augustów | 3. na mapie | BUD-REM (4,6 / 28 opinii), Transdźwig (2,8 / 49) |
+| dźwig Gołdap | nie widać | słaba konkurencja |
+
+## 1. Wdrożenie wybranej wersji
+- Zachować wszystkie obecne adresy (7 podstron), żeby nie stracić 1. miejsca. Podstrony dostają nowy wygląd.
+- Usunąć noindex, dodać canonical, przenieść `assets/js/zadzwon.js` i Cloudflare, zmienić ścieżki zasobów i linki, og:image na własną domenę.
+- Już zrobione w makietach: godziny i usługi w danych dla Google, pytania i odpowiedzi, poprawne opisy zdjęć, lżejsze zdjęcia (stara strona ściąga 9,6 MB, nowe na starcie 0,5–0,9 MB).
+
+## 2. Nowe podstrony (kolejność)
+1. /dzwig-goldap/ – słaba konkurencja.
+2. /ile-kosztuje-wynajem-dzwigu/ – ludzie pytają o to w Google. Kwoty tylko od taty; bez nich opisać, od czego zależy cena.
+3. /dzwig-augustow/ – dopisać prawdziwe zlecenia i zdjęcia stamtąd (jachty).
+4. /dzwig-35-ton/ i /dzwig-70-ton/ – zasięgi z tabel Liebherra.
+
+## 3. Wizytówka Google (4,9 / 12 opinii)
+- Cel: ponad 28 opinii (tyle ma BUD-REM). Po zleceniu SMS z linkiem do opinii; bez rabatów za opinię (Google zabrania).
+- Uzupełnić usługi z opisami i obszar: Suwałki, Augustów, Sejny, Olecko, Gołdap.
+- Zdjęcia: `fotki wizytowka/` w repo strony; potem 1–2 świeże w tygodniu i wpis po ciekawym zleceniu.
+- Odpowiadać na każdą opinię, naturalnie wspominając usługę i miejscowość.
+
+## 4. Katalogi i linki
+- Te same dane (nazwa, adres, telefon) w: Panorama Firm, Oferteo, dzwignice.info, Bing Places, Apple Business Connect. Linki od marin i producentów domków, dla których tata pracował.
+
+## 5. Reklama (decyzja i budżet: Daniel z tatą)
+- Google Ads w wyszukiwarce z przyciskiem „Zadzwoń”: Augustów, Gołdap, Olecko, Sejny + „pomoc drogowa dźwig”. Na „dźwig Suwałki” nie płacić na start, jesteśmy pierwsi.
+- Wykluczenia: praca, kurs, uprawnienia, operator praca, zabawka, sprzedaż, używany.
+- Test 30 dni, oceniać koszt jednego telefonu.
+
+## 6. Pomiar
+- Search Console dla dzwigsuwalki.pl podpiąć do Windsor (dziś jest tylko odnovastudio.com). Raz w miesiącu: telefony, pozycje, opinie.
