@@ -28,6 +28,7 @@
 - Instagram klienta zablokowany bez logowania; zdjęcia z Map nie pobrane.
 
 ## Uwagi Daniela i klienta (najnowsze na górze)
+- 2026-12-23 strona 2, ODRZUCONY start z wyciętym Szymonem („słabe”). Start = prawdziwe nagranie z drona od klienta, dalej jego zdjęcia ofert i zespołu. Nie robić kolejnych wersji startu przed dostaniem materiału.
 - 2026-12-23 strona 2: `p/wlodarczyk-investment-strona-2/`, bo klientowi podoba się wiktorczabara.pl. Szymon na ciemnym starcie ze światłem z okna, rozsuwane portrety, czerń/biel/bordo, Noto Serif Display + Funnel Sans. Odrzucone: Rufina i Prata (brak polskich znaków), Gilda Display i Libre Caslon (są u innych klientów). Nie animować `filter` (zacina telefon). Generator: `buduj.py --wersja-b`.
 - 2026-12-23 wdrożenie etap 1: `p/wlodarczyk-investment-strona/` na bazie W1 (12 stron, generator w `Documents\Claude\Wlodarczyk Investment\strona`, NIE edytować HTML w repo). Karta oferty: galeria, pionowy film, dane, przyklejony agent z formularzem, plan okolicy z OpenStreetMap zamiast drona. „Finansowanie” → „Wykończenia” (jest u klienta). Odrzucone: wymyślone metraże pokoi i opinie; mapy SVG (blokowały telefon) → WebP.
 - 2026-12-18 runda 5: „Adres najlepszy” → zostaje W1, Klucz przeniesiony na W3. W2: migotanie wierzchu ścian (polygonOffset, ściany bez przyjmowania cienia); zdjęcie na podłodze w skosie odrzucone → prostokątne okno rośnie z miejsca salonu, makieta znika, bez czerwonej linii; podświetlenie wiersza tabeli szersze od treści. Klucz: kadr usług dopasowany do wysokości ekranu, samo przenikanie.
