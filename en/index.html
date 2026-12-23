@@ -521,6 +521,61 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (max-width:760px){.wa{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:.85rem;padding:5px 14px 5px 5px}.wa-c{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.wa{transition:opacity .2s}}
 #stage .browser,#stage .phone{cursor:pointer}
+/* „Jedna firma. Trzy różne strony.”: harmonijka, aktywna strona w całości, pozostałe jako wąskie pasy (skrypt: „harmonijka”) */
+.tri-h{max-width:720px;margin:0 auto 44px;text-align:center}.tri-h .eyebrow{justify-content:center}.tri-h h2{margin:0 0 14px}.tri-h p:last-child{margin:0 auto;max-width:54ch;font-size:1.06rem;color:var(--muted)}
+.tri{--n:104px;--g:12px;--w:calc(100% - 2*(var(--n) + var(--g)));display:flex;gap:var(--g);container-type:inline-size}
+.tri>div{flex:0 0 var(--n);min-width:0;transition:flex-basis .9s cubic-bezier(.65,0,.15,1)}
+.tri>.on{flex-basis:var(--w)}
+.tri-p{position:relative;height:calc((100cqw - 232px)*.6);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(14,15,20,.1);transition:box-shadow .6s}
+.tri .on .tri-p{box-shadow:0 40px 70px -40px rgba(14,15,20,.5)}
+.tri-p button{position:absolute;inset:0;z-index:5;width:100%;border:0;border-radius:18px;background:none;box-shadow:inset 0 0 0 1px rgba(14,15,20,.12);cursor:pointer}.tri .on button{cursor:default}
+.tri-p button:focus-visible{outline:3px solid var(--accent);outline-offset:-5px}
+.tri-s{position:absolute;top:0;bottom:0;left:50%;width:calc(100cqw - 232px);margin-left:calc(var(--off)*(100cqw - 232px));container-type:size;transition:left .9s cubic-bezier(.65,0,.15,1),margin .9s cubic-bezier(.65,0,.15,1)}
+.tri .on .tri-s{left:0;margin-left:0}
+.tri-s>div{position:absolute;inset:0;overflow:hidden;text-align:left;user-select:none}.tri-s p{margin:0;max-width:none}.tri-s img{display:block;object-fit:cover;object-position:50% 60%}
+.tri-c{margin:16px 0 0;font-size:.95rem;line-height:1.45;color:var(--soft);white-space:nowrap}.tri-c b{display:block;font:600 1.05rem var(--display);color:var(--soft);transition:color .4s}.tri-c span{opacity:0;transition:opacity .4s}
+.tri .on .tri-c b{color:#0E0F14}.tri .on .tri-c span{opacity:1;transition-delay:.45s}
+.tri-m{margin:30px auto 0;max-width:62ch;text-align:center;font-size:.92rem;line-height:1.65;color:var(--soft)}.tri-m a{color:var(--accent)}
+/* 1. Spokojna */
+.sa{background:#FBFAF6;color:#23211C;font-family:'Brygada 1918',Georgia,serif}
+.sa-n{position:absolute;left:5cqw;right:5cqw;top:3.4cqw;display:flex;justify-content:space-between;align-items:baseline;z-index:1}
+.sa-n b{font-weight:600;font-size:2.6cqw}.sa-n span{font:500 1.45cqw 'Inter',sans-serif;color:#6B675D;word-spacing:1.4cqw}
+.sa-t{position:absolute;left:5cqw;top:16cqw;width:41cqw}.sa-h{font-size:5.6cqw;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;color:#23211C}
+.sa-p{padding-top:2.4cqw;font-size:1.95cqw;line-height:1.5;color:#5C584E}
+.sa-b{display:inline-block;margin-top:3cqw;padding-bottom:.5cqw;border-bottom:.18cqw solid currentColor;font-size:1.95cqw;font-weight:600;color:#7A4B1E}
+.sa img{position:absolute;right:5cqw;top:11cqw;width:42cqw;height:49cqw}
+/* 2. Odważna */
+.sb{background:#0D0D0C;color:#fff;font-family:'Sofia Sans Extra Condensed',Impact,sans-serif}
+.sb img{position:absolute;inset:0;width:100%;height:100%}
+.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.6),rgba(8,8,8,.1) 32%,rgba(8,8,8,.62) 66%,rgba(8,8,8,.88))}
+.sb>:not(img){z-index:1}
+.sb-n{position:absolute;left:4cqw;right:4cqw;top:3cqw;display:flex;justify-content:space-between;align-items:center;font:600 1.5cqw 'Inter',sans-serif;word-spacing:1.4cqw}
+.sb-n i{font-style:normal;word-spacing:0;padding:1.2cqw 2.1cqw;background:#FFC42E;color:#0D0D0C}
+.sb-t{position:absolute;left:4cqw;right:4cqw;bottom:3.4cqw}.sb-h{padding-bottom:2.4cqw;font-size:5.2cqw;line-height:1;font-weight:700;color:#FFC42E}
+.sb-big{display:block;font-size:var(--big);font-weight:900;line-height:.84;text-transform:uppercase;white-space:nowrap}
+/* 3. Przyjazna */
+.sc{display:flex;flex-direction:column;padding:3cqw 4cqw 0;background:#CFE1F5;color:#12304F;font-family:'Gabarito',system-ui,sans-serif}
+.sc-n{flex:none;display:flex;justify-content:space-between;align-items:center}
+.sc-n b{font-weight:800;font-size:2.6cqw}.sc-n span{font-weight:500;font-size:1.65cqw;word-spacing:1.4cqw}
+.sc-t{flex:none;margin:3.2cqw 0 2.8cqw;display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;align-items:end}
+.sc-h{font-size:5.6cqw;line-height:1.02;font-weight:700;letter-spacing:-.02em;color:#12304F}.sc-p{font-size:1.85cqw;line-height:1.45;color:#12304F}
+.sc-i{flex:1;min-height:0;border-radius:4cqw 4cqw 0 0;overflow:hidden}.sc-i img{width:100%;height:100%}
+.sc-c{position:absolute;right:7cqw;bottom:4cqw;padding:2.2cqw;border-radius:2.6cqw;background:#fff;color:#1B1B1B;box-shadow:0 1.6cqw 4cqw -1.4cqw rgba(0,0,0,.4)}
+.sc-c p{font-size:1.95cqw;font-weight:700;color:#1B1B1B}.sc-c div{display:flex;gap:.8cqw;margin-top:1.4cqw}
+.sc-c i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:1.3cqw;background:#F1F0EC;font-style:normal;font-size:1.55cqw;font-weight:600}.sc-c .d{background:#12304F;color:#fff}
+@media (max-width:760px){
+.tri-h{margin-bottom:28px}
+.tri{container-type:normal;gap:14px;margin:0 -24px;padding:0 24px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none}.tri::-webkit-scrollbar{display:none}
+.tri>div,.tri>.on{flex:0 0 82%;scroll-snap-align:center;transition:none}
+.tri-p{height:auto;aspect-ratio:4/5;box-shadow:0 24px 40px -28px rgba(14,15,20,.5)!important}.tri-p button{display:none}
+.tri-s,.tri .on .tri-s{left:0;margin-left:0;width:100%;transition:none}
+.tri-c{white-space:normal}.tri-c b{color:#0E0F14}.tri-c span{opacity:1}.tri-m{margin-top:0}
+.sa-n span,.sb-n span,.sc-n span{display:none}.sa-n{top:5cqw}.sa-n b,.sc-n b{font-size:5.4cqw}
+.sa-t{top:18cqw;width:88cqw}.sa-h{font-size:10.4cqw}.sa-p,.sa-b{font-size:4.3cqw}.sa img{left:0;right:0;top:auto;bottom:0;width:100%;height:54cqw}
+.sb-n{justify-content:flex-end;top:4cqw;font-size:3.6cqw}.sb-n i{padding:2.6cqw 4cqw}.sb-h{font-size:10cqw}.sb-t{bottom:5cqw}.sb-big{font-size:var(--bigm)}
+.sc{padding:5cqw 6cqw 0}.sc-t{margin:7cqw 0 6cqw;grid-template-columns:1fr;gap:3cqw}.sc-h{font-size:10cqw}.sc-p{font-size:4.2cqw}.sc-i{border-radius:7cqw 7cqw 0 0}
+.sc-c{right:10cqw;bottom:7cqw;padding:4cqw;border-radius:5cqw}.sc-c p{font-size:4.4cqw}.sc-c i{width:9cqw;height:9cqw;border-radius:2.6cqw;font-size:3.4cqw}.sc-c div{gap:1.6cqw;margin-top:2.6cqw}}
+@media (prefers-reduced-motion:reduce){.tri>div,.tri-s,.tri-c span{transition:none}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "413acd6c7a474e03884ec30fd05763a9"}'></script>
 </head>
@@ -623,25 +678,14 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </section>
 
 <section class="block band" id="warianty">
-<div class="wrap split">
-<div class="rv">
-<p class="eyebrow">Your preview</p>
-<h2 class="wave">Three directions. One link. Your choice.</h2>
-<p>You don’t get a PDF. You get a link to your website in three versions you can click through on your phone and show to your partner.</p>
-<p style="font-size:1rem;color:var(--soft)">Each version has its own character, typefaces and colours — matched to your business. Here: three versions for a sample law firm — click and explore each one.</p>
+<div class="wrap">
+<div class="tri-h rv"><p class="eyebrow">Your preview</p><h2 class="wave">One company. Three different websites.</h2><p>This is what you get in 2–3 days, under one link. Open it on your phone, show it to your partner and pick one.</p></div>
+<div class="tri rv" id="tri">
+<div class=on><div class="tri-p"><button type="button" aria-label="Show version: Calm" aria-pressed="true"></button><div class="tri-s" style="--off:-.62" aria-hidden="true"><div class="sa"><div class="sa-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sa-t"><p class="sa-h">A home starts with a&nbsp;conversation</p><p class="sa-p">House building, from foundations to keys.</p><span class="sa-b">Get a quote</span></div><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div></div></div><p class="tri-c"><b>Calm</b><span>plenty of light, a classic typeface</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Show version: Bold" aria-pressed="false"></button><div class="tri-s" style="--off:-.42" aria-hidden="true"><div class="sb"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"><div class="sb-n"><span>Projects Services Contact</span><i>Get a quote</i></div><div class="sb-t"><p class="sb-h">We build it to the end</p><b class="sb-big" style="--big:18.3cqw;--bigm:18.4cqw">Nowak Homes</b></div></div></div></div><p class="tri-c"><b>Bold</b><span>full-screen photo, huge name</span></p></div>
+<div><div class="tri-p"><button type="button" aria-label="Show version: Friendly" aria-pressed="false"></button><div class="tri-s" style="--off:-.5" aria-hidden="true"><div class="sc"><div class="sc-n"><b>Nowak Homes</b><span>Projects Services Contact</span></div><div class="sc-t"><p class="sc-h">Your home,<br>step by step</p><p class="sc-p">House building, from foundations to keys.</p></div><div class="sc-i"><img src="/nowa/img/dom-tri.webp" alt="" width="1200" height="750" loading="lazy" decoding="async"></div><div class="sc-c"><p>Get a quote</p><div><i>Mo</i><i>Tu</i><i class=d>We</i><i>Th</i><i>Fr</i></div></div></div></div></div><p class="tri-c"><b>Friendly</b><span>colour and booking at hand</span></p></div>
 </div>
-<div class="mock rv" style="--d:.15s">
-<div class="url">odnovastudio.com/dla/<b class="slug">yourlawfirm</b></div>
-<div class="body">
-<p class="for">New website proposals for</p>
-<p class="for-name domain-out">yourlawfirm.com</p>
-<div class="vars">
-<a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w1-f0.jpg" alt="Version 1 “Maxims” — dark, with a Latin maxim in the hero" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w1.mp4"></video></div></div><p class="cap"><b>W1</b> Maxims</p></a>
-<a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w2-f0.jpg" alt="Version 2 “Paper” — light, with a letterhead video" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w2.mp4"></video></div></div><p class="cap"><b>W2</b> Paper</p></a>
-<a class="rec" href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w3-f0.jpg" alt="Version 3 “Agreement” — bottle green, library in the hero" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w3.mp4"></video></div></div><p class="cap"><b>W3</b> <span>Agreement</span></p></a>
-</div>
-</div>
-</div>
+<p class="tri-m rv">A sample company. Yours are designed from scratch, from your photos and copy. Want to click around? See three full versions for a law firm (in Polish): <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maxims</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Paper</a> and <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Agreement</a>.</p>
 </div>
 </section>
 
@@ -1611,6 +1655,22 @@ function tick(now){var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;var
 if('IntersectionObserver' in window&&ft)new IntersectionObserver(function(e){footIn=e[0].isIntersecting;f()},{threshold:0}).observe(ft);
 function f(){var past=scrollY>(hero?hero.offsetHeight*.55:400);var on=past&&!footIn&&!(mn&&mn.classList.contains('open'))&&!h.classList.contains('intro-on');b.classList.toggle('on',on)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(mn)new MutationObserver(f).observe(mn,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']});f()})();
+</script>
+<script>
+/* harmonijka „Jedna firma. Trzy różne strony.”: sama pokazuje kolejne wersje, dopóki ktoś nie najedzie lub nie kliknie. Kroje pobierane z podzbiorem liter (text=), więc po zmianie tekstu podmień też adresy. */
+(function(){
+var W=document.getElementById('tri');if(!W)return;
+var P=[].slice.call(W.children),B=P.map(function(p){return p.querySelector('button')}),cur=0,tm=0,auto=true,vis=false,wide=matchMedia('(min-width:761px)'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+function go(i){if(i===cur)return;cur=i;P.forEach(function(p,j){p.classList.toggle('on',j===i);B[j].setAttribute('aria-pressed',j===i)})}
+function tick(){clearTimeout(tm);if(auto&&vis&&!rm&&wide.matches)tm=setTimeout(function(){go((cur+1)%3);tick()},3800)}
+function stop(){auto=false;clearTimeout(tm)}
+B.forEach(function(b,i){var h=0;b.addEventListener('click',function(){stop();go(i)});b.addEventListener('focus',function(){if(b.matches(':focus-visible')){stop();go(i)}});
+  if(fine){b.addEventListener('mouseenter',function(){stop();h=setTimeout(function(){go(i)},90)});b.addEventListener('mouseleave',function(){clearTimeout(h)})}});
+function fonts(){['https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;600&text=%20%2C.AGHNabcdefghiklmnoqrstuvwy&display=swap','https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&text=%20AEHKMNOSWabdehiklmnostuw&display=swap','https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&text=%20%2C.CFGHMNPSTWYabcdefghijklmnopqrstuvwy&display=swap'].forEach(function(u){var l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)})}
+if(!('IntersectionObserver' in window)){fonts();return}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){fonts();o.disconnect()}},{rootMargin:'800px'}).observe(W);
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?tick():clearTimeout(tm)},{threshold:.45}).observe(W);
+})();
 </script>
 </body>
 </html>
