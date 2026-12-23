@@ -1,0 +1,103 @@
+"""W5: kopia obecnej strony (repo dzwig-suwalki) + poprawki 1–7. python -X utf8 ulepsz.py -> p/dzwig-suwalki-w5/. Oryginału nie zmienia."""
+import re,os,html
+from PIL import Image
+from tresc import GAL,Z
+H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki')
+O=P+'/dzwig-suwalki-w5';os.makedirs(O,exist_ok=True)
+rd=lambda f:open(f,encoding='utf8').read()
+def zap(f,t):open(f'{O}/{f}','w',encoding='utf8',newline='\n').write(t)
+s=rd(R+'/index.html');I='../dzwig-suwalki/img/'
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
+# --- wersja pokazowa: noindex, bez statystyk, linki do żywych podstron
+r('<link rel="canonical" href="https://www.dzwigsuwalki.pl/">','<meta name="robots" content="noindex,nofollow">')
+s=re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?','',s,flags=re.S)
+s=re.sub(r'(rel="(?:icon|apple-touch-icon)" href=")/',r'\1'+Z+'/',s)
+r('<link rel="stylesheet" href="/assets/css/style.css">','<link rel="stylesheet" href="style.css">\n<noscript><style>#gallery .is-extra{display:block}.gallery-more{display:none}</style></noscript>');r('<a href="/">Dźwig Suwałki</a>','<a href="#top">Dźwig Suwałki</a>')
+s=re.sub(r'href="/(?=[a-z])',f'href="{Z}/',s)
+r('content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','content="https://www.odnovastudio.com/p/dzwig-suwalki-w5/og.jpg">')
+r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>','<script src="script.js"></script>')
+# --- 1. zdjęcie na górze
+r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">',f'<img src="{I}g09.webp" alt="Żółty dźwig samojezdny Liebherr podczas montażu silosów przemysłowych" width="1500" height="675" loading="eager" fetchpriority="high">')
+# --- 2. ikony zamiast emoji
+def ik(d,k='ikona'):return f'<svg class="{k}" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+IK={'🏗️':'<path d="M3 13h11v4H3zM5 13 18 3v5M18 8a1.8 1.8 0 1 1-1.8 1.8"/><circle cx="6" cy="19" r="2"/><circle cx="11" cy="19" r="2"/>',
+'🏭':'<path d="M4 7h6v8l-2 3H6l-2-3zM14 7h6v8l-2 3h-2l-2-3zM4 7l3-3 3 3M14 7l3-3 3 3M3 21h18"/>',
+'🏠':'<path d="M5 12v8h14v-8M3 13l9-7 9 7M10 20v-5h4v5M12 6V2"/>',
+'⛵':'<path d="M2 13h20l-3 5H6zM6 13V8h6l4 5M9 8V5M3 21h18"/>',
+'🚛':'<path d="M2 6h11v10H2zM13 9h5l4 4v3h-9"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+'📐':'<path d="M4 3h16v8H4zM12 11v10M8 21h8M8 7h8"/>',
+'📦':'<path d="m12 3 8 4v9l-8 5-8-5V7zM4 7l8 4 8-4M12 11v10"/>',
+'🪨':'<path d="m3 19 2-8 5-6 6 2 5 7v5zM10 5l2 6-7 4M12 11l9 3"/>'}
+for e,d in IK.items():r(f'<div class="service-icon">{e}</div>',f'<div class="service-icon">{ik(d)}</div>')
+KI={'📞':'<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>','✉️':'<path d="M3 5h18v14H3zM3 6l9 7 9-7"/>','📍':'<path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>','🗺️':'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'}
+for e,d in KI.items():r(f'<div class="contact-icon">{e}</div>',f'<div class="contact-icon">{ik(d)}</div>')
+# --- 4 i 5. galeria: 12 najlepszych na start, poprawne podpisy, bez powtórki (galeria-15 = galeria-13), lekkie miniatury
+KAT={'p':('przemysl','Przemysł i budowa'),'l':('lodzie','Łodzie i jachty'),'d':('drogowa','Pomoc drogowa'),'z':('zycie','Z życia firmy')}
+kol='g32 g26 g03 g13 g30 g10 g05 g11 g01 g14 g22 g19'.split();G=sorted(GAL,key=lambda x:kol.index(x[0]) if x[0] in kol else 99)
+def fig(n,alt,cap,tag,att,ex=''):
+    w,h=Image.open(f'{P}/dzwig-suwalki/img/{n}.webp').size
+    return f'      <figure class="gallery-item{ex}" {att} data-full="{I}{n}.webp">\n        <img src="{I}{n}-s.webp" alt="{html.escape(alt)}" loading="lazy" width="{w}" height="{h}">\n        <figcaption>{cap} <span class="tag">{tag}</span></figcaption>\n      </figure>\n'
+nowa=''.join(fig(n,t,t,KAT[k][1],f'data-category="{KAT[k][0]}"','' if i<12 else ' is-hidden is-extra') for i,(n,k,t) in enumerate(G))
+s,c=re.subn(r'(<div class="gallery" id="gallery">\n).*?(    </div>\n)',lambda m:m[1]+nowa+m[2]+f'    <div class="gallery-more"><button type="button" class="btn btn-ghost" id="galleryMore">Pokaż wszystkie zdjęcia ({len(G)})</button></div>\n',s,flags=re.S);assert c==1
+def his(m):return f'data-full="{I}h{m[1]}.webp">\n        <img src="{I}h{m[1]}-s.webp"'
+s,c=re.subn(r'>\n\s*<img src="assets/img/historia/historia-(\d\d)\.jpg"',lambda m:' '+his(m),s);assert c==8
+r('assets/img/galeria/fleet-35t.jpg',I+'fleet-35t.webp');r('assets/img/galeria/galeria-13.jpg',I+'g13.webp')
+r('alt="Dźwig Liebherr 70 ton przy montażu zbiorników przemysłowych"','alt="Dźwig Liebherr 70 ton przy montażu stalowej konstrukcji"')
+# --- 3 i 7. kolejność sekcji: opinie pod zdjęciem, historia niżej
+main=s[s.index('<!-- ===== HERO'):s.index('</main>')];cz=re.split(r'(?=<!-- ===== )',main)[1:];S={re.match(r'<!-- ===== (.*?) =====',x)[1]:x for x in cz}
+kolej=['HERO','OPINIE','USŁUGI','PARK DŹWIGOWY','O FIRMIE','GALERIA','OBSZAR','HISTORIA FIRMY','FAQ','CENNIK','KONTAKT'];assert set(kolej)==set(S),S.keys()
+s=s.replace(main,''.join(S[k] for k in kolej))
+r('''      <a href="#o-firmie">O firmie</a>
+      <a href="#sprzet">Park dźwigowy</a>
+      <a href="#uslugi">Usługi</a>
+''','''      <a href="#uslugi">Usługi</a>
+      <a href="#sprzet">Park dźwigowy</a>
+      <a href="#o-firmie">O firmie</a>
+''')
+r('<a href="#o-firmie" class="scroll-down"','<a href="#uslugi" class="scroll-down"')
+# --- 6. pasek „Zadzwoń” z numerem na telefonie
+r('<!-- ===== LIGHTBOX ===== -->','<a class="call-bar" href="tel:604079734">'+ik(KI['📞'])+'Zadzwoń: 604 079 734</a>\n\n<!-- ===== LIGHTBOX ===== -->')
+zap('index.html',s)
+# --- skrypt
+j=rd(R+'/assets/js/script.js')
+def q(a,b):
+    global j
+    assert j.count(a)==1,(j.count(a),a);j=j.replace(a,b)
+q('''        var show = filter === "all" || item.getAttribute("data-category") === filter;
+        item.classList.toggle("is-hidden", !show);
+      });
+''','''        var show = filter === "all"
+          ? allShown || !item.classList.contains("is-extra")
+          : item.getAttribute("data-category") === filter;
+        item.classList.toggle("is-hidden", !show);
+      });
+      moreBtn.hidden = allShown || filter !== "all";
+''')
+q('  filterBtns.forEach(function (btn) {\n    btn.addEventListener','''  /* Na start 12 zdjęć, reszta po kliknięciu */
+  var allShown = false;
+  var moreBtn = document.getElementById("galleryMore");
+  moreBtn.addEventListener("click", function () {
+    allShown = true;
+    moreBtn.hidden = true;
+    portfolioItems.forEach(function (item) { item.classList.remove("is-hidden"); });
+  });
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener''')
+q('lightboxImg.src = img.src;','lightboxImg.src = item.getAttribute("data-full") || img.src;')
+q('  /* ---------- Footer year','''  /* ---------- Pasek „Zadzwoń” na telefonie: dopiero pod górnym zdjęciem ---------- */
+  var hero = document.querySelector(".hero");
+  var callBar = document.querySelector(".call-bar");
+  if (hero && callBar && "IntersectionObserver" in window) {
+    callBar.classList.add("call-bar-off");
+    new IntersectionObserver(function (e) {
+      callBar.classList.toggle("call-bar-off", e[0].isIntersecting);
+    }, { rootMargin: "-90px 0px 0px 0px" }).observe(hero);
+  }
+
+  /* ---------- Footer year''')
+zap('script.js',j)
+zap('style.css',rd(R+'/assets/css/style.css').rstrip()+'\n\n'+rd(H+'/w5.css'))
+print('ok',len(G),'zdjęć',os.path.getsize(O+'/index.html')//1024,'KB')

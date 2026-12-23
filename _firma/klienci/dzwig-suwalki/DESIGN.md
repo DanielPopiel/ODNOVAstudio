@@ -3,7 +3,7 @@
 ## Klient
 - Firma rodzinna (tata Daniela), Krzywólka 24A, Suwałki; dźwigi Liebherr 35 t i 70 t. Obecna strona: dzwigsuwalki.pl (repo `Documents/GitHub/dzwig-suwalki`, GitHub Pages) – makiety jej NIE ruszają.
 - Prośba Daniela (23.12.2026): 3 propozycje, nowocześnie, 3D/animacja, lepsze SEO, reklama i wizytówka; opisy zachowane, wycena indywidualna bez wymyślonych cen.
-- Status: W1–W3 ODRZUCONE przez Daniela (23.12), W4 na żywo, czeka na ocenę Daniela i taty.
+- Status: W1–W3 ODRZUCONE przez Daniela (23.12), W4: Daniel „sam nie wiem, obecna strona bardziej mi się podoba”. Kierunek: W5 = obecna strona + poprawki 1–7, na żywo, czeka na ocenę.
 
 ## Warianty
 | Wariant | Pomysł | Kroje | Hero / ruch |
@@ -12,6 +12,7 @@
 | w2 „Na haku” | prawdziwe ładunki wycięte ze zdjęć wiszą i się bujają | Wix Madefor Display + Text | fizyka wahadła; słowa w nagłówku zmieniają ładunek |
 | w3 „Plan podnoszenia” | klient ustawia ładunek, a strona rysuje dźwig i pisze zapytanie | Barlow Condensed 800 + Radio Canada | rysunek SVG z suwaków; SMS na telefonie, e-mail na komputerze |
 | **w4 „Porządek”** | obecna strona, uporządkowana: czerń, żółty, jasne tło, jedna siatka | tylko Pathway Extreme (nagłówki zwężone 75%, tekst 100%) | nieprzyciemnione zdjęcie g13 pod tytułem; bez animacji |
+| **w5 „Obecna, ulepszona”** | kopia dzwigsuwalki.pl, ten sam układ kafli, kolory i kroje | Oswald + Inter (zostają, bo Daniel lubi obecną stronę) | jaśniejsze zdjęcie g09 (silosy); na telefonie zdjęcie nad napisem |
 
 ## Paleta
 - w4: czerń #14130f, żółty #fbc02d (oba z obecnej strony), jasne #f5f4f1; żółta sekcja tylko jedna (kontakt).
@@ -36,3 +37,8 @@
 ## Wdrożenie
 Patrz PLAN-SEO.md, punkt 1.
 - Testy równoległe: `python -m http.server` gubi połączenia (brak skryptów i zdjęć w teście to nie błąd strony); użyć serwera z request_queue_size=256.
+
+## W5: co zmienione względem obecnej strony (narzedzia/ulepsz.py + w5.css)
+1. Zdjęcie na górze: galeria-09, ciemno tylko pod napisem; napis wyrównany do logo (w oryginale kontener bez width:100% wisi na środku). 2. Emoji → ikony SVG na żółtym kwadracie (usługi, kontakt). 3. Kolejność: opinie, usługi, dźwigi, o firmie, realizacje, obszar, historia, FAQ, cennik, kontakt (jasne i ciemne na przemian). 4. Galeria: 12 zdjęć + „Pokaż wszystkie”, miniatury WebP. 5. Podpisy poprawione, powtórzone galeria-15 usunięte. 6. Pasek „Zadzwoń” z numerem zamiast małego przycisku z zadzwon.js. 7. Opinie pod zdjęciem.
+- Drobiazgi: „35 t” małą literą, ciemny przycisk na żółtym cenniku.
+- Wdrożenie W5: ten sam skrypt, ale bez noindex, z canonical, Cloudflare i zliczaniem kliknięć z zadzwon.js (pasek zamiast FAB), ścieżki /assets/, linki względne; style.css jest wspólny z podstronami, więc sprawdzić też podstrony. Potem Gołdap i „ile kosztuje wynajem dźwigu”.

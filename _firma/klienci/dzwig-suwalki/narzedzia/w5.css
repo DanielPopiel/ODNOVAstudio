@@ -1,0 +1,46 @@
+/* =========================================================
+   Ulepszenia 2026-12 — reszta arkusza bez zmian
+   ========================================================= */
+/* 1. zdjęcie na górze: jaśniejsze, ciemno tylko pod napisem */
+.hero-bg img{object-position:72% 50%;}
+.hero-overlay{background:linear-gradient(90deg, rgba(10,10,8,.9) 0%, rgba(10,10,8,.72) 34%, rgba(10,10,8,.18) 62%, rgba(10,10,8,0) 78%);}
+.hero-sub{color:#e6e3da;max-width:480px;}
+@media (min-width: 761px) and (max-width: 1240px){.hero-kicker{max-width:380px;}}
+.hero-content{width:100%;} /* napis w jednej linii z logo */
+/* drobiazgi: „t” (tona) małą literą, czytelny przycisk na żółtym tle */
+.fleet-info h3 span{text-transform:none;}
+.cennik .btn-primary{background:var(--black);color:var(--yellow);}
+.cennik .btn-primary:hover{background:var(--grey-900);}
+/* 2. ikony w jednym stylu (jak znak w logo) */
+.ikona{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.service-icon{width:52px;height:52px;margin-bottom:16px;background:var(--yellow);color:var(--black);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.service-icon .ikona{width:34px;height:34px;}
+.contact-icon .ikona{width:22px;height:22px;}
+/* 4. galeria */
+.gallery-more{text-align:center;margin-top:30px;}
+[hidden]{display:none !important;}
+/* 6. pasek „Zadzwoń” */
+.call-bar{display:none;}
+.contact-map{min-height:340px;}
+@media (max-width: 820px){
+  .call-bar{
+    position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;background:var(--yellow);color:var(--black);border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.35);
+    font-family:var(--font-head);font-weight:600;text-transform:uppercase;letter-spacing:.6px;transition:transform .25s ease, visibility .25s;
+  }
+  .call-bar .ikona{width:22px;height:22px;stroke-width:2;}
+  .call-bar-off{transform:translateY(150%);visibility:hidden;}
+  .footer-bottom{padding-bottom:92px;}
+}
+@media (max-width: 760px){
+  /* telefon: całe zdjęcie z dźwigiem na górze, napis pod nim */
+  .hero{display:block;min-height:0;background:#0d0d0a;}
+  .hero-bg{bottom:auto;height:min(330px, 38vh);}
+  .hero-bg img{object-position:72% 50%;}
+  .hero-overlay{background:linear-gradient(0deg, #0d0d0a 0%, rgba(13,13,10,.55) 16%, rgba(13,13,10,0) 40%);}
+  .hero-content{padding-top:calc(min(330px, 38vh) - 24px);padding-bottom:34px;}
+  .hero-kicker{font-size:.78rem;letter-spacing:1.4px;margin-bottom:10px;}
+  .scroll-down{display:none;}
+  .faq-wrap .btn-dark{margin-bottom:20px;}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}html{scroll-behavior:auto;}}
