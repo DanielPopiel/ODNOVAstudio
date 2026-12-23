@@ -1,0 +1,40 @@
+# DESIGN.md: PodoClinic, Natalia Złotorzyńska (podoclinic)
+
+## Klient
+- Gabinet podologiczny, Suwałki, siostra Daniela. Obecna strona: podoclinicsuwalki.pl (Mobirise, repo `Documents/GitHub/podoclinic`, NIE ruszane).
+- Zlecenie (23.12.2026): 3 propozycje, nowocześnie, 3D/animacja, lepsze SEO; cennik i opisy muszą zostać.
+- Status: 3 makiety gotowe, wybór po stronie Natalii.
+
+## Warianty
+| Wariant | Pomysł | Kroje | Hero / ruch | Główna sekcja |
+|---|---|---|---|---|
+| w1 „Pod lupą” | patrzę z bliska | Bona Nova + Reddit Sans | szklana lupa WebGL powiększa prawdziwe hero (zdjęcie + tekst) | lista dolegliwości + szkło z ceną |
+| w2 „Mapa stopy” | wskaż, gdzie boli | Afacad Flux | ok. 13 tys. pinów 3D (WebGL2) układa stopę; kursor je wciska; scroll: palce → śródstopie → pięta | cennik z wyszukiwarką, certyfikaty w rzędzie 3D |
+| w3 „Brzeg” | stopy niosą Cię całe życie | Livvic | shader: mokry piasek, ślady, fala zmywa (pętla 17 s) | kalkulator kosztu → WhatsApp |
+
+## Paleta
+- w1: #fbf9fb, #331627, burgund #6d1238/#8a1c4a (strój ze zdjęcia), piwonia #f3e6ec
+- w2: #10181b, #eef1ec, taupe z logo #c4a995, koral #ff7a55
+- w3: jezioro #0f5257, #f3f8f7, #dcedeb, akcent #c23c14
+
+## Decyzje
+- Zero Higgsfielda i stocku: tylko prawdziwe zdjęcia z jej strony. 3D liczone kodem, bez bibliotek.
+- Zdjęcia zmian chorobowych na osobnej podstronie /efekty/, za przyciskiem „Pokaż zdjęcia”.
+- SEO: 8 podstron zabiegów, /o-mnie/, /efekty/; unikalne tytuły, jedno H1, dane strukturalne (MedicalBusiness, FAQ, cennik, okruszki), opisy zdjęć.
+- Mapa Google dopiero po kliknięciu (szybkość, prywatność).
+
+## Runda 2: po niezależnym audycie UX (23.12.2026)
+- W1: lista ze szkłem dopiero od 1240 px (niżej rozwijana lista, bo tekst wylewał się ze szkła); lupa nie zasłania przycisków, a napis powiększa tylko raz; na telefonie widać stopę.
+- W2: certyfikaty reagują na mysz i mają stałe podpisy; strefy mieszczą się na laptopie; stopa-obraz bez WebGL2; prostsza scena na słabym sprzęcie; podstrony pokazują właściwą część stopy; scena 3D w osobnej warstwie `.scena-t` (wcześniej nachodziła na cennik).
+- W3: odciski lewy/prawy we właściwej kolejności; czytelny link WhatsApp; zabiegi jako lista z cenami zamiast kafli; kalkulator: kontrola i opatrunek nie zerują konsultacji, sama wizyta mobilna prosi o wybór zabiegu.
+- Brodawki: przy nazwie „od 130 zł” (cennik bez zmian, 130 zł za 1 sztukę).
+
+## Do potwierdzenia z Natalią
+- Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
+- Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
+- Modzele i pękające pięty: w cenniku jest pozycja „od 130 zł”, a zabiegi podstawowy i rozszerzony kosztują 170 i 210 zł. Którą cenę pokazywać przy dolegliwości?
+- Godziny przyjęć (brak na stronie). Blog (page4) miał same tytuły bez treści, pominięty.
+
+## Pliki
+- `narzedzia/tresc.py` (cała treść i ceny), `zrodla/` (wygląd), `buduj.py` (budowa), `sprawdz.py` (czy nic nie zginęło), `zdjecia.py`.
+- Wdrożenie: `python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py --wdrozenie w2 KATALOG` (sitemap, canonical, przekierowania page2–page6). Zachować CNAME, plik google4e05…html i zliczanie kliknięć Cloudflare z `assets/js/zadzwon.js`.
