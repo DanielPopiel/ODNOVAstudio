@@ -11,15 +11,15 @@ lead: "Ktoś, kto szuka siłowni, chce wiedzieć cztery rzeczy: ile kosztuje kar
 wa: "siłowni / klubu fitness"
 keywords: [strona internetowa dla siłowni, strona klubu fitness, strona www siłownia, strona dla trenera personalnego]
 examples:
+  - img: /nowa/img/olimpia.jpg
+    href: "https://www.odnovastudio.com/p/olimpia-fitness-w3/"
+    t: "Olimpia Fitness Club — realizacja"
+    d: "Siłownia z Saskiej Kępy: cennik w zakładkach, zespół, karty sportowe, rezerwacja fizjoterapii i wersja angielska."
   - img: /nowa/img/dream.jpg
     href: "https://dreamsolution.pl"
     t: "Dream Solution — realizacja"
     d: "Dynamiczna strona z mocnym hero i szybkim kontaktem."
-  - img: /nowa/img/dzwig.jpg
-    href: "https://www.dzwigsuwalki.pl"
-    t: "Usługi Dźwigowe Popiel — realizacja"
-    d: "Konkretna oferta, zdjęcia i kontakt w dwóch kliknięciach."
-examples_note: "Makiet przygotowanych dla klubów nie publikuję bez zgody właścicieli. Trzy warianty na zdjęciach i cenniku Twojego klubu dostaniesz za darmo."
+examples_note: "Stronę Olimpii pokazuję za zgodą właściciela klubu. Trzy warianty na zdjęciach i cenniku Twojego klubu dostaniesz za darmo."
 faq:
   - q: "Ile kosztuje strona internetowa dla siłowni?"
     a: "W ODNOVA°studio wizytówka klubu (do 4 podstron) zaczyna się od 1 500 zł netto, a rozbudowana strona z grafikiem zajęć, trenerami, cennikiem i zapisami od 2 900 zł netto."
