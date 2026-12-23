@@ -73,3 +73,11 @@ Facelift na WoodMart: motyw potomny + własne style, nowa strona główna, karta
 - 14.12: QR w prezentacji były ucięte (segno bez viewBox po usunięciu width/height) → `omitsize=True`. PDF: `Claude\Pictic\narzedzia\prezentacja_pdf.py`. Gmail: sama podmiana załącznika się nie zapisuje – trzeba zmienić treść (spacja+Backspace) i zamknąć okno szkicu.
 - 14.12 (mobile): pod hero W1 i W3 pojawiał się pas koloru tła, gdy przeglądarka chowa pasek adresu (wysokość 100svh = „mały ekran”). Sticky hero ma teraz height:100dvh (W1 .pin, hero C .stick → W3). W3: przyciski i rozmiary w przymierzalni/formularzu były bez stylu (28 px, rozmiary ściśnięte), bo buduj_w3.py wycinał cały CSS hero B, a tam siedziały .btn/.sizes/.size/.price – builder zachowuje je teraz osobno.
 - 22.12: klient (Paweł Krukowski) nie lubi przewijania w poziomie, najważniejsza cena. `p/pictic-w4/` = W1 bez przesuwania w bok: hero na jeden ekran (bez przypięcia, kolor ściany przyciskami, pokaz kolorów raz sam), opinie jako lista, miniatury 6×2, tematy bez odjeżdżania. Obrazy z p/pictic/img. Budowa: `Claude/Pictic/narzedzia/buduj_w4.py` (z W1), test `w4_test.py`. Klient prosił o wstrzymanie – link wysłać dopiero, gdy się odezwie. W1: ikony nagłówka na tablecie po prawej.
+
+## 23.12.2026: trzy nowe wersje W5–W7 (po mailu klienta z 22.12)
+Klient nie lubi przewijania w bok, liczy się cena. Daniel: W4 to „to, co już mieliśmy”. Wszystkie trzy mają inny pomysł, przewijają się wyłącznie w pionie, a cenę i rozmiary pokazują od razu.
+- **W5 „Kamienica”**: jasna, Onest + Literata (kursywa), tło #e8e1d7. Kamera zjeżdża po piętrach domu, w każdym pokoju zmienia się obraz i rozmiar w skali, winda jako nawigacja.
+- **W6 „Po zmroku”**: ciemna galeria, EB Garamond + Hanken Grotesk, złoto #d8ab5c. Odjazd od faktury farby do całego obrazu, lampy zapalają się przy przewijaniu, latarka za kursorem.
+- **W7 „Żywe obrazy”**: kolor na całą szerokość, Anybody + IBM Plex Sans. Obrazy ruszają się w hero, dobór obrazu do koloru ściany (zestawy ułożone ręcznie w `B`), suwak rozmiaru.
+- Portretów prawdziwych osób (Marilyn, Elvis) celowo nie animujemy. Nie pisać „dostawa w cenie” ani „malujemy” (to druk, dostawa liczona w koszyku).
+- Źródła: `Documents/Claude/Pictic/narzedzia/nowe/` (`buduj.py`, `w5–w7.html`, wspólne CSS/JS), media: `nowe_media.py`, testy: `nowe_test.py`, `nowe_klik.py`.
