@@ -30,3 +30,8 @@ obrazy do web/wN/img -> python3 -m http.server 8099 w web/ -> narzedzia/publikuj
 - W1 „za dużo bajerów ze światłami”: zostaje jeden snop w hero, lekki deszcz, płynące chmury. Usunięte: snop za kursorem (flaga ZA_KURSOREM w skrypcie), bursztynowe snopy na liście spraw, przelot światła po nazwiskach, pulsowanie soczewki, lampki przy krokach.
 - W2 „niebieski nie pasuje do zielonego”: akcent to butelkowa zieleń #1f5c45, także w znaku, favikonie i na karcie QR.
 - W3 „sekcja z cytatem pusta”: ciemna sekcja z tabelą „Państwo przynoszą → My dajemy”. Osoby: zamiast kolorowych pól zdjęcia pustego krzesła (Gemini, ta sama seria) z etykietą „Miejsce na portret”. Nie wstawiać wygenerowanych twarzy pod prawdziwymi nazwiskami.
+
+## Runda 4 (23.12.2026)
+- W1: przy płynących chmurach rozjeżdżała się lewa krawędź latarni (maska nieba obejmowała wieżę). maska.webp: wieża i brzeg wycięte z kanału R. Nie ruszać progu bez sprawdzenia kadru ok. 145% wysokości ekranu.
+- Telefon 390 px: W1–W3 bez przewijania w bok, 0 błędów JS, menu i dolny pasek działają.
+- Grafiki do maila (wzór PicTic, osobna na wersję): p/lexkm-mail/lexkm-latarnia.jpg, lexkm-jakim-prawem.jpg, lexkm-fakty.jpg; skrypt: Claude\Mroczek i Partnerzy\narzedzia\mailimg.py.
