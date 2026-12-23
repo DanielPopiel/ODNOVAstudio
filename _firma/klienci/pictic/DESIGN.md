@@ -92,3 +92,8 @@ Klient nie lubi przewijania w bok, liczy się cena. Daniel: W4 to „to, co już
 - Formularz „na zamówienie” wspólny dla W5–W7: pole na zdjęcia z miniaturami, rozmiary jako kwadraty w proporcji, styl do kliknięcia, pola z tłem zamiast ramek.
 - W5: dom rysowany jako jedna tekstura WebGL (wgrywana raz), łagodniejszy ruch między piętrami, panel i winda „rozgrzewane” przy wczytywaniu. W6: klatki rozpakowywane z wyprzedzeniem, światło wypalone w swiatlo.webp zamiast filtrów na żywo. W7: film następnego obrazu wczytywany wcześniej, bez filtrów na bokach.
 - Pomiar: narzedzia/plynnosc.py (stary/nowy na przemian, rozgrzany profil), narzedzia/slad.py (pierwsze otwarcie). Czysty profil sam z siebie daje przycięcia 200 ms, pojedynczym pomiarom nie ufać.
+
+### Runda 4 (23.12.2026, uwagi Daniela)
+- W6: gradient czerń → brąz → krem ODRZUCONY („bardzo słaby efekt”). Zamiast niego salon, w którym przy przewijaniu robi się dzień (#rano, światło wchodzi od okna z lewej).
+- W7: panele „Do salonu / gabinetu / Na prezent” miały za dużo pustego miejsca. Pod tekstem są teraz trzy obrazy z nazwą i ceną, klik otwiera kartę.
+- p/pictic-nowe/: karty trzech wersji (W5–W7) do maila, budowa narzedzia/nowe/karty.py. Szkic maila w apce, wysyła Daniel.
