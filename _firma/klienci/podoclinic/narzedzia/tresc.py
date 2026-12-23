@@ -6,8 +6,8 @@ MAIL = 'podoclinic.suwalki@gmail.com'
 ADRES = 'Władysława Łokietka 51, 16-400 Suwałki'
 FB = 'https://www.facebook.com/people/Podologia-Mobilna-Natalia-Popiel/61567241489575/'
 IG = 'https://www.instagram.com/popiel.podologia_mobilna'
-MAPA = 'https://www.google.com/maps/search/?api=1&query=W%C5%82adys%C5%82awa+%C5%81okietka+51%2C+16-400+Suwa%C5%82ki'
-MAPA_EMBED = 'https://www.google.com/maps?q=W%C5%82adys%C5%82awa+%C5%81okietka+51,+16-400+Suwa%C5%82ki&z=14&hl=pl&output=embed'
+MAPA = 'https://www.google.com/maps?cid=1324741891714644857'
+MAPA_EMBED = 'https://www.google.com/maps?q=PODOCLINIC+Gabinet+podologiczny+Natalia+Z%C5%82otorzy%C5%84ska%2C+W%C5%82adys%C5%82awa+%C5%81okietka+51%2C+Suwa%C5%82ki&z=15&hl=pl&output=embed'
 HASLO = 'Twoje stopy zasługują na najlepszą opiekę, zadzwoń już dziś!'
 
 BIO = [
@@ -166,3 +166,14 @@ CERT = [
 ]
 # zdjęcia efektów: numery plików (img/efekty/NN.webp) pogrupowane tematycznie
 EFEKTY = [('Paznokcie', [1,2,3,4,6,8,9,10,11,12,13,14,15,16,18,20,21,22,27]), ('Skóra stóp i pięty', [5,7,17,19,23,24,25,26])]
+
+# Zdjęcia z sesji w gabinecie (Dysk: Strona Podoklinika/Zdjęcia), pion = kadr pionowy
+GALERIA = [('01','Natalia Złotorzyńska siedzi na białym fotelu zabiegowym w jasnym gabinecie PodoClinic'),('02','Opracowywanie paznokcia frezarką podologiczną, zbliżenie na dłonie w rękawiczkach'),('03','Podolog uśmiecha się podczas zabiegu, obok lampa z lupą i wazon z kwiatami'),('04','Stopy w czarnych skarpetkach w kropki z wetkniętymi kwiatami, na białym fotelu'),('05','Podolog wkłada narzędzia do autoklawu, czyli sterylizatora'),('06','Podolog śmieje się podczas zabiegu na stopie pacjenta'),('07','Natalia Złotorzyńska za ladą recepcji, obok bukiet kwiatów'),('08','Dłonie w różowych rękawiczkach nakładają preparat na paznokieć')]
+PRZEDPO = [(1,'Paznokcie'),(8,'Paznokcie'),(17,'Skóra stopy'),(26,'Pięta')]
+# Opinie z wizytówki Google (odczyt 23.12.2026: 5,0 z 83 opinii). Słowo w słowo, bez emotek, bez rodziny.
+OCENA, ILE_OPINII = '5,0', 83
+OPINIE = [('Emilia K.','Jestem zachwycona wizytą! Stopy są mega gładkie, wyglądają zdrowo i estetycznie. Zabieg wykonany bardzo starannie i delikatnie. Jeśli ktoś szuka ratunku dla swoich stóp, to jest to najlepszy adres. 5 gwiazdek to za mało!'),
+ ('Piotr Ż.','Polecam w 100%. Wiedza jak i atmosfera na najwyższym poziomie. Aż człowiekowi powraca wiara w prawdziwych specjalistów w swojej dziedzinie.'),
+ ('Wiki S.','Usługi na najwyższym poziomie, bardzo przyjemna atmosfera, przytulny gabinet i sterylne narzędzia. Pani Natalia to przesympatyczna osoba z pasją do swojej pracy. Polecam wszystkim z całego serca'),
+ ('Milena J.','Jestem bardzo zadowolona z wizyt – pełen profesjonalizm, ogromna wiedza i indywidualne podejście. Zabieg wykonany dokładnie i z troską. Polecam z całego serca!'),
+ ('Mikołaj B.','Profesjonalna i serdeczna obsługa. Pani Natalia podchodzi do pacjenta z ogromnym zaangażowaniem. Polecam każdemu, kto szuka fachowej opieki podologicznej!')]

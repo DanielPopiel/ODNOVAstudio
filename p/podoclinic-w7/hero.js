@@ -4,3 +4,6 @@ function f(){t=0;var y=scrollY;if(y<innerHeight*1.2)h.style.setProperty('--p',Ma
 addEventListener('scroll',function(){t||(t=requestAnimationFrame(f))},{passive:true});f();
 if(!('IntersectionObserver'in window)){o.forEach(function(x){x.classList.add('in')});return}
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});o.forEach(function(x){io.observe(x)})})();
+
+// opinie: jedna na raz, strzałki zmieniają
+(function(){var c=[].slice.call(document.querySelectorAll('.opi .cyt')),b=document.querySelectorAll('.opi-n button'),i=0;function z(k){c[i].classList.remove('akt');i=(i+k+c.length)%c.length;c[i].classList.add('akt')}if(b.length){b[0].addEventListener('click',function(){z(-1)});b[1].addEventListener('click',function(){z(1)})}})();

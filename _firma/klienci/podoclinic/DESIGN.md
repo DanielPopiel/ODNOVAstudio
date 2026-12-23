@@ -94,6 +94,13 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Daniel: przebarwienie „słabe”, widać na włosach i przy dłoni. Powód: praca na małym pliku ze strony (652 px). Teraz z oryginału z aparatu (`DSC_0357.jpg`, folder „Strona Podoklinika/Zdjęcia”, 3224×4846): `portret_barwa.py` rozkłada każdy piksel na materiał + włos/skórę/ścianę i podmienia tylko materiał.
 - Plik `img/portret-2.webp` (1304×1960, ostrzejszy także na telefonie) zamiast `portret.webp` we wszystkich wersjach. Zasada: retusz zawsze zaczynać od największego oryginału.
 
+### Runda 5j (23.12.2026): galeria, opinie Google, mapka (W7 i W8)
+- Daniel: „marynarka super”; prosi o galerię (kilka zdjęć na przykład), opinie Google z oceną 5,0 na dole i mapkę, w stylu każdej wersji.
+- Galeria: zdjęcia z sesji w gabinecie (`Strona Podoklinika/Zdjęcia`) + 4 łagodne „przed i po” z obecnej strony + link do 27. W7: spokojna siatka, stonowane kolory. W8: dwie taśmy zdjęć jadące w przeciwne strony przy przewijaniu (telefon: przesuwanie palcem).
+- Opinie: 5,0 z 83 opinii (odczyt 23.12.2026), 5 cytatów słowo w słowo bez emotek, imię + inicjał, bez rodziny. W7: jedna naraz, strzałki. W8: wielkie „5,0” i karty. Liczbę opinii aktualizować przed wdrożeniem (`tresc.py`).
+- Mapka: własny rysunek w palecie wersji z danych OpenStreetMap (`mapa.py`, podpis obowiązkowy), Google dopiero po kliknięciu. Link i współrzędne wskazują teraz wizytówkę PodoClinic (wcześniej sam adres, punkt ok. 170 m obok).
+- Klasa pinezki to `.mpin`, bo `.pin` to scena hero w W8.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.

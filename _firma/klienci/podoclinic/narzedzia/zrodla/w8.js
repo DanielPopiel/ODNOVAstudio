@@ -2,7 +2,7 @@
 (function(){var d=document,B=d.body;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var desk=innerWidth>820,$=function(s){return d.querySelector(s)},A=function(s){return[].slice.call(d.querySelectorAll(s))},cl=function(x,a,b){return x<a?a:x>b?b:x};
 B.classList.add('t3');if(desk)B.classList.add('d3');
-var sc=$('.scena'),pin=$('.pin'),tor=$('.tor'),kf=A('.kf'),wt=$('.witaj p'),ha=$('.haslo3'),ts=A('[data-t]'),sl=[],mx=0,my=0,t=0;
+var sc=$('.scena'),pin=$('.pin'),tor=$('.tor'),kf=A('.kf'),wt=$('.witaj p'),ha=$('.haslo3'),ta=A('.tasma'),ts=A('[data-t]'),sl=[],mx=0,my=0,t=0;
 if(wt){wt.innerHTML=wt.textContent.trim().split(/\s+/).map(function(x){return'<span>'+x+'</span>'}).join(' ');sl=A('.witaj p span')}
 if(desk&&tor){tor.classList.add('cf');kf.forEach(function(c,i){c.addEventListener('focus',function(){if(!c.matches(':focus-visible'))return;var r=tor.getBoundingClientRect();scrollTo({top:scrollY+r.top+i/(kf.length-1)*(r.height-innerHeight),behavior:'instant'})})})}
 // kwiat: klatki filmu rysowane na płótnie; sam rozkwita po wejściu, resztę dopowiada przewijanie
@@ -29,6 +29,7 @@ function f(){t=0;var vh=innerHeight,r,p,e,i,k,o,dy=scrollY-sy;sy=Math.abs(dy)<.5
  if(ha){r=ha.getBoundingClientRect();ha.style.setProperty('--s',cl((r.top+of+r.height/2-vh/2)/vh,-1,1).toFixed(3))}
  if(desk&&tor){r=tor.getBoundingClientRect();if(r.top<vh&&r.bottom>0){var pos=cl(-(r.top+of)/(r.height-vh),0,1)*(kf.length-1),sp=Math.min(innerWidth*.27,370)*1.03,ak=Math.round(pos);
   kf.forEach(function(c,i){var dd=i-pos,a=Math.abs(dd),li=c.parentNode;li.style.transform='translate3d('+(dd*sp).toFixed(1)+'px,0,'+(-a*170).toFixed(1)+'px) rotateY('+cl(-dd*22,-50,50).toFixed(1)+'deg)';li.style.opacity=cl(2.5-a*.72,0,1).toFixed(2);c.classList.toggle('akt',i===ak);li.style.zIndex=100-Math.round(a*10)})}}
+ if(desk)ta.forEach(function(x){r=x.getBoundingClientRect();if(r.top>vh+80||r.bottom<-80)return;k=cl(1-(r.top+of+r.height)/(vh+r.height),0,1);if(x.dataset.k<0)k=1-k;x.scrollLeft=k*(x.scrollWidth-x.clientWidth)});
  ts.forEach(function(x){if(desk&&(x.classList.contains('kf')||x.classList.contains('karta')))return;if(!x.offsetParent)return;var q=cl((vh*1.02-(oy(x)-sy))/(vh*.55)-(+x.dataset.i||0)*.14,0,1);q=(q*q*(3-2*q)).toFixed(3);if(x._q!==q){x._q=q;x.style.setProperty('--q',q)}});
  if(sy!==scrollY)req()}
 if(desk)addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*16;my=(e.clientY/innerHeight-.5)*-9;req()},{passive:true});
