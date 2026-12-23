@@ -165,22 +165,66 @@ h2{margin:0;font:700 clamp(1.9rem,3.4vw,2.9rem)/1.1 var(--display);letter-spacin
 .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
 .split > div:first-child{flex:1 1 380px}
 .split p{font-size:1.1rem;line-height:1.6;color:var(--muted)}
-.mock{flex:1 1 560px;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
-.mock .url{padding:12px 16px;border-bottom:1px solid var(--line);font-size:.8rem;color:#4A4C5C}
-.mock .url b{color:#0E0F14}
-.mock .body{padding:28px}
-.mock .for{margin:0 0 4px;font-size:.875rem;color:var(--soft)}
-.mock .for-name{margin:0 0 24px;font:700 1.6rem var(--display);color:#0E0F14;overflow-wrap:anywhere}
-.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.vars a{display:block;text-decoration:none;color:var(--text)}
-.vars .scr{aspect-ratio:4/3;border-radius:10px;transition:transform .5s var(--ease)}
+/* „Wpisz nazwę firmy”: podgląd firmy odwiedzającego w trzech stylach (skrypt: st* na końcu pliku) */
+.st{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.st h2{margin-bottom:26px}
+.st-name{display:grid;gap:6px;font-size:.875rem;color:var(--muted)}
+.st-name input{width:100%;min-height:58px;padding:0 18px;border:1px solid #CFCFC8;border-radius:14px;background:#fff;color:#0E0F14;font:600 1.2rem var(--display)}
+.st-name input::placeholder{color:#73758A;font-weight:500}.st-name input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.st-br{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.st-br button{min-height:40px;padding:0 14px;border:1px solid #D9D9D2;border-radius:999px;background:transparent;color:#33354A;font:500 .92rem var(--body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.st-br button:hover{border-color:#0E0F14;color:#0E0F14}.st-br button[aria-checked=true]{background:#0E0F14;border-color:#0E0F14;color:#fff}
+.st-br button:focus-visible,.st-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st-cta{min-height:54px;padding:0 26px}.st .st-note{margin:16px 0 0;font-size:.9rem;line-height:1.6;color:var(--soft);max-width:46ch}
+.st-win{border:1px solid #D9D9D2;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(14,15,20,.35)}
+.st-bar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line)}.st-bar .address{flex:0 1 320px;text-align:left}
+.st-view{position:relative;aspect-ratio:16/10;overflow:hidden;container-type:inline-size;background:#EFEFEA;user-select:none;text-align:left}
+.st-view p{margin:0;max-width:none}.st-view img{display:block;object-fit:cover}
+.st-view>div{position:absolute;inset:0;z-index:0;visibility:hidden}
+.st-view>.was{visibility:visible;z-index:1}.st-view>.on{visibility:visible;z-index:2;animation:stWipe .8s cubic-bezier(.7,0,.2,1)}
+@keyframes stWipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.sa,.sb,.sc{overflow:hidden}
+/* 1. Spokojny */
+.sa{background:#FBFAF6;color:#23211C;font-family:'Brygada 1918',Georgia,serif}
+.sa-n{position:absolute;left:5cqw;right:5cqw;top:3.6cqw;display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;z-index:1}
+.sa-n b{font-weight:600;font-size:2.7cqw;white-space:nowrap}.sa-n span{font:500 1.55cqw 'Inter',sans-serif;color:#6B675D;word-spacing:1.4cqw;white-space:nowrap}
+.sa-t{position:absolute;left:5cqw;top:17cqw;width:41cqw}.sa-h{font-size:5.6cqw;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;color:#23211C}
+.sa-p{padding-top:2.4cqw;font-size:2.05cqw;line-height:1.5;color:#5C584E}
+.sa-b{display:inline-block;margin-top:3.4cqw;padding-bottom:.5cqw;border-bottom:.18cqw solid currentColor;font-size:2.05cqw;font-weight:600;color:var(--ac)}
+.sa img{position:absolute;right:5cqw;top:12cqw;width:42cqw;height:50.5cqw;object-position:var(--pos)}
+/* 2. Odważny */
+.sb{background:#0D0D0C;color:#fff;font-family:'Sofia Sans Extra Condensed',Impact,sans-serif}
+.sb img{position:absolute;inset:0;width:100%;height:100%;object-position:var(--pos)}
+.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.6),rgba(8,8,8,.14) 30%,rgba(8,8,8,.72) 62%,rgba(8,8,8,.9))}
+.sb>:not(img){z-index:1}
+.sb-n{position:absolute;left:4cqw;right:4cqw;top:3.2cqw;display:flex;justify-content:space-between;align-items:center;font:600 1.6cqw 'Inter',sans-serif;word-spacing:1.4cqw}
+.sb-n i{font-style:normal;word-spacing:0;padding:1.3cqw 2.2cqw;background:var(--hi);color:#0D0D0C;white-space:nowrap}
+.sb-t{position:absolute;left:4cqw;right:4cqw;bottom:3.4cqw}.sb-h{padding-bottom:2.6cqw;font-size:5.4cqw;line-height:1;font-weight:700;color:var(--hi)}
+.sb-big{display:block;font-weight:900;line-height:.86;text-transform:uppercase;white-space:nowrap;font-size:20cqw}
+/* 3. Przyjazny */
+.sc{display:flex;flex-direction:column;padding:3cqw 4cqw 0;background:var(--bgc);color:var(--ink);font-family:'Gabarito',system-ui,sans-serif}
+.sc-n{flex:none;display:flex;justify-content:space-between;align-items:center;gap:3cqw}
+.sc-n b{font-weight:800;font-size:2.7cqw;white-space:nowrap}.sc-n span{font-weight:500;font-size:1.75cqw;word-spacing:1.4cqw;white-space:nowrap}
+.sc-t{flex:none;margin:3.4cqw 0 3cqw;display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;align-items:end}
+.sc-h{font-size:5.7cqw;line-height:1.02;font-weight:700;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}.sc-p{font-size:1.95cqw;line-height:1.45;color:var(--ink)}
+.sc-i{flex:1;min-height:0;border-radius:4cqw 4cqw 0 0;overflow:hidden}.sc-i img{width:100%;height:100%;object-position:var(--pos)}
+.sc-c{position:absolute;right:7cqw;bottom:4cqw;padding:2.2cqw;border-radius:2.6cqw;background:#fff;color:#1B1B1B;box-shadow:0 1.6cqw 4cqw -1.4cqw rgba(0,0,0,.4)}
+.sc-c p{font-size:2.05cqw;font-weight:700;color:#1B1B1B}.sc-c div{display:flex;gap:.8cqw;margin-top:1.4cqw}
+.sc-c i{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:1.3cqw;background:#F1F0EC;font-style:normal;font-size:1.6cqw;font-weight:600}.sc-c .on{background:var(--ink);color:#fff}
+.st-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;margin-top:20px}
+.st-tabs button{position:relative;padding:14px 0 0;border:0;border-top:2px solid #D9D9D2;background:none;text-align:left;cursor:pointer;color:var(--muted);font:400 .88rem/1.4 var(--body)}
+.st-tabs b{display:block;font:600 1rem var(--display);color:#0E0F14}.st-tabs button::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#0E0F14;transform:scaleX(0);transform-origin:left}
+.st-tabs [aria-pressed=true]::before{transform:none}.st-auto .st-tabs [aria-pressed=true]::before{animation:stBar 5s linear}
+@keyframes stBar{from{transform:scaleX(0)}to{transform:none}}
+.st .st-more{margin:20px 0 0;font-size:.9rem;color:var(--soft);max-width:none}.st-more a{color:var(--accent)}
+@media (max-width:900px){.st{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center}.st-l{display:contents}.st-r{order:1;margin:0 0 28px}.st-cta{order:2;align-self:center}.st .st-note{order:3}.st-tabs button{text-align:center}.st-name{text-align:left}.st-br{justify-content:center}.st .st-note{margin-inline:auto}.st .eyebrow{justify-content:center}}
+@media (max-width:560px){.st-cta{align-self:stretch}.st-view{aspect-ratio:4/5}.st-tabs{gap:10px}.st-tabs span{display:none}.st-tabs button{padding-top:10px}
+.sa-n span,.sb-n span,.sc-n span{display:none}.sa-n b,.sc-n b{font-size:5.4cqw}
+.sa-t{top:15cqw;width:88cqw}.sa-h{font-size:10cqw}.sa-p,.sa-b{font-size:4.2cqw}.sa img{left:0;right:0;top:auto;bottom:0;width:100%;height:52cqw}
+.sb-n{justify-content:flex-end;font-size:3.6cqw}.sb-n i{padding:2.6cqw 4cqw}.sb-h{font-size:10cqw}.sb-t{bottom:5cqw}
+.sc{padding:5cqw 6cqw 0}.sc-t{margin:7cqw 0 6cqw;grid-template-columns:1fr;gap:3cqw}.sc-h{font-size:10cqw}.sc-p{font-size:4.2cqw}.sc-i{border-radius:7cqw 7cqw 0 0}.sc-c{right:8cqw;bottom:7cqw;padding:4cqw;border-radius:5cqw}.sc-c p{font-size:4.4cqw}.sc-c i{width:9cqw;height:9cqw;border-radius:2.6cqw;font-size:3.4cqw}.sc-c div{gap:1.6cqw;margin-top:2.6cqw}}
+@media (prefers-reduced-motion:reduce){.st-view>.on{animation:none}}
 .vars .scr img,.cgrid .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.vars a:hover .scr{transform:none}
-.vars a.rec .scr{background:var(--grad);box-shadow:0 14px 30px -16px rgba(14,15,20,.35)}
-.vars a.rec .scr .slide{inset:3px;border-radius:8px;overflow:hidden}
-.vars .cap{margin-top:8px;font-size:.875rem;color:var(--soft)}
-.vars .cap b{color:#0E0F14}
-.vars .rec .cap span{color:#6E4DFF;background:var(--grad-ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:48px}
 .head p{margin:0;max-width:620px;color:var(--muted)}
@@ -527,9 +571,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
   .hero-text .trust{text-align:center;grid-template-columns:repeat(3,1fr)}
   .hero-text .trust li{display:flex;flex-direction:column;align-items:center}
   .clients .eyebrow{justify-content:center}
-  #warianty .split>.rv:first-child,#omnie .about>.rv:last-child>.eyebrow,#omnie .about>.rv:last-child>h2,#omnie .about-lead{text-align:center}
-  #warianty .split>.rv:first-child .eyebrow,#omnie .eyebrow{justify-content:center}
-  #warianty .split>.rv:first-child p{margin-left:auto;margin-right:auto;max-width:36ch}
+  #omnie .about>.rv:last-child>.eyebrow,#omnie .about>.rv:last-child>h2,#omnie .about-lead{text-align:center}
+  #omnie .eyebrow{justify-content:center}
   #omnie .about-lead{margin-left:auto;margin-right:auto;max-width:36ch}
   .about-facts li,.offer .of,.faq details{text-align:left}
   footer .fcols{text-align:center;gap:34px}
@@ -650,24 +693,26 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 </section>
 
 <section class="block band" id="warianty">
-<div class="wrap split">
-<div class="rv">
-<p class="eyebrow">Twój podgląd</p>
-<h2 class="wave">Trzy kierunki. Jeden adres. Twój wybór.</h2>
-<p>Nie dostajesz PDF-a. Dostajesz link do swojej strony z trzema wariantami, które możesz klikać na telefonie i pokazać wspólnikowi.</p>
-<p style="font-size:1rem;color:var(--soft)">Każdy wariant ma inny charakter, kroje i kolory — dopasowane do Twojej firmy. Obok: trzy warianty dla przykładowej kancelarii adwokackiej — kliknij i przejrzyj każdy.</p>
+<div class="wrap st">
+<div class="st-l rv">
+<p class="eyebrow">Wypróbuj</p>
+<h2 class="wave">Wpisz nazwę firmy. Zobacz ją w trzech stylach.</h2>
+<label class="st-name">Nazwa Twojej firmy<input id="stName" type="text" maxlength="40" autocomplete="organization" placeholder="np. Nowak Budowa"></label>
+<div class="st-br" role="radiogroup" aria-label="Branża" id="stBr"></div>
+<a class="btn btn-acc st-cta" href="#zamow" id="stCta">Zamów 3 prawdziwe wersje</a>
+<p class="st-note">Podgląd składa się sam z gotowych układów. Prawdziwe wersje projektuję od zera, z Twoich zdjęć i treści, i dostajesz je pod jednym linkiem do klikania na telefonie.</p>
 </div>
-<div class="mock rv" style="--d:.15s">
-<div class="url">odnovastudio.com/dla/<b class="slug">twojakancelaria</b></div>
-<div class="body">
-<p class="for">Propozycje nowej strony dla</p>
-<p class="for-name domain-out">twojakancelaria.pl</p>
-<div class="vars">
-<a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w1-f0.jpg" alt="Wariant 1 „Maksymy” — ciemny, z łacińską maksymą w hero" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w1.mp4"></video></div></div><p class="cap"><b>W1</b> Maksymy</p></a>
-<a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w2-f0.jpg" alt="Wariant 2 „Papier” — jasny, z filmem papieru firmowego" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w2.mp4"></video></div></div><p class="cap"><b>W2</b> Papier</p></a>
-<a class="rec" href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener"><div class="scr"><div class="slide on"><img src="/nowa/img/kanc-w3-f0.jpg" alt="Wariant 3 „Porozumienie” — butelkowa zieleń, biblioteka w hero" loading="lazy"><video class="cvid" muted playsinline preload="metadata" src="/nowa/img/kanc-w3.mp4"></video></div></div><p class="cap"><b>W3</b> <span>Porozumienie</span></p></a>
+<div class="st-r rv" style="--d:.15s">
+<div class="st-win">
+<div class="st-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="address" id="stUrl">twojafirma.pl</span></div>
+<div class="st-view" id="stView" role="img" aria-label="Podgląd strony">
+<div class="sa" data-s="0"><div class="sa-n"><b data-n></b><span data-nav></span></div><div class="sa-t"><p class="sa-h" data-h="0"></p><p class="sa-p" data-sub></p><span class="sa-b" data-cta></span></div><img data-img alt="" width="1200" height="800" decoding="async"></div>
+<div class="sb" data-s="1"><img data-img alt="" width="1200" height="800" decoding="async"><div class="sb-n"><span data-nav></span><i data-cta></i></div><div class="sb-t"><p class="sb-h" data-h="1"></p><b class="sb-big" data-n></b></div></div>
+<div class="sc" data-s="2"><div class="sc-n"><b data-n></b><span data-nav></span></div><div class="sc-t"><p class="sc-h" data-h="2"></p><p class="sc-p" data-sub></p></div><div class="sc-i"><img data-img alt="" width="1200" height="800" decoding="async"></div><div class="sc-c"><p data-cta></p><div><i>Pn</i><i>Wt</i><i class="on">Śr</i><i>Cz</i><i>Pt</i></div></div></div>
 </div>
 </div>
+<div class="st-tabs" id="stTabs"><button type="button" aria-pressed="true"><b>Spokojny</b><span>dużo światła, klasyczny krój</span></button><button type="button" aria-pressed="false"><b>Odważny</b><span>zdjęcie na cały ekran</span></button><button type="button" aria-pressed="false"><b>Przyjazny</b><span>kolor i szybka rezerwacja</span></button></div>
+<p class="st-more">Pełne wersje do klikania, przykładowa kancelaria: <a href="/demo/kancelaria-w1/index.html" target="_blank" rel="noopener">Maksymy</a>, <a href="/demo/kancelaria-w2/index.html" target="_blank" rel="noopener">Papier</a>, <a href="/demo/kancelaria-w3/index.html" target="_blank" rel="noopener">Porozumienie</a></p>
 </div>
 </div>
 </section>
@@ -1547,7 +1592,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     if(em&&!em.value){em.focus();em.reportValidity&&em.reportValidity();return}
     var mail='mailto:kontakt@odnovastudio.com?subject='+encodeURIComponent('Makieta dla '+v)+'&body='+encodeURIComponent('Dzień dobry,\n\nproszę o trzy warianty nowej strony dla: '+v+'\n\n');
     btn.disabled=true;var bt=btn.textContent;btn.textContent='Wysyłam…';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'6e18ef03-ca35-41f0-bdea-045a2fa3e894',subject:'Nowa prośba o 3 warianty: '+v,from_name:'ODNOVA°studio — formularz makiety',replyto:em.value,email:em.value,website:v,message:'Prośba o trzy warianty nowej strony dla: '+v,formularz:'strona główna'},window.ODNOVA?ODNOVA.src():{}))})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'6e18ef03-ca35-41f0-bdea-045a2fa3e894',subject:'Nowa prośba o 3 warianty: '+v,from_name:'ODNOVA°studio — formularz makiety',replyto:em.value,email:em.value,website:v,message:'Prośba o trzy warianty nowej strony dla: '+v+(f.dataset.info?'\n\n'+f.dataset.info:''),formularz:'strona główna'},window.ODNOVA?ODNOVA.src():{}))})
       .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;window.ODNOVA&&ODNOVA.track('zapytanie',{formularz:'strona główna'});
         f.classList.add('sent');note.textContent='Dziękuję! Odezwę się na '+em.value+' — pierwsze warianty w 2–3 dni.';btn.textContent='Wysłane ✓'})
       .catch(function(){btn.disabled=false;btn.textContent=bt;note.innerHTML='Nie udało się wysłać. <a href="'+mail+'">Napisz bezpośrednio</a> albo spróbuj ponownie.'});
@@ -1657,6 +1702,55 @@ function tick(now){var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;var
 if('IntersectionObserver' in window&&ft)new IntersectionObserver(function(e){footIn=e[0].isIntersecting;f()},{threshold:0}).observe(ft);
 function f(){var past=scrollY>(hero?hero.offsetHeight*.55:400);var on=past&&!footIn&&!(mn&&mn.classList.contains('open'))&&!h.classList.contains('intro-on');b.classList.toggle('on',on)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);if(mn)new MutationObserver(f).observe(mn,{attributes:true,attributeFilter:['class']});new MutationObserver(f).observe(h,{attributes:true,attributeFilter:['class']});f()})();
+</script>
+<script>
+/* „Wpisz nazwę firmy”: podmienia nazwę, branżę i styl podglądu. Dane branż: B. */
+(function(){
+var V=document.getElementById('stView');if(!V)return;
+var S=document.getElementById('warianty'),N=document.getElementById('stName'),R=document.getElementById('stBr'),U=document.getElementById('stUrl'),T=[].slice.call(document.querySelectorAll('#stTabs button')),L=[].slice.call(V.children);
+/* klucz:[etykieta, 3 nagłówki, podpis, przycisk, menu, kadr, akcent, mocny kolor, tło „przyjazne”, atrament] */
+var B={
+budowa:['Budowa domów',['Dom zaczyna się od rozmowy','Budujemy do końca','Twój dom, krok po kroku'],'Budowa domów od fundamentów po klucze.','Wyceń budowę','Realizacje Oferta Kontakt','50% 60%','#7A4B1E','#FFC42E','#DCE8F5','#12304F'],
+wnetrza:['Remonty',['Wnętrza, do których chce się wracać','Remont bez niespodzianek','Od pustych ścian do mieszkania'],'Remonty i wykończenia pod klucz.','Umów pomiar','Realizacje Cennik Kontakt','50% 50%','#8A5A33','#FFB38A','#F6E3D3','#4A2412'],
+gabinet:['Gabinet',['Spokojna wizyta, od wejścia do wyjścia','Uśmiech bez stresu','Dentysta, do którego chce się wracać'],'Stomatologia dla dorosłych i dzieci.','Umów wizytę','Zabiegi Zespół Kontakt','60% 50%','#1F6B66','#7FE7D6','#D3EEE8','#0B3D3A'],
+kancelaria:['Kancelaria',['Prawo wyjaśnione po ludzku','Po Twojej stronie sporu','Zacznijmy od rozmowy'],'Sprawy rodzinne, spadkowe i gospodarcze.','Umów konsultację','Specjalizacje Zespół Kontakt','50% 50%','#24513F','#E7C77A','#E3E6D6','#1E3328'],
+warsztat:['Warsztat',['Auto w dobrych rękach','Naprawiamy. Nie zgadujemy.','Wiesz, co robimy i za ile'],'Mechanika, diagnostyka i opony.','Umów przegląd','Usługi Cennik Dojazd','60% 40%','#A5321C','#FF6A3D','#D9E2EE','#14243D'],
+restauracja:['Restauracja',['Stół już na Ciebie czeka','Prosto z pieca','Kolacja bez pośpiechu'],'Pizza z pieca, makarony i wino.','Zarezerwuj stolik','Menu Imprezy Dojazd','50% 60%','#9A2B1B','#FFD23F','#FBE0C8','#6B1D12'],
+hotel:['Hotel',['Obudź się z widokiem na góry','Góry zaczynają się tutaj','Pokój z widokiem, śniadanie bez budzika'],'Pokoje i śniadania z widokiem.','Sprawdź terminy','Pokoje Okolica Kontakt','60% 50%','#3F6134','#C9F08A','#DDEBD0','#23401C'],
+salon:['Salon urody',['Fryzura, która układa się sama','Nowy kolor. Nowa Ty.','Godzina tylko dla Ciebie'],'Strzyżenie, koloryzacja i pielęgnacja.','Zarezerwuj termin','Usługi Cennik Galeria','50% 25%','#8C3B3B','#FF9FB6','#F7DDE2','#5A1730']};
+var K='budowa',cur=0,tm=0,auto=false,vis=false,typed=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function each(q,f){V.querySelectorAll(q).forEach(f)}
+function name(){return N.value.trim().replace(/\s+/g,' ')||'Twoja Firma'}
+function slug(s){return s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')||'twojafirma'}
+function fit(){var b=V.querySelector('.sb-big'),w=V.clientWidth;if(!w)return;var m=w<430?.26:.2;b.style.fontSize=w*m+'px';var r=b.scrollWidth/(w*.925);if(r>1)b.style.fontSize=w*m/r+'px';
+  each('.sa-n b,.sc-n b',function(e){e.style.fontSize='';var x=e.scrollWidth/(w*(w<430?.86:.44));if(x>1)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)/x+'px'})}
+function text(){var n=name();each('[data-n]',function(e){e.textContent=n});U.textContent=slug(n).slice(0,40)+'.pl';fit();label()}
+function label(){V.setAttribute('aria-label','Podgląd strony „'+name()+'” w stylu: '+T[cur].querySelector('b').textContent.toLowerCase())}
+function brand(k){K=k;var b=B[k];each('[data-h]',function(e){e.textContent=b[1][+e.dataset.h].replace(/(^| )([a-z]) /g,'$1$2\u00a0')});each('[data-sub]',function(e){e.textContent=b[2]});each('[data-cta]',function(e){e.textContent=b[3]});each('[data-nav]',function(e){e.textContent=b[4]});
+  if(vis)each('[data-img]',function(e){e.src='/nowa/img/st/'+k+'.webp'});
+  V.style.cssText='--pos:'+b[5]+';--ac:'+b[6]+';--hi:'+b[7]+';--bgc:'+b[8]+';--ink:'+b[9];
+  [].forEach.call(R.children,function(x){var o=x.dataset.k===k;x.setAttribute('aria-checked',o);x.tabIndex=o?0:-1})}
+function go(i){if(i===cur&&L[i].classList.contains('on'))return;L.forEach(function(l,j){l.classList.toggle('was',j===cur&&j!==i);l.classList.toggle('on',j===i)});cur=i;T.forEach(function(t,j){t.setAttribute('aria-pressed',j===i)});label()}
+function tick(){clearTimeout(tm);if(auto&&vis)tm=setTimeout(function(){go((cur+1)%3);tick()},5000)}
+function stop(){auto=false;S.classList.remove('st-auto');clearTimeout(tm)}
+Object.keys(B).forEach(function(k){var x=document.createElement('button');x.type='button';x.setAttribute('role','radio');x.dataset.k=k;x.textContent=B[k][0];x.addEventListener('click',function(){brand(k);window.ODNOVA&&ODNOVA.track('podglad_branza',{branza:k})});R.appendChild(x)});
+R.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();var c=R.children,i=[].indexOf.call(c,document.activeElement);var n=c[(i+d+c.length)%c.length];brand(n.dataset.k);n.focus()});
+T.forEach(function(t,i){t.addEventListener('click',function(){stop();go(i)})});
+N.addEventListener('input',function(){typed=!!N.value.trim();text()});
+/* kto wpisał adres w formularzu na górze, od razu widzi tu swoją nazwę */
+var D=document.querySelector('#zamow input.domain');
+D&&D.addEventListener('input',function(){if(typed)return;var v=D.value.trim().replace(/^https?:\/\//i,'').replace(/^www\./i,'').split(/[\/.]/)[0].replace(/[-_]+/g,' ');N.value=v.replace(/(^|\s)\S/g,function(c){return c.toUpperCase()}).slice(0,40);text()});
+document.getElementById('stCta').addEventListener('click',function(){var f=document.getElementById('zamow'),s=f.querySelector('[name=co][value=strona]');
+  f.dataset.info='Z podglądu na stronie: '+(N.value.trim()?'firma „'+name()+'”, ':'')+'branża: '+B[K][0]+', oglądany styl: '+T[cur].querySelector('b').textContent;
+  if(s&&!s.checked){s.checked=true;s.dispatchEvent(new Event('change'))}
+  setTimeout(function(){D&&D.focus({preventScroll:true})},700);window.ODNOVA&&ODNOVA.track('podglad_cta',{branza:K,styl:cur})});
+brand(K);L[0].classList.add('on');text();
+function start(){if(vis)return;vis=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Brygada+1918:wght@400;600&family=Gabarito:wght@500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap';l.onload=function(){document.fonts&&Promise.all(['600 20px "Brygada 1918"','900 20px "Sofia Sans Extra Condensed"','800 20px Gabarito'].map(function(f){return document.fonts.load(f,'Łąka')})).then(fit,fit)};document.head.appendChild(l);brand(K)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){start();o.disconnect()}},{rootMargin:'700px'}).observe(V);
+  if(!rm){var begun=false;new IntersectionObserver(function(e){var on=e[0].isIntersecting;if(on&&!begun){begun=true;auto=true;S.classList.add('st-auto')}if(on)tick();else clearTimeout(tm)},{threshold:.5}).observe(V)}}
+else start();
+window.addEventListener('resize',fit);
+})();
 </script>
 </body>
 </html>
