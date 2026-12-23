@@ -451,10 +451,12 @@ a.area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
    Ulepszenia 2026-12 — reszta arkusza bez zmian
    ========================================================= */
 /* 1. zdjęcie na górze: jaśniejsze, ciemno tylko pod napisem */
-.hero-bg img{object-position:72% 50%;}
-.hero-overlay{background:linear-gradient(90deg, rgba(10,10,8,.9) 0%, rgba(10,10,8,.72) 34%, rgba(10,10,8,.18) 62%, rgba(10,10,8,0) 78%);}
+.hero{background:#0d0d0a;}
+.hero-bg video{position:absolute;top:0;right:0;width:84%;height:100%;object-fit:cover;object-position:22% 50%;} /* w prawo, żeby dźwig nie wchodził pod napis */
+.hero-bg video::-webkit-media-controls-start-playback-button{display:none;}
+.hero-overlay{background:linear-gradient(90deg, #0d0d0a 0%, #0d0d0a 16%, rgba(13,13,10,.8) 28%, rgba(13,13,10,.5) 44%, rgba(13,13,10,0) 66%);}
 .hero-sub{color:#e6e3da;max-width:480px;}
-@media (min-width: 761px) and (max-width: 1240px){.hero-kicker{max-width:380px;}}
+@media (min-width: 761px){.hero-kicker{max-width:380px;}}
 .hero-content{width:100%;} /* napis w jednej linii z logo */
 /* drobiazgi: „t” (tona) małą literą, czytelny przycisk na żółtym tle */
 .fleet-info h3 span{text-transform:none;}
@@ -485,7 +487,7 @@ a.area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
   /* telefon: całe zdjęcie z dźwigiem na górze, napis pod nim */
   .hero{display:block;min-height:0;background:#0d0d0a;}
   .hero-bg{bottom:auto;height:min(330px, 38vh);}
-  .hero-bg img{object-position:72% 50%;}
+  .hero-bg video{width:100%;object-position:42% 50%;}
   .hero-overlay{background:linear-gradient(0deg, #0d0d0a 0%, rgba(13,13,10,.55) 16%, rgba(13,13,10,0) 40%);}
   .hero-content{padding-top:calc(min(330px, 38vh) - 24px);padding-bottom:34px;}
   .hero-kicker{font-size:.78rem;letter-spacing:1.4px;margin-bottom:10px;}

@@ -277,6 +277,7 @@
  ]
 }
 </script>
+<link rel="preload" as="image" href="hero-start.jpg" fetchpriority="high">
 </head>
 <body>
 
@@ -316,7 +317,13 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg">
-    <img src="../dzwig-suwalki/img/g09.webp" alt="Żółty dźwig samojezdny Liebherr podczas montażu silosów przemysłowych" width="1500" height="675" loading="eager" fetchpriority="high">
+    <video id="heroFilm" autoplay muted playsinline preload="auto" poster="hero-start.jpg" width="1280" height="720" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+      <source src="hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
+      (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();}})();</script>
     <div class="hero-overlay"></div>
   </div>
   <div class="container hero-content">

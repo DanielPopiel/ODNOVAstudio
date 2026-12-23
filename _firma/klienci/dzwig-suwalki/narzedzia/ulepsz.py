@@ -18,8 +18,15 @@ r('<link rel="stylesheet" href="/assets/css/style.css">','<link rel="stylesheet"
 s=re.sub(r'href="/(?=[a-z])',f'href="{Z}/',s)
 r('content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','content="https://www.odnovastudio.com/p/dzwig-suwalki-w5/og.jpg">')
 r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>','<script src="script.js"></script>')
-# --- 1. zdjęcie na górze
-r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">',f'<img src="{I}g09.webp" alt="Żółty dźwig samojezdny Liebherr podczas montażu silosów przemysłowych" width="1500" height="675" loading="eager" fetchpriority="high">')
+# --- 1. film na górze (Gemini, z galeria-09; pliki hero.mp4, hero-m.mp4, hero-start.jpg leżą w p/dzwig-suwalki-w5/)
+r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">','''<video id="heroFilm" autoplay muted playsinline preload="auto" poster="hero-start.jpg" width="1280" height="720" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+      <source src="hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
+      (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();}})();</script>''')
+r('</head>','<link rel="preload" as="image" href="hero-start.jpg" fetchpriority="high">\n</head>')
 # --- 2. ikony zamiast emoji
 def ik(d,k='ikona'):return f'<svg class="{k}" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 IK={'🏗️':'<path d="M3 13h11v4H3zM5 13 18 3v5M18 8a1.8 1.8 0 1 1-1.8 1.8"/><circle cx="6" cy="19" r="2"/><circle cx="11" cy="19" r="2"/>',
