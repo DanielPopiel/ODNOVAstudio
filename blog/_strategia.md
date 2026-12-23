@@ -127,7 +127,7 @@ Search Console → Skuteczność → filtr strony `/blog/`: wyświetlenia, klikn
 ## Darmowy audyt strony (/darmowy-audyt-strony/) — od 2.12.2026
 
 - Źródło: `_strony/audyt.html` (treść), `/audyt.js` (logika), style w `blog/blog.css` (sekcja „darmowy audyt strony”), render w `blog/_build.py` (`render_audyt`).
-- Pomiar: Google PageSpeed Insights API (telefon). **Klucz API wpisać w `audyt.js` → `PSI_KEY`** — bez klucza Google często zwraca 429 i strona przechodzi w tryb „sprawdzę ręcznie” (lead i tak przychodzi).
+- Pomiar: Google PageSpeed Insights API (telefon). Klucz w `audyt.js` → `PSI_KEY` działa od 23.12.2026 (Google Cloud, projekt „Claude MCP”, ograniczony do PageSpeed i www.odnovastudio.com, więc nie działa na localhost). Przy błędzie strona przechodzi w tryb „sprawdzę ręcznie”.
 - Wynik: szybkość 30%, telefon 25%, SEO 25%, wizytówka 20% (z odpowiedzi użytkownika). Lista problemów: słownik `T` w audyt.js.
 - Lead: web3forms → kontakt@, temat „Audyt: domena — XX/100 · chce 3 makiety” albo „Audyt RĘCZNY: domena”. W treści pełna lista punktów i link do PageSpeed.
 - Link w menu (podstrony i blog) i stopce. Linkuj z wpisów: „sprawdź swoją stronę w darmowym audycie”. Można podawać adres w linku: `/darmowy-audyt-strony/?url=firma.pl` (pole wypełni się samo — przydatne w cold mailach).

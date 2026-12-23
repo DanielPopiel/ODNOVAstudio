@@ -1,9 +1,9 @@
 /* ODNOVA°studio — darmowy audyt strony (/darmowy-audyt-strony/).
    Pomiar: Google PageSpeed Insights API v5 (mobile). Lead: web3forms przez window.ODNOVA.send (odnova.js).
-   KLUCZ: wklej klucz API PageSpeed (Google Cloud, ograniczony do odnovastudio.com) do PSI_KEY.
+   KLUCZ PSI_KEY jest celowo publiczny: w Google Cloud ograniczony do PageSpeed Insights API i do https://www.odnovastudio.com/* (23.12.2026).
    Bez klucza Google często odpowiada 429 — wtedy strona przechodzi w tryb „sprawdzę ręcznie” i nadal zbiera lead. */
 (function () {
-  var PSI_KEY = '';
+  var PSI_KEY = 'AIzaSyCbbYYCQzjYlezipL4PlkE28zEJx0AdDi4';
   var W = { speed: .3, mobile: .25, seo: .25, gbp: .2 };
   var $ = function (id) { return document.getElementById(id); };
   var form = $('auForm'), run = $('auRun'), res = $('auRes'), fail = $('auFail');
