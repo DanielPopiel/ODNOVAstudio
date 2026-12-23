@@ -87,3 +87,8 @@ Klient nie lubi przewijania w bok, liczy się cena. Daniel: W4 to „to, co już
 - W7: pomysł z ruchomymi obrazami zostaje. ODRZUCONE jako kiczowe: pomarańcz/koral/róż na całą szerokość, Anybody, żartobliwe hasła („Ten mrugnął. Naprawdę.”). Teraz: jasna ściana galerii #e3e5e1 ze światłem z okna, petrol #1d3a42, butelkowa zieleń, kamień; Ysabeau Office (prosty + kursywa); cztery obrazy jako pudełka 3D, perspektywa idzie za kursorem.
 - Filmy: przenikanie końca z początkiem dawało podwójną twarz, teraz ruch tam i z powrotem; kot przycięty do samego mrugnięcia (dalej psuło się ucho).
 - Uwaga na krótkie klasy w w7.html (.r, .l) i klasę .in dodawaną przez reveal().
+
+### Runda 3 (23.12.2026): formularz i płynność W5–W7
+- Formularz „na zamówienie” wspólny dla W5–W7: pole na zdjęcia z miniaturami, rozmiary jako kwadraty w proporcji, styl do kliknięcia, pola z tłem zamiast ramek.
+- W5: dom rysowany jako jedna tekstura WebGL (wgrywana raz), łagodniejszy ruch między piętrami, panel i winda „rozgrzewane” przy wczytywaniu. W6: klatki rozpakowywane z wyprzedzeniem, światło wypalone w swiatlo.webp zamiast filtrów na żywo. W7: film następnego obrazu wczytywany wcześniej, bez filtrów na bokach.
+- Pomiar: narzedzia/plynnosc.py (stary/nowy na przemian, rozgrzany profil), narzedzia/slad.py (pierwsze otwarcie). Czysty profil sam z siebie daje przycięcia 200 ms, pojedynczym pomiarom nie ufać.
