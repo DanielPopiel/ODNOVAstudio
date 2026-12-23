@@ -165,7 +165,7 @@ Google ocenia szybkość i stabilność strony wskaźnikami Core Web Vitals. Mo�
 
 ### 8. Wizytówka Google połączona ze stroną
 
-Wizytówka (Profil Firmy w Google) i strona powinny mieć identyczne dane: nazwę, adres, telefon, godziny. Z wizytówki linkuj do strony, a w opisach usług w wizytówce do odpowiednich podstron. Wtedy oba kanały wzajemnie się wzmacniają.
+Wizytówka (Profil Firmy w Google) i strona powinny mieć identyczne dane: nazwę, adres, telefon, godziny. Z wizytówki linkuj do strony, a w opisach usług w wizytówce do odpowiednich podstron. Wtedy oba kanały wzajemnie się wzmacniają. Jeśli dopiero zakładasz profil, przejdź przez poradnik [jak założyć wizytówkę Google i przejść weryfikację](/blog/jak-zalozyc-wizytowke-google/).
 
 ## Czego strona małej firmy NIE potrzebuje
 

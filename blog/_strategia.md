@@ -61,7 +61,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [ ] B ile trwa zrobienie strony internetowej
 
 ### Klaster: Google (`cluster: google`)
-- [ ] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku)
+- [x] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku) → `/blog/jak-zalozyc-wizytowke-google/`
 - [ ] A jak wypozycjonować firmę lokalnie (Mapy Google + strona)
 - [ ] A ile kosztuje pozycjonowanie strony dla małej firmy
 - [ ] B Google Search Console dla właściciela firmy — 3 raporty, które trzeba sprawdzać

@@ -53,7 +53,7 @@ Co ustawić w profilu:
 - **Zdjęcia z budów.** Regularnie, nie jednorazowo. Profil, do którego co tydzień trafia nowe zdjęcie, wygląda na żywą firmę.
 - **Link do strony i numer telefonu**, identyczne jak na stronie.
 
-Szczegółowo, krok po kroku, opisuję to przy usłudze [wizytówki Google](/#oferta). Jeśli masz profil od lat i nigdy go nie aktualizowałeś, zacznij od zdjęć i usług. To najszybsza poprawa.
+Szczegółowo, krok po kroku, z nagraniem weryfikacyjnym, opisuję to w poradniku [jak założyć wizytówkę Google](/blog/jak-zalozyc-wizytowke-google/). Jeśli masz profil od lat i nigdy go nie aktualizowałeś, zacznij od zdjęć i usług. To najszybsza poprawa.
 
 ## Krok 2. Strona z realizacjami, a nie folder reklamowy
 
