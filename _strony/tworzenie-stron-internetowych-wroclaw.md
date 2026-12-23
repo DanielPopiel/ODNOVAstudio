@@ -2,7 +2,7 @@
 slug: tworzenie-stron-internetowych-wroclaw
 order: 0
 short: Wrocław
-seo_title: "Tworzenie stron www Wrocław — strony dla firm od 1 500 zł"
+seo_title: "Tworzenie stron internetowych Wrocław — cennik od 1 500 zł"
 title: "Tworzenie stron internetowych — Wrocław"
 description: "Strony internetowe dla firm z Wrocławia i okolic: Kobierzyce, Długołęka, Siechnice. Trzy klikalne warianty w 2–3 dni, płacisz za zaakceptowany."
 eyebrow: "Tworzenie stron internetowych · Wrocław"
@@ -43,7 +43,7 @@ faq:
   - q: "Jestem podwykonawcą dla firm z parków logistycznych. Czego oczekuje kupujący?"
     a: "Konkretów, które może przekazać przełożonemu: zakresu usług, certyfikatów i uprawnień, zasięgu, czasu reakcji, referencji i prostego formularza zapytania ofertowego. Strona ma dać się szybko przejrzeć na komputerze w biurze i na telefonie na hali."
   - q: "Ile trwa zrobienie strony i czy kod będzie mój?"
-    a: "Trzy warianty dostajesz w 2–3 dni, gotowa strona startuje zwykle w 1–2 tygodnie. Kod i domena są Twoje. Opieka i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne, bez umowy na rok."
+    a: "Trzy warianty dostajesz w 2–3 dni, gotowa strona startuje zwykle w 1–2 tygodnie. Kod i domena są Twoje. Opieka i pozycjonowanie lokalne (od 249 zł miesięcznie) są opcjonalne, bez umowy na rok."
 ---
 
 ## Wrocław: rynek, na którym klient porównuje kilka firm w kilka minut
@@ -99,16 +99,26 @@ Co działa lepiej:
 
 Jak prosić klientów o opinie, żeby nie było to nachalne, opisuję na stronie o [opiniach Google](/opinie-google/). Jeśli chcesz wiedzieć, w jakim stanie jest Twoja obecna strona, zrób [darmowy audyt strony](/darmowy-audyt-strony/): szybkość na telefonie, błędy techniczne i wizytówka.
 
-## Ceny
+## Tworzenie stron internetowych Wrocław: cennik
+
+Prosta strona internetowa dla firmy we Wrocławiu kosztuje u mnie od 1 500 zł netto, a rozbudowana od 2 900 zł netto. Zanim zapłacisz, widzisz trzy gotowe projekty.
 
 | Pakiet | Dla kogo | Cena netto |
 |---|---|---|
 | Strona-wizytówka | do 4 podstron: oferta, o nas, kontakt | od 1 500 zł |
 | Rozbudowana strona | galeria realizacji, formularze, teksty pod Google | od 2 900 zł |
 | Wizytówka Google | w cenie każdej strony | osobno 349 zł |
-| Pozycjonowanie lokalne | frazy lokalne, treści, raport co miesiąc | od 199 zł / mies. |
+| [Klienci z Google](/klienci-z-google/) | prowadzenie wizytówki, opinie, pozycjonowanie lokalne | od 249 zł / mies. |
 
 Na cenę wpływa liczba podstron, wersje językowe, funkcje (np. rezerwacje) i to, czy masz gotowe teksty. Adres firmy nie ma znaczenia. Orientacyjny koszt policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a porównanie rynku znajdziesz w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Co powinno się znaleźć na stronie małej firmy, sprawdzisz na [liście kontrolnej](/blog/strona-internetowa-dla-malej-firmy/).
+
+### Tania strona internetowa we Wrocławiu: na czym oszczędzić, a na czym nie
+
+Jeśli budżet jest mały, zmniejsz zakres, a nie jakość. Zacznij od wizytówki do 4 podstron i dołóż resztę, gdy strona zacznie przynosić telefony. Dostarcz własne zdjęcia i listę usług, bo to skraca pracę. Nie oszczędzaj na wersji na telefon, na szybkości i na prawie do domeny. Tania strona, której nie możesz przenieść do innego wykonawcy, po roku robi się droga.
+
+### WordPress czy strona bez WordPressa
+
+Standardowo robię lekkie strony bez WordPressa: szybciej się ładują i nie wymagają aktualizowania wtyczek. Jeśli chcesz samodzielnie dodawać treści w panelu albo masz już WordPressa, napisz o tym na początku, wtedy dobierzemy rozwiązanie i osobno ustalimy zakres.
 
 ## Lista kontrolna przed zamówieniem strony we Wrocławiu
 

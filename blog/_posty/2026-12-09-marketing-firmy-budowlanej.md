@@ -5,7 +5,7 @@ slug: marketing-firmy-budowlanej
 description: "Marketing firmy budowlanej i remontowej krok po kroku: wizytówka Google, strona z realizacjami, opinie, portale ze zleceniami, reklamy i lista kontrolna."
 lead: "Krótka odpowiedź: firma budowlana najwięcej zleceń z internetu dostaje z trzech miejsc: z wizytówki Google, z własnej strony z realizacjami i z poleceń, które klient sprawdza w sieci. Portale ze zleceniami i reklamy dokładasz dopiero wtedy, gdy te trzy rzeczy działają. Niżej masz kolejność działań, porównanie kanałów w tabeli i listę kontrolną do odhaczenia."
 date: 2026-12-09
-updated: 2026-12-18
+updated: 2026-12-23
 cluster: strony
 keywords: [marketing firmy budowlanej, reklama firmy budowlanej, jak zdobyć zlecenia budowlane, marketing dla firm remontowych, strona firmy budowlanej, wizytówka Google firma budowlana]
 faq:
@@ -184,7 +184,7 @@ Odhacz to, co już masz. Zacznij od pierwszego nieodhaczonego punktu.
 
 ## Ile kosztuje strona dla firmy budowlanej
 
-Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z galerią realizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne to od 199 zł miesięcznie, bez umowy na rok.
+Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z galerią realizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne to od 249 zł miesięcznie, bez umowy na rok.
 
 Orientacyjną cenę policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę szerzej w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
 

@@ -2,7 +2,7 @@
 slug: tworzenie-stron-internetowych-poznan
 order: 0
 short: Poznań
-seo_title: "Tworzenie stron internetowych Poznań — od 1 500 zł"
+seo_title: "Tworzenie stron internetowych Poznań — cennik od 1 500 zł"
 title: "Tworzenie stron internetowych — Poznań"
 description: "Strony internetowe dla firm z Poznania i powiatu poznańskiego. Trzy klikalne warianty w 2–3 dni, płacisz za zaakceptowany. Od 1 500 zł netto."
 eyebrow: "Tworzenie stron internetowych · Poznań"
@@ -43,7 +43,7 @@ faq:
   - q: "Ile trwa zrobienie strony?"
     a: "Trzy klikalne warianty dostajesz w 2–3 dni. Gotowa strona startuje zwykle w 1–2 tygodnie, zależnie od tego, jak szybko są gotowe teksty i zdjęcia."
   - q: "Czy kod i domena będą moje?"
-    a: "Tak. Kod strony i domena są Twoje. Opieka techniczna i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne i bez umowy na rok."
+    a: "Tak. Kod strony i domena są Twoje. Opieka techniczna i pozycjonowanie lokalne (od 249 zł miesięcznie) są opcjonalne i bez umowy na rok."
 ---
 
 ## Poznań: duży wybór wykonawców, mało czasu na porównywanie
@@ -98,14 +98,16 @@ Lepiej działa:
 
 Jak zbierać opinie bez nachalności, opisuję na stronie o [opiniach Google](/opinie-google/). A jeśli chcesz sprawdzić, w jakim stanie jest Twoja obecna strona, zamów [darmowy audyt strony](/darmowy-audyt-strony/): szybkość, błędy techniczne i stan wizytówki.
 
-## Ceny
+## Tworzenie stron internetowych Poznań: cennik
+
+Prosta strona internetowa dla firmy w Poznaniu kosztuje u mnie od 1 500 zł netto, a rozbudowana od 2 900 zł netto. Zanim zapłacisz, widzisz trzy gotowe projekty.
 
 | Pakiet | Dla kogo | Cena netto |
 |---|---|---|
 | Strona-wizytówka | do 4 podstron: oferta, o nas, kontakt | od 1 500 zł |
 | Rozbudowana strona | galeria realizacji, formularze, teksty pod Google | od 2 900 zł |
 | Wizytówka Google | w cenie każdej strony | osobno 349 zł |
-| Pozycjonowanie lokalne | frazy lokalne, treści, raport co miesiąc | od 199 zł / mies. |
+| [Klienci z Google](/klienci-z-google/) | prowadzenie wizytówki, opinie, pozycjonowanie lokalne | od 249 zł / mies. |
 
 Cena nie zależy od tego, czy Twoja firma jest w centrum Poznania, czy w Tarnowie Podgórnym. Zależy od liczby podstron, funkcji i tego, czy teksty masz gotowe. Orientacyjny koszt policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a szersze porównanie rynku znajdziesz w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
 

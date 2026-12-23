@@ -5,6 +5,7 @@ slug: ile-kosztuje-strona-internetowa
 description: "Ile kosztuje strona internetowa dla firmy: wizytówka, strona firmowa, sklep. Realne widełki cenowe, koszty utrzymania co roku i na czym da się zaoszczędzić."
 lead: "Krótka odpowiedź: prosta strona-wizytówka to zwykle 1 500–3 000 zł netto, porządna strona firmowa 3 000–9 000 zł, a sklep zaczyna się od kilkunastu tysięcy. Poniżej wyjaśniam, skąd te różnice, ile płaci się co roku po starcie i jak nie przepłacić."
 date: 2026-12-01
+updated: 2026-12-23
 cluster: strony
 keywords: [ile kosztuje strona internetowa, cena strony www, koszt strony internetowej dla firmy, cennik stron internetowych, koszt utrzymania strony]
 faq:
@@ -110,7 +111,7 @@ Ceny:
 - **Strona-wizytówka** (do 4 podstron): od **1 500 zł netto**.
 - **Rozbudowana strona** (galeria realizacji, formularze, teksty pisane pod klienta i Google): od **2 900 zł netto**.
 - **Wizytówka Google** jest w cenie każdej strony (osobno 349 zł netto).
-- **Pozycjonowanie lokalne**: od 199 zł miesięcznie, bez umowy na rok.
+- **[Klienci z Google](/klienci-z-google/)** (wizytówka, opinie, pozycjonowanie lokalne): od 249 zł miesięcznie, bez umowy na rok.
 
 W cenie strony zawsze jest pełna wersja mobilna, SSL, optymalizacja szybkości i podstawowe SEO, a kod i domena są Twoje.
 

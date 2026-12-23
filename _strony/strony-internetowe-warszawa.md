@@ -37,7 +37,7 @@ faq:
   - q: "Ile trwa zrobienie strony?"
     a: "Trzy klikalne warianty dostajesz w 2–3 dni. Gotowa strona startuje zwykle w 1–2 tygodnie, zależnie od tego, jak szybko są gotowe teksty i zdjęcia."
   - q: "Czy pomożesz też z widocznością w Google w Warszawie?"
-    a: "Tak. W cenie każdej strony ustawiam wizytówkę Google, a pozycjonowanie lokalne — na frazy typu „usługa + dzielnica” — prowadzę od 199 zł miesięcznie, bez umowy na rok."
+    a: "Tak. W cenie każdej strony ustawiam wizytówkę Google, a pozycjonowanie lokalne — na frazy typu „usługa + dzielnica” — prowadzę od 249 zł miesięcznie, bez umowy na rok."
   - q: "Czy kod i domena będą moje?"
     a: "Tak. Kod strony i domena są Twoje. Opieka techniczna i pozycjonowanie są opcjonalne."
 ---

@@ -68,7 +68,7 @@ Chcesz zobaczyć więcej możliwości? Na stronie głównej są też [projekty k
 | Strona-wizytówka | do 4 podstron: oferta, o nas, kontakt | od 1 500 zł |
 | Rozbudowana strona | galeria realizacji, formularze, teksty pod Google | od 2 900 zł |
 | Wizytówka Google | w cenie każdej strony | osobno 349 zł |
-| Pozycjonowanie lokalne | frazy lokalne, treści, raport co miesiąc | od 199 zł / mies. |
+| [Klienci z Google](/klienci-z-google/) | prowadzenie wizytówki, opinie, pozycjonowanie lokalne | od 249 zł / mies. |
 
 Chcesz szybko oszacować koszt swojej strony? Skorzystaj z [kalkulatora ceny strony](/kalkulator-strony-internetowej/). Szczegółowe porównanie rynku znajdziesz w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Co powinno się na niej znaleźć, sprawdzisz na [liście kontrolnej strony dla małej firmy](/blog/strona-internetowa-dla-malej-firmy/).
 

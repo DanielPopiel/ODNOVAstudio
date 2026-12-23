@@ -66,7 +66,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [ ] A ile kosztuje pozycjonowanie strony dla małej firmy
 - [ ] B Google Search Console dla właściciela firmy — 3 raporty, które trzeba sprawdzać
 - [ ] B dlaczego mojej strony nie ma w Google (indeksowanie)
-- [ ] B jak zdobywać opinie Google od klientów (szablony wiadomości)
+- [ ] A jak zdobywać opinie Google od klientów legalnie (szablony wiadomości; GSC: „opinie google legalne pozyskiwanie” poz. 18; linkuj do /opinie-google/)
 - [ ] B SEO a AI Overviews — jak firma ma być widoczna w odpowiedziach AI
 - [ ] B szybkość strony i Core Web Vitals po ludzku
 
@@ -85,7 +85,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (zapytania z wyświetleniami, ale bez dedykowanego wpisu) albo z sekcji „Podobne pytania” w Google.
 
 ## Procedura automatu (co tydzień)
-**Wtorek: wpis na blog. Piątek: jedna podstrona z „Kolejki nowych podstron usług” (gdy kolejka pusta — wpis na blog).** Po publikacji przygotuj krótki post na Facebook ODNOVAstudio (3–5 zdań, hook w 1. zdaniu, link) i dołącz go do podsumowania dla Daniela — publikuje go sam.
+**Poniedziałek i czwartek: wpis na blog. Środa: dopalanie istniejących stron (sekcja niżej). Piątek: jedna podstrona z „Kolejki nowych podstron usług” (gdy kolejka pusta — wpis na blog).** Po publikacji przygotuj krótki post na Facebook ODNOVAstudio (3–5 zdań, hook w 1. zdaniu, link) i dołącz go do podsumowania dla Daniela — publikuje go sam.
 1. `git pull`, przeczytaj ten plik i listę istniejących wpisów w `blog/_posty/`.
 2. Wybierz frazę (najwyższy priorytet, pierwsza nieodhaczona). Zrób 4–8 wyszukiwań: top wyniki, „podobne pytania”, aktualne ceny/dane.
 3. Napisz `blog/_posty/RRRR-MM-DD-<slug>.md` wg zasad wyżej.
@@ -97,8 +97,22 @@ Nowe frazy dopisuj na koniec właściwego klastra, gdy wyjdą z Search Console (
    - **Fragment do cold maila**: 1–2 zdania „przy okazji — napisałem poradnik o …” z linkiem `?utm_source=mail&utm_medium=email&utm_campaign=blog`, dopasowany do branż, do których wpis pasuje.
    - **Do kogo pasuje**: lista branż z kampanii, którym warto podlinkować wpis.
    Od 4.12.2026 post planuje osobne zadanie „ODNOVA – post FB z bloga” (Chrome na laptopie Daniela, Meta Business Suite, zaplanowany na 12:30 tego samego dnia) — automat SEO **zawsze** zapisuje ten plik, sam niczego na Facebooku nie publikuje.
-8. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel 1.12.2026 zatwierdził automatyczną publikację 2× w tygodniu).
+8. Commit na `main` z opisem „Blog: <tytuł>” i push (Daniel zatwierdził automatyczną publikację).
 9. Wyślij Danielowi krótkie podsumowanie: tytuł, fraza, link, a pod spodem gotowy tekst posta na FB i fragment do cold maila (do skopiowania).
+
+## Dopalanie istniejących stron (środa, od 23.12.2026)
+Zamiast nowego wpisu popraw 1–2 strony, które Google już pokazuje.
+1. Windsor.ai, connector `searchconsole`, konto `https://www.odnovastudio.com/`, ostatnie 28 dni, pola query, page, clicks, impressions, position (oraz to samo bez query).
+2. Wybierz strony wg kolejności: (a) pozycja 8–20 i co najmniej 10 wyświetleń, (b) pozycja 20–40 na frazę zakupową („tworzenie stron…”, „strona internetowa… cennik/cena”), (c) dużo wyświetleń bez kliknięć na pozycji ≤10 — wtedy popraw tylko tytuł i opis. Średnia pozycja z kilku wyświetleń nic nie znaczy.
+3. Dopisz sekcję (H2/H3) odpowiadającą na zapytania, na które strona się wyświetla, a których nie omawia. Dodaj 2–3 linki do niej z innych stron. Ustaw `updated`. Nie zmieniaj `slug`. Nie ruszaj tej samej strony częściej niż co 3 tygodnie.
+4. Zapisz w „Dzienniku dopalania”: data, strona, pozycja i wyświetlenia przed zmianą, co zmieniono. Przy kolejnym przebiegu porównaj z zapisem sprzed 3+ tygodni i dopisz efekt.
+5. Zapytania bez dobrej strony dopisz do mapy fraz. Nie celuj w kupowanie opinii.
+
+### Dziennik dopalania
+- 23.12.2026 · reklama gabinetu stomatologicznego · poz. 15,9 / 39 wyśw. · sekcja „Jak reklamować gabinet dentystyczny”, nowy tytuł
+- 23.12.2026 · reklama kancelarii prawnej · poz. 55,1 / 378 wyśw. · sekcja „Płatna reklama usług prawnych”
+- 23.12.2026 · Wrocław · poz. 34,9 / 42 wyśw. · cennik w tytule i H2, sekcje „tania strona” i „WordPress”
+- 23.12.2026 · Kraków poz. 38,8 / 6, Poznań poz. 58,3 / 10, Łódź brak danych · cennik w tytule i H2
 
 ## Pomiar źródeł zapytań
 Każde zgłoszenie z formularzy (strona główna, podstrony usług, kalkulator) ma w mailu z web3forms pola `zrodlo_strona` (skąd wysłano), `zrodlo_wejscie` (strona odsyłająca, np. wpis z bloga albo google.com) i `zrodlo_utm`. Skrypt: `/odnova.js` (bez cookies, nic nie zapisuje w przeglądarce). Kliknięcia WhatsApp/e-mail/telefon i użycie kalkulatora trafiają do analityki, jeśli na stronach zostanie dodany skrypt GA4/Plausible/GoatCounter — kod zdarzeń już jest. Linki do wpisów w postach i mailach zawsze z UTM (wyżej), żeby było widać, który kanał przyprowadził klienta.

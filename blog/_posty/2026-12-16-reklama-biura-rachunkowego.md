@@ -5,7 +5,7 @@ slug: reklama-biura-rachunkowego
 description: "Reklama biura rachunkowego krok po kroku: wizytówka Google, strona, Google Ads, polecenia, KSeF 2027. Co wolno, plan na 90 dni i lista kontrolna."
 lead: "Krótka odpowiedź: biuro rachunkowe najczęściej zdobywa klientów z poleceń i z lokalnego wyszukiwania w Google („biuro rachunkowe + miasto”). Dlatego reklamę biura zaczynasz od wizytówki Google z opiniami i strony, na której widać zakres usług, orientacyjne ceny i formularz wyceny. Dopiero potem dokładasz Google Ads i treści. Niżej masz tabelę kanałów, zasady, na które trzeba uważać, plan na 90 dni i listę kontrolną."
 date: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-23
 cluster: strony
 keywords: [reklama biura rachunkowego, jak pozyskać klientów do biura rachunkowego, marketing biura rachunkowego, strona biura rachunkowego, wizytówka Google biuro rachunkowe, Google Ads biuro rachunkowe]
 faq:
@@ -20,7 +20,7 @@ faq:
   - q: "Jak KSeF wpływa na pozyskiwanie klientów przez biura rachunkowe?"
     a: "Od 1 kwietnia 2026 r. KSeF jest obowiązkowy dla większości firm, a od 1 stycznia 2027 r. także dla najmniejszych, których sprzedaż na fakturach nie przekracza 10 tys. zł miesięcznie. Część z nich szuka wtedy księgowej, która przeprowadzi ich przez zmianę. Podstrona lub wpis „obsługa KSeF dla małych firm” to dobry temat na stronie biura."
   - q: "Ile kosztuje strona internetowa dla biura rachunkowego?"
-    a: "W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami usług, formularzem wyceny i bazą wiedzy od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne kosztuje od 199 zł miesięcznie."
+    a: "W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami usług, formularzem wyceny i bazą wiedzy od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne kosztuje od 249 zł miesięcznie."
 ---
 
 Reklama biura rachunkowego rzadko wygląda jak reklama. Przedsiębiorca nie zmienia księgowej, bo zobaczył baner. Zmienia ją, bo coś się wydarzyło: zakłada firmę, przechodzi na spółkę, zatrudnia pierwszego pracownika, wpada w obowiązek KSeF albo po raz trzeci dostał deklarację w ostatniej chwili. Wtedy pyta znajomych i wpisuje w Google „biuro rachunkowe” z nazwą swojego miasta. Twoje zadanie to być w tych dwóch miejscach i wyglądać tam lepiej niż trzy biura obok.
@@ -227,7 +227,7 @@ Nic z tego nie wymaga reklamy ani budżetu. To kilka godzin porządków w wizyt�
 
 ## Ile kosztuje strona dla biura rachunkowego
 
-Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na treściach Twojego biura. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami usług, formularzem wyceny i poradnikami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, pozycjonowanie lokalne kosztuje od 199 zł miesięcznie, a automatyzacje, np. zbieranie opinii i zapytania w jednym miejscu, od 99 zł miesięcznie, bez umowy na rok.
+Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na treściach Twojego biura. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami usług, formularzem wyceny i poradnikami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, pozycjonowanie lokalne kosztuje od 249 zł miesięcznie, a automatyzacje, np. zbieranie opinii i zapytania w jednym miejscu, od 99 zł miesięcznie, bez umowy na rok.
 
 Orientacyjną cenę policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
 

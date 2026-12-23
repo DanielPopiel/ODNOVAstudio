@@ -5,7 +5,7 @@ slug: reklama-kancelarii-prawnej
 description: "Reklama kancelarii prawnej po zmianach w etyce adwokackiej: co wolno na stronie, czego nie wolno, ceny, opinie klientów, Google Ads i lista kontrolna."
 lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, mogą informować o swoich usługach, także przez stronę, Google Ads i media społecznościowe. Nie wolno porównywać się z innymi, obiecywać wyniku sprawy, używać haseł typu „najlepszy” ani ujawniać tajemnicy klienta. Niżej masz tabelę, różnice między adwokatem a radcą i listę kontrolną do sprawdzenia własnej strony."
 date: 2026-12-07
-updated: 2026-12-18
+updated: 2026-12-23
 cluster: strony
 keywords: [reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
 faq:
@@ -165,6 +165,16 @@ Kancelaria może być widoczna w Google trzema drogami. Każda ma inne ryzyka et
 Z mojego doświadczenia przy kancelariach najczęściej zaniedbana jest wizytówka Google. Tymczasem przy zapytaniach typu „adwokat + miasto” mapa pojawia się wysoko, a klient w stresie dzwoni z niej bezpośrednio, nie wchodząc na stronę.
 
 Przy Google Ads pamiętaj o jednym: strona docelowa reklamy też jest informacją handlową. Landing page bez nazwy kancelarii, imienia i nazwiska prawnika i adresu to proszenie się o kłopoty.
+
+### Płatna reklama usług prawnych: co sprawdzić przed startem kampanii
+
+Google Ads dla kancelarii jest dopuszczalne i u adwokatów, i u radców prawnych. O tym, czy kampania jest w porządku, decyduje jej treść. Zanim ją włączysz, sprawdź:
+
+- **nagłówki** — nazwa kancelarii, specjalizacja i miasto; bez „najlepszy”, „tani”, „skuteczny” i bez obietnicy wyniku,
+- **słowa kluczowe** — nie używaj w treści reklamy nazw innych kancelarii, to prosta droga do zarzutu porównywania się,
+- **stronę docelową** — imię i nazwisko prawnika, adres, zakres pomocy, jasna informacja o konsultacji,
+- **rozliczenie z agencją** — płacisz za prowadzenie kampanii, nie prowizję od pozyskanego klienta,
+- **akceptację tekstów** — każdą reklamę czyta prawnik, bo to on odpowiada przed samorządem.
 
 ## Czego unikać: najczęstsze błędy na stronach kancelarii
 

@@ -298,7 +298,7 @@ PRICE_BOX = """<section class="pricebox" aria-labelledby="cena">
 <div><p class="pk">Wizytówka</p><p class="pv">od 1&nbsp;500 zł <small>netto</small></p><p>do 4 podstron, teksty dopasowane do klienta i Google</p></div>
 <div><p class="pk">Rozbudowana strona</p><p class="pv">od 2&nbsp;900 zł <small>netto</small></p><p>podstrony usług, realizacje, formularze, teksty pod klienta</p></div>
 <div><p class="pk">Wizytówka Google</p><p class="pv">w cenie</p><p>osobno 349 zł netto</p></div>
-<div><p class="pk">Pozycjonowanie lokalne</p><p class="pv">od 199 zł <small>/ mies.</small></p><p>bez umowy na rok</p></div>
+<div><p class="pk">Klienci z Google</p><p class="pv">od 249 zł <small>/ mies.</small></p><p>bez umowy na rok</p></div>
 </div>
 <p class="pcalc"><a class="btn" href="/kalkulator-strony-internetowej/">Policz cenę w kalkulatorze</a> <span>Zawsze: 3 darmowe warianty makiety, płacisz za zaakceptowany.</span></p>
 </section>"""
@@ -391,7 +391,7 @@ def render_kalkulator(posts):
         {"q": "Ile kosztuje strona internetowa dla firmy?", "a": "W ODNOVA°studio strona-wizytówka (do 4 podstron) kosztuje od 1 500 zł netto, a rozbudowana strona firmowa od 2 900 zł netto. Kalkulator pokazuje orientacyjne widełki dla Twojego zakresu; dokładną cenę podaję przed akceptacją."},
         {"q": "Czy cena z kalkulatora jest wiążąca?", "a": "Nie — to wycena orientacyjna. Dokładną cenę podaję po obejrzeniu obecnej strony, razem z trzema darmowymi wariantami makiety. Płacisz tylko za zaakceptowany projekt."},
         {"q": "Co jest zawsze w cenie strony?", "a": "Indywidualny projekt w trzech wariantach, wersja mobilna, SSL, optymalizacja szybkości, podstawowe SEO, formularz kontaktowy, mapa i wizytówka Google. Kod strony i domena są Twoje."},
-        {"q": "Ile kosztuje utrzymanie strony po starcie?", "a": "Domena i hosting to zwykle kilkaset złotych rocznie. Opieka techniczna i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne i bez umowy na rok."},
+        {"q": "Ile kosztuje utrzymanie strony po starcie?", "a": "Domena i hosting to zwykle kilkaset złotych rocznie. Opieka techniczna i pozycjonowanie lokalne (od 249 zł miesięcznie) są opcjonalne i bez umowy na rok."},
         {"q": "Ile kosztują automatyzacje do strony?", "a": "Każda automatyzacja to jednorazowe wdrożenie (od 290 zł netto) i niewielki abonament (od 49 zł netto miesięcznie), bez umowy na rok. Przy dwóch lub więcej abonament jest tańszy o 15%. Można je zamówić także do obecnej strony."},
     ]
     faq_html, faq_ld = faq_block(faq)

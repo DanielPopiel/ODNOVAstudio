@@ -2,7 +2,7 @@
 slug: tworzenie-stron-internetowych-krakow
 order: 0
 short: Kraków
-seo_title: "Tworzenie stron internetowych Kraków — od 1 500 zł"
+seo_title: "Tworzenie stron internetowych Kraków — cennik od 1 500 zł"
 title: "Tworzenie stron internetowych — Kraków"
 description: "Strony internetowe dla firm z Krakowa i okolic: Wieliczka, Skawina, Zielonki, Niepołomice. Trzy klikalne warianty w 2–3 dni, płacisz za zaakceptowany."
 eyebrow: "Tworzenie stron internetowych · Kraków"
@@ -43,7 +43,7 @@ faq:
   - q: "Obsługuję Kraków i kilka gmin wokół. Robić osobną stronę dla każdej miejscowości?"
     a: "Nie. Kopie tej samej strony z podmienioną nazwą miejscowości Google traktuje jako mało wartościowe. Lepiej działa wizytówka Google z ustawionym obszarem działania i podstrony usług z prawdziwym opisem. Osobna podstrona lokalna ma sens, gdy masz tam oddział albo realizacje."
   - q: "Ile trwa zrobienie strony i czy kod będzie mój?"
-    a: "Trzy warianty dostajesz w 2–3 dni, gotowa strona startuje zwykle w 1–2 tygodnie. Kod i domena są Twoje. Opieka i pozycjonowanie lokalne (od 199 zł miesięcznie) są opcjonalne, bez umowy na rok."
+    a: "Trzy warianty dostajesz w 2–3 dni, gotowa strona startuje zwykle w 1–2 tygodnie. Kod i domena są Twoje. Opieka i pozycjonowanie lokalne (od 249 zł miesięcznie) są opcjonalne, bez umowy na rok."
 ---
 
 ## Kraków: klient porównuje Cię z kilkunastoma firmami, zanim zadzwoni
@@ -104,14 +104,16 @@ Firma ze Skawiny obsługuje często Podgórze, Łagiewniki i Swoszowice. Firma z
 
 Lepiej działa jasno opisany obszar działania na stronie głównej i w stopce („Kraków i powiat krakowski, Wieliczka, Niepołomice”), podstrony usług z treścią, której nie ma u konkurencji (zakres, czas realizacji, ceny orientacyjne, zdjęcia prawdziwych zleceń), osobna podstrona lokalna tylko tam, gdzie masz oddział albo realizacje, oraz aktualna wizytówka Google z opiniami. Jak prosić klientów o opinie bez nachalności, opisuję na stronie o [opiniach Google](/opinie-google/). Stan obecnej strony sprawdzisz w [darmowym audycie strony](/darmowy-audyt-strony/): szybkość na telefonie, błędy techniczne i wizytówka.
 
-## Ceny
+## Tworzenie stron internetowych Kraków: cennik
+
+Prosta strona internetowa dla firmy w Krakowie kosztuje u mnie od 1 500 zł netto, a rozbudowana od 2 900 zł netto. Zanim zapłacisz, widzisz trzy gotowe projekty.
 
 | Pakiet | Dla kogo | Cena netto |
 |---|---|---|
 | Strona-wizytówka | do 4 podstron: oferta, o nas, kontakt | od 1 500 zł |
 | Rozbudowana strona | galeria realizacji, formularze, teksty pod Google | od 2 900 zł |
 | Wizytówka Google | w cenie każdej strony | osobno 349 zł |
-| Pozycjonowanie lokalne | frazy lokalne, treści, raport co miesiąc | od 199 zł / mies. |
+| [Klienci z Google](/klienci-z-google/) | prowadzenie wizytówki, opinie, pozycjonowanie lokalne | od 249 zł / mies. |
 
 Na cenę wpływa liczba podstron, wersje językowe, funkcje (np. rezerwacje) i to, czy masz gotowe teksty. Adres firmy nie ma znaczenia. Orientacyjny koszt policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a porównanie rynku znajdziesz w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Co powinno się znaleźć na stronie małej firmy, sprawdzisz na [liście kontrolnej](/blog/strona-internetowa-dla-malej-firmy/).
 

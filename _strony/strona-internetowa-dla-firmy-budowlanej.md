@@ -61,3 +61,5 @@ W budowlance dużo zleceń przychodzi z wyszukiwań lokalnych: „firma budowlan
 Podajesz adres obecnej strony albo profil firmy na Facebooku. Biorę Twoje realizacje, usługi i dane i w 2–3 dni przygotowuję trzy klikalne warianty strony. Wybierasz jeden, poprawiamy szczegóły, a płacisz dopiero za zaakceptowaną stronę.
 
 Chcesz wiedzieć, ile to może kosztować przy Twoim zakresie? Sprawdź [kalkulator ceny strony](/kalkulator-strony-internetowej/) albo przeczytaj, [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
+
+Skąd brać zlecenia, opisuję w poradniku [marketing firmy budowlanej](/blog/marketing-firmy-budowlanej/).

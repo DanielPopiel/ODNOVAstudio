@@ -2,7 +2,7 @@
 slug: tworzenie-stron-internetowych-lodz
 order: 0
 short: Łódź
-seo_title: "Tworzenie stron internetowych Łódź — od 1 500 zł"
+seo_title: "Tworzenie stron internetowych Łódź — cennik od 1 500 zł"
 title: "Tworzenie stron internetowych — Łódź"
 description: "Strony internetowe dla firm z Łodzi i okolic: Zgierz, Pabianice, Aleksandrów, Rzgów. Trzy klikalne warianty w 2–3 dni, płacisz za zaakceptowany."
 eyebrow: "Tworzenie stron internetowych · Łódź"
@@ -105,7 +105,9 @@ Firma z Pabianic obsługuje często Retkinię, Chocianowice i Ksawerów. Firma z
 
 Lepiej działa jasno opisany obszar działania na stronie głównej i w stopce („Łódź i powiat łódzki wschodni, Zgierz, Pabianice, Aleksandrów Łódzki”), podstrony usług z treścią, której nie ma u konkurencji (zakres, czas realizacji, ceny orientacyjne, zdjęcia prawdziwych zleceń), osobna podstrona lokalna tylko tam, gdzie masz punkt albo realizacje, oraz aktualna wizytówka Google z opiniami. Jak prosić klientów o opinie bez nachalności, opisuję na stronie o [opiniach Google](/opinie-google/). Stan obecnej strony sprawdzisz w [darmowym audycie strony](/darmowy-audyt-strony/): szybkość na telefonie, błędy techniczne i wizytówka.
 
-## Ceny
+## Tworzenie stron internetowych Łódź: cennik
+
+Prosta strona internetowa dla firmy w Łodzi kosztuje u mnie od 1 500 zł netto, a rozbudowana od 2 900 zł netto. Zanim zapłacisz, widzisz trzy gotowe projekty.
 
 | Pakiet | Dla kogo | Cena netto |
 |---|---|---|
