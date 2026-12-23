@@ -1,33 +1,40 @@
-"""W5: kopia obecnej strony (repo dzwig-suwalki) + poprawki 1–7. python -X utf8 ulepsz.py -> p/dzwig-suwalki-w5/. Oryginału nie zmienia."""
-import re,os,html
+"""W5: kopia obecnej strony (repo dzwig-suwalki) + poprawki 1–7. python -X utf8 ulepsz.py -> p/dzwig-suwalki-w5/; z --na-zywo -> prawdziwe repo dzwig-suwalki (bez commita).
+Źródło: zamrożona strona sprzed zmian w oryginal/ (commit 60d70a7)."""
+import re,os,html,sys,shutil,glob
 from PIL import Image
 from tresc import GAL,Z
-H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki')
-O=P+'/dzwig-suwalki-w5';os.makedirs(O,exist_ok=True)
+H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=H+'/oryginal';ZYWO='--na-zywo' in sys.argv;V='20261223'
+O=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki') if ZYWO else P+'/dzwig-suwalki-w5';os.makedirs(O,exist_ok=True)
 rd=lambda f:open(f,encoding='utf8').read()
 def zap(f,t):open(f'{O}/{f}','w',encoding='utf8',newline='\n').write(t)
-s=rd(R+'/index.html');I='../dzwig-suwalki/img/'
+s=rd(R+'/index.html');I='/assets/img/webp/' if ZYWO else '../dzwig-suwalki/img/';F='/assets/video/' if ZYWO else ''
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
 # --- wersja pokazowa: noindex, bez statystyk, linki do żywych podstron
-r('<link rel="canonical" href="https://www.dzwigsuwalki.pl/">','<meta name="robots" content="noindex,nofollow">')
-s=re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?','',s,flags=re.S)
-s=re.sub(r'(rel="(?:icon|apple-touch-icon)" href=")/',r'\1'+Z+'/',s)
-r('<link rel="stylesheet" href="/assets/css/style.css">','<link rel="stylesheet" href="style.css">\n<noscript><style>#gallery .is-extra{display:block}.gallery-more{display:none}</style></noscript>');r('<a href="/">Dźwig Suwałki</a>','<a href="#top">Dźwig Suwałki</a>')
-s=re.sub(r'href="/(?=[a-z])',f'href="{Z}/',s)
-r('content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','content="https://www.odnovastudio.com/p/dzwig-suwalki-w5/og.jpg">')
-r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>','<script src="script.js"></script>')
+NS='\n<noscript><style>#gallery .is-extra{display:block}.gallery-more{display:none}</style></noscript>'
+if ZYWO:
+    r('<link rel="stylesheet" href="/assets/css/style.css">',f'<link rel="stylesheet" href="/assets/css/style.css?v={V}">'+NS)
+    r('<meta property="og:image" content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','<meta property="og:image" content="https://www.dzwigsuwalki.pl/assets/img/og.jpg">')
+    r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>',f'<script src="/assets/js/script.js?v={V}"></script>\n<script src="/assets/js/zadzwon.js?v={V}" defer></script>')
+else:
+    r('<link rel="canonical" href="https://www.dzwigsuwalki.pl/">','<meta name="robots" content="noindex,nofollow">')
+    s=re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n?','',s,flags=re.S)
+    s=re.sub(r'(rel="(?:icon|apple-touch-icon)" href=")/',r'\1'+Z+'/',s)
+    r('<link rel="stylesheet" href="/assets/css/style.css">','<link rel="stylesheet" href="style.css">'+NS);r('<a href="/">Dźwig Suwałki</a>','<a href="#top">Dźwig Suwałki</a>')
+    s=re.sub(r'href="/(?=[a-z])',f'href="{Z}/',s)
+    r('content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">','content="https://www.odnovastudio.com/p/dzwig-suwalki-w5/og.jpg">')
+    r('<script src="assets/js/script.js"></script>\n<script src="assets/js/zadzwon.js" defer></script>','<script src="script.js"></script>')
 # --- 1. film na górze (Gemini, z galeria-09; pętla tam i z powrotem: petla.py -> hero.mp4, hero-m.mp4, hero-start.jpg w p/dzwig-suwalki-w5/)
-r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">','''<video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="hero-start.jpg" width="1920" height="1080" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
-      <source src="hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
-      <source src="hero.mp4" type="video/mp4">
+r('<img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">','''<video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="'''+F+'''hero-start.jpg" width="1920" height="1080" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+      <source src="'''+F+'''hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="'''+F+'''hero.mp4" type="video/mp4">
     </video>
     <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
       (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
       if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();return;}
       if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}).observe(v);})();</script>''')
-r('</head>','<link rel="preload" as="image" href="hero-start.jpg" fetchpriority="high">\n</head>')
+r('</head>','<link rel="preload" as="image" href="'+F+'hero-start.jpg" fetchpriority="high">\n</head>')
 # --- 2. ikony zamiast emoji
 def ik(d,k='ikona'):return f'<svg class="{k}" viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
 IK={'🏗️':'<path d="M3 13h11v4H3zM5 13 18 3v5M18 8a1.8 1.8 0 1 1-1.8 1.8"/><circle cx="6" cy="19" r="2"/><circle cx="11" cy="19" r="2"/>',
@@ -81,12 +88,12 @@ q('''        var show = filter === "all" || item.getAttribute("data-category") =
           : item.getAttribute("data-category") === filter;
         item.classList.toggle("is-hidden", !show);
       });
-      moreBtn.hidden = allShown || filter !== "all";
+      if (moreBtn) moreBtn.hidden = allShown || filter !== "all";
 ''')
 q('  filterBtns.forEach(function (btn) {\n    btn.addEventListener','''  /* Na start 12 zdjęć, reszta po kliknięciu */
   var allShown = false;
   var moreBtn = document.getElementById("galleryMore");
-  moreBtn.addEventListener("click", function () {
+  if (moreBtn) moreBtn.addEventListener("click", function () {
     allShown = true;
     moreBtn.hidden = true;
     portfolioItems.forEach(function (item) { item.classList.remove("is-hidden"); });
@@ -106,6 +113,16 @@ q('  /* ---------- Footer year','''  /* ---------- Pasek „Zadzwoń” na telef
   }
 
   /* ---------- Footer year''')
-zap('script.js',j)
-zap('style.css',rd(R+'/assets/css/style.css').rstrip()+'\n\n'+rd(H+'/w5.css'))
+zap('assets/js/script.js' if ZYWO else 'script.js',j)
+zap('assets/css/style.css' if ZYWO else 'style.css',rd(R+'/assets/css/style.css').rstrip()+'\n\n'+rd(H+'/w5.css'))
+if ZYWO:
+    # przycisk z zadzwon.js zostaje na podstronach, na głównej zastępuje go pasek; zliczanie kliknięć działa wszędzie
+    z=rd(R+'/assets/js/zadzwon.js');a='  document.body.appendChild(b);';assert z.count(a)==1
+    zap('assets/js/zadzwon.js',z.replace(a,"  if (!document.querySelector('.call-bar')) document.body.appendChild(b);"))
+    for d in('assets/img/webp','assets/video'):os.makedirs(f'{O}/{d}',exist_ok=True)
+    for n in sorted(set(re.findall(r'/assets/img/webp/([\w-]+\.webp)',s))):shutil.copy(f'{P}/dzwig-suwalki/img/{n}',f'{O}/assets/img/webp/{n}')
+    W=P+'/dzwig-suwalki-w5/'
+    for n in('hero.mp4','hero-m.mp4','hero-start.jpg'):shutil.copy(W+n,f'{O}/assets/video/{n}')
+    shutil.copy(W+'og.jpg',O+'/assets/img/og.jpg')
+    m=rd(O+'/sitemap.xml');zap('sitemap.xml',re.sub(r'(dzwigsuwalki\.pl/</loc><lastmod>)[\d-]+',r'\g<1>2026-12-23',m))
 print('ok',len(G),'zdjęć',os.path.getsize(O+'/index.html')//1024,'KB')

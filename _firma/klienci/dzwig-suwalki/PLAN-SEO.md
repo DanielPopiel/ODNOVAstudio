@@ -9,6 +9,7 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 | dźwig Gołdap | nie widać | słaba konkurencja |
 
 ## 1. Wdrożenie wybranej wersji
+**ZROBIONE 23.12 (strona główna, W5).** Następne: punkt 2.
 - Zachować wszystkie obecne adresy (7 podstron), żeby nie stracić 1. miejsca. Podstrony dostają nowy wygląd.
 - Usunąć noindex, dodać canonical, przenieść `assets/js/zadzwon.js` i Cloudflare, zmienić ścieżki zasobów i linki, og:image na własną domenę.
 - Już zrobione w makietach: godziny i usługi w danych dla Google, pytania i odpowiedzi, poprawne opisy zdjęć, lżejsze zdjęcia (stara strona ściąga 9,6 MB, nowe na starcie 0,5–0,9 MB).

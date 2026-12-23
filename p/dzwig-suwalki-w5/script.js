@@ -26,7 +26,7 @@
   /* Na start 12 zdjęć, reszta po kliknięciu */
   var allShown = false;
   var moreBtn = document.getElementById("galleryMore");
-  moreBtn.addEventListener("click", function () {
+  if (moreBtn) moreBtn.addEventListener("click", function () {
     allShown = true;
     moreBtn.hidden = true;
     portfolioItems.forEach(function (item) { item.classList.remove("is-hidden"); });
@@ -45,7 +45,7 @@
           : item.getAttribute("data-category") === filter;
         item.classList.toggle("is-hidden", !show);
       });
-      moreBtn.hidden = allShown || filter !== "all";
+      if (moreBtn) moreBtn.hidden = allShown || filter !== "all";
     });
   });
 
