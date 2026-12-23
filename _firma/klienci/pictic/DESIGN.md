@@ -81,3 +81,9 @@ Klient nie lubi przewijania w bok, liczy się cena. Daniel: W4 to „to, co już
 - **W7 „Żywe obrazy”**: kolor na całą szerokość, Anybody + IBM Plex Sans. Obrazy ruszają się w hero, dobór obrazu do koloru ściany (zestawy ułożone ręcznie w `B`), suwak rozmiaru.
 - Portretów prawdziwych osób (Marilyn, Elvis) celowo nie animujemy. Nie pisać „dostawa w cenie” ani „malujemy” (to druk, dostawa liczona w koszyku).
 - Źródła: `Documents/Claude/Pictic/narzedzia/nowe/` (`buduj.py`, `w5–w7.html`, wspólne CSS/JS), media: `nowe_media.py`, testy: `nowe_test.py`, `nowe_klik.py`.
+
+### Runda 2 (23.12.2026, uwagi Daniela)
+- W5 zaakceptowana co do pomysłu; uwaga: za dużo pustego miejsca w hero. Dom powiększony do połowy ekranu, pod tekstem cztery obrazy z pokojami (skrót na piętro), nagłówek w linii z treścią, winda dopiero w pokojach.
+- W7: pomysł z ruchomymi obrazami zostaje. ODRZUCONE jako kiczowe: pomarańcz/koral/róż na całą szerokość, Anybody, żartobliwe hasła („Ten mrugnął. Naprawdę.”). Teraz: jasna ściana galerii #e3e5e1 ze światłem z okna, petrol #1d3a42, butelkowa zieleń, kamień; Ysabeau Office (prosty + kursywa); cztery obrazy jako pudełka 3D, perspektywa idzie za kursorem.
+- Filmy: przenikanie końca z początkiem dawało podwójną twarz, teraz ruch tam i z powrotem; kot przycięty do samego mrugnięcia (dalej psuło się ucho).
+- Uwaga na krótkie klasy w w7.html (.r, .l) i klasę .in dodawaną przez reveal().
