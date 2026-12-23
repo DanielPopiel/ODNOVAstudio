@@ -45,6 +45,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Marcellus | 4 |
 | Caveat | 3 |
 | Cormorant Garamond | 3 |
+| Host Grotesk | 3 |
 | Instrument Serif | 3 |
 | Petrona | 3 |
 | Rethink Sans | 3 |
@@ -54,9 +55,9 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Cinzel | 2 |
 | Figtree | 2 |
 | Forum | 2 |
+| Gilda Display | 2 |
 | Golos Text | 2 |
 | Hedvig Letters Serif | 2 |
-| Host Grotesk | 2 |
 | Kanit | 2 |
 | Libre Caslon Display | 2 |
 | Public Sans | 2 |
@@ -86,9 +87,8 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Fahkwang | 1 |
 | Fraunces | 1 |
 | Gantari | 1 |
-| Gilda Display | 1 |
-| Grenze | 1 |
 | Imbue | 1 |
+| Instrument Sans | 1 |
 | JetBrains Mono | 1 |
 | Kalnia | 1 |
 | Livvic | 1 |
@@ -121,6 +121,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Spline Sans Mono | 1 |
 | Taviraj | 1 |
 | Teko | 1 |
+| Trirong | 1 |
 | Ubuntu | 1 |
 | Vend Sans | 1 |
 | Wix Madefor Display | 1 |
