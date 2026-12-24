@@ -48,3 +48,10 @@ Publikacja: SERWER, timer `jarvis-odnova-fb-rolki` (pn i czw 18:00), skrypt `jar
 Generator 15.12: hak sam zmniejsza krój, gdy tekst nie mieści się w karcie; zdjęcia lazy ładowane przed nagraniem.
 Po 28.12 materiał z realizacji się kończy → makiety z podmienioną nazwą: `--podmien "Nazwa=>Twoja Siłownia;tel=>Twój numer;ul. X=>Twój adres"` (tekst, alt, title), `--ukryj` (logo, pasek makiety), `--usun` (zdjęcia z szyldem, bez dziury). Zawsze obejrzeć klatki – nazwy bywają na zdjęciach.
 
+
+## Propozycja 24.12.2026: nowe rolki i karuzele też na FB (CZEKA NA „OK” DANIELA)
+Powód: grafiki z ciekawostkami mają 3–29 wyświetleń, posty z linkiem 0–15, rolki 224–673. Rolki „Przewiń ze mną” oglądane są średnio 1,3–1,8 s.
+- Rolki: te same pliki co na IG (`_firma/instagram/KOLEJKA.md`), tego samego dnia, podpis bez zmian, `create_reel`.
+- Karuzele jako album: `create_multi_photo_post` (te same slajdy), na próbę.
+- Już zaplanowane rolki na serwerze (28.12, 4, 7, 11, 14, 18.01) zostają; w te dni nowa rolka na FB idzie następnego dnia.
+- Nic z tej listy nie jest zaplanowane na FB, dopóki Daniel nie napisze „ok”.

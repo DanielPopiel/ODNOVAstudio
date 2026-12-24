@@ -43,6 +43,22 @@ Pełne podpisy, pliki i daty: `KOLEJKA.md`.
 - Zrobione 18.12: konto podłączone w Windsor.
 - Opcjonalnie: przy ręcznym otwarciu rolki dodać dźwięk z biblioteki IG.
 
+## Zmiana kierunku (24.12.2026, na danych)
+Dane z Windsor, 26.11–24.12:
+- FB: rolki 224–673 wyświetlenia, grafiki z ciekawostkami 3–29, posty z linkiem 0–15. Udostępnień: zero.
+- FB, średni czas oglądania rolki: 1,3–3,4 s. „Przewiń ze mną” 1,3–1,8 s z ok. 23 s. Najwięcej wyświetleń: rozkładany silnik (673).
+- IG: zasięg 1–36 kont na post, większość widzów odpada na początku. Rolki z grudnia (ig/2026-12) i reel-dzwig nie mają ścieżki dźwiękowej.
+- Dla porównania Captain Said No: jedno pytanie i jedna odpowiedź, 8–20 s oglądania.
+Wniosek: samo przewijanie strony nie zatrzymuje. Pierwsza klatka musi już coś pokazywać (ruch + hak), film ma mieć puentę i powód, żeby go komuś wysłać.
+
+Zasady nowych rolek:
+1. 9–19 s, hak na ekranie od klatki 0, ruch w pierwszej sekundzie, dźwięk w pliku.
+2. Temat z życia właściciela firmy (szwagier, poprawki, cookies, klient o 23:14), nie „patrz, jaka ładna strona”.
+3. Jedna prośba na końcu: wyślij / oznacz / napisz w komentarzu. „AUDYT” tylko w podpisie albo w bio, nie w każdej rolce.
+4. Żadnych zdjęć ze stocka. `img/3_pizze.jpg` i `img/pizza-cut*.jpg` pochodzą z iStock ze znakiem wodnym: nie używać. Zdjęcia realistyczne z AI: w kolejce `ai: tak`.
+5. Serie do powielania: „Od zera, w 15 sekund” (nowa branża = 8 linii w `rolki/budowa-*.js`; bierz branże z komentarzy), czat (`szwagier`), wybór 1-2-3 (`hydraulik`), prawda/mit (`mity`), wehikuł czasu (`pizzeria`).
+Ocena po 3 tygodniach: porównaj średni czas oglądania i udostępnienia z liczbami wyżej. Serię, która wypada poniżej starej średniej, kończymy.
+
 ## Dziennik wyników
 
 **20.12.2026 (tydzień 14–20.12):** 99 obserwujących (bez zmian od 18.12). Rolka warsztat (19.12): 3 konta zasięgu, 7 wyświetleń, 0 zapisów i udostępnień; karuzela z newsami AI wyszła dziś 20.12, wyników jeszcze brak. Za mało danych na wnioski o formatach: jedyny sygnał to nadal bardzo niski zasięg rolek bez dźwięku, więc warto, by Daniel przy rolce 23.12 dodał w aplikacji modny dźwięk, a w kolejnym tygodniu sprawdzamy, czy karuzele (zapisy) dają więcej niż rolki.

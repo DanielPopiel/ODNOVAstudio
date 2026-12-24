@@ -1,0 +1,99 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;padding:84px 80px 130px;font-family:Inter;overflow:hidden;display:flex;flex-direction:column}
+.j{background:#F7F7F4;color:#0E0F14;--ak:#6A4DF6;--mu:#55576a;--kr:#fff;--li:#e2e2db}.c{background:#0E0F14;color:#F4F4F7;--ak:#A594FF;--mu:#b4b6c4;--kr:#1B1D26;--li:#2c2f3b}
+.f{background:#6A4DF6;color:#fff;--ak:#0E0F14;--mu:#E9E4FF;--kr:#5a3fe0;--li:#8069f8}.m{background:#0F7A5C;color:#fff;--ak:#B6FFE6;--mu:#D3F3E8;--kr:#0c674d;--li:#2c9276}
+h1{font:800 104px/1.02 Sora;letter-spacing:-.035em;text-wrap:balance}h2{font:800 78px/1.05 Sora;letter-spacing:-.03em;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--ak)}
+p.t{font:500 40px/1.42 Inter;color:var(--mu);margin-top:32px;text-wrap:pretty}
+.st{position:absolute;left:80px;right:80px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font:600 27px Inter;color:var(--mu)}
+.st i{display:inline-block;width:12px;height:12px;border-radius:9px;background:var(--mu);opacity:.35;margin-left:10px}.st i.on{width:38px;opacity:1;background:var(--ak)}
+.src{font:500 25px/1.4 Inter;color:var(--mu);opacity:.85;margin-top:auto}
+.sr{margin:auto 0}
+.k{background:var(--kr);border-radius:38px;padding:44px 46px}
+table{width:100%;border-collapse:collapse;margin-top:44px;font:500 37px/1.3 Inter}td{padding:32px 0;border-bottom:3px solid var(--li);vertical-align:top}td:last-child{text-align:right;font-weight:800;color:var(--ak);padding-left:30px;white-space:nowrap}
+ol{list-style:none;margin-top:44px}ol li{display:flex;gap:30px;align-items:flex-start;font:600 40px/1.32 Inter;padding:26px 0;border-bottom:3px solid var(--li)}ol li b{flex:none;width:58px;height:58px;border-radius:16px;background:var(--ak);color:var(--tn,#fff);display:grid;place-items:center;font:800 32px Sora}
+.duze li{font-size:52px!important;padding:46px 0!important}.duze li small{font-size:38px!important;margin-top:14px!important}.duze li b{width:76px!important;height:76px!important;font-size:42px!important;border-radius:20px!important}
+.c ol li b,.m ol li b{--tn:#0E0F14}.f ol li b{--tn:#fff}
+ol li small{display:block;font:500 32px/1.36 Inter;color:var(--mu);margin-top:8px}
+.dym{background:#6A4DF6;color:#fff;border-radius:44px 44px 12px 44px;padding:46px 48px;font:500 45px/1.4 Inter;margin-top:44px}.f .dym,.m .dym{background:#fff;color:#0E0F14}
+.zle{font:700 66px/1.12 Sora;letter-spacing:-.02em;color:#D0304A;text-decoration:line-through;text-decoration-thickness:7px;margin-top:22px}.dob{font:800 74px/1.1 Sora;letter-spacing:-.025em;margin-top:22px}
+.lb{font:700 32px Inter;color:var(--mu)}
+.pr{background:#15171f;color:#E9EAF2;border-radius:34px;padding:46px 46px;font:500 35px/1.5 'JetBrains Mono';margin-top:40px}.pr u{text-decoration:none;color:#00E5B0}
+.cena{font:800 170px/.95 Sora;letter-spacing:-.05em;color:var(--ak);margin-top:14px}
+</style></head><body><div id="r"></div><script>
+const L='<svg width="46" height="52" viewBox="0 0 76 84" style="vertical-align:middle"><path d="M38 4 L72 23 L72 61 L38 80 L4 61 L4 23 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><circle cx="38" cy="42" r="9" fill="currentColor"/></svg>';
+const koniec=(a,b)=>`<div class="sr"><h1>${a}</h1><p class="t" style="font-size:44px">${b}</p><div style="margin-top:60px;font:800 44px Sora">${L} ODNOVA<span style="font-weight:400">°studio</span></div></div>`;
+const lista=(x,od=1,d='')=>`<ol class="${d}">${x.map((e,i)=>`<li><b>${i+od}</b><span>${Array.isArray(e)?e[0]+`<small>${e[1]}</small>`:e}</span></li>`).join('')}</ol>`;
+const zam=(z,d,w)=>`<div class="sr"><div class="lb">Skreśl</div><div class="zle">${z}</div><div class="lb" style="margin-top:80px">Wpisz</div><div class="dob">${d}</div><p class="t">${w}</p></div>`;
+const sms=(k,x,w)=>`<div class="sr"><h2>${k}</h2><div class="dym">${x}</div><p class="t">${w}</p></div>`;
+const prm=(k,x,w)=>`<div class="sr"><h2>${k}</h2><div class="pr">${x}</div><p class="t" style="font-size:36px">${w}</p></div>`;
+const K={
+ksef:[
+ ['c',`<div style="display:flex;gap:26px;margin-top:20px"><div style="width:300px;border-radius:34px;overflow:hidden;background:#F4F4F7;color:#0E0F14;text-align:center;transform:rotate(-4deg)"><div style="background:#E0324A;color:#fff;font:800 36px Inter;padding:18px">STYCZEŃ</div><div style="font:800 220px/1 Sora;padding:24px 0 34px">1</div></div></div><h1 style="margin-top:auto">KSeF od 1 stycznia. <em>Nawet przy trzech fakturach w miesiącu</em></h1><p class="t" style="margin-bottom:auto">Co się zmienia dla najmniejszych firm i czego nie trzeba się bać.</p>`],
+ ['j',`<h2>Kogo to dotyczy</h2><table><tr><td>Sprzedaż na fakturach do&nbsp;10&nbsp;tys.&nbsp;zł brutto miesięcznie</td><td>od 1.01.2027</td></tr><tr><td>Pozostałe firmy</td><td>już od 1.04.2026*</td></tr><tr><td>Faktury dla osób prywatnych</td><td>dobrowolnie</td></tr></table><p class="t">Do końca grudnia najmniejsi mogą jeszcze fakturować po staremu. Potem ten wyjątek znika.</p><p class="src">*Firmy ze sprzedażą powyżej 200 mln zł od 1.02.2026. Źródło: ksef.podatki.gov.pl</p>`],
+ ['j',`<div class="sr"><h1>Kary dopiero <em>od 1 stycznia 2028</em></h1><p class="t">Prezydent podpisał ustawę 16 grudnia. Obowiązek zostaje w terminie, ale kary pieniężne za błędy w KSeF przesunięto o rok.</p></div><p class="src">Źródło: infor.pl, nowelizacja ustawy o VAT z 6 listopada 2026 r.</p>`],
+ ['j',`<div class="sr"><h1>Paragon z NIP <em>to już nie faktura</em></h1><p class="t">Do tej pory paragon do 450 zł z NIP-em kupującego działał jak uproszczona faktura. Od 1 stycznia firmie wystawiasz fakturę w KSeF.</p></div><p class="src">Źródła: pkb24.pl, atisoft.pl, grudzień 2026</p>`],
+ ['j',`<div class="sr"><h1>W przelewie <em>numer z KSeF</em></h1><p class="t">Płacisz jako czynny podatnik VAT innemu czynnemu podatnikowi? W tytule przelewu podajesz numer KSeF faktury.</p></div><p class="src">Podstawa: art. 108g ustawy o VAT. Źródło: fakturownia.pl</p>`],
+ ['c',`<h2>Cztery rzeczy <em>do 31 grudnia</em></h2>${lista([['Wybierz narzędzie','Program do faktur albo bezpłatna Aplikacja Podatnika KSeF'],['Zaloguj się i nadaj dostęp','Tobie i osobie, która księguje'],['Wystaw fakturę próbną','Jest osobna wersja testowa'],['Zapytaj księgową o kasę','Co z fakturami i paragonami z NIP']])}`],
+ ['f',koniec('Znasz kogoś, kto robi faktury w Wordzie?','Wyślij mu to jeszcze dziś. To skrót, nie porada podatkowa: szczegóły potwierdź z księgową.')]],
+sms:[
+ ['f',`<div class="sr"><h1>5 SMS-ów z prośbą o opinię. <em>Do skopiowania</em></h1><div class="dym" style="font-size:40px;width:86%;margin-left:auto;margin-top:70px">Dzień dobry, dziękujemy za dzisiejszą wizytę…</div><div style="background:#ffffff2e;border-radius:44px 44px 44px 12px;padding:36px 44px;width:62%;margin-top:22px;font:600 40px Inter">Opinia dodana!</div></div>`],
+ ['j',sms('Zaraz po wizycie','Dzień dobry, tu [firma]. Dziękujemy za dzisiejszą wizytę. Będzie nam miło, jeśli zostawi Pani opinię w Google: [link]. Czytamy każdą.','Wyślij w ciągu 2 godzin, póki wrażenie jest świeże.')],
+ ['j',sms('Tydzień po montażu','Dzień dobry, minął tydzień od montażu. Gdyby coś wymagało poprawki, proszę odpisać, przyjadę. A opinię, jakakolwiek będzie, można zostawić tu: [link]','Pytasz o usterkę i prosisz o opinię każdego, nie tylko zadowolonych.')],
+ ['j',sms('Do stałego klienta','Panie Marku, to już trzeci raz u nas, dziękuję. Napisze Pan w dwóch zdaniach, z czym Pan przyjeżdża i jak poszło? [link]','Opinia z nazwą usługi mówi nowym klientom więcej niż same gwiazdki.')],
+ ['j',sms('Jedno przypomnienie','Dzień dobry, przypominam się raz i na tym koniec. Gdyby znalazła Pani minutę na opinię: [link]. Dziękuję!','Po 4–5 dniach. Drugiego przypomnienia nie wysyłaj.')],
+ ['j',sms('Gdy przyjdzie słaba ocena','Dzień dobry, przykro mi, że tak wyszło. Chcę to naprawić, proszę o telefon: [numer]. [Imię], właściciel','Odpowiadasz publicznie pod opinią. Czyta ją też Twój następny klient.')],
+ ['c',`<div class="sr"><h2>Tego <em>nie rób</em></h2>${lista([['Rabat za pięć gwiazdek','Zabraniają tego zasady Google'],['Kupiony pakiet opinii','Fałszywe opinie to nieuczciwa praktyka rynkowa'],['Prośba tylko do zadowolonych','Google zabrania wybierać samych zadowolonych']],1,'duze')}</div>`],
+ ['f',koniec('Zapisz i wyślij pierwszego dziś.','Może też wysyłać się sam, po każdej wizycie. Zobacz odnovastudio.com/opinie-google')]],
+zamiast:[
+ ['c',`<div class="sr"><h1>Skreśl to <em>ze swojej strony</em></h1><div style="margin-top:70px;font:700 62px/1.5 Sora;letter-spacing:-.02em;color:#FF5C72;text-decoration:line-through;text-decoration-thickness:7px">profesjonalizm<br>najwyższa jakość<br>wieloletnie doświadczenie<br>konkurencyjne ceny</div><p class="t" style="font-size:44px">I wpisz to, co jest na kolejnych slajdach.</p></div>`],
+ ['j',zam('Profesjonalizm i najwyższa jakość','Remont łazienki w 14 dni. Termin w umowie.','Konkret da się sprawdzić. Przymiotnika nie.')],
+ ['j',zam('Wieloletnie doświadczenie','Od 2009 roku. 640 dachów w powiecie.','Wpisz swoje liczby, nawet małe. „38 kuchni” też robi wrażenie.')],
+ ['j',zam('Konkurencyjne ceny','Strzyżenie od 90 zł. Cały cennik niżej.','Bez ceny klient zakłada, że jest drogo, i sprawdza kolejną stronę.')],
+ ['j',zam('Indywidualne podejście do klienta','Rozmawiasz z osobą, która do Ciebie przyjedzie.','Opisz, co dokładnie robisz inaczej.')],
+ ['j',zam('Zapraszamy do kontaktu','Zadzwoń do 18:00. Oddzwaniam tego samego dnia.','Napisz, kiedy i jak szybko odpowiadasz.')],
+ ['f',koniec('Które z tych zdań masz u siebie?','Napisz w komentarzu, podpowiem, na co je zamienić.')]],
+ceny:[
+ ['m',`<div class="sr"><h1>Strona za 500 zł, 2&nbsp;500 zł i 7&nbsp;000 zł. <em>Czym się różnią?</em></h1><div style="display:flex;align-items:flex-end;gap:26px;margin-top:80px">${[['500',120],['2 500',230],['7 000',400]].map(([a,h])=>`<div style="flex:1;height:${h}px;background:#0c674d;border-radius:28px;display:flex;align-items:flex-end;padding:26px 30px;font:800 46px Sora">${a}</div>`).join('')}</div></div>`],
+ ['j',`<div class="sr"><div class="lb">Robisz sam, w kreatorze</div><div class="cena">0–600 zł</div><p class="t" style="margin-top:14px">na rok, w abonamencie</p>${lista(['Dobre na sprawdzenie pomysłu','Teksty, zdjęcia i układ są po Twojej stronie','Zwykle nie przeniesiesz jej gdzie indziej'])}</div>`],
+ ['j',`<div class="sr"><div class="lb">Strona-wizytówka</div><div class="cena" style="font-size:138px">1,5–3 tys. zł</div><p class="t" style="margin-top:14px">netto, do 4–5 podstron</p>${lista(['Mechanik, fryzjer, gabinet, ekipa remontowa','Oferta, ceny, zdjęcia, telefon pod kciukiem','Zapytaj, czy teksty i wizytówka Google są w cenie'])}</div>`],
+ ['j',`<div class="sr"><div class="lb">Strona firmowa z własnym projektem</div><div class="cena" style="font-size:150px">3–9 tys. zł</div><p class="t" style="margin-top:14px">netto, 6–15 podstron</p>${lista(['Kancelaria, budowlanka, biuro rachunkowe','Osobna podstrona dla każdej usługi','Więcej wejść z Google, bo jest na co wejść'])}</div>`],
+ ['j',`<h2>A co <em>co roku</em>?</h2><table><tr><td>Domena .pl</td><td>ok. 40–250 zł</td></tr><tr><td>Hosting</td><td>ok. 80–400 zł</td></tr><tr><td>Certyfikat SSL</td><td>0 zł</td></tr><tr><td>Opieka techniczna</td><td>0–200 zł / mies.</td></tr></table><p class="t">Sprawdź cenę odnowienia domeny, nie tylko promocję na pierwszy rok.</p><p class="src">Widełki orientacyjne, netto, z poradnika na blogu odnovastudio.com, grudzień 2026</p>`],
+ ['f',koniec('Policz swoją w 30 sekund.','Kalkulator ceny strony jest na odnovastudio.com. Bez podawania maila.')]],
+pytania:[
+ ['c',`<div class="sr"><h1>8 pytań, zanim zapłacisz <em>za stronę</em></h1><p class="t" style="font-size:46px">Zadaj je każdemu wykonawcy. Mnie też.</p></div>`],
+ ['j',`<div class="sr"><h2>Czyja będzie strona</h2>${lista([['Na kogo jest domena?','Ma być na Twoją firmę, z Twoim hasłem'],['Dostanę pliki i dostęp do hostingu?','Bez tego jesteś najemcą, nie właścicielem']],1,'duze')}</div>`],
+ ['j',`<div class="sr"><h2>Co jest w cenie</h2>${lista([['Kto pisze teksty?','To na nich najczęściej staje cały projekt'],['Ile rund poprawek?','I ile kosztuje następna']],3,'duze')}</div>`],
+ ['j',`<div class="sr"><h2>Czy ktoś ją znajdzie</h2>${lista([['Czy ustawiacie podstawy pod Google?','Tytuły, opisy, wizytówka, zgłoszenie do Google'],['Jak działa na telefonie?','Poproś o link do strony, którą już zrobili, i otwórz ją na swoim']],5,'duze')}</div>`],
+ ['j',`<div class="sr"><h2>Co będzie potem</h2>${lista([['Ile zapłacę w drugim roku?','Domena, hosting i opieka razem, na piśmie'],['Co, jeśli projekt mi się nie spodoba?','Zapytaj, kiedy płacisz i za co']],7,'duze')}</div>`],
+ ['f',koniec('Zapisz przed pierwszą rozmową.','U mnie płacisz dopiero za projekt, który wybierzesz. Trzy pierwsze wersje są za darmo.')]],
+prompty:[
+ ['c',`<div class="sr"><h1>5 poleceń do AI, które <em>oddadzą Ci wieczór</em></h1><div class="pr" style="border:3px solid #2c2f3b">Skopiuj. Wklej. Zmień to, co <u>na zielono</u>.</div></div>`],
+ ['j',prm('Odpowiedź na trudną opinię','Klient napisał opinię: <u>[wklej]</u>. Jako właściciel <u>[branża]</u> odpowiedz w 3 zdaniach. Bez tłumaczenia się. Przyznaj, co poszło źle, i zaproponuj telefon.','Usuń z opinii nazwisko, zanim ją wkleisz.')],
+ ['j',prm('Oferta po rozmowie','Oto moje notatki z rozmowy: <u>[wklej]</u>. Napisz ofertę na pół strony: co zrobię, do kiedy, za ile i czego cena nie obejmuje. Zadaj mi pytania, jeśli czegoś brakuje.','Ostatnie zdanie robi największą różnicę.')],
+ ['j',prm('Opis usługi na stronę','Opisz usługę <u>[nazwa]</u> dla klienta z <u>[miasto]</u>. 120 słów. Zacznij od problemu klienta. Bez słów: profesjonalny, kompleksowy, najwyższa jakość.','Zakazane słowa podaj zawsze. Inaczej wrócą.')],
+ ['j',prm('Post z jednego zdjęcia','Na zdjęciu jest <u>[co zrobiliśmy]</u>. Napisz post na Facebooka: jedno zdanie, które zatrzyma, trzy konkrety o tej robocie i pytanie na koniec. Bez emoji.','Do tego prawdziwe zdjęcie, nie wygenerowane.')],
+ ['j',prm('Pytania klientów','Jesteś klientem, który pierwszy raz zamawia <u>[usługa]</u>. Wypisz 10 pytań, które wstydzisz się zadać. Potem pomóż mi na nie odpowiedzieć prostym językiem.','Masz z tego gotową sekcję pytań na stronę.')],
+ ['f',koniec('Zapisz. Przyda się w poniedziałek.','I jedna zasada: nie wklejaj do AI danych klientów ani umów.')]],
+strony:[
+ ['m',`<div class="sr"><h1>5 darmowych stron, które powinna znać <em>każda firma</em></h1><p class="t" style="font-size:46px">Trzecia pokaże Ci, jak wyglądała konkurencja 10 lat temu.</p></div>`],
+ ['j',`<div class="sr"><div class="lb">1 · haveibeenpwned.com</div><h2 style="margin-top:24px">Czy Twój firmowy e‑mail <em>jest w wycieku</em></h2><p class="t">Wpisujesz e‑mail i widzisz, w których wyciekach danych się pojawił. Jeśli jest na liście, zmień hasło dziś.</p></div>`],
+ ['j',`<div class="sr"><div class="lb">2 · pagespeed.web.dev</div><h2 style="margin-top:24px">Jak szybko działa Twoja strona <em>na telefonie</em></h2><p class="t">Narzędzie Google. Wynik poniżej 50 punktów Google oznacza na czerwono, to znak, żeby coś z tym zrobić.</p></div>`],
+ ['j',`<div class="sr"><div class="lb">3 · web.archive.org</div><h2 style="margin-top:24px">Jak wyglądała dowolna strona <em>10 lat temu</em></h2><p class="t">Archiwum internetu. Odzyskasz teksty ze starej strony i zobaczysz, od czego zaczynała konkurencja.</p></div>`],
+ ['j',`<div class="sr"><div class="lb">4 · photopea.com</div><h2 style="margin-top:24px">Obróbka zdjęć <em>bez kupowania programu</em></h2><p class="t">Działa w przeglądarce. Przytniesz zdjęcie realizacji, poprawisz światło i dodasz logo.</p></div>`],
+ ['j',`<div class="sr"><div class="lb">5 · Wykaz podatników VAT, podatki.gov.pl</div><h2 style="margin-top:24px">Czy konto kontrahenta <em>jest zgłoszone</em></h2><p class="t">Tak zwana biała lista. Sprawdź numer konta, zanim zrobisz duży przelew do nowej firmy.</p></div>`],
+ ['f',koniec('Zapisz i wyślij wspólnikowi.','A swoją stronę sprawdzisz też po polsku, w darmowym audycie na odnovastudio.com')]],
+mapy:[
+ ['f',`<div class="sr"><svg width="190" height="230" viewBox="0 0 76 92"><path d="M38 90S6 56 6 34a32 32 0 0 1 64 0c0 22-32 56-32 56z" fill="#fff"/><circle cx="38" cy="34" r="13" fill="#6A4DF6"/></svg><h1 style="margin-top:50px">Twoja wizytówka Google <em>w 10 punktach</em></h1><p class="t" style="font-size:46px">Policz, ile razy odpowiesz „tak”.</p></div>`],
+ ['j',`<div class="sr"><h2>Czy Cię widać</h2>${lista([['Profil wyskakuje po wpisaniu nazwy','Jeśli nie, problemem jest weryfikacja'],['Nazwa taka jak na szyldzie','Bez dopisanego miasta i usług'],['Najdokładniejsza kategoria główna','„Stomatolog”, nie „Usługi medyczne”']],1,'duze')}</div>`],
+ ['j',`<div class="sr"><h2>Czy da się zadzwonić</h2>${lista([['Godziny, także świąteczne','Ustaw je przed każdym długim weekendem'],['Telefon, który ktoś odbiera','Nie centrala i nie poczta głosowa'],['Pinezka stoi na wejściu','A nie na środku ulicy']],4,'duze')}</div>`],
+ ['j',`<div class="sr"><h2>Czy Ci uwierzą</h2>${lista([['Opinia z ostatniego miesiąca','Świeża znaczy więcej niż stara piątka'],['Odpowiedź na każdą opinię','Na słabe też, spokojnie i krótko'],['Zdjęcie wejścia, zespołu i roboty','Prawdziwe, z tego roku'],['Link do właściwej podstrony','Tam, gdzie jest cena i usługa']],7)}</div>`],
+ ['c',`<div class="sr"><table style="font-size:44px"><tr><td>9–10 razy „tak”</td><td>zazdroszczę</td></tr><tr><td>6–8</td><td>godzina pracy</td></tr><tr><td>0–5</td><td>oddajesz klientów</td></tr></table><p class="t">Zacznij od kategorii i godzin. To dwie zmiany na pięć minut.</p></div>`],
+ ['f',koniec('Ile Ci wyszło?','Napisz w komentarzu. Pełna lista 30 punktów jest na blogu odnovastudio.com')]]
+};
+const [z,i]=location.hash.slice(1).split('/');window.ILE=Object.fromEntries(Object.entries(K).map(([k,v])=>[k,v.length]));
+if(K[z]){const [c,h]=K[z][+i],n=K[z].length;document.getElementById('r').innerHTML=`<div class="s ${c}">${h}<div class="st"><span>@odnova.s.t.u.d.i.o</span><span>${K[z].map((_,k)=>`<i class="${k==+i?'on':''}"></i>`).join('')}</span></div></div>`}
+</script></body></html>

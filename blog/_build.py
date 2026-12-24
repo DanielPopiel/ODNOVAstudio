@@ -278,6 +278,8 @@ FIRMA_ID = SITE + "/#firma"
 PROVIDER = {"@type": "ProfessionalService", "@id": FIRMA_ID, "name": "ODNOVA Studio", "url": SITE + "/", "sameAs": ["https://www.facebook.com/profile.php?id=61596927902555"]}
 KALK_SLUG = "kalkulator-strony-internetowej"
 AUDYT_SLUG = "darmowy-audyt-strony"
+QUIZ_SLUG = "ile-lat-ma-twoja-strona"
+QUIZ_LIVE = False  # True po „ok” Daniela: indeksowanie + sitemap
 
 
 def thumb(src):
@@ -593,6 +595,21 @@ def zglos_indexnow(before):
         print("UWAGA IndexNow nie zadziałał (strona zbudowana normalnie):", e)
 
 
+def render_quiz():
+    url = f"{SITE}/{QUIZ_SLUG}/"
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "name": "Ile lat ma Twoja strona?", "url": url, "inLanguage": "pl-PL", "publisher": {"@id": FIRMA_ID}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ODNOVA°studio", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Ile lat ma Twoja strona?", "item": url}]}]}, ensure_ascii=False) + "</script>"
+    h = head("Ile lat ma Twoja strona? Quiz dla firm | ODNOVA Studio",
+             "Osiem pytań i minuta: sprawdź, z którego roku jest strona Twojej firmy naprawdę i co poprawić najpierw. Bez e-maila.",
+             url, "website", ld, current="")
+    if not QUIZ_LIVE:
+        h = h.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
+    return h + (USLUGI / "quiz.html").read_text(encoding="utf-8") + FOOT
+
+
 def main():
     before = snapshot()
     _nav.inject(ROOT / "index.html", home=True)
@@ -623,12 +640,16 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_audyt(), encoding="utf-8")
     print(f"✓ /{AUDYT_SLUG}/  (audyt)")
+    out = ROOT / QUIZ_SLUG / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_quiz(), encoding="utf-8")
+    print(f"✓ /{QUIZ_SLUG}/  (quiz)")
     for p in AUTO_PAGES:
         out = ROOT / p["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_auto(p), encoding="utf-8")
         print(f"✓ /{p['slug']}/  (automatyzacje)")
-    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG, AUDYT_SLUG] + [p["slug"] for p in AUTO_PAGES])
+    update_sitemap(posts, [p["slug"] for p in uslugi] + [KALK_SLUG, AUDYT_SLUG] + ([QUIZ_SLUG] if QUIZ_LIVE else []) + [p["slug"] for p in AUTO_PAGES])
     stale = [d.name for d in BLOG.iterdir() if d.is_dir() and not d.name.startswith("_") and d.name not in live]
     if stale:
         print("UWAGA: foldery bez źródła (usunąć ręcznie):", ", ".join(stale))
