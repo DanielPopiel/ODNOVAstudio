@@ -85,6 +85,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Chivo Mono | 1 |
 | DM Sans | 1 |
 | DM Serif Text | 1 |
+| Encode Sans Semi Condensed | 1 |
 | Fahkwang | 1 |
 | Fraunces | 1 |
 | Gantari | 1 |
@@ -97,6 +98,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Marmelad | 1 |
 | Montserrat | 1 |
 | Mrs Saint Delafield | 1 |
+| National Park | 1 |
 | Noto Serif Display | 1 |
 | Nunito | 1 |
 | Oswald | 1 |

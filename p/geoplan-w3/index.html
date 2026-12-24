@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geoplan: geodeta Bydgoszcz i Białe Błota. Mapy, tyczenie, inwentaryzacje</title>
+<meta name="description" content="Geodeci z Białych Błot koło Bydgoszczy, od 1988 roku. Mapy do celów projektowych, wytyczenia, inwentaryzacje powykonawcze, podziały i rozgraniczenia.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geoplan. Od pustej działki do odbioru domu">
+<meta property="og:description" content="Geodeci z Białych Błot koło Bydgoszczy: mapy, tyczenie, inwentaryzacje, podziały.">
+<meta property="og:image" content="https://www.odnovastudio.com/p/geoplan-w3/og.jpg">
+<meta name="theme-color" content="#EBF0ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 176 176'%3E%3Cpath fill='%23E83817' d='M66 0h31v31H66zM34 31h32v31H34zM97 31h32v31H97zM66 62h31v31H66zM34 93h30l-33 67H0zM97 93h30l33 67h-31z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/np-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/np-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches||/kadr=/.test(location.search))d.classList.add('js3d')})(document.documentElement)</script>
+<style>
+@font-face{font-family: 'National Park'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(fonts/np-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'National Park'; font-style: normal; font-weight: 500 800; font-display: swap; src: url(fonts/np-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Encode Sans Semi Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/es4-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Encode Sans Semi Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/es4-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family: 'Encode Sans Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/es6-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family: 'Encode Sans Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/es6-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{--mgla:#EBF0ED;--papier:#F8F9F5;--sosna:#13211C;--sosna2:#1C2F28;--tekst:#3C4E46;--linia:#C9D4CE;--czerw:#C92E10;--znak:#E83817;--jasny:#DCE6E1;--naglowek:'National Park',sans-serif;--hdr:72px;--pad:clamp(20px,4.6vw,68px);--luz:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;accent-color:var(--czerw);scrollbar-color:#8FA39A var(--mgla)}
+body{margin:0;background:var(--papier);color:var(--tekst);font:400 1.09rem/1.62 'Encode Sans Semi Condensed',system-ui,sans-serif;font-kerning:normal}
+::selection{background:var(--znak);color:#fff}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--naglowek);font-weight:700;color:var(--sosna);margin:0;text-wrap:balance;letter-spacing:-.018em;line-height:1.02}
+h2{font-size:clamp(2.15rem,4.3vw,3.75rem)}
+h3{font-size:clamp(1.42rem,1.9vw,1.75rem);line-height:1.12;letter-spacing:-.01em}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--znak);outline-offset:3px;border-radius:4px}
+section[id],footer[id]{scroll-margin-top:var(--hdr)}
+.w{max-width:1400px;margin:0 auto;padding-inline:var(--pad);width:100%}
+.tel{white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.skok{position:absolute;left:-999px}.skok:focus{left:16px;top:12px;z-index:99;background:#fff;padding:12px 18px}
+
+/* przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.5em;border-radius:8px;border:0;background:var(--czerw);color:#fff;font:600 1.06rem/1 'Encode Sans Semi Condensed',sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,transform .35s var(--luz)}
+.btn:hover{background:#A92409}.btn:active{transform:scale(.98)}
+.btn svg{width:1.1em;height:1.1em;transition:transform .35s var(--luz)}.btn:hover svg{transform:translateX(4px)}
+.lk{display:inline-block;padding:9px 0;margin:-9px 0;font-weight:600;color:var(--sosna);text-decoration:underline;text-decoration-color:var(--znak);text-decoration-thickness:2px;text-underline-offset:.28em;transition:text-underline-offset .3s var(--luz)}
+.lk:hover{text-underline-offset:.42em}
+
+/* pasek */
+.hdr{position:fixed;inset:0 0 auto;z-index:20;height:var(--hdr);background:var(--mgla);border-bottom:1px solid transparent;transition:border-color .3s}
+.za .hdr{border-color:var(--linia)}
+.hdr .w{height:100%;display:flex;align-items:center;gap:clamp(16px,2.4vw,38px)}
+.logo{display:flex;align-items:center;margin-right:auto;min-height:44px}.logo img{height:29px;width:auto}
+.nav{display:flex;gap:clamp(16px,2.2vw,34px)}
+.nav a,.hdr .tel{color:var(--sosna);text-decoration:none;font-weight:600;font-size:1.02rem;padding:12px 0;background:linear-gradient(var(--znak),var(--znak)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .35s var(--luz)}
+.nav a:hover,.hdr .tel:hover{background-size:100% 2px}
+.hdr .btn{min-height:44px;font-size:1rem;padding:0 1.15em}
+.hdr .btn{transition:background .3s,color .3s,box-shadow .3s}.start .hdr>.w>.btn:not(:hover){background:transparent;color:var(--sosna);box-shadow:inset 0 0 0 1.5px var(--sosna)}
+.hdr .tel svg{display:none}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-weight:600;color:var(--sosna)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary i{width:22px;height:12px;border-block:2px solid var(--sosna)}
+.mnav[open] summary i{height:2px;border-bottom:0}
+.mnav nav{position:fixed;inset:var(--hdr) 0 auto;background:var(--mgla);border-bottom:1px solid var(--linia);padding:8px var(--pad) 24px;display:grid}
+.mnav nav a{font:700 1.5rem/1 var(--naglowek);color:var(--sosna);text-decoration:none;padding:17px 0;border-bottom:1px solid var(--linia)}
+.mnav nav a.btn{color:#fff;font:600 1.1rem/1 'Encode Sans Semi Condensed',sans-serif;border:0;margin-top:20px;padding:0 1.5em}
+
+/* scena */
+.hero{position:relative;background:var(--mgla)}
+.kadr{position:absolute;inset:0 0 auto;height:100vh;height:100svh;overflow:hidden}
+.kadr picture,.kadr picture img,.kadr canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.kadr picture img{object-fit:cover;object-position:50% 100%}
+.kadr canvas{opacity:0;transition:opacity .9s ease}
+.zyje .kadr canvas{opacity:1}
+.stan{position:absolute;left:0;top:0;width:auto;fill:var(--znak);pointer-events:none;opacity:0}
+.rzedne{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.zyje .stan{visibility:visible}.zyje .rzedne{visibility:visible}
+.rzedne>*{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.rzedne span{font:400 12.5px/1 'Encode Sans Semi Condensed',sans-serif;color:#7A4522;font-variant-numeric:tabular-nums;padding-left:9px}
+.rzedne span::before{content:'';position:absolute;left:0;top:4px;width:5px;height:5px;border-radius:50%;background:#7A4522}
+.rzedne i{font:600 14px/1 'Encode Sans Semi Condensed',sans-serif;font-style:normal;color:#4B4236;margin:-7px 0 0 -6px}
+.zaslona{position:absolute;inset:0;pointer-events:none;will-change:opacity;background:linear-gradient(90deg,var(--mgla) 0,rgba(235,240,237,.96) 27%,rgba(235,240,237,.72) 39%,rgba(235,240,237,0) 56%);opacity:0}
+.cap h1{font-size:clamp(2.3rem,5.4vw,5.25rem);line-height:.98;letter-spacing:-.028em}
+.cap h2{font-size:clamp(2.3rem,5vw,4.6rem);line-height:.98;letter-spacing:-.025em}
+.cap p{font-size:clamp(1.05rem,1.35vw,1.24rem);line-height:1.52;color:#2E4038}
+.akc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:22px}
+.cap-a .w,.cap-d .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(24px,4vw,72px);align-items:start}
+.cap-a{position:relative;padding-top:calc(var(--hdr) + clamp(20px,5.2vh,58px));min-height:100vh;min-height:100svh}
+.dalej{background:var(--papier);padding:clamp(56px,8vw,110px) 0}
+.dalej .cap{margin-bottom:clamp(48px,6vw,84px)}.dalej .cap:last-child{margin-bottom:0}
+html:not(.js3d) .dalej .w{display:grid;grid-template-columns:5fr 7fr;gap:20px 56px;align-items:start}
+html:not(.js3d) .dalej .w>*{grid-column:1}html:not(.js3d) .dalej h2{align-self:end}
+html:not(.js3d) .dalej .cap img{grid-column:2;grid-row:1/3;border-radius:6px;width:100%}
+.js3d .hero{height:520vh}
+.js3d #scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.js3d .stan{visibility:hidden;opacity:1}
+.js3d .zyje .stan{visibility:visible}
+.js3d .dalej{display:contents}
+.js3d .cap{position:absolute;inset:0 0 auto;min-height:0;padding-top:calc(var(--hdr) + clamp(20px,5.2vh,58px));margin:0;will-change:transform,opacity}
+.js3d .cap:not(.cap-a){opacity:0;visibility:hidden}
+.js3d .cap img{display:none}
+.js3d .cap-b,.js3d .cap-c{top:clamp(40px,15vh,170px)}
+.js3d .cap-b .w,.js3d .cap-c .w{display:block}
+.js3d .cap-b p,.js3d .cap-c p{max-width:23.5em;margin-top:18px}
+.cap-b h2,.cap-c h2{max-width:6.4em}
+
+/* odslanianie: tylko naglowki sekcji i siatka uslug */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s var(--luz)}
+.js .rv.in{opacity:1;transform:none}
+
+/* uslugi */
+.usl{padding:clamp(80px,10vw,150px) 0 clamp(76px,9vw,140px)}
+.gl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.gl p{font-size:1.16rem}
+.siatka{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,5.4vw,84px) clamp(20px,2.4vw,36px)}
+.u{margin:0;display:flex;flex-direction:column}
+.u .f{overflow:hidden;border-radius:6px;background:var(--jasny)}
+.u .f img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--luz)}
+.u:hover .f img{transform:scale(1.035)}
+.u h3{margin:20px 0 8px}.u .lk,.u6 .lk{margin-top:6px;width:fit-content;align-self:flex-start}
+.u1{grid-column:1/13;display:grid;grid-template-columns:8fr 4fr;gap:0 clamp(24px,3vw,48px);align-items:end}
+.u1 .f{aspect-ratio:16/9}.u1 h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-top:0}
+.u2{grid-column:1/6}.u3{grid-column:6/13}.u4{grid-column:1/8}.u5{grid-column:8/13}
+.u2 .f,.u3 .f{height:clamp(300px,37vw,530px)}.u4 .f,.u5 .f{height:clamp(280px,32vw,460px)}
+.u6{grid-column:1/13;position:relative;border-radius:6px;overflow:hidden;background:#DCE6E1;min-height:clamp(260px,25vw,350px);display:grid;align-items:end;isolation:isolate}
+.u6 svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.u6 .c{fill:none;stroke:#8A6A4C;stroke-width:.7;opacity:.62;vector-effect:non-scaling-stroke}
+.u6 .g{fill:none;stroke:#7A4522;stroke-width:1.7;opacity:.85;vector-effect:non-scaling-stroke}
+.u6::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#DCE6E1 27%,rgba(220,230,225,.8) 38%,rgba(220,230,225,0) 58%)}
+.u6 div{padding:clamp(22px,3vw,44px);max-width:31rem}
+.u6 h3{margin:0 0 10px;font-size:clamp(1.7rem,2.6vw,2.4rem)}
+
+/* luneta */
+.lun{position:relative;background:#04211F;color:#CFE3DB;overflow:hidden;min-height:min(54vw,88vh);display:grid;align-items:center;isolation:isolate}
+.lun picture{position:absolute;inset:0 0 0 20%;z-index:-1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.lun picture img{width:100%;height:100%;object-fit:cover;object-position:60% 46%}
+.lun::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04211F 18%,rgba(4,33,31,.8) 36%,rgba(4,33,31,.3) 52%,rgba(4,33,31,0) 66%)}
+.lun h2{color:#fff;font-size:clamp(2.6rem,6.6vw,6.2rem);letter-spacing:-.03em;line-height:.94}
+.lun .t{padding-block:clamp(72px,9vw,130px);max-width:39rem}
+.lun p{margin-top:24px;font-size:1.2rem;color:#DCEBE5;max-width:29em}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lun picture img{animation:zbl linear both;animation-timeline:view()}@keyframes zbl{from{transform:scale(1.16)}to{transform:scale(1)}}}}
+
+/* firma */
+.fir{padding:clamp(80px,10vw,150px) 0;background:var(--papier);overflow-x:clip}
+.fir .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,60px) clamp(20px,2.4vw,36px)}
+.fir .n{grid-column:1/6;align-self:center}
+.fir .n p{margin-top:20px}.fir .n p:first-of-type{font-size:1.2rem;color:var(--sosna)}
+.fir .auto{grid-column:6/13;border-radius:6px 0 0 6px;overflow:hidden;margin-right:calc((100vw - min(100vw,1400px))/-2 - var(--pad))}
+.fir .auto img{width:100%}
+.ter{grid-column:1/13;margin-top:clamp(20px,3vw,48px)}
+.ter h3{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-bottom:clamp(20px,2.4vw,32px)}
+.pas{display:grid;grid-template-columns:1.52fr .76fr 1.42fr 1.78fr;gap:clamp(8px,.9vw,14px)}
+.pas div{overflow:hidden;border-radius:6px;height:clamp(220px,25vw,370px)}
+.pas img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--luz)}
+.pas div:hover img{transform:scale(1.04)}
+
+@media(min-width:901px){.pas{width:100vw;margin-left:calc(50% - 50vw);gap:6px;grid-template-columns:1.45fr .95fr 1.4fr 1.7fr}.pas div{height:clamp(320px,35vw,620px);border-radius:0}}
+
+/* opinie */
+.opi{background:var(--czerw);color:#fff;padding:clamp(80px,9.5vw,144px) 0}
+.opi .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,76px) clamp(20px,2.4vw,36px)}
+.opi blockquote{margin:0}.opi blockquote p{max-width:none}
+.opi footer{margin-top:18px;font-weight:600}
+.opi .d{grid-column:1/10}
+.opi .d p{font:600 clamp(1.62rem,3.15vw,2.75rem)/1.2 var(--naglowek);letter-spacing:-.015em}
+.opi .oc{grid-column:10/13;text-align:right}
+.opi .oc b{display:block;font:700 clamp(4rem,7.4vw,6.6rem)/.86 var(--naglowek);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.opi .oc span{display:block;margin:14px 0 6px}
+.opi .oc a{font-weight:600;text-underline-offset:.3em;display:inline-block;padding:10px 0}
+.opi .m{grid-column:span 6;border-top:1px solid rgba(255,255,255,.45);padding-top:22px}
+.opi .m p{font-size:1.2rem}
+.opi :focus-visible{outline-color:#fff}
+
+/* pytania */
+.pyt{padding:clamp(80px,10vw,150px) 0;background:var(--papier)}
+.pyt .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px)}
+.pyt .st{position:sticky;top:calc(var(--hdr) + 40px);align-self:start}
+.pyt .st p{margin-top:20px}
+.pyt details{border-top:1px solid var(--linia)}.pyt details:last-child{border-bottom:1px solid var(--linia)}
+.pyt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;font:600 clamp(1.22rem,1.6vw,1.42rem)/1.22 var(--naglowek);color:var(--sosna);transition:color .2s}
+.pyt summary::-webkit-details-marker{display:none}.pyt summary:hover{color:var(--czerw)}
+.pyt summary svg{flex:none;width:22px;height:22px;stroke:var(--czerw);transition:transform .45s var(--luz)}
+.pyt details[open] summary svg{transform:rotate(45deg)}
+.pyt details p{padding:0 48px 28px 0}
+
+/* kontakt */
+.kon{background:var(--sosna);color:#C5D5CD;padding:clamp(80px,10vw,150px) 0 clamp(56px,7vw,100px);position:relative}
+.kon h2,.kon h3{color:#fff}
+.kon .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,100px);align-items:start}
+.kon .t>p{margin-top:22px;font-size:1.16rem;max-width:32em}
+.nry{margin:30px 0 0;display:grid}
+.nry a{font:700 clamp(1.9rem,3.5vw,3.1rem)/1.22 var(--naglowek);color:#fff;text-decoration:none;letter-spacing:-.015em;width:fit-content;padding:5px 0;background:linear-gradient(var(--znak),var(--znak)) 0 90%/0 3px no-repeat;transition:background-size .4s var(--luz)}
+.nry a:hover{background-size:100% 3px}
+.dane{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:34px 0 0}
+.dane dt{color:#93AAA0}.dane dd{margin:0;color:#fff}
+.dane a{display:inline-block;padding:9px 0;margin:-9px 0;text-underline-offset:.25em;text-decoration-color:var(--znak)}
+form{background:var(--papier);color:var(--sosna);border-radius:10px;padding:clamp(22px,2.8vw,42px);display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.kon form h3{grid-column:1/-1;color:var(--sosna)}
+form label{display:grid;gap:7px;align-content:start;font-weight:600;font-size:1rem}
+form label.p{grid-column:1/-1}
+form label span{font-weight:400;color:#53665D}
+input,select,textarea{width:100%;font:400 1.06rem/1.3 'Encode Sans Semi Condensed',sans-serif;color:var(--sosna);background:#fff;border:1px solid #A9B8B0;border-radius:7px;padding:13px 14px;min-height:50px;caret-color:var(--czerw);transition:border-color .2s}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23C92E10' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") calc(100% - 15px) 50% no-repeat}
+textarea{min-height:104px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--sosna)}
+form :focus-visible{outline-offset:1px}
+form .blad{color:#A92409;font-weight:600;font-size:.96rem;line-height:1.35}form .blad:empty{display:none}
+[aria-invalid=true]{border:2px solid #A92409;background-color:#FFF6F3}
+.gotowe{grid-column:1/-1;border-top:1px solid var(--linia);padding-top:16px}.gotowe button{background:none;border:0;font:inherit;font-weight:600;cursor:pointer;margin:6px 0 0;padding:9px 0}
+form .stopka{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+form .stopka p{flex:1 1 15rem;font-size:.98rem;line-height:1.45;color:#53665D}
+.siec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,4vw,64px);margin-top:clamp(64px,8vw,120px);align-items:end}
+.siec .o{align-self:center}.siec .o p{margin-top:16px}
+.siec svg{width:min(100%,570px);height:auto;overflow:visible;justify-self:end}
+.siec path.s{stroke:var(--znak);stroke-width:2.4}.siec path.b{stroke:#4F6A5F;stroke-width:1.5}
+.siec path.s,.siec path.b{fill:none;stroke-dasharray:1;stroke-dashoffset:0}
+.js .siec path.s,.js .siec path.b{stroke-dashoffset:1;transition:stroke-dashoffset 1.5s var(--luz)}
+.js .siec .in path.s{stroke-dashoffset:0}.js .siec .in path.b{stroke-dashoffset:0;transition-delay:.55s}
+.siec .p{fill:var(--sosna);stroke:#C5D5CD;stroke-width:2}.siec .p.f{fill:var(--znak);stroke:none}.siec circle{fill:#C5D5CD}
+.siec text{font:600 25px/1 var(--naglowek);fill:#E6EFEA;paint-order:stroke;stroke:var(--sosna);stroke-width:8px;stroke-linejoin:round}
+.siec .dom text{font-weight:700;font-size:31px;fill:#fff}
+.stp{background:var(--sosna);border-top:1px solid #30463C;padding:34px 0 40px;font-size:.98rem;color:#A9BDB3}
+.stp .w{display:grid;grid-template-columns:auto 1fr auto;gap:18px 48px;align-items:start}
+.stp img{height:25px;width:auto}
+.stp p{max-width:none}
+.stp small{grid-column:1/-1;font-size:.9rem;line-height:1.5;color:#93AAA0;max-width:80ch}
+.mbar{display:none}
+
+@media(min-width:1181px){.hdr .mnav{display:none}}
+@media(max-width:1180px){.nav{display:none}.mnav{display:block}}
+@media(max-width:900px){
+ .gl,.pyt .g,.kon .g,.siec{grid-template-columns:1fr}
+ .pyt .st{position:static}
+ .siatka{gap:48px 18px}
+ .u1{display:flex}.u1 .f{aspect-ratio:3/2}.u1 h3{margin-top:20px}
+ .fir .n,.fir .auto{grid-column:1/-1}.fir .auto{margin-inline:calc(var(--pad)*-1);border-radius:0;order:-1}
+ .pas{grid-template-columns:1.6fr 1fr}.pas div{height:clamp(170px,46vw,360px)}.pas div:nth-child(3),.pas div:nth-child(4){grid-column:1/-1}
+ .opi .d,.opi .oc{grid-column:1/-1;text-align:left}.opi .oc{order:-1;display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center}.opi .oc b{grid-row:1/3}.opi .oc span{margin:0;align-self:end}.opi .oc a{align-self:start;padding:6px 0 10px}
+ .stp .w{grid-template-columns:1fr}
+ .cap-a .w,.cap-d .w,html:not(.js3d) .dalej .w{grid-template-columns:1fr;gap:14px}
+ html:not(.js3d) .dalej .cap img{grid-column:1;grid-row:auto}
+}
+@media(max-width:760px){
+ :root{--hdr:62px}
+ .hdr .btn{display:none}
+ .hdr .w{gap:10px}
+ .hdr .tel{display:grid;place-items:center;width:46px;height:46px;padding:0;background:none}.hdr .tel svg{display:block;width:22px;height:22px}.hdr .tel span{display:none}
+ .hdr .mnav .btn{display:flex;min-height:52px}
+ .logo img{height:25px}
+ .js3d .hero{height:460svh}
+ .js3d .cap{padding-top:calc(var(--hdr) + clamp(10px,2.4svh,26px))}
+ .js3d .cap-b,.js3d .cap-c{top:0}
+ .js3d .cap-b p,.js3d .cap-c p{margin-top:12px;max-width:none}
+ .cap-b h2,.cap-c h2{max-width:none}
+ .zaslona{background:linear-gradient(180deg,var(--mgla) 0,rgba(235,240,237,.97) 32%,rgba(235,240,237,.7) 41%,rgba(235,240,237,0) 52%)}
+ .akc{margin-top:16px}
+ .rzedne span{font-size:11.5px}
+ .u2,.u3,.u4,.u5{grid-column:1/-1}
+ .u2 .f,.u3 .f,.u4 .f,.u5 .f{height:auto;aspect-ratio:5/4}
+ .u6{min-height:430px}.u6::before{background:linear-gradient(0deg,#DCE6E1 38%,rgba(220,230,225,0) 66%)}
+ .lun{min-height:0;align-items:end}.lun picture{inset:0 0 auto;height:112vw}
+ .lun picture img{object-position:64% 50%}
+ .lun picture{-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}
+ .lun::before{background:linear-gradient(180deg,rgba(4,33,31,0) 44vw,rgba(4,33,31,.72) 84vw,#04211F 106vw)}
+ .lun .t{padding-top:90vw}
+ .opi .m{grid-column:1/-1}
+ form{grid-template-columns:1fr;margin-inline:-6px}
+ .dane{grid-template-columns:1fr;gap:2px}.dane dd{margin-bottom:12px}
+ .siec text{font-size:34px}.siec .dom text{font-size:40px}
+ .pyt details p{padding-right:0}
+ .mbar{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1fr 1fr;background:var(--sosna);transform:translateY(110%);transition:transform .35s var(--luz)}
+ html:not(.js) .mbar,.pod .mbar{transform:none}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;color:#fff;font-weight:600;text-decoration:none}
+ .mbar a+a{background:var(--czerw)}
+ .mbar svg{width:19px;height:19px}
+}
+@media(min-width:761px) and (max-aspect-ratio:17/20){
+ .js3d .cap-b,.js3d .cap-c{top:0}.js3d .cap-b p,.js3d .cap-c p{max-width:34em}.cap-b h2,.cap-c h2{max-width:none}
+ .cap h1,.cap h2{font-size:clamp(3rem,7.4vw,5.25rem)}.cap p{font-size:1.24rem;max-width:36em}
+ .zaslona{background:linear-gradient(180deg,var(--mgla) 0,rgba(235,240,237,.97) 25%,rgba(235,240,237,.7) 33%,rgba(235,240,237,0) 45%)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skok" href="#uslugi">Przejdź do treści</a>
+<header class="hdr"><div class="w">
+ <a class="logo" href="#gora" aria-label="Geoplan, początek strony"><img src="img/logo.webp" width="613" height="96" alt="Geoplan"></a>
+ <nav class="nav" aria-label="Główna"><a href="#uslugi">Usługi</a><a href="#firma">Firma</a><a href="#opinie">Opinie</a><a href="#pytania">Pytania</a></nav>
+ <a class="tel" href="tel:+48530008808" aria-label="Zadzwoń: 530 008 808"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg><span>530 008 808</span></a>
+ <a class="btn" href="#kontakt">Zapytaj o wycenę</a>
+ <details class="mnav"><summary><i aria-hidden="true"></i>Menu</summary><nav aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#firma">Firma</a><a href="#opinie">Opinie</a><a href="#pytania">Pytania</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+48530008808">Zadzwoń: 530 008 808</a></nav></details>
+</div></header>
+
+<main id="gora">
+<div class="hero">
+ <div id="scena" data-src="img/scena/">
+  <div class="kadr">
+   <picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img src="img/hero.webp" width="1440" height="900" alt="Pusta działka między domami pod Bydgoszczą, widok z góry" fetchpriority="high"></picture>
+   <canvas aria-hidden="true"></canvas>
+   <div class="rzedne" aria-hidden="true"></div>
+   <svg class="stan" viewBox="0 0 160 160" aria-hidden="true"><path d="M66 0h31v31H66zM34 31h32v31H34zM97 31h32v31H97zM66 62h31v31H66zM34 93h30l-33 67H0zM97 93h30l33 67h-31z"/></svg>
+   <div class="zaslona" data-od=".22" data-do=".80"></div>
+  </div>
+  <div class="cap cap-a" data-od="0" data-do=".18"><div class="w">
+   <h1>Od pustej działki do odbioru domu.</h1>
+   <div><p>Geoplan to geodeci z Białych Błot. Od 1988 roku robimy w Bydgoszczy i okolicy mapy do celów projektowych, tyczenia, inwentaryzacje i podziały.</p>
+   <div class="akc"><a class="btn" href="#kontakt">Zapytaj o wycenę</a><a class="lk tel" href="tel:+48530008808">530 008 808</a></div></div>
+  </div></div>
+  <div class="dalej">
+   <div class="cap cap-b" data-od=".24" data-do=".515"><div class="w">
+    <h2>Najpierw mapa.</h2>
+    <p>Mierzymy teren, budynki, drogi, drzewa i sieci. Z pomiaru powstaje mapa do celów projektowych, na której projektant ustawia dom.</p>
+    <img src="img/krok-mapa.webp" width="1200" height="750" alt="Ta sama okolica jako mapa: budynki, drogi, sieci i granice działki" loading="lazy">
+   </div></div>
+   <div class="cap cap-c" data-od=".555" data-do=".765"><div class="w">
+    <h2>Potem paliki.</h2>
+    <p>Przenosimy projekt na grunt: narożniki budynku i przebieg przyłączy, dokładnie tam, gdzie zaplanował je projektant.</p>
+    <img src="img/krok-paliki.webp" width="1200" height="750" alt="Narożniki domu wytyczone palikami na działce" loading="lazy">
+   </div></div>
+   <div class="cap cap-d" data-od=".865" data-do="1"><div class="w">
+    <h2>Na koniec odbiór.</h2>
+    <div><p>Mierzymy gotowy dom i przyłącza. Inwentaryzacja powykonawcza jest potrzebna, żeby formalnie zakończyć budowę.</p>
+    <div class="akc"><a class="btn" href="#kontakt">Zapytaj o wycenę</a></div></div>
+    <img src="img/krok-dom.webp" width="1200" height="750" alt="Gotowy dom na tej samej działce" loading="lazy">
+   </div></div>
+  </div>
+ </div>
+</div>
+
+<section class="usl" id="uslugi"><div class="w">
+ <div class="gl rv"><h2>Sześć rodzajów prac, jeden zespół w terenie</h2><p>Pracujemy dla osób prywatnych, inwestorów, firm budowlanych, biur projektowych, deweloperów i instytucji publicznych.</p></div>
+ <div class="siatka">
+  <article class="u u1 rv"><div class="f"><img src="img/mapy.webp" srcset="img/mapy-m.webp 760w,img/mapy.webp 1500w" sizes="(max-width:900px) 100vw,64vw" width="1500" height="967" alt="Tachimetr na statywie w wysokiej trawie przy moście" loading="lazy"></div><div><h3>Mapy do celów projektowych</h3><p>Aktualny stan działki i jej otoczenia. Na tej mapie powstaje projekt zagospodarowania terenu, a dalej wniosek o pozwolenie na budowę.</p><a class="lk" href="#kontakt" data-praca="Mapa do celów projektowych">Zapytaj o mapę</a></div></article>
+  <article class="u u2 rv"><div class="f"><img src="img/kamien.webp" srcset="img/kamien-m.webp 760w,img/kamien.webp 1000w" sizes="(max-width:760px) 100vw,40vw" width="1000" height="1040" alt="Odkopany kamienny znak graniczny leżący w trawie" loading="lazy"></div><h3>Podziały, wznowienia i&nbsp;rozgraniczenia</h3><p>Odszukujemy i odtwarzamy znaki graniczne, dzielimy nieruchomości, ustalamy przebieg granic.</p><a class="lk" href="#kontakt">Zapytaj o granice działki</a></article>
+  <article class="u u3 rv"><div class="f"><img src="img/paliki.webp" srcset="img/paliki-m.webp 760w,img/paliki.webp 1200w" sizes="(max-width:760px) 100vw,56vw" width="1200" height="840" alt="Geodeta wbija w trawę paliki oznaczone różową farbą" loading="lazy"></div><h3>Wytyczenia budynków i&nbsp;przyłączy</h3><p>Przenosimy projekt na grunt, żeby ekipa wiedziała, gdzie dokładnie zacząć kopać.</p><a class="lk" href="#kontakt" data-praca="Wytyczenie budynku lub przyłącza">Zapytaj o tyczenie</a></article>
+  <article class="u u4 rv"><div class="f"><img src="img/budowa.webp" srcset="img/budowa-m.webp 760w,img/budowa.webp 1500w" sizes="(max-width:760px) 100vw,56vw" width="1500" height="743" alt="Fundamenty i ściany piwnic dużej budowy we mgle" loading="lazy"></div><h3>Obsługa inwestycji</h3><p>Domy, hale, drogi i osiedla. Jesteśmy na budowie wtedy, gdy trzeba tyczyć, sprawdzić albo pomierzyć kolejny etap.</p><a class="lk" href="#kontakt" data-praca="Obsługa inwestycji">Zapytaj o obsługę budowy</a></article>
+  <article class="u u5 rv"><div class="f"><img src="img/rury.webp" srcset="img/rury-m.webp 760w,img/rury.webp 1000w" sizes="(max-width:760px) 100vw,40vw" width="1000" height="1120" alt="Pomiar odbiornikiem GNSS rur ułożonych w głębokim wykopie" loading="lazy"></div><h3>Inwentaryzacje powykonawcze</h3><p>Mierzymy to, co powstało. Bez tej dokumentacji nie ma odbioru ani formalnego zakończenia budowy.</p><a class="lk" href="#kontakt" data-praca="Inwentaryzacja powykonawcza">Zapytaj o inwentaryzację</a></article>
+  <article class="u6 rv"><svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="g" d="M338 141L335 142L332 142L329 143L326 145L324 146L322 148L321 151L322 153L324 155L327 157L329 158L332 159L336 160L339 161L342 161L346 162L350 162L354 161L357 161L360 159L362 158L364 156L366 153L365 149L364 147L362 145L360 143L357 142L354 141L350 140L346 140L342 140L338 141Z"/><path class="c" d="M348 137L345 137L341 138L338 138L335 139L332 140L329 141L326 142L323 144L321 145L319 147L318 150L318 153L320 156L322 157L325 159L327 160L330 161L333 162L336 163L340 164L343 164L347 165L350 165L354 165L357 165L360 164L363 163L366 161L368 160L370 157L371 155L372 151L371 148L369 145L367 143L365 141L363 140L360 139L357 138L353 137L350 137Z"/><path class="c" d="M349 134L346 134L342 135L339 135L336 136L333 137L330 138L327 139L324 141L322 142L319 144L317 145L315 148L314 151L315 154L317 157L319 159L321 160L324 162L327 163L330 164L333 165L336 166L339 167L342 167L346 168L349 168L353 169L357 168L360 168L363 167L366 166L369 164L371 163L373 160L375 158L376 155L376 152L376 149L375 146L373 143L371 141L369 139L367 138L364 137L361 136L358 135L354 134L351 134Z"/><path class="c" d="M343 132L340 132L337 133L334 134L331 135L328 136L325 138L322 139L320 140L317 142L315 144L313 146L311 148L311 151L311 154L313 157L315 159L317 161L319 162L322 164L325 165L327 166L330 167L333 168L337 169L340 170L343 170L346 171L350 171L354 172L358 171L361 171L365 170L367 169L370 168L373 166L375 164L377 162L378 160L380 157L381 154L381 150L380 147L379 144L377 142L375 140L373 138L370 136L368 135L365 134L362 133L359 132L355 131L351 131L347 131L343 132Z"/><path class="c" d="M344 129L341 129L338 130L335 131L332 132L329 133L326 135L323 136L321 137L318 139L316 140L313 142L311 144L309 146L308 148L307 151L307 154L308 157L310 159L312 161L315 163L317 164L320 166L322 167L325 168L328 169L331 170L334 171L337 172L341 173L344 174L347 174L351 175L355 175L359 174L362 174L366 173L369 172L371 171L374 169L376 167L378 166L380 163L382 161L383 159L384 156L385 152L385 148L384 145L382 142L380 140L379 138L376 136L374 135L371 133L369 132L366 131L363 130L360 129L356 128L352 128L348 128L344 129Z"/><path class="g" d="M347 112L344 112L341 113L338 114L335 115L332 116L329 118L326 119L324 120L321 122L318 123L316 124L313 126L311 127L308 128L305 130L303 131L300 133L298 134L295 136L293 137L291 139L288 141L286 143L285 145L283 148L282 150L281 153L281 157L281 160L282 163L284 166L286 168L288 170L290 172L292 173L295 175L297 176L300 177L303 179L306 180L309 181L312 182L315 183L318 184L321 185L324 186L327 187L330 187L333 188L336 189L340 190L343 190L347 191L350 191L354 191L358 191L362 191L365 191L368 190L372 189L374 188L377 187L380 185L382 184L385 182L387 180L389 179L391 177L393 175L395 173L397 171L399 169L401 166L403 164L404 162L406 159L407 157L409 154L410 152L411 149L412 145L412 141L411 138L409 135L407 133L405 131L403 130L400 128L398 127L395 125L393 124L390 122L388 121L385 120L382 118L379 117L376 116L374 115L371 114L367 113L364 112L361 112L357 112L353 111L349 112Z"/><path class="c" d="M350 109L347 109L343 110L340 111L337 112L334 113L331 114L329 115L326 117L323 118L321 119L318 121L315 122L313 123L310 125L308 126L305 127L302 129L300 130L297 132L295 133L292 135L290 136L288 138L285 140L283 142L281 144L280 146L278 149L277 152L277 155L277 159L277 162L279 165L280 167L282 170L284 172L286 173L288 175L291 177L294 178L296 179L299 181L302 182L305 183L308 184L311 185L314 186L317 187L320 188L323 188L326 189L329 190L333 191L336 192L339 192L343 193L346 193L350 194L353 194L357 194L360 194L364 194L367 193L371 192L374 191L376 190L379 189L382 187L384 186L387 184L389 182L391 180L393 179L395 177L397 175L399 173L401 170L403 168L405 166L406 164L408 162L410 159L412 157L413 155L415 152L416 150L417 147L418 144L418 140L418 137L416 134L414 132L412 131L410 129L407 127L405 126L402 125L399 123L397 122L394 121L391 119L389 118L386 117L383 116L380 114L377 113L374 112L371 111L368 111L365 110L361 109L358 109L354 109L350 109Z"/><path class="c" d="M346 107L343 107L340 108L337 109L334 110L331 112L328 113L326 114L323 115L320 117L318 118L315 120L313 121L310 122L307 124L305 125L302 126L299 128L297 129L294 131L292 132L289 134L287 135L284 137L282 139L280 141L278 143L276 145L275 147L274 150L273 153L272 157L273 161L273 164L275 167L276 169L278 171L280 173L282 175L285 177L287 178L290 180L292 181L295 182L298 183L301 185L304 186L307 187L310 188L313 189L316 189L319 190L322 191L326 192L329 193L332 194L335 194L339 195L342 196L345 196L349 196L353 197L357 197L361 197L365 196L368 196L371 195L374 194L377 193L380 191L382 190L385 188L387 187L390 185L392 183L394 181L396 179L398 177L400 175L402 173L404 171L406 169L408 167L410 165L411 163L413 161L415 159L417 156L419 154L420 152L422 150L424 147L425 144L426 141L426 139L425 135L424 133L422 131L420 129L417 127L415 126L412 125L409 123L406 122L403 121L401 120L398 119L395 117L392 116L389 115L387 114L384 113L381 112L378 111L375 110L372 109L369 108L365 107L362 107L358 106L354 106L350 106L346 107Z"/><path class="c" d="M349 104L346 104L343 105L339 106L336 107L333 108L331 109L328 110L325 112L323 113L320 115L317 116L315 117L312 119L310 120L307 121L304 123L302 124L299 125L296 127L294 128L291 130L289 131L286 133L284 134L281 136L279 138L277 140L275 142L273 144L272 146L270 149L269 152L268 155L268 158L268 161L269 165L270 167L272 170L273 172L275 174L277 176L280 178L282 179L285 181L287 182L290 184L293 185L296 186L299 187L301 188L304 189L308 190L311 191L314 192L317 193L320 193L323 194L326 195L330 196L333 197L336 197L340 198L343 198L347 199L350 199L354 199L358 199L362 199L365 199L369 198L372 197L375 196L378 195L380 194L383 192L385 191L388 189L390 188L392 186L395 184L397 182L399 180L401 178L403 176L405 174L407 172L409 170L411 168L413 166L415 164L417 162L419 160L421 158L423 156L424 154L426 152L428 150L430 147L431 145L432 142L433 139L433 135L432 132L431 130L429 128L427 126L424 124L421 123L418 122L415 121L412 120L409 119L406 118L403 117L400 116L398 115L395 114L392 113L389 112L386 110L383 109L380 108L377 107L374 106L371 106L368 105L364 104L361 104L357 104L353 104L349 104Z"/><path class="c" d="M345 102L342 103L339 103L336 104L333 106L330 107L328 108L325 109L322 111L320 112L317 114L314 115L312 116L309 118L307 119L304 120L301 122L299 123L296 124L293 126L291 127L288 129L286 130L283 132L281 133L278 135L276 137L274 138L272 140L270 143L268 145L267 147L265 150L264 153L264 156L264 160L264 163L265 167L266 169L268 172L270 174L271 176L274 178L276 180L278 181L281 183L283 184L286 185L289 187L292 188L295 189L298 190L301 191L304 192L307 193L310 194L313 195L316 195L319 196L323 197L326 198L329 199L332 199L336 200L339 201L342 201L346 202L350 202L353 202L357 202L360 202L364 202L368 201L371 200L374 199L377 198L380 197L382 196L385 194L387 193L390 191L392 190L394 188L396 186L399 184L401 182L403 180L405 178L407 176L409 174L411 172L413 170L415 168L417 166L419 164L421 163L423 161L425 159L427 157L429 155L431 153L433 151L435 148L436 146L438 143L439 140L439 137L439 133L438 130L437 127L435 125L433 123L431 122L428 120L425 119L422 118L419 117L416 117L413 116L409 115L406 114L403 113L400 112L397 111L394 110L391 109L388 108L385 107L382 106L379 105L376 104L373 103L370 103L366 102L363 101L359 101L355 101L351 101L347 102Z"/><path class="g" d="M348 85L345 85L342 86L338 87L335 88L332 89L330 90L327 91L324 93L321 94L319 95L316 97L314 98L311 100L309 101L306 103L303 104L301 105L298 107L295 108L293 109L290 110L287 112L284 113L281 114L279 115L276 116L273 118L270 119L268 120L265 121L262 123L259 124L257 125L254 126L251 128L249 129L246 131L244 132L241 134L239 136L237 138L235 140L234 142L232 145L231 147L230 151L230 154L229 158L229 162L230 166L230 169L231 173L232 176L233 179L234 182L235 184L237 187L238 189L240 192L242 194L244 196L246 197L249 199L252 200L255 201L258 202L261 202L264 203L268 204L271 204L274 205L278 206L281 207L284 207L287 208L290 209L294 210L297 211L300 212L303 213L306 213L309 214L312 215L316 216L319 217L322 217L325 218L329 219L332 219L336 220L339 220L343 221L347 221L350 221L354 221L358 221L361 221L365 220L368 220L372 219L375 219L378 218L381 217L384 216L387 214L390 213L392 212L395 210L397 209L400 207L402 206L404 204L407 202L409 200L411 198L413 196L415 195L417 193L419 191L421 189L423 187L426 185L428 183L430 182L432 180L435 178L437 176L439 175L442 173L444 171L446 170L448 168L451 166L453 164L455 162L457 160L459 158L460 156L462 153L463 150L464 147L465 144L466 141L466 137L466 134L466 130L466 127L465 123L464 120L464 117L463 114L461 111L460 109L458 106L456 104L454 102L452 100L450 99L447 97L445 96L442 95L438 94L435 94L431 93L428 93L424 93L420 92L417 92L413 91L410 91L406 90L403 90L399 89L396 89L393 88L389 87L386 87L382 86L379 86L375 85L372 85L368 85L364 84L360 84L356 84L352 85L348 85Z"/><path class="c" d="M354 82L351 82L347 83L344 83L340 84L337 85L334 86L331 87L329 88L326 89L323 91L320 92L318 93L315 95L313 96L310 98L308 99L305 100L302 102L300 103L297 105L294 106L292 107L289 108L286 109L283 111L280 112L277 113L275 114L272 115L269 116L266 118L263 119L260 120L258 121L255 122L252 123L249 124L246 126L243 127L241 128L238 129L235 131L233 133L231 134L229 136L227 139L226 141L225 144L224 147L223 151L223 155L223 159L223 163L224 167L224 170L225 173L226 176L227 179L228 182L229 185L230 188L232 191L233 193L235 196L237 198L239 200L241 201L244 203L246 204L250 205L253 206L256 206L260 207L263 207L267 207L271 208L274 209L277 209L281 210L284 211L287 211L290 212L293 213L297 214L300 215L303 216L306 217L309 217L312 218L315 219L319 220L322 221L325 221L329 222L332 222L335 223L339 223L343 224L347 224L350 224L354 224L357 224L361 224L365 223L368 223L372 222L375 221L378 221L381 220L384 219L387 218L390 216L393 215L395 214L398 212L400 211L402 209L405 207L407 206L409 204L411 202L414 200L416 198L418 196L420 194L422 192L424 190L426 189L428 187L430 185L433 183L435 181L437 180L440 178L442 176L444 175L447 173L449 171L451 170L453 168L456 166L458 164L460 162L461 160L463 158L465 155L466 152L467 150L468 146L469 143L469 140L469 136L469 132L469 128L469 125L468 121L467 118L466 115L465 112L464 109L463 107L461 104L460 102L458 100L456 98L453 96L451 95L448 93L445 92L442 91L439 91L435 90L432 90L428 89L424 89L421 89L417 89L413 88L410 88L406 87L403 87L399 86L396 86L392 85L389 84L386 84L382 84L378 83L375 83L371 82L367 82L364 82L360 82L356 82Z"/><path class="c" d="M350 80L347 80L343 81L340 82L337 82L334 83L331 85L328 86L325 87L323 88L320 90L317 91L315 92L312 94L310 95L307 97L305 98L302 99L299 101L297 102L294 103L291 105L288 106L286 107L283 108L280 109L277 110L274 112L271 113L268 114L265 115L262 116L259 117L256 118L253 119L250 120L247 121L244 122L241 122L238 123L235 124L232 125L229 127L227 128L225 130L223 132L221 134L220 137L218 140L218 143L217 147L217 150L217 154L217 158L217 162L217 165L218 169L219 172L220 175L220 178L221 181L222 184L224 187L225 190L226 193L227 195L229 198L230 200L232 203L234 205L236 207L238 208L241 209L245 210L248 210L252 211L256 211L260 211L263 211L267 211L271 212L274 212L278 213L281 213L284 214L288 215L291 216L294 216L297 217L300 218L303 219L307 220L310 221L313 222L316 222L319 223L323 224L326 225L329 225L333 226L336 226L340 227L344 227L347 227L351 227L355 227L358 227L362 226L366 226L369 226L372 225L376 224L379 223L382 222L385 221L388 220L391 219L393 218L396 216L399 215L401 214L403 212L406 210L408 209L410 207L412 205L415 203L417 201L419 199L421 197L423 195L425 193L427 192L429 190L431 188L434 186L436 184L438 183L440 181L443 179L445 178L447 176L450 174L452 173L455 171L457 169L459 168L461 166L463 164L465 161L467 159L468 157L469 154L470 151L471 148L472 144L472 141L473 137L473 133L472 129L472 125L472 122L471 119L470 115L469 112L468 109L467 107L465 104L464 102L462 99L460 97L458 95L456 93L454 92L451 90L448 89L445 88L442 87L439 87L435 86L431 86L428 86L424 86L420 86L416 85L413 85L409 84L406 84L402 84L398 83L395 83L391 82L388 82L384 81L381 81L377 80L373 80L370 80L366 80L362 80L358 80L354 80L350 80Z"/><path class="c" d="M348 78L345 78L341 79L338 80L335 81L332 82L329 83L326 84L324 85L321 87L318 88L316 89L313 91L311 92L308 94L305 95L303 96L300 98L298 99L295 100L292 102L289 103L286 104L284 105L281 106L278 107L275 108L272 109L269 110L266 111L263 112L260 113L257 114L253 115L250 116L247 116L243 117L240 117L236 118L233 118L230 119L227 120L224 121L221 123L219 124L217 126L215 129L214 131L213 134L212 137L211 140L210 144L210 148L210 151L210 155L210 159L210 162L211 166L211 169L212 172L213 175L214 178L215 181L216 184L217 187L218 190L219 193L221 196L222 199L223 201L225 204L226 206L228 209L230 211L232 213L234 214L237 215L241 216L244 216L248 216L251 216L255 216L259 215L263 215L267 215L271 215L275 216L278 216L282 217L285 217L288 218L292 219L295 220L298 221L301 222L304 222L307 223L310 224L313 225L317 226L320 227L323 227L326 228L330 229L333 229L337 230L341 230L344 230L348 230L352 230L355 230L359 230L363 229L366 229L370 228L373 228L376 227L380 226L383 225L386 224L389 223L391 222L394 221L397 219L399 218L402 216L404 215L407 213L409 212L411 210L413 208L416 206L418 204L420 202L422 200L424 198L426 196L428 195L430 193L432 191L434 189L437 187L439 185L441 184L444 182L446 180L448 179L451 177L453 176L456 174L458 172L460 171L462 169L465 167L467 165L468 163L470 161L472 158L473 155L474 152L475 149L475 146L476 142L476 138L476 135L476 132L476 128L475 124L475 121L474 118L473 114L472 111L471 108L470 106L469 103L467 100L466 98L464 95L462 93L460 91L458 90L455 88L453 87L450 86L447 85L444 84L440 83L436 83L433 83L429 83L425 83L421 82L417 82L414 82L410 82L406 81L403 81L399 80L396 80L392 79L389 79L385 79L381 78L378 78L374 78L370 77L366 77L362 77L358 77L354 77L350 78Z"/><path class="c" d="M355 75L352 75L348 75L345 76L341 77L338 77L335 78L332 79L329 80L326 82L323 83L321 84L318 85L315 87L313 88L310 90L308 91L305 92L302 94L300 95L297 97L294 98L292 99L289 100L286 101L283 103L280 104L277 105L274 106L271 107L268 108L265 108L262 109L258 110L255 111L252 111L248 112L245 112L241 112L237 112L233 113L229 113L226 113L223 114L220 115L217 117L215 118L213 120L211 123L209 125L208 128L207 130L206 133L205 137L204 140L204 143L203 147L203 151L203 154L203 158L203 161L203 165L204 168L205 172L206 175L207 178L208 181L209 183L210 186L211 189L213 192L214 195L215 198L216 200L217 203L219 206L220 209L221 211L223 213L225 216L227 217L229 219L232 220L235 221L239 222L243 222L247 221L250 221L254 220L257 220L261 219L265 219L268 219L271 219L275 219L279 220L282 220L286 221L289 222L292 222L295 223L298 224L302 225L305 226L308 227L311 228L314 228L317 229L320 230L324 231L327 231L331 232L334 232L338 233L341 233L345 233L349 233L353 233L356 233L360 233L364 232L367 232L370 231L374 230L377 230L380 229L383 228L386 227L389 226L392 225L395 223L398 222L400 221L403 219L405 218L408 216L410 214L412 213L414 211L417 209L419 207L421 205L423 203L425 202L427 200L429 198L431 196L433 194L435 192L438 190L440 188L442 187L445 185L447 183L449 182L452 180L454 179L457 177L459 176L462 174L464 172L466 171L468 169L470 167L472 165L474 162L475 160L476 157L477 154L478 151L479 147L479 144L479 140L479 136L479 132L479 129L479 125L478 122L477 118L477 115L476 112L475 109L474 106L473 103L471 100L470 98L468 95L467 93L465 91L463 89L461 87L458 85L456 84L453 82L450 82L447 81L443 80L440 80L436 80L432 80L428 80L424 79L420 79L416 79L413 79L409 78L405 78L402 78L398 77L395 77L391 77L387 76L384 76L380 76L376 75L372 75L369 75L365 75L361 75L357 75Z"/><path class="g" d="M446 59L443 59L439 60L436 60L432 61L428 61L425 61L421 62L417 62L413 62L409 62L405 62L401 62L397 61L393 61L390 61L386 61L382 61L378 60L374 60L371 60L367 60L363 60L359 60L355 60L351 60L348 60L344 61L341 61L337 62L334 62L331 63L327 64L324 65L321 66L318 67L316 68L313 69L310 70L307 72L304 73L302 74L299 75L296 77L293 78L290 79L287 80L284 81L281 82L278 82L275 83L271 84L267 84L264 84L260 84L257 84L253 84L249 83L246 83L242 82L239 82L235 81L231 81L228 81L224 81L220 81L217 81L213 82L210 83L207 84L204 85L202 86L199 88L197 90L195 92L193 94L191 96L189 98L188 100L186 103L184 105L183 107L182 110L180 113L179 115L177 118L176 120L175 123L173 126L172 128L170 131L169 133L167 136L166 138L164 141L163 143L161 145L159 148L158 150L156 152L154 155L153 157L152 160L150 163L149 166L149 169L149 173L149 177L150 180L151 183L152 186L153 188L155 190L157 192L159 194L162 196L164 197L166 199L169 201L171 202L174 204L176 206L178 207L180 209L182 211L184 213L186 215L188 217L190 220L192 222L193 224L195 226L197 229L199 231L201 233L203 235L205 237L207 239L209 240L212 242L214 243L217 245L220 246L223 247L226 248L229 249L233 249L237 249L241 249L245 248L248 247L251 247L254 246L258 245L261 244L264 243L267 243L271 242L275 242L279 242L283 242L287 243L290 243L293 244L297 245L300 246L303 247L306 247L309 248L312 249L316 250L319 251L322 251L325 252L329 253L333 253L336 253L340 253L344 253L348 253L351 253L355 252L358 252L362 251L365 251L368 250L372 249L375 248L378 248L381 247L384 246L388 245L391 244L394 243L397 242L399 241L402 240L405 239L408 237L410 236L413 235L416 233L418 232L421 230L423 229L425 227L428 225L430 224L432 222L435 220L437 218L439 217L441 215L443 213L446 211L448 209L450 208L452 206L455 204L457 203L460 201L462 200L465 199L468 198L471 196L474 195L477 194L480 193L482 192L485 190L487 189L490 187L492 185L494 183L496 181L498 179L499 177L501 174L502 172L503 169L505 166L506 163L506 160L507 157L507 153L508 149L507 145L507 142L506 138L505 135L505 132L504 129L503 126L502 122L501 119L500 116L499 113L498 110L497 107L497 104L496 101L495 98L494 95L493 92L492 89L491 86L489 83L488 80L487 78L485 75L483 73L482 71L480 69L478 67L475 65L473 63L470 62L468 61L465 60L461 59L458 59L454 59L450 59L446 59Z"/><path class="c" d="M448 56L445 56L441 57L438 57L434 58L431 58L427 59L424 59L420 59L416 60L412 60L408 60L404 60L400 59L396 59L392 59L389 59L385 59L381 58L377 58L374 58L370 58L366 58L362 58L358 58L354 58L350 58L347 58L343 58L339 59L336 60L333 60L329 61L326 62L323 63L320 64L317 65L314 66L311 67L309 68L306 69L303 70L300 72L297 73L294 74L292 75L289 76L285 77L282 78L279 79L276 79L272 80L269 80L265 80L261 80L257 80L254 80L250 80L246 79L243 79L239 78L235 78L232 78L228 78L224 78L220 78L216 78L213 79L210 79L207 80L204 81L201 83L199 84L196 86L194 88L192 89L190 91L188 94L186 96L185 98L183 101L181 103L180 105L178 108L177 110L175 113L174 116L173 118L171 121L170 123L168 126L167 128L165 131L164 133L162 135L160 138L158 140L157 142L155 144L153 147L152 149L150 151L148 154L147 156L145 159L144 162L143 165L143 168L143 172L143 176L143 179L144 183L145 185L146 188L148 190L150 193L152 195L154 197L156 198L159 200L161 202L163 203L166 205L168 206L171 208L173 209L176 211L178 213L180 215L182 217L184 219L186 221L188 223L189 225L191 227L193 229L195 232L197 234L199 236L201 238L203 239L205 241L208 243L210 244L213 246L215 247L218 248L221 249L224 250L227 251L231 252L235 252L239 252L243 251L246 251L250 250L253 249L256 248L259 248L262 247L266 246L269 246L273 245L277 245L281 245L285 246L288 246L292 247L295 247L298 248L301 249L305 250L308 251L311 252L314 252L317 253L321 254L324 255L327 255L331 256L335 256L338 256L342 256L345 256L349 256L353 255L356 255L360 254L363 254L366 253L370 252L373 251L376 251L379 250L382 249L386 248L389 247L392 246L395 245L398 244L401 243L403 242L406 241L409 239L412 238L414 237L417 235L419 234L422 232L424 231L427 229L429 228L432 226L434 224L436 223L438 221L441 219L443 217L445 216L447 214L450 212L452 210L454 209L457 207L459 206L462 205L465 203L468 202L470 201L473 200L476 199L479 198L482 197L485 195L487 194L490 192L492 191L494 189L496 187L498 185L500 183L502 180L503 178L505 175L506 173L507 170L509 167L510 164L511 161L511 158L512 154L512 150L512 148L512 144L511 140L510 137L509 134L509 131L508 128L507 125L506 122L505 119L504 116L503 113L502 110L501 107L500 104L499 101L498 98L497 94L496 91L495 89L494 86L493 83L492 80L490 77L489 75L487 72L485 70L484 68L482 66L480 64L477 62L475 61L472 59L470 58L467 57L463 56L460 56L456 56L452 56L448 56Z"/><path class="c" d="M450 53L447 53L443 54L440 55L437 55L433 56L430 56L426 57L423 57L419 57L415 58L411 58L407 58L403 58L399 57L395 57L391 57L388 57L384 57L380 56L376 56L373 56L369 56L365 55L361 55L357 55L353 55L349 56L345 56L342 56L338 57L335 57L332 58L328 59L325 60L322 61L319 61L316 62L313 64L310 65L307 66L304 67L301 68L299 69L296 70L293 71L290 72L287 73L283 74L280 75L277 75L273 76L270 76L266 76L262 77L258 76L254 76L250 76L247 76L243 76L239 75L236 75L232 75L228 75L224 75L220 75L216 75L213 75L210 76L206 77L203 78L201 79L198 80L195 82L193 84L191 85L189 87L187 89L185 92L183 94L182 96L180 98L178 101L177 103L175 106L174 108L172 111L171 113L169 116L168 118L166 121L165 123L163 126L162 128L160 130L158 133L156 135L155 137L153 139L151 141L149 144L147 146L146 148L144 150L142 153L141 155L140 158L138 161L138 164L137 168L137 171L137 175L137 178L138 182L139 185L140 187L141 190L143 193L145 195L147 197L149 199L151 201L153 202L156 204L158 205L161 207L163 208L166 210L168 211L171 213L173 214L175 216L178 218L180 220L182 222L184 224L186 226L187 228L189 230L191 232L193 234L195 236L197 238L199 240L202 242L204 244L206 245L209 247L211 248L214 249L217 251L220 252L223 253L226 254L229 254L233 255L237 255L241 254L244 254L248 253L251 253L254 252L258 251L261 250L264 250L267 249L271 248L275 248L279 248L283 248L287 249L290 249L294 250L297 251L300 251L303 252L306 253L309 254L313 255L316 256L319 256L322 257L326 258L329 258L333 258L337 259L341 259L345 259L349 258L352 258L356 257L359 257L363 256L366 255L369 255L372 254L376 253L379 252L382 252L385 251L388 250L391 249L394 248L397 247L400 246L403 245L406 243L409 242L411 241L414 240L417 238L419 237L422 235L424 234L427 232L429 231L432 229L434 228L436 226L439 224L441 223L444 221L446 219L448 218L450 216L453 214L455 213L458 211L460 210L463 209L466 207L469 206L472 205L475 204L478 203L481 202L484 201L486 200L489 198L491 197L494 195L496 193L498 191L500 189L502 187L503 185L505 183L507 180L508 178L509 175L511 172L512 170L513 167L514 164L515 161L516 157L516 154L517 150L516 146L516 143L515 139L514 136L513 133L512 130L511 127L510 124L509 121L508 118L507 115L506 112L505 109L504 106L503 103L502 100L501 97L500 94L499 91L498 88L497 85L496 82L495 80L494 77L492 74L491 72L489 69L487 67L486 65L484 63L481 61L479 59L477 58L474 56L471 55L468 54L465 53L462 53L458 53L454 53L450 53Z"/><path class="c" d="M452 50L449 50L446 51L442 52L439 52L435 53L432 54L429 54L425 55L422 55L418 55L414 56L410 56L406 56L402 56L398 55L394 55L390 55L387 55L383 55L379 54L376 54L372 54L368 54L364 53L360 53L356 53L352 53L348 54L344 54L341 54L337 55L334 55L330 56L327 57L324 57L321 58L318 59L315 60L312 61L309 62L306 63L303 64L300 65L297 66L294 67L291 68L288 69L285 70L281 71L278 71L275 72L271 72L267 73L263 73L259 73L255 73L251 73L247 73L243 72L239 72L235 72L232 72L228 72L224 72L220 72L217 72L213 73L210 73L206 74L203 75L200 76L197 77L195 78L192 80L190 82L188 84L186 86L184 88L182 90L180 92L179 94L177 97L175 99L174 101L172 104L171 106L169 109L168 111L166 114L165 116L163 118L161 121L160 123L158 126L156 128L155 130L153 132L151 134L149 136L147 139L145 141L143 143L141 145L140 147L138 149L136 152L135 154L134 157L133 160L132 163L131 167L131 171L132 175L132 178L133 182L134 185L135 188L136 191L137 193L139 196L141 198L143 200L145 202L147 203L149 205L152 207L154 208L157 209L160 211L162 212L165 214L167 215L170 217L172 219L174 220L176 222L178 224L181 226L183 228L185 230L186 232L188 234L190 236L193 238L195 240L197 242L199 243L201 245L204 247L206 248L209 250L211 251L214 252L217 254L220 255L223 256L226 256L230 257L233 257L237 257L241 257L244 257L248 256L251 255L254 255L257 254L261 253L264 252L267 252L271 251L275 251L278 251L281 251L285 251L289 252L292 252L295 253L299 254L302 255L305 256L308 256L311 257L314 258L318 259L321 259L324 260L328 261L331 261L335 261L339 261L343 261L347 261L350 261L354 260L357 260L361 259L364 258L367 258L370 257L374 256L377 255L380 254L383 254L386 253L389 252L392 251L395 250L398 249L401 248L404 247L407 246L410 244L412 243L415 242L418 240L420 239L423 237L426 236L428 235L431 233L433 232L436 230L438 228L440 227L443 225L445 224L448 222L450 221L453 219L455 218L458 216L460 215L463 213L466 212L469 211L472 210L475 209L478 208L481 207L484 206L487 205L489 204L492 202L494 201L496 199L499 197L501 195L502 193L504 191L506 188L508 186L509 184L511 181L512 179L513 176L515 173L516 170L517 168L518 165L519 162L520 159L521 155L521 152L521 148L521 145L520 141L519 138L518 135L517 132L516 129L515 126L514 124L513 121L512 118L511 115L509 112L508 109L507 106L506 103L505 100L504 97L503 94L502 91L501 88L500 85L499 82L498 79L497 77L496 74L494 71L493 69L491 67L489 64L487 62L485 60L483 58L481 57L478 55L476 54L473 52L470 51L467 50L464 50L460 50L456 50L452 50Z"/><path class="c" d="M454 47L451 47L448 48L444 49L441 49L438 50L434 51L431 51L428 52L424 53L421 53L417 53L413 54L409 54L405 54L401 54L397 53L393 53L389 53L386 53L382 52L378 52L375 52L371 52L367 51L363 51L359 51L355 51L351 51L347 51L343 52L340 52L336 53L333 53L329 54L326 55L323 55L320 56L317 57L313 58L310 59L307 60L304 61L301 62L298 63L295 64L292 65L289 66L286 66L283 67L279 68L276 68L272 69L269 69L265 69L261 69L257 70L253 70L249 70L245 70L241 69L237 69L233 69L229 69L225 69L221 69L217 69L213 70L210 70L206 71L203 72L200 73L197 74L195 75L192 76L190 78L187 80L185 82L183 84L181 86L179 88L178 90L176 92L174 95L173 97L171 99L169 102L168 104L166 107L165 109L163 111L161 114L160 116L158 119L156 121L155 123L153 125L151 127L149 130L147 132L145 134L143 136L141 138L139 140L137 142L135 144L133 146L132 148L130 151L129 153L128 156L127 159L126 163L126 166L126 170L126 173L127 177L127 180L128 183L129 186L130 189L131 192L133 195L134 197L136 199L138 201L140 203L142 205L145 207L147 208L150 210L152 211L155 213L157 214L160 216L162 217L165 219L167 220L170 222L172 223L174 225L176 227L179 229L181 231L183 233L185 235L187 237L189 239L191 240L193 242L195 244L198 246L200 247L203 249L205 250L208 252L210 253L213 255L216 256L219 257L222 258L225 259L228 259L232 260L236 260L240 260L244 259L247 259L251 258L254 257L257 257L260 256L264 255L267 255L271 254L274 254L278 254L282 254L285 254L289 255L292 255L296 256L299 257L302 258L305 258L308 259L311 260L315 261L318 262L321 262L325 263L328 263L332 264L336 264L339 264L342 264L346 264L350 263L353 263L357 262L360 262L363 261L367 260L370 259L373 259L376 258L379 257L383 256L386 255L389 254L392 253L395 253L398 252L401 250L404 249L407 248L409 247L412 246L415 244L418 243L420 242L423 240L425 239L428 238L431 236L433 235L436 233L438 232L441 230L443 229L446 227L448 226L451 224L453 223L456 222L459 220L461 219L464 218L467 217L470 216L473 215L477 214L480 213L483 212L486 211L489 210L491 209L494 207L496 206L498 204L500 202L502 200L504 198L506 196L508 193L509 191L511 188L512 186L514 183L515 181L517 178L518 176L519 173L521 170L522 167L523 164L524 161L525 158L525 155L526 151L526 147L525 143L525 140L524 137L523 134L521 131L520 128L519 126L518 123L516 120L515 117L514 114L513 112L512 109L511 106L510 103L509 100L508 97L507 94L506 91L505 88L504 85L503 82L501 79L500 76L499 74L498 71L496 68L494 66L493 64L491 62L489 60L487 58L485 56L482 54L480 52L477 51L475 50L472 49L469 48L465 47L462 47L458 47L454 47Z"/><path class="g" d="M461 27L458 28L455 28L452 29L449 31L446 32L443 33L441 34L438 35L435 36L432 37L429 38L426 39L422 40L419 41L416 41L412 41L408 42L404 42L400 41L396 41L393 41L389 40L385 40L382 40L378 39L375 39L371 38L368 38L364 37L360 37L357 37L353 37L350 37L346 37L342 37L338 38L335 38L331 39L328 39L324 40L321 40L317 41L314 41L310 42L307 42L304 43L300 44L297 44L293 45L290 45L286 46L283 46L279 47L276 47L272 48L269 48L265 49L262 49L259 50L255 51L252 51L248 52L245 52L241 53L238 53L234 54L231 54L227 54L223 55L219 55L215 55L212 55L208 55L204 55L200 56L197 56L193 57L190 57L187 58L184 59L181 60L178 61L175 63L173 65L171 66L169 68L167 70L165 72L163 74L161 76L159 78L157 81L155 83L153 85L152 87L150 89L148 91L146 94L144 96L142 98L140 100L138 102L136 104L134 106L132 107L130 109L127 111L125 112L122 114L120 115L117 117L114 118L111 119L108 120L105 121L102 122L99 123L96 124L93 125L90 126L87 127L84 128L82 129L79 131L77 132L74 134L73 136L71 138L70 141L69 145L69 148L69 151L70 155L71 158L72 161L73 163L75 166L77 168L79 170L81 172L83 174L85 176L87 178L89 180L90 182L92 184L94 187L95 189L97 192L98 194L100 197L101 199L103 202L104 204L106 207L108 209L109 211L111 213L113 215L115 217L118 219L120 221L122 222L125 224L127 225L130 227L133 228L135 229L138 231L141 232L143 233L146 235L148 236L151 237L154 239L156 240L159 242L161 243L164 245L166 246L168 248L171 250L173 251L176 253L179 254L181 255L184 257L186 258L189 259L192 261L194 262L197 263L200 265L203 266L205 267L208 268L211 270L214 271L217 272L220 273L223 274L226 275L229 275L233 276L237 276L241 276L245 276L249 275L252 275L256 274L259 273L262 273L266 272L270 272L273 272L277 272L281 272L284 272L288 273L291 273L295 274L298 275L301 275L304 276L307 277L311 278L314 279L317 279L321 280L324 280L328 281L331 281L335 281L339 281L343 281L346 281L350 280L353 280L357 279L360 278L363 277L366 277L369 276L372 275L375 274L378 273L381 272L385 271L388 270L391 269L394 269L397 268L400 267L403 266L407 265L410 264L412 263L415 262L418 261L421 259L424 258L426 257L429 256L432 254L435 253L437 252L440 251L443 250L446 249L449 248L452 247L456 246L459 246L463 245L466 245L470 245L474 244L478 244L481 244L485 243L488 243L492 242L495 242L498 241L501 240L505 239L507 238L510 237L513 236L516 234L518 233L521 231L523 230L526 228L528 226L530 225L532 223L534 221L536 219L538 216L539 214L541 211L542 209L543 206L544 203L545 199L546 196L547 193L547 190L548 187L549 184L550 181L551 178L552 175L553 172L554 169L555 166L556 163L557 159L557 156L558 152L557 148L557 144L556 141L555 138L554 135L553 132L552 130L550 127L549 125L547 123L545 120L544 118L542 116L540 113L538 111L537 109L535 106L534 104L532 101L531 99L529 96L528 93L527 91L526 88L525 85L524 82L523 79L521 76L520 73L519 70L518 68L517 65L515 62L514 60L512 57L510 55L509 53L507 51L505 49L503 47L501 45L499 43L496 41L494 39L492 38L489 36L487 35L484 33L482 32L479 30L476 29L473 28L470 27L467 27L463 27Z"/><path class="c" d="M445 0L443 2L441 4L439 5L437 7L434 9L432 10L429 12L427 13L424 15L421 16L418 17L415 17L411 18L407 18L403 18L399 17L396 16L393 16L390 15L387 14L384 13L381 12L377 11L374 10L371 10L367 9L363 9L360 9L356 9L353 9L349 9L345 10L342 10L338 11L335 11L331 12L328 12L324 13L321 13L317 14L314 14L310 15L307 15L303 15L299 16L295 16L292 16L288 16L284 16L280 16L276 16L272 17L268 17L265 17L262 18L258 19L255 20L252 21L250 22L247 23L244 24L241 26L238 27L235 28L233 29L229 30L226 31L223 31L219 32L216 32L212 33L208 33L204 32L200 32L197 32L193 31L190 31L186 30L183 30L179 29L175 29L171 29L167 29L163 29L159 30L156 30L153 31L150 32L147 33L144 34L141 35L138 36L135 37L132 38L129 39L126 40L122 41L119 41L115 42L112 42L108 43L105 43L101 44L98 44L94 45L91 46L88 47L85 48L83 49L80 51L78 52L75 54L73 55L71 57L68 59L66 61L64 63L62 65L60 67L58 69L56 71L54 73L52 74L50 76L47 78L45 79L42 81L39 82L37 83L34 84L31 86L28 87L26 88L23 89L20 91L17 92L15 93L12 95L10 96L7 98L5 99L3 101L1 103M639 131L638 128L637 125L636 122L635 119L634 116L633 113L632 110L631 107L630 104L629 101L628 98L627 95L625 92L624 89L623 87L621 84L619 82L617 80L615 78L613 76L611 74L609 73L606 71L604 70L601 69L598 67L595 66L592 65L589 64L586 63L584 62L581 61L578 60L575 58L573 57L570 55L568 53L566 52L564 50L562 48L560 46L558 44L556 42L553 40L551 38L549 36L547 35L544 33L542 31L540 30L537 28L535 27L532 26L529 24L527 23L524 21L522 20L519 19L516 17L514 16L511 14L509 13L507 11L504 9L502 8L499 6L497 4L495 3L492 1M0 148L1 151L2 154L3 157L4 161L4 165L4 169L3 173L3 176L2 179L1 183L1 187L1 191L2 195L3 198L4 201L5 203L7 206L8 208L10 210L12 213L14 215L16 217L18 219L20 220L22 222L24 224L26 226L29 228L31 230L33 232L35 233L37 235L39 237L42 239L44 241L46 242L49 244L51 246L53 247L56 249L58 250L61 252L63 253L66 255L69 256L71 257L74 259L76 260L79 262L81 263L84 264L87 266L89 267L92 269L94 270L97 271L100 273L103 274L105 275L108 276L112 277L115 278L118 278L122 278L126 279L130 279L134 279L137 279L141 279L145 280L149 280L152 280L156 281L160 281L163 281L167 282L170 283L173 283L176 284L180 285L183 286L186 287L188 288L191 289L194 291L197 292L199 293L202 295L204 296L207 298L209 299M402 299L405 299L409 298L412 298L416 297L419 297L423 296L426 295L429 294L432 293L434 292L437 291L440 289L442 288L445 287L448 285L450 284L453 283L456 281L459 280L462 279L465 279L468 278L472 277L475 277L479 276L482 276L486 276L490 275L493 275L497 275L501 274L504 274L508 273L511 273L514 272L518 271L521 271L524 270L527 269L531 268L534 267L537 266L540 265L543 264L546 263L549 262L551 261L554 260L557 258L559 257L562 255L564 253L566 252L568 250L570 248L572 246L574 244L576 242L578 239L580 237L581 235L583 233L585 230L587 228L588 226L590 223L591 221L593 219L595 216L596 214L598 211L600 209L601 207L603 204L604 202L606 200L608 197L609 195L611 193L613 190L615 188L616 186L618 184L620 182L622 179L624 177L626 175L628 173L630 171L632 169L634 167L635 165L637 163L639 160"/><path class="c" d="M95 0L92 1L89 3L87 4L84 6L81 7L79 8L76 10L73 11L71 12L68 13L65 14L62 16L59 17L56 18L53 18L50 19L47 20L43 21L40 22L37 23L34 24L31 25L28 26L25 27L23 28L20 30L18 31L15 33L13 35L11 36L9 38L7 40L4 42L2 44L0 46M228 0L225 2L222 3L219 4L216 5L213 6L209 6L205 6L201 5L198 5L195 4L192 3L189 2L186 0M639 26L636 25L633 24L630 23L627 22L624 21L621 20L618 19L615 18L612 17L610 16L607 15L604 13L601 12L599 11L596 9L594 8L592 6L589 4L587 3L584 1M0 281L2 283L4 285L7 287L9 289L11 290L14 292L16 293L19 295L22 296L25 297L28 298L31 298L35 298L39 299L43 298L47 298L51 298L55 299M591 299L593 297L595 296L597 294L599 292L601 290L603 287L605 285L606 282L607 280L609 277L610 274L611 271L612 268L613 265L613 262L614 259L615 256L616 253L617 250L618 247L619 244L621 241L622 238L623 236L625 233L626 231L628 228L629 226L631 224L633 222L635 220L637 218L639 216"/></svg><div><h3>Obsługa kopalni</h3><p>Pomiary wyrobisk, monitoring przemieszczeń i deformacji terenu, pełna dokumentacja.</p><a class="lk" href="#kontakt" data-praca="Obsługa kopalni">Zapytaj o kopalnię</a></div></article>
+ </div>
+</div></section>
+
+<section class="lun" id="dokladnosc">
+ <picture><source media="(max-width:760px)" srcset="img/ksiezyc-m.webp"><img src="img/ksiezyc.webp" width="1920" height="1440" alt="Księżyc widziany przez lunetę instrumentu, w środku krzyż celowniczy" loading="lazy"></picture>
+ <div class="w"><div class="t"><h2 class="rv">Celujemy dokładnie.</h2>
+ <p>Księżyc w krzyżu lunety. Na co dzień celujemy bliżej: w znak graniczny, narożnik domu, oś przyłącza.</p></div></div>
+</section>
+
+<section class="fir" id="firma"><div class="w"><div class="g">
+ <div class="n"><h2 class="rv">W Białych Błotach od 1988 roku</h2>
+  <p>Firma powstała w 1988 roku i do dziś działa pod tym samym adresem.</p>
+  <p>W 2017 roku, gdy jej współwłaściciele przeszli na emeryturę, wieloletni pracownicy założyli nową spółkę. Część zespołu została, a jeden z dawnych współwłaścicieli nadal z nami pracuje.</p>
+  <p>Geoplan prowadzą Tomasz Kowalewski i&nbsp;Piotr Ćwikliński.</p></div>
+ <div class="auto"><img src="img/auto.webp" srcset="img/auto-m.webp 760w,img/auto.webp 1700w" sizes="(max-width:900px) 100vw,60vw" width="1700" height="1046" alt="Biały samochód z napisem Usługi Geodezyjne Geoplan na zaśnieżonym polu" loading="lazy"></div>
+ <div class="ter"><h3>W trzcinach, w lesie, na zalanym polu i nad wodą</h3>
+  <div class="pas"><div><img src="img/trzciny.webp" srcset="img/trzciny-m.webp 760w,img/trzciny.webp 1400w" sizes="(max-width:900px) 100vw,54vw" width="1400" height="987" alt="Geodeta w koszulce Geoplan przedziera się z odbiornikiem przez trzciny" loading="lazy"></div><div><img src="img/las.webp" srcset="img/las-m.webp 760w,img/las.webp 864w" sizes="(max-width:900px) 40vw,17vw" width="864" height="1141" alt="Pomiar GNSS w lesie po zmroku" loading="lazy"></div><div><img src="img/slup.webp" srcset="img/slup-m.webp 760w,img/slup.webp 1700w" sizes="(max-width:900px) 100vw,60vw" width="1700" height="956" alt="Pomiar przy słupie wysokiego napięcia na zalanym polu" loading="lazy"></div><div><img src="img/jezioro.webp" srcset="img/jezioro-m.webp 760w,img/jezioro.webp 1500w" sizes="(max-width:900px) 100vw,60vw" width="1500" height="823" alt="Geodeta z odbiornikiem na brzegu jeziora jesienią" loading="lazy"></div></div>
+ </div>
+</div></div></section>
+
+<section class="opi" id="opinie"><div class="w"><h2 class="skok">Opinie klientów</h2><div class="g">
+ <blockquote class="d"><p>„Z pełnym przekonaniem polecam. Profesjonalne podejście, terminowość i świetny kontakt od początku do końca zlecenia. Wszystko zostało wykonane bardzo dokładnie, a wszelkie formalności geodezyjne wytłumaczone w sposób jasny i zrozumiały”.</p><footer>Dawid Cichański</footer></blockquote>
+ <div class="oc"><b>4,9</b><span>średnia z 20 opinii w&nbsp;Google</span><a href="https://search.google.com/local/reviews?placeid=ChIJKbBks78SA0cRpQTh6FVdEcw" target="_blank" rel="noopener noreferrer">Przeczytaj wszystkie</a></div>
+ <blockquote class="m"><p>„Polecam! Świetna obsługa, szybka realizacja i pełen profesjonalizm przy przygotowaniu map. Wszystko załatwione sprawnie i bez problemów”.</p><footer>Mateusz Polański</footer></blockquote>
+ <blockquote class="m"><p>„Usługa wykonana szybko i rzetelnie, miła współpraca, polecam!”</p><footer>Arkadiusz</footer></blockquote>
+</div></div></section>
+
+<section class="pyt" id="pytania"><div class="w"><div class="g">
+ <div class="st"><h2 class="rv">Zanim Państwo zadzwonią</h2><p>Jeśli odpowiedzi tu nie ma, najszybciej będzie przez telefon: <a class="lk tel" href="tel:+48530008808">530 008 808</a>, od poniedziałku do piątku, 8:00–16:00.</p></div>
+ <div>
+  <details open><summary>Od czego zależy koszt?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Od rodzaju prac, wielkości i warunków terenu, stopnia skomplikowania, potrzebnej dokumentacji i formalności. Każde zlecenie wyceniamy osobno.</p></details>
+  <details><summary>Ile to trwa?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>To zależy od rodzaju prac. Proste tyczenie trwa krócej niż mapa, podział czy rozgraniczenie, bo te oprócz pomiaru wymagają dokumentacji i procedur w urzędzie.</p></details>
+  <details><summary>Na jakim terenie pracuje Geoplan?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Najczęściej w Bydgoszczy oraz w powiatach bydgoskim, nakielskim i żnińskim. Przyjmujemy też zlecenia z całego województwa kujawsko-pomorskiego i z innych regionów.</p></details>
+  <details><summary>Co przygotować przed telefonem?<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>Miejscowość i rodzaj prac. Jeśli mają Państwo pod ręką numer działki, termin albo etap budowy, też się przydadzą.</p></details>
+ </div>
+</div></div></section>
+
+<section class="kon" id="kontakt"><div class="w">
+ <div class="g">
+  <div class="t"><h2 class="rv">Wystarczy miejscowość i&nbsp;rodzaj prac</h2>
+   <p>Na tej podstawie powiemy, co będzie potrzebne, i przygotujemy wycenę. Prosimy też o numer telefonu, żebyśmy mieli jak odpowiedzieć.</p>
+   <div class="nry"><a class="tel" href="tel:+48530008808">530 008 808</a><a class="tel" href="tel:+48523494068">52 349 40 68</a></div>
+   <dl class="dane"><dt>E-mail</dt><dd><a href="mailto:geoplan@geoplan.pl">geoplan@geoplan.pl</a></dd><dt>Biuro</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Geoplan+Betonowa+1+Bia%C5%82e+B%C5%82ota" target="_blank" rel="noopener noreferrer">ul. Betonowa 1, 86-005 Białe Błota</a></dd><dt>Godziny</dt><dd>poniedziałek–piątek, 8:00–16:00</dd></dl>
+  </div>
+  <form novalidate action="mailto:geoplan@geoplan.pl" method="post" enctype="text/plain">
+   <h3>Zapytanie o wycenę</h3>
+   <label class="p">Rodzaj prac<select name="Rodzaj prac" required aria-describedby="b-rodzaj"><option value="">Proszę wybrać</option><option>Mapa do celów projektowych</option><option>Wytyczenie budynku lub przyłącza</option><option>Inwentaryzacja powykonawcza</option><option>Podział działki</option><option>Wznowienie lub rozgraniczenie granic</option><option>Obsługa inwestycji</option><option>Obsługa kopalni</option><option>Inne albo jeszcze nie wiem</option></select><small class="blad" id="b-rodzaj"></small></label>
+   <label>Miejscowość<input name="Miejscowość" autocomplete="address-level2" required aria-describedby="b-miejsc"><small class="blad" id="b-miejsc"></small></label>
+   <label><b style="font-weight:600">Numer działki <span>(jeśli znany)</span></b><input name="Numer działki"></label>
+   <label>Imię<input name="Imię" autocomplete="given-name"></label>
+   <label>Telefon<input name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="b-tel"><small class="blad" id="b-tel"></small></label>
+   <label class="p"><b style="font-weight:600">Uwagi <span>(np. termin, etap budowy)</span></b><textarea name="Uwagi"></textarea></label>
+   <div class="stopka"><button class="btn" type="submit">Przygotuj wiadomość<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button><p>Otworzy się Państwa program pocztowy z gotowym zapytaniem.</p></div>
+   <div class="gotowe" role="status" hidden><p>Wiadomość powinna już czekać w programie pocztowym. Jeśli nic się nie otworzyło, proszę skopiować treść i wysłać ją na geoplan@geoplan.pl albo zadzwonić.</p><button type="button" class="lk">Skopiuj treść</button></div>
+  </form>
+ </div>
+ <div class="siec"><div class="o"><h3 style="font-size:clamp(1.7rem,2.6vw,2.4rem)">Dokąd dojeżdżamy</h3><p>Bydgoszcz oraz powiaty bydgoski, nakielski i żniński, a przy większych zleceniach całe kujawsko-pomorskie i&nbsp;dalej.</p></div>
+  <svg class="ob" viewBox="0 0 1010 1050" role="img" aria-label="Schemat: Białe Błota połączone liniami z Bydgoszczą, Koronowem, Solcem Kujawskim, Nakłem nad Notecią, Szubinem, Kcynią, Żninem i Inowrocławiem"><path class="s" pathLength="1" d="M549.4 450.6L650.7 398.3"/><path class="s" pathLength="1" d="M549.4 450.6L348.2 612.4"/><path class="s" pathLength="1" d="M549.4 450.6L896.0 471.7"/><path class="s" pathLength="1" d="M549.4 450.6L186.5 366.6"/><path class="s" pathLength="1" d="M549.4 450.6L569.9 40.0"/><path class="s" pathLength="1" d="M549.4 450.6L325.6 916.4"/><path class="s" pathLength="1" d="M549.4 450.6L940.0 1011.2"/><path class="b" pathLength="1" d="M650.7 398.3L896.0 471.7"/><path class="b" pathLength="1" d="M348.2 612.4L60.0 647.1"/><path class="b" pathLength="1" d="M186.5 366.6L348.2 612.4"/><path class="b" pathLength="1" d="M348.2 612.4L325.6 916.4"/><path class="b" pathLength="1" d="M186.5 366.6L60.0 647.1"/><path class="b" pathLength="1" d="M650.7 398.3L569.9 40.0"/><path class="b" pathLength="1" d="M60.0 647.1L325.6 916.4"/><path class="b" pathLength="1" d="M569.9 40.0L186.5 366.6"/><path class="b" pathLength="1" d="M569.9 40.0L896.0 471.7"/><path class="b" pathLength="1" d="M896.0 471.7L940.0 1011.2"/><path class="b" pathLength="1" d="M325.6 916.4L940.0 1011.2"/><g class="dom"><path class="p f" d="M549.4 435.6l14 24h-28z"/><text x="533.4" y="436.6" text-anchor="end">Białe Błota</text></g><g class="m"><path class="p" d="M650.7 389.3l8.5 14.5h-17z"/><circle cx="650.7" cy="398.8" r="1.8"/><text x="666.7" y="388.3" text-anchor="start">Bydgoszcz</text></g><g class="m"><path class="p" d="M569.9 31.0l8.5 14.5h-17z"/><circle cx="569.9" cy="40.5" r="1.8"/><text x="587.9" y="46.0" text-anchor="start">Koronowo</text></g><g class="m"><path class="p" d="M896.0 462.7l8.5 14.5h-17z"/><circle cx="896.0" cy="472.2" r="1.8"/><text x="890.0" y="451.7" text-anchor="end">Solec Kujawski</text></g><g class="m"><path class="p" d="M186.5 357.6l8.5 14.5h-17z"/><circle cx="186.5" cy="367.1" r="1.8"/><text x="166.5" y="346.6" text-anchor="start">Nakło nad Notecią</text></g><g class="m"><path class="p" d="M348.2 603.4l8.5 14.5h-17z"/><circle cx="348.2" cy="612.9" r="1.8"/><text x="346.2" y="646.4" text-anchor="end">Szubin</text></g><g class="m"><path class="p" d="M60.0 638.1l8.5 14.5h-17z"/><circle cx="60.0" cy="647.6" r="1.8"/><text x="40.0" y="681.1" text-anchor="start">Kcynia</text></g><g class="m"><path class="p" d="M325.6 907.4l8.5 14.5h-17z"/><circle cx="325.6" cy="916.9" r="1.8"/><text x="343.6" y="924.4" text-anchor="start">Żnin</text></g><g class="m"><path class="p" d="M940.0 1002.2l8.5 14.5h-17z"/><circle cx="940.0" cy="1011.7" r="1.8"/><text x="922.0" y="1019.2" text-anchor="end">Inowrocław</text></g></svg></div>
+</div>
+</section>
+</main>
+<footer class="stp"><div class="w"><img src="img/logo-jasne.webp" width="613" height="96" alt="Geoplan" loading="lazy"><p>Geoplan Usługi Geodezyjne s.c.<br>Tomasz Kowalewski, Piotr Ćwikliński<br>NIP 554-295-30-70</p><p><a class="tel" href="#gora" style="display:inline-block;padding:10px 0">Na górę strony</a></p>
+<small>Teren na początku strony odtworzono z ortofotomapy, modelu terenu i skaningu laserowego GUGiK (geoportal.gov.pl). Działka, sieci i dom na niej są przykładowe.</small></div></footer>
+<div class="mbar"><a href="tel:+48530008808"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>Zadzwoń</a><a href="#kontakt">Zapytaj o wycenę</a></div>
+<script>
+(function(){var d=document,r=d.documentElement,b=d.body,hero=d.querySelector('.hero');
+function s(){var q=hero.getBoundingClientRect().bottom;b.classList.toggle('za',q<80);b.classList.toggle('start',scrollY<innerHeight*.6);b.classList.toggle('pod',q<innerHeight*.5&&d.getElementById('kontakt').getBoundingClientRect().top>innerHeight*.6)}
+s();addEventListener('scroll',s,{passive:true});addEventListener('resize',s);
+var el=[].slice.call(d.querySelectorAll('.rv,.ob'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting||x.boundingClientRect.top<0){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -9% 0px',threshold:.04});el.forEach(function(e){io.observe(e)})}else el.forEach(function(e){e.classList.add('in')});
+var m=d.querySelector('.mnav');m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.open=false})});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});d.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
+var f=d.querySelector('form'),E=f.elements,go=f.querySelector('.gotowe'),tr='';
+d.querySelectorAll('[data-praca]').forEach(function(a){a.addEventListener('click',function(){E['Rodzaj prac'].value=a.dataset.praca;spr(E['Rodzaj prac'],'')})});
+function spr(x,t){var m=d.getElementById(x.getAttribute('aria-describedby'));m.textContent=t;if(t)x.setAttribute('aria-invalid','true');else x.removeAttribute('aria-invalid');return !t}
+['Rodzaj prac','Miejscowość','Telefon'].forEach(function(n){E[n].addEventListener('input',function(){spr(E[n],'')})});
+f.addEventListener('submit',function(e){e.preventDefault();var R=E['Rodzaj prac'],M=E['Miejscowość'],T=E['Telefon'],c=(T.value.match(/\d/g)||[]).length;
+var o=[spr(R,R.value?'':'Proszę wybrać rodzaj prac. Jeśli nie wiadomo, jest też „Inne”.')?0:R,spr(M,M.value.trim()?'':'Proszę wpisać miejscowość, w której leży działka.')?0:M,spr(T,c>8?'':'Proszę podać numer z dziewięcioma cyframi.')?0:T].filter(Boolean);
+if(o.length){o[0].focus();return}var t=[];new FormData(f).forEach(function(v,k){if(String(v).trim())t.push(k+': '+v)});tr=t.join('\r\n');
+location.href='mailto:geoplan@geoplan.pl?subject='+encodeURIComponent('Zapytanie: '+R.value+', '+M.value.trim())+'&body='+encodeURIComponent(tr);setTimeout(function(){go.hidden=false},900)});
+go.querySelector('button').addEventListener('click',function(){var B=this;(navigator.clipboard?navigator.clipboard.writeText(tr):Promise.reject()).then(function(){B.textContent='Skopiowane'},function(){B.textContent='Nie udało się skopiować. Prosimy o telefon: 530 008 808'})});
+})();
+</script>
+<script src="scena.js" defer onerror="document.documentElement.classList.remove('js3d')"></script>
+</body>
+</html>
