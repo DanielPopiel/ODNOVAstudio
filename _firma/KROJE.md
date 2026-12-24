@@ -29,20 +29,21 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Familjen Grotesk | 12 |
 | Onest | 9 |
 | Albert Sans | 8 |
+| Newsreader | 8 |
 | Big Shoulders Display | 7 |
-| Newsreader | 7 |
+| Schibsted Grotesk | 7 |
 | Funnel Display | 6 |
 | IBM Plex Mono | 6 |
-| Schibsted Grotesk | 6 |
 | Brygada 1918 | 5 |
 | IBM Plex Sans | 5 |
 | Literata | 5 |
+| Manrope | 5 |
 | EB Garamond | 4 |
 | Funnel Sans | 4 |
 | Geologica | 4 |
 | Inter | 4 |
-| Manrope | 4 |
 | Marcellus | 4 |
+| Bricolage Grotesque | 3 |
 | Caveat | 3 |
 | Cormorant Garamond | 3 |
 | Host Grotesk | 3 |
@@ -51,7 +52,6 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Rethink Sans | 3 |
 | Archivo | 2 |
 | Bona Nova | 2 |
-| Bricolage Grotesque | 2 |
 | Cinzel | 2 |
 | Figtree | 2 |
 | Forum | 2 |
@@ -68,6 +68,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Afacad Flux | 1 |
 | Alfa Slab One | 1 |
 | Ancizar Sans | 1 |
+| Anek Latin | 1 |
 | Anton | 1 |
 | Anybody | 1 |
 | Atkinson Hyperlegible | 1 |
@@ -89,6 +90,7 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Gantari | 1 |
 | Imbue | 1 |
 | Instrument Sans | 1 |
+| Inter Tight | 1 |
 | JetBrains Mono | 1 |
 | Kalnia | 1 |
 | Livvic | 1 |

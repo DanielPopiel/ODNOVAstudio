@@ -1,145 +1,42 @@
-# DESIGN.md: biuroabak
+# DESIGN.md: Biuro Rachunkowe ABAK (biuroabak)
 
-> Szkic wygenerowany skryptem `design_z_makiety.py`. Uzupełnij sekcje z `_SZABLON.md`.
+## Klient
+- Biuro Rachunkowe ABAK, Warszawa-Ursynów i Grodzisk Mazowiecki, księgowość od 1992. Obecna strona: biuroabak.pl (WordPress, © 2017, wciąż „25 lat”; sprawdzona 24.12.2026, bez zmian od października).
+- Czego chce (mail 7.10.2026): nowa strona na 35-lecie w 2027, nowocześnie i świeżo, działa na telefonie, sam dodaje aktualności, „to nie musi być rozbudowana strona, bo ludzie nie czytają”. Prosił też o przykłady ostatnich prac.
+- Status: 12.10 dostał trzy rozbudowane wersje (W1–W3), od tego czasu cisza, bez odmowy. Bez odpowiedzi klienta NIE piszemy, najpierw dzwoni Daniel (karta klienta: 18.01.2027). Audyt sprawy: AUDYT.md.
 
-## biuroabak-w1
+## Warianty
+| Wariant | Pomysł | Kroje | Długość (1440×900) | Status |
+|---|---|---|---|---|
+| w1 | zmierzch, ciepłe światło w oknach biura | Brygada 1918, Hanken Grotesk | 12,8 ekranu | wysłany 12.10 |
+| w2 | liczydło, ciemna zieleń i mosiądz | Imbue, Onest | 9,7 | wysłany 12.10 |
+| w3 | jasna, granat i błękit (hero-a…d, scenariusze = próby) | Funnel Display, Funnel Sans | 6,3 | wysłany 12.10 |
+| **w4 „Regał 35”** | 35 segregatorów 1992–2026 układa się w porządek i tworzy liczbę „35”, czerwony 2027 czeka na firmę klienta | Anek Latin (jeden krój, szerokość 100–125) | 4,4 (telefon 5,6) | opublikowany 24.12.2026, klient jeszcze nie widział |
 
-- Kroje: Brygada 1918, Hanken Grotesk
-- Najczęstsze kolory: #FFFFFF #000000 #41AAE1 #E02E2E #060E15 #CFC6B6 #0E1A24 #D9E1E6
-- Zmienne CSS:
-  - `--night: #0E1A24`
-  - `--night2: #152634`
-  - `--line-d: #2A3E4E`
-  - `--on: #EEF1F2`
-  - `--on2: #A8B7C2`
-  - `--sand: #F3EFE8`
-  - `--white: #fff`
-  - `--ink: #172A38`
-  - `--ink2: #4E5B64`
-  - `--line: #DCD6CB`
-  - `--amber: #F2B65C`
-  - `--amber-d: #9A6512`
-  - `--blue: #41AAE1`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → pierwsza → wizyta → sprawy → opinie → pytania → kontakt
+## W4: paleta (z logo klienta)
+- `--ink #172A38`, `--blue #41AAE1` (sekcja Aktualności), segregatory `#2C97D3`, `--red #E02E2E`, tło `--wall #E7F2F9`, deski `--deska #C7E1F3`, biel.
+- Czerwony znaczy jedno: rok 2027 (poza tym tylko logo i kreska w menu). Nie dawać go na przyciski ani ceny.
 
-## biuroabak-w2
+## W4: układ i ruch
+- Hero (regał) → Ceny (cztery segregatory na płask) → Aktualności + okno dodawania wpisu → Opinie i trzy fakty → Kontakt (kadr z czerwonym 2027) → stopka. Oba telefony: nagłówek, hero, kontakt, dolny pasek na telefonie. W nagłówku i w pasku pokazują się dopiero pod hero, bo w hero stoją duże.
+- Hero to prawdziwe 3D (three.js, `js/regal.js`): 1 jednostka = 1 px, więc półki 3D stoją równo z półkami w HTML. Układa się raz przy wejściu (ok. 5 s), potem segregator wysuwa się po najechaniu albo dotknięciu i pokazuje fakt z roku (`FAKTY` w `js/strona.js`: tylko daty powszechnie znane + certyfikat z 1997). Klik w 2027 prowadzi do kontaktu.
+- Zanim wczyta się 3D: `img/regal-start.webp`; bez JS / WebGL: `img/regal.webp`. Przy wyłączonym ruchu regał jest od razu ułożony.
+- Dodawanie wpisu to pokaz: wpis znika po odświeżeniu i strona o tym mówi. Przy wdrożeniu: WordPress.
 
-- Kroje: Imbue, Onest
-- Najczęstsze kolory: #FFFFFF #CFC6B2 #C9C3B1 #0F2219 #BFB49A #D9D0BC #E02E2E #41AAE1
-- Zmienne CSS:
-  - `--deep: #0B1A13`
-  - `--green: #0F2219`
-  - `--g2: #173A2B`
-  - `--g3: #24503D`
-  - `--brass: #C99B55`
-  - `--brass-l: #E2BE82`
-  - `--ivory: #F2EBDA`
-  - `--paper: #F7F2E6`
-  - `--ink: #17201B`
-  - `--ink2: #4E5A52`
-  - `--rule: #CFC4A8`
-  - `--rule-g: rgba(242,235,218,.16)`
-- Kolejność sekcji: hero → ksiega → opinie → biuletyn → kontakt
+## Decyzje i powody (24.12.2026)
+- Jedna wersja zamiast 3–4 i krótko: tak chciał klient.
+- Jubileusz pokazuje przedmiot z ich pracy, nie tort ani złota wstążka. Pomysł „okna biura” i liczydło były już w W1 i W2.
+- „35” ma niebieski margines u góry: gdy cyfry dotykały półki, liczba się rozpadała, a lata były nieczytelne.
+- Audyt UX (24.12): czerwony 2027 stoi poza „35” (35 lat = 35 niebieskich), H1 wyraźnie większy od H2, pełne etykiety z rokiem zamiast dwukolorowych, na telefonie pokaz dodawania wpisu zwinięty do przycisku. Pominięte: adresy w stopce (powtórka tuż pod kontaktem).
+- MultiRach W2 też ma segregatory (ciemne, fotorealistyczne); W4 celowo inne: jasne, z ruchem, inny nagłówek.
+- Usunięte jako niepotwierdzone na stronie klienta: „najczęściej wybierana”, „nieprzerwanie”, „klienci od lat dziewięćdziesiątych”, godziny konsultacji.
+- Adres mailowy tylko biuro@biuroabak.pl. W1–W3 podają poczta@biuroabak.pl, którego na stronie klienta NIE ma.
 
-## biuroabak-w3
+## Do ustalenia z klientem
+- Trzy wpisy w Aktualnościach są przykładowe (strona to mówi); płaca minimalna 2027 i limit KSeF sprawdzone 24.12.2026. Czy ceny 99 / 199 / 799 / 35 / 25 zł nadal obowiązują (stara strona, 2017)?
+- Prawdziwe zdjęcia biura i zespołu, NIP do stopki, logo w wektorze, adres logowania do Saldeo.
 
-- Kroje: Funnel Display, Funnel Sans
-- Najczęstsze kolory: #FFFFFF #C9D6E6 #41AAE1 #E02E2E #9DB4CF #2C3D5C #101B30 #9FB4CA
-- Zmienne CSS:
-  - `--bg: #EEF3F7`
-  - `--white: #fff`
-  - `--ink: #14213A`
-  - `--ink2: #4B5970`
-  - `--line: #D3DCE6`
-  - `--blue: #41AAE1`
-  - `--blue-d: #176A9E`
-  - `--blue-l: #DCEEF8`
-  - `--navy: #101B30`
-  - `--navy2: #1A2943`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → dla-kogo → zespol → czwartki → trust → przepisy → gdzie → kontakt
-
-## biuroabak-w3-hero-a
-
-- Kroje: Funnel Display, Funnel Sans
-- Najczęstsze kolory: #FFFFFF #C9D6E6 #41AAE1 #E02E2E #9DB4CF #2C3D5C #8FD0F2 #101B30
-- Zmienne CSS:
-  - `--bg: #EEF3F7`
-  - `--white: #fff`
-  - `--ink: #14213A`
-  - `--ink2: #4B5970`
-  - `--line: #D3DCE6`
-  - `--blue: #41AAE1`
-  - `--blue-d: #176A9E`
-  - `--blue-l: #DCEEF8`
-  - `--navy: #101B30`
-  - `--navy2: #1A2943`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → dla-kogo → zespol → czwartki → trust → przepisy → gdzie → kontakt
-
-## biuroabak-w3-hero-b
-
-- Kroje: Funnel Display, Funnel Sans
-- Najczęstsze kolory: #FFFFFF #C9D6E6 #41AAE1 #E02E2E #9DB4CF #2C3D5C #8FD0F2 #101B30
-- Zmienne CSS:
-  - `--bg: #EEF3F7`
-  - `--white: #fff`
-  - `--ink: #14213A`
-  - `--ink2: #4B5970`
-  - `--line: #D3DCE6`
-  - `--blue: #41AAE1`
-  - `--blue-d: #176A9E`
-  - `--blue-l: #DCEEF8`
-  - `--navy: #101B30`
-  - `--navy2: #1A2943`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → dla-kogo → zespol → czwartki → trust → przepisy → gdzie → kontakt
-
-## biuroabak-w3-hero-c
-
-- Kroje: Funnel Display, Funnel Sans
-- Najczęstsze kolory: #FFFFFF #C9D6E6 #41AAE1 #E02E2E #9DB4CF #2C3D5C #8FD0F2 #101B30
-- Zmienne CSS:
-  - `--bg: #EEF3F7`
-  - `--white: #fff`
-  - `--ink: #14213A`
-  - `--ink2: #4B5970`
-  - `--line: #D3DCE6`
-  - `--blue: #41AAE1`
-  - `--blue-d: #176A9E`
-  - `--blue-l: #DCEEF8`
-  - `--navy: #101B30`
-  - `--navy2: #1A2943`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → dla-kogo → zespol → czwartki → trust → przepisy → gdzie → kontakt
-
-## biuroabak-w3-hero-d
-
-- Kroje: Funnel Display, Funnel Sans
-- Najczęstsze kolory: #FFFFFF #C9D6E6 #41AAE1 #E02E2E #9DB4CF #2C3D5C #8FD0F2 #101B30
-- Zmienne CSS:
-  - `--bg: #EEF3F7`
-  - `--white: #fff`
-  - `--ink: #14213A`
-  - `--ink2: #4B5970`
-  - `--line: #D3DCE6`
-  - `--blue: #41AAE1`
-  - `--blue-d: #176A9E`
-  - `--blue-l: #DCEEF8`
-  - `--navy: #101B30`
-  - `--navy2: #1A2943`
-  - `--red: #E02E2E`
-- Kolejność sekcji: hero → dla-kogo → zespol → czwartki → trust → przepisy → gdzie → kontakt
-
-## biuroabak-w3-scenariusze
-
-- Kroje: Funnel Sans, Funnel Display, Hanken Grotesk, Bricolage Grotesque
-- Najczęstsze kolory: #ECEEEA #1C2430 #E2B66E #E02E2E #41AAE1 #122036 #E3E2DE #22201C
-- Zmienne CSS:
-  - `--bg: #F3F1EC`
-  - `--ink: #17191C`
-  - `--mut: #5d636b`
-  - `--line: #dcd8cf`
-- Kolejność sekcji: hero
-
+## Pliki
+- `p/biuroabak-w4/` (HTML, CSS, `js/`, `img/`, `og.jpg`). Bez skryptu budującego, poprawki wprost w plikach.
+- Wcześniejsze rundy: `Documents\Claude\Abak Jan Kułakowski\brief.md`, kopia strony klienta: tamże `analiza\src\`.
+- `img/rok-2027.webp`, `img/regal.webp`, `img/regal-start.webp` i `og.jpg` to rendery tego samego regału; po zmianie wyglądu segregatorów trzeba je zrobić od nowa (kamera przez `__regal.debug.override`).
