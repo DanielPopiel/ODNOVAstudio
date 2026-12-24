@@ -1,0 +1,8 @@
+[out:json][timeout:50];
+(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link|residential|unclassified)$"](51.905,15.462,51.972,15.585);
+way["railway"="rail"]["service"!~"."](51.905,15.462,51.972,15.585);
+way["landuse"="forest"](51.905,15.462,51.972,15.585);
+way["natural"="wood"](51.905,15.462,51.972,15.585);
+relation["landuse"="forest"](51.905,15.462,51.972,15.585);
+way["leisure"="park"](51.905,15.462,51.972,15.585););
+out geom;

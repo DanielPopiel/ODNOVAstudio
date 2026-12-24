@@ -1,13 +1,56 @@
-# DESIGN.md: kuchnia-kwiatowa
+# DESIGN.md: Kuchnia Kwiatowa (kuchnia-kwiatowa)
 
-> Szkic wygenerowany skryptem `design_z_makiety.py`. Uzupełnij sekcje z `_SZABLON.md`.
+## Klient
+- Kwiaciarnia i pracownia florystyczna, Zielona Góra, ul. Batorego 81a. Obecna strona: kuchniakwiatowa.com (stan z 2023: stare logo, „jedyny kwiatomat”).
+- 2.12.2026 klientka: „najlepiej będzie się zadzwonić, bo tam jest wiele nieaktualnych rzeczy, typu mam 6 kwiatomatów, inne logo itd.”
+- Status: czeka na telefon 4.01.2027. Do tego czasu nic nie wysyłać.
 
-## kuchnia-kwiatowa
+## Wariant
+Jeden: `p/kuchnia-kwiatowa/`, hero „Pakowanie” (bukiet pakowany w papier, 120 klatek sterowanych przewijaniem).
+- Kroje: Petrona + Golos Text. Golos Text jest na czarnej liście (`kroje.py` zwraca ZAKAZ); został, bo runda 24.12 była „wygląd zostaje”. Zmienić, jeśli projekt pójdzie do realizacji.
+- Paleta: #1D5361 morski, #B31270 magenta, #9BD4CF mięta, #123A44 ciemna sekcja, #7A2B4E śliwka, biel.
+- Sekcje: hero → o nas → oferta → kwiatomaty (zdjęcie, 3 kroki, mapa z listą) → opinie → pytania → kontakt.
 
-- Kroje: Petrona, Golos Text
-- Najczęstsze kolory: #1D5361 #FFFFFF #B31270 #9BD4CF #000000 #52676B #33474B #3E5A60
-- Zmienne CSS:
-  - `--mx: linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent)`
-  - `--my: linear-gradient(180deg,transparent,#000 9%,#000 84%,transparent)`
-- Kolejność sekcji: scene → o-nas → oferta → kwiatomat → opinie → pytania → kontakt
+## Pliki
+- **Poprawiać bezpośrednio `p/kuchnia-kwiatowa/index.html`.** Nie uruchamiać `Documents/Claude/Kuchnia Kwiatowa/narzedzia/publikuj_h3.py`: kasuje folder i odtwarza starą wersję.
+- Mapa: `narzedzia/mapa_osm.py` + `mapa_osm_zapytanie.txt` (Overpass → JSON → `img/mapa.svg`, 32 kB; skrypt podaje też pozycje pinezek w %).
+- Nieużywane po 24.12: `img/358a7a5152.webp` (stare logo), `img/d9286452c1.webp` (stary automat).
 
+## Runda 24.12.2026: co zmienione
+- Pasek „Makieta strony…” usunięty.
+- Logo: okrągłe, złoty rant, łąkowe kwiaty. W nagłówku duże na górze strony, maleje po przewinięciu, bo w 48 px napis jest nieczytelny.
+- Sekcja na 6 kwiatomatów: własna mapa w kolorach strony, najechanie na adres podświetla pinezkę i odwrotnie. Szósty ma przerywany obrys i podpis „adres do potwierdzenia”.
+- Zdjęcie automatu: aktualne, z nowym szyldem (stare pokazywało poprzednią maszynę i stare logo).
+- Godziny pn.–sob. 10–18, działające linki Regulamin, Polityka i „Napisz opinię”, usunięte „NIP [uzupełnić]”, daty opinii jako pora roku (względne się starzały).
+
+## Źródła (sprawdzone 23–24.12.2026)
+| Co | Źródło |
+|---|---|
+| Logo | zdjęcie profilowe facebook.com/kuchniakwiatowa z 13.03.2025, to samo na Instagramie; 960 px, brak wersji wektorowej |
+| Batorego 81a, Kożuchowska 8, os. Kaszubskie 3, Racula Głogowska 1 (Shell), Focus Mall | wizytówki Google + opis konta IG @kwiatomaty_24h_zielonagora; Focus Mall także wpis IG z 6.11.2025 |
+| Lwowska 2 przy Kauflandzie (**niepotwierdzone**) | wpis Kwiaciarni Kwietny Zakamarek z 31.08.2026: „Od 1 września punkt przy Kauflandzie przejmuje @kuchniakwiatowa”; brak wizytówki i wpisu samej klientki |
+| Zdjęcie automatu | wizytówka Google kwiatomatu przy Batorego, dodane przez właścicielkę, kwiecień 2026 |
+| Godziny pracowni | wizytówka Google (nie ma ich na stronie klientki) |
+| 518 351 789 | strona, Facebook, Instagram |
+| 41 opinii | wizytówka Google |
+
+## Odrzucone i dlaczego
+- ul. Wyszyńskiego 24 (Circle K): była we wpisach z maja 2025, ale Google oznacza ją „Zamknięte na stałe” i nie ma jej w nowszym opisie na IG.
+
+## Rozbieżności do wyjaśnienia
+- Telefon: strona/FB/IG 518 351 789, wizytówka Google pracowni 530 150 530, kwiatomaty 693 264 270 i 733 228 008.
+- Firma: regulamin na jej stronie podaje KLAR sp. z o.o. (NIP 7821989530), makieta podawała „Joanna Kucharska”. W stopce jest teraz sama nazwa kwiaciarni.
+- Focus Mall: IG „al. Konstytucji 20”, Google „al. Konstytucji 3 Maja”.
+- Kod pocztowy: strona 65-735, wizytówka Google 65-119.
+- Makieta nie wspomina o sklepie kuchniakwiatowa.bukietto.pl, dostawie, flower boxach, świecach i komuniach, a klientka to pokazuje.
+- Formularz w makiecie niczego nie wysyła. Zdjęcie w „O nas” to kadr przykładowy (jest podpisane).
+
+## Pytania na telefon 4.01.2027
+1. Czy szósty kwiatomat to Lwowska 2 przy Kauflandzie, a Wyszyńskiego 24 jest zamknięty?
+2. Jaki jest dokładny adres kwiatomatu przy Focus Mall?
+3. Który numer ma być na stronie: 518 351 789 czy 530 150 530? Czy kwiatomaty mają osobny?
+4. Czy pracownia jest czynna pn.–sob. 10–18?
+5. Czy może przysłać logo w oryginale (PDF, AI lub SVG)?
+6. Jakie dane firmy wpisać: KLAR sp. z o.o. czy inne?
+7. Czy pokazać dostawę i zamówienia online (sklep Bukietto)? Czego w ofercie brakuje albo co wypadło?
+8. Czy ma zdjęcia pracowni, bukietów i nowych kwiatomatów, których możemy użyć?
