@@ -19,7 +19,7 @@ Jeden: `p/kuchnia-kwiatowa/`, hero „Pakowanie” (bukiet pakowany w papier, 12
 ## Runda 24.12.2026: co zmienione
 - Pasek „Makieta strony…” usunięty.
 - Logo: okrągłe, złoty rant, łąkowe kwiaty. W nagłówku duże na górze strony, maleje po przewinięciu, bo w 48 px napis jest nieczytelny.
-- Sekcja na 6 kwiatomatów: własna mapa w kolorach strony, najechanie na adres podświetla pinezkę i odwrotnie. Szósty ma przerywany obrys i podpis „adres do potwierdzenia”.
+- Sekcja na 6 kwiatomatów: własna mapa w kolorach strony, najechanie na adres podświetla pinezkę i odwrotnie.
 - Zdjęcie automatu: aktualne, z nowym szyldem (stare pokazywało poprzednią maszynę i stare logo).
 - Godziny pn.–sob. 10–18, działające linki Regulamin, Polityka i „Napisz opinię”, usunięte „NIP [uzupełnić]”, daty opinii jako pora roku (względne się starzały).
 
@@ -27,8 +27,9 @@ Jeden: `p/kuchnia-kwiatowa/`, hero „Pakowanie” (bukiet pakowany w papier, 12
 | Co | Źródło |
 |---|---|
 | Logo | zdjęcie profilowe facebook.com/kuchniakwiatowa z 13.03.2025, to samo na Instagramie; 960 px, brak wersji wektorowej |
-| Batorego 81a, Kożuchowska 8, os. Kaszubskie 3, Racula Głogowska 1 (Shell), Focus Mall | wizytówki Google + opis konta IG @kwiatomaty_24h_zielonagora; Focus Mall także wpis IG z 6.11.2025 |
-| Lwowska 2 przy Kauflandzie (**niepotwierdzone**) | wpis Kwiaciarni Kwietny Zakamarek z 31.08.2026: „Od 1 września punkt przy Kauflandzie przejmuje @kuchniakwiatowa”; brak wizytówki i wpisu samej klientki |
+| **6 kwiatomatów, komplet potwierdzony 24.12.2026** | film klientki z 24.12.2026 na IG @kwiatomaty_24h_zielonagora (instagram.com/p/DhU78ZrgBC2): „6 kwiatomatów w Zielonej Górze”: Batorego 81a przy Bricomarché, Kożuchowska 8 przy Biedronce, os. Kaszubskie 3 Galeria Zygula, Głogowska 1 przy Shellu, al. Konstytucji 20 przy Focus Mall, Lwowska 2 przy Kauflandzie |
+| al. Konstytucji 3 Maja 20 = stacja Circle K | Google Maps; wizytówka kwiatomatu też podaje „Lokalizacja: Circle K”, ale jej pinezka stoi ok. 300 m obok, więc współrzędne bierzemy z adresu |
+| Lwowska 2 | punkt poprzedniego automatu (Kwietny Zakamarek, „Zamknięte na stałe”), przejęty od 1.09.2026; klientka nie ma tam jeszcze własnej wizytówki Google |
 | Zdjęcie automatu | wizytówka Google kwiatomatu przy Batorego, dodane przez właścicielkę, kwiecień 2026 |
 | Godziny pracowni | wizytówka Google (nie ma ich na stronie klientki) |
 | 518 351 789 | strona, Facebook, Instagram |
@@ -40,14 +41,13 @@ Jeden: `p/kuchnia-kwiatowa/`, hero „Pakowanie” (bukiet pakowany w papier, 12
 ## Rozbieżności do wyjaśnienia
 - Telefon: strona/FB/IG 518 351 789, wizytówka Google pracowni 530 150 530, kwiatomaty 693 264 270 i 733 228 008.
 - Firma: regulamin na jej stronie podaje KLAR sp. z o.o. (NIP 7821989530), makieta podawała „Joanna Kucharska”. W stopce jest teraz sama nazwa kwiaciarni.
-- Focus Mall: IG „al. Konstytucji 20”, Google „al. Konstytucji 3 Maja”.
 - Kod pocztowy: strona 65-735, wizytówka Google 65-119.
 - Makieta nie wspomina o sklepie kuchniakwiatowa.bukietto.pl, dostawie, flower boxach, świecach i komuniach, a klientka to pokazuje.
 - Formularz w makiecie niczego nie wysyła. Zdjęcie w „O nas” to kadr przykładowy (jest podpisane).
 
 ## Pytania na telefon 4.01.2027
-1. Czy szósty kwiatomat to Lwowska 2 przy Kauflandzie, a Wyszyńskiego 24 jest zamknięty?
-2. Jaki jest dokładny adres kwiatomatu przy Focus Mall?
+1. Kwiatomaty: lista 6 adresów z jej filmu z 24.12 jest na stronie, tylko potwierdzić, że nic się nie zmienia.
+2. Czy poprawić z nią wizytówki Google: brakuje Lwowskiej 2, a pinezka przy Focus Mall stoi w złym miejscu?
 3. Który numer ma być na stronie: 518 351 789 czy 530 150 530? Czy kwiatomaty mają osobny?
 4. Czy pracownia jest czynna pn.–sob. 10–18?
 5. Czy może przysłać logo w oryginale (PDF, AI lub SVG)?
