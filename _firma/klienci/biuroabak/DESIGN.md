@@ -30,7 +30,10 @@
 - Audyt UX (24.12): czerwony 2027 stoi poza „35” (35 lat = 35 niebieskich), H1 wyraźnie większy od H2, pełne etykiety z rokiem zamiast dwukolorowych, na telefonie pokaz dodawania wpisu zwinięty do przycisku. Pominięte: adresy w stopce (powtórka tuż pod kontaktem).
 - MultiRach W2 też ma segregatory (ciemne, fotorealistyczne); W4 celowo inne: jasne, z ruchem, inny nagłówek.
 - Usunięte jako niepotwierdzone na stronie klienta: „najczęściej wybierana”, „nieprzerwanie”, „klienci od lat dziewięćdziesiątych”, godziny konsultacji.
-- Adres mailowy tylko biuro@biuroabak.pl. W1–W3 podają poczta@biuroabak.pl, którego na stronie klienta NIE ma.
+- Adres mailowy tylko biuro@biuroabak.pl. W2 i W3 podają poczta@biuroabak.pl, którego na stronie klienta NIE ma.
+
+## Ściąga na telefon (Daniel)
+„Dzień dobry, Daniel Popiel z ODNOVA Studio. W październiku pokazałem Państwu trzy wersje strony i były za rozbudowane, a prosili Państwo o krótką. Przygotowałem więc jedną nową na 35-lecie: na wejściu 35 segregatorów, od 1992 roku, układa się w liczbę 35, a czerwony 2027 czeka na nowego klienta. Całość to ceny, aktualności, które dodają Państwo sami, i telefony do obu biur. Mogę teraz podesłać link i przykłady naszych ostatnich stron?”
 
 ## Do ustalenia z klientem
 - Trzy wpisy w Aktualnościach są przykładowe (strona to mówi); płaca minimalna 2027 i limit KSeF sprawdzone 24.12.2026. Czy ceny 99 / 199 / 799 / 35 / 25 zł nadal obowiązują (stara strona, 2017)?
