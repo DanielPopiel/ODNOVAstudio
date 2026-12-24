@@ -85,6 +85,8 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Chivo Mono | 1 |
 | DM Sans | 1 |
 | DM Serif Text | 1 |
+| Elsie | 1 |
+| Encode Sans | 1 |
 | Encode Sans Semi Condensed | 1 |
 | Fahkwang | 1 |
 | Fraunces | 1 |
