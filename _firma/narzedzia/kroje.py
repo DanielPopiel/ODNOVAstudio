@@ -20,6 +20,7 @@ def kroje(folder):
     return k
 
 def klient(slug):
+    slug = slug.replace('\\', '/')  # Windows podaje ścieżki z \
     return re.sub(r'-(w\d+.*|audyt.*|prezentacja.*|nowe|hero-.*|strona|r\d+|ig)$', '', os.path.basename(slug.rstrip('/')))
 
 def spis():
@@ -34,6 +35,7 @@ def czarna():
     return {x.strip().lower() for x in re.search(r'<!--CZARNA-->(.*?)<!--/CZARNA-->', t, re.S)[1].replace('\n', ',').split(',') if x.strip()}
 
 if __name__ == '__main__':
+    if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')  # konsola Windows nie zna polskich liter
     s = spis()
     if '--spis' in sys.argv:
         t = open(MD, encoding='utf8').read()
