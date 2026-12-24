@@ -61,7 +61,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [ ] B ile trwa zrobienie strony internetowej
 
 ### Klaster: Google (`cluster: google`)
-- [ ] A audyt wizytówki Google — jak sprawdzić i poprawić profil firmy (Trends: „wizytówka google” ok. 1,6× „tworzenie stron internetowych”)
+- [x] A audyt wizytówki Google — jak sprawdzić i poprawić profil firmy (fraza główna: optymalizacja wizytówki google 170/mies., audyt wizytówki google 30/mies., wizytówka google pozycjonowanie 210/mies.) → `/blog/optymalizacja-wizytowki-google/`
 - [x] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku) → `/blog/jak-zalozyc-wizytowke-google/`
 - [ ] A jak wypozycjonować firmę lokalnie (Mapy Google + strona)
 - [ ] A ile kosztuje pozycjonowanie strony dla małej firmy

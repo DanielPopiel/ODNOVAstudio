@@ -145,7 +145,7 @@ Zweryfikowana, ale pusta wizytówka niewiele daje. Według wyjaśnień Google o 
 - **Link do strony**, najlepiej do podstrony, która najlepiej odpowiada na główne zapytanie, a nie zawsze do strony głównej.
 - **Pierwsze opinie** od prawdziwych klientów. Wyślij link do opinii osobom, które ostatnio skorzystały z usługi. Na każdą odpowiedz.
 
-Jedna ważna uwaga: przez mniej więcej dwa tygodnie po weryfikacji nie zmieniaj nazwy, adresu ani kategorii głównej. Duże zmiany tuż po weryfikacji potrafią wywołać ponowną weryfikację, a nawet zawieszenie profilu. Zdjęcia, opis i usługi możesz uzupełniać od razu.
+Jedna ważna uwaga: przez mniej więcej dwa tygodnie po weryfikacji nie zmieniaj nazwy, adresu ani kategorii głównej. Duże zmiany tuż po weryfikacji potrafią wywołać ponowną weryfikację, a nawet zawieszenie profilu. Zdjęcia, opis i usługi możesz uzupełniać od razu. Gdy profil już działa, raz na kwartał przejdź przez [audyt i optymalizację wizytówki Google w 30 punktach](/blog/optymalizacja-wizytowki-google/).
 
 O tym, jak wizytówka pracuje razem z reklamą w konkretnej branży, piszę w poradnikach [marketing firmy budowlanej](/blog/marketing-firmy-budowlanej/) i [reklama siłowni](/blog/reklama-silowni/). Zasady są te same: najpierw porządek w Google i na stronie, potem płatny ruch.
 
