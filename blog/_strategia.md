@@ -33,7 +33,7 @@ Hub `/tworzenie-stron-internetowych/` (fraza 4 400/mies.) linkuje do wszystkich 
 - [x] tworzenie-stron-internetowych-wroclaw → `/tworzenie-stron-internetowych-wroclaw/`
 - [x] tworzenie-stron-internetowych-krakow → `/tworzenie-stron-internetowych-krakow/`
 - [x] tworzenie-stron-internetowych-lodz → `/tworzenie-stron-internetowych-lodz/`
-- [ ] tworzenie-stron-internetowych-katowice (Śląsk: Gliwice, Rybnik, Bytom)
+- [x] tworzenie-stron-internetowych-katowice → `/tworzenie-stron-internetowych-katowice/`
 - [ ] tworzenie-stron-internetowych-bydgoszcz (+ Toruń)
 - [ ] tworzenie-stron-internetowych-lublin
 - [ ] tworzenie-stron-internetowych-rzeszow
