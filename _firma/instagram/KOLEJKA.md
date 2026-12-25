@@ -52,7 +52,8 @@ Zrobię 3 projekty strony Twojego obiektu w 2–3 dni. Płacisz za ten, który w
 
 #pensjonat #noclegi #booking #rezerwacje #stronawww #agroturystyka #webdesign
 
-## 2026-12-25 [ ] karuzela
+## 2026-12-25 [x] karuzela
+media_id: 17955124764358748
 pliki: ig/2026-12/kar-news2/01.jpg … 05.jpg
 podpis:
 3 newsy o AI z ostatniego tygodnia, które dotyczą małych firm. W Polsce AI używa już 18% firm od 10 osób, a w UE 33%. Źródło na każdym slajdzie.
