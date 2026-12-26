@@ -496,10 +496,24 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (hover:hover){.help a:hover::before{opacity:1}.help a:hover svg{background:#0E0F14;border-color:#0E0F14;color:#fff}}
 .help a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
 #oferta .wrap{isolation:isolate}#oferta .head{margin-bottom:40px}
-.help-l{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;font-size:.95rem}.help-l a{color:var(--accent)}
+.help-l{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 0;padding:6px;border-radius:20px;background:#F2F2ED}
+.help-l li+li{border-left:1px solid #DEDED6}
+.help-l a{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:14px;align-items:center;min-height:60px;padding:0 20px;border-radius:14px;color:#0E0F14;font-weight:600;font-size:1rem;line-height:1.3;text-decoration:none;transition:background .25s}
+.help-l .ic{color:var(--accent)}.help-l .ar,.demo-l .ar{color:var(--soft);transition:transform .3s var(--ease),color .25s}
+@media (hover:hover){.help-l a:hover{background:#fff}.help-l a:hover .ar{transform:translateX(3px);color:#0E0F14}}
+.help-l a:active{background:#fff}.help-l a:focus-visible,.demo-l a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .more-s{margin:14px 0 0;font-size:.92rem;color:var(--soft)}.more-s a{color:var(--accent)}
-.demo-l{margin:36px auto 0;text-align:center;color:var(--muted);max-width:62ch}.demo-l a{color:var(--accent)}
-@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}.help-l{justify-content:center}}
+.demo-l{max-width:1000px;margin:64px auto 0}
+.demo-l h3{margin:0 0 24px;text-align:center;font:600 1.25rem/1.3 var(--display);letter-spacing:-.01em;color:#0E0F14}
+.demo-l ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.demo-l a{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:14px 12px;align-items:center;border-radius:16px;color:#0E0F14;font-weight:600;font-size:1rem;line-height:1.3;text-decoration:none}
+.demo-l .th{grid-column:1/-1;display:block;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px rgba(14,15,20,.08),0 16px 32px -22px rgba(14,15,20,.4)}
+.demo-l img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:transform .7s var(--ease)}
+@media (hover:hover){.demo-l a:hover img{transform:scale(1.04)}.demo-l a:hover .ar{transform:translate(2px,-2px);color:#0E0F14}}
+@media (max-width:760px){.help-l{grid-template-columns:minmax(0,1fr);margin-top:28px}.help-l li+li{border-left:0;border-top:1px solid #DEDED6}.help-l a{min-height:58px;padding:0 14px}
+.demo-l{margin-top:44px}.demo-l h3{margin-bottom:16px}.demo-l ul{grid-template-columns:minmax(0,1fr);gap:14px}.demo-l a{grid-template-columns:132px minmax(0,1fr) 16px;gap:16px;padding-right:14px}.demo-l .th{grid-column:auto;border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.demo-l img,.help-l .ar,.demo-l .ar{transition:none}}
+@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}}
 @media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "413acd6c7a474e03884ec30fd05763a9"}'></script>
@@ -631,7 +645,14 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <p class="rc-hint">Arrows or dragging turn the phones · the mouse wheel scrolls the site on the front screen</p>
 </div>
 <script>window.RC_DATA=[{"href": "https://www.odnovastudio.com/p/olimpia-fitness-w3/en/", "img": "/nowa/img/olimpia-tel.jpg", "alt": "Olimpia Fitness Club on a phone"}, {"href": "https://www.fundacjadrzewiecki.pl", "img": "/nowa/img/fundacja-tel.jpg", "alt": "Fundacja im. Stefana Drzewieckiego na telefonie"}, {"href": "https://dreamsolution.pl", "img": "/nowa/img/dream-tel.jpg", "alt": "Dream Solution na telefonie"}, {"href": "https://www.dzwigsuwalki.pl", "img": "/nowa/img/dzwig-tel.jpg", "alt": "Usługi Dźwigowe Popiel na telefonie"}, {"href": "https://dobrostanstudio.com", "img": "/nowa/img/dobrostan-tel.jpg", "alt": "dobrostanSTUDIO na telefonie"}];</script>
-<p class="demo-l rv">Animated showcase sites: <a href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener">car workshop</a>, <a href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener">construction company</a>, <a href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener">mountain guesthouse</a>.</p>
+<div class="demo-l rv">
+<h3>Animated showcase sites</h3>
+<ul>
+<li><a href="https://www.odnovastudio.com/Demo%20Autoserwis.dc.html?v=po" target="_blank" rel="noopener"><span class="th"><img src="/nowa/img/th/warsztat-f0.webp" width="640" height="400" alt="" loading="lazy" decoding="async"></span><span>Car workshop</span><svg class="ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="https://www.odnovastudio.com/Demo%20Budmax.dc.html?v=po" target="_blank" rel="noopener"><span class="th"><img src="/nowa/img/th/budowa-f0.webp" width="640" height="400" alt="" loading="lazy" decoding="async"></span><span>Construction company</span><svg class="ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+<li><a href="https://www.odnovastudio.com/Demo%20Pensjonat.dc.html?v=po" target="_blank" rel="noopener"><span class="th"><img src="/nowa/img/th/pensjonat-f0.webp" width="640" height="400" alt="" loading="lazy" decoding="async"></span><span>Mountain guesthouse</span><svg class="ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+</ul>
+</div>
 </div>
 </section>
 
