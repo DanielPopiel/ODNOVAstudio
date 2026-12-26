@@ -502,7 +502,13 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 .help-l .ic{color:var(--accent)}.help-l .ar,.demo-l .ar{color:var(--soft);transition:transform .3s var(--ease),color .25s}
 @media (hover:hover){.help-l a:hover{background:#fff}.help-l a:hover .ar{transform:translateX(3px);color:#0E0F14}}
 .help-l a:active{background:#fff}.help-l a:focus-visible,.demo-l a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.more-s{margin:14px 0 0;font-size:.92rem;color:var(--soft)}.more-s a{color:var(--accent)}
+.more-s{margin:18px 0 0}
+.more-s a{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:16px;align-items:center;min-height:64px;padding:11px 20px;border-radius:16px;background:#EDEDE6;color:#0E0F14;text-align:left;text-decoration:none;transition:background .25s}
+.more-s small{display:block;margin-bottom:2px;font-size:.875rem;line-height:1.35;color:var(--muted)}.more-s b{display:block;font-weight:600;font-size:1rem;line-height:1.35;text-wrap:balance}
+.more-s .ar{color:var(--muted);transition:transform .3s var(--ease),color .25s}
+@media (hover:hover){.more-s a:hover{background:#E6E6DE}.more-s a:hover .ar{transform:translateY(3px);color:#0E0F14}}
+.more-s a:active{background:#E6E6DE}.more-s a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.more-s .ar{transition:none}}
 .demo-l{max-width:1000px;margin:64px auto 0}
 .demo-l h3{margin:0 0 24px;text-align:center;font:600 1.25rem/1.3 var(--display);letter-spacing:-.01em;color:#0E0F14}
 .demo-l ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -513,7 +519,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 @media (max-width:760px){.help-l{grid-template-columns:minmax(0,1fr);margin-top:28px}.help-l li+li{border-left:0;border-top:1px solid #DEDED6}.help-l a{min-height:58px;padding:0 14px}
 .demo-l{margin-top:44px}.demo-l h3{margin-bottom:16px}.demo-l ul{grid-template-columns:minmax(0,1fr);gap:14px}.demo-l a{grid-template-columns:132px minmax(0,1fr) 16px;gap:16px;padding-right:14px}.demo-l .th{grid-column:auto;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.demo-l img,.help-l .ar,.demo-l .ar{transition:none}}
-@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}.more-s{text-align:center}#oferta .head p{margin-inline:auto;text-align:center}}
+@media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}#oferta .head p{margin-inline:auto;text-align:center}}
 @media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "413acd6c7a474e03884ec30fd05763a9"}'></script>
@@ -546,7 +552,7 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
 <div class="row2"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><button class="btn btn-acc" type="submit">Prepare 3 versions</button></div>
 <p class="note">Don’t like any of them? You pay nothing.</p>
 </form>
-<p class="more-s rv" style="--d:.45s">Looking for something else? <a href="#oferta">Google profile, SEO, ads</a></p>
+<p class="more-s rv" style="--d:.45s"><a href="#oferta"><span><small>Looking for something else?</small><b>Google profile, SEO, ads</b></span><svg class="ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v9M4.5 8.5 8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 <ul class="trust rv" style="--d:.5s" aria-label="At a glance"><li><b>4</b> websites launched in the last month</li><li><b>2–3 days</b> to the first mockups</li><li><b>€0</b> upfront</li></ul>
 </div>
 
