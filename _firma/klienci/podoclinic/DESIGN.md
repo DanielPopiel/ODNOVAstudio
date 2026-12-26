@@ -107,6 +107,11 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Mapka: przełącznik Plan / Mapa Google / Satelita pod mapą, Google ładuje się dopiero po kliknięciu. W7 cienka ramka z marginesem jak passe-partout, W8 bez ramki.
 - Płynność: `lekkie.py` (zdjęcia w 2–3 rozmiarach, klatki szałwii z gotową przezroczystością w `img/szalwia/`), `wypal.py` (ryciny stóp jako obrazki zamiast SVG; uruchomić po zmianie `stopy8.py`), potem `buduj.py`. Zdjęcia mają rozmyty podgląd od razu, a dalsze dociągają się w tle po wczytaniu strony. W8 przy procesorze 4× wolniejszym: karuzela z 19 do 50 kl./s, hero z 39 do 59 (pomiar przed i po zmianach w tej rundzie). Nie wracać do filtrów CSS na zdjęciach, `getImageData` w pętli i dużych SVG na ruchomych kartach.
 
+## Obecna strona (repo podoclinic), 26.12.2026
+- Dodane pod „podolog Suwałki”: sekcja „Podolog w Suwałkach” pod hero, „Z jakim problemem przyjść do podologa?” (6 problemów z cenami), pytanie o cenę w FAQ, tytuł „Podolog Suwałki – PodoClinic…”, linki z podstron (commit c40de2b).
+- Przy wdrożeniu W7/W8 zachować: tytuł zaczynający się od „Podolog Suwałki”, tę odpowiedź blisko góry i ceny przy problemach. Ceny są teraz na stronie głównej i w page3.html: zmieniać w obu miejscach.
+- Punkt odniesienia (28 dni do 24.12): „podolog suwałki” 312 wyświetleń, 23 kliknięcia, miejsce 3,9; sprawdzić ok. 20.01.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
