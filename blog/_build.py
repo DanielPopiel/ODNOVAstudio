@@ -38,6 +38,16 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+STRZALKA = '<svg class="ar" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def panel_linkow(h):
+    """Lista, w której każdy punkt to sam link do naszej podstrony, dostaje wygląd panelu ze strzałkami (.lnks w blog.css)."""
+    li = r'<li>\s*<a href="(/[^"]*)">((?:(?!</a>).)*)</a>\s*</li>\s*'
+    return re.sub(r"<ul>\s*((?:" + li + r")+)</ul>", lambda m: '<ul class="lnks">' + re.sub(
+        li, lambda x: f'<li><a href="{x[1]}"><span>{x[2]}</span>{STRZALKA}</a></li>', m[1]) + "</ul>", h, flags=re.S)
+
+
 def load_posts():
     posts = []
     for f in sorted(SRC.glob("*.md")):
@@ -59,7 +69,7 @@ def load_posts():
             meta["updated"] = dt.date.fromisoformat(str(meta["updated"]))
         md = markdown.Markdown(extensions=["tables", "toc", "attr_list", "sane_lists"],
                                extension_configs={"toc": {"toc_depth": "2", "slugify": slugify}})
-        meta["html"] = md.convert(m.group(2))
+        meta["html"] = panel_linkow(md.convert(m.group(2)))
         meta["toc"] = [(t["id"], t["name"]) for t in md.toc_tokens]
         words = len(re.findall(r"\w+", re.sub("<[^>]+>", " ", meta["html"])))
         meta["words"] = words
@@ -100,7 +110,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/blog/blog.css?v=6">
+<link rel="stylesheet" href="/blog/blog.css?v=7">
 <link rel="stylesheet" href="/nav.css?v=1">
 <script src="/odnova.js" defer></script>
 <script src="/nav.js?v=1" defer></script>
@@ -164,9 +174,9 @@ def akcja_w_tresci(p):
 
 def cta_akcja(k):
     t, d, f = AKCJE[k]
-    inne = "" if k == "makieta" else '<a href="/#zamow">Zamów 3 darmowe makiety nowej strony</a> albo '
+    inne = "" if k == "makieta" else '<a class="ghost" href="/#zamow">Zamów 3 darmowe makiety</a> '
     return (f'<aside class="cta"><p class="t">{t}</p><p>{d}</p>{f}'
-            f'<p class="note">{inne}<a href="{WA}" target="_blank" rel="noopener">{"n" if inne else "N"}apisz na WhatsAppie</a>.</p></aside>')
+            f'<p class="b">{inne}<a class="ghost" href="{WA}" target="_blank" rel="noopener">Napisz na WhatsAppie</a></p></aside>')
 
 
 def render_post(p, posts):
@@ -303,8 +313,8 @@ def load_uslugi():
     for f in sorted(USLUGI.glob("*.md")):
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", f.read_text(encoding="utf-8"), re.S)
         meta = yaml.safe_load(m.group(1))
-        meta["html"] = markdown.Markdown(extensions=["tables", "toc", "attr_list", "sane_lists"],
-                                         extension_configs={"toc": {"toc_depth": "2", "slugify": slugify}}).convert(m.group(2))
+        meta["html"] = panel_linkow(markdown.Markdown(extensions=["tables", "toc", "attr_list", "sane_lists"],
+                                         extension_configs={"toc": {"toc_depth": "2", "slugify": slugify}}).convert(m.group(2)))
         for k in ("seo_title", "description"):
             lim = 60 if k == "seo_title" else 160
             if len(meta[k]) > lim:

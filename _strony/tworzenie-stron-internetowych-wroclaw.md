@@ -133,13 +133,21 @@ Standardowo robię lekkie strony bez WordPressa: szybciej się ładują i nie wy
 
 ## Strony dla branż
 
-Każda branża ma inne pytania klientów i inne przepisy. Zobacz, jak podchodzę do stron dla:
+Każda branża ma inne pytania klientów i inne przepisy. Zobacz, jak podchodzę do stron w Twojej branży:
 
-- [kancelarii adwokackich i radców prawnych](/strona-internetowa-dla-kancelarii/),
-- [firm budowlanych i remontowych](/strona-internetowa-dla-firmy-budowlanej/),
-- [gabinetów stomatologicznych](/strona-internetowa-dla-gabinetu-stomatologicznego/),
-- [biur rachunkowych](/strona-internetowa-dla-biura-rachunkowego/),
-- [hoteli i pensjonatów](/strona-internetowa-dla-hotelu/),
-- [siłowni i klubów fitness](/strona-internetowa-dla-silowni/).
+- [Kancelarie adwokackie i radcowskie](/strona-internetowa-dla-kancelarii/)
+- [Firmy budowlane i remontowe](/strona-internetowa-dla-firmy-budowlanej/)
+- [Gabinety stomatologiczne](/strona-internetowa-dla-gabinetu-stomatologicznego/)
+- [Biura rachunkowe](/strona-internetowa-dla-biura-rachunkowego/)
+- [Hotele i pensjonaty](/strona-internetowa-dla-hotelu/)
+- [Siłownie i kluby fitness](/strona-internetowa-dla-silowni/)
 
-Pracuję też z firmami z innych miast, np. [z Poznania](/tworzenie-stron-internetowych-poznan/) i [z Warszawy](/strony-internetowe-warszawa/). Wszystkie usługi w jednym miejscu: [tworzenie stron internetowych dla firm](/tworzenie-stron-internetowych/).
+Pracuję też z firmami z innych miast:
+
+[Poznań](/tworzenie-stron-internetowych-poznan/)
+[Warszawa](/strony-internetowe-warszawa/)
+{: .oth}
+
+Wszystkie usługi w jednym miejscu:
+
+- [Tworzenie stron internetowych dla firm](/tworzenie-stron-internetowych/)

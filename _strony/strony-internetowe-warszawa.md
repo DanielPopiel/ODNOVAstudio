@@ -66,11 +66,11 @@ Z kim rozmawiasz? Z jedną osobą — tą, która projektuje i wdraża Twoją st
 
 ## Strony dla branż
 
-Każda branża ma inne pytania klientów i inne przepisy. Zobacz, jak podchodzę do stron dla:
+Każda branża ma inne pytania klientów i inne przepisy. Zobacz, jak podchodzę do stron w Twojej branży:
 
-- [kancelarii adwokackich i radców prawnych](/strona-internetowa-dla-kancelarii/),
-- [firm budowlanych i remontowych](/strona-internetowa-dla-firmy-budowlanej/),
-- [gabinetów stomatologicznych](/strona-internetowa-dla-gabinetu-stomatologicznego/),
-- [biur rachunkowych](/strona-internetowa-dla-biura-rachunkowego/),
-- [hoteli i pensjonatów](/strona-internetowa-dla-hotelu/),
-- [siłowni i klubów fitness](/strona-internetowa-dla-silowni/).
+- [Kancelarie adwokackie i radcowskie](/strona-internetowa-dla-kancelarii/)
+- [Firmy budowlane i remontowe](/strona-internetowa-dla-firmy-budowlanej/)
+- [Gabinety stomatologiczne](/strona-internetowa-dla-gabinetu-stomatologicznego/)
+- [Biura rachunkowe](/strona-internetowa-dla-biura-rachunkowego/)
+- [Hotele i pensjonaty](/strona-internetowa-dla-hotelu/)
+- [Siłownie i kluby fitness](/strona-internetowa-dla-silowni/)
