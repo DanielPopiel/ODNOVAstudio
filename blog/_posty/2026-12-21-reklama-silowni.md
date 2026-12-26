@@ -234,7 +234,7 @@ Przejdź przez nią z wizytówką i stroną otwartymi w drugiej karcie.
 
 Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na zdjęciach i cenniku Twojego klubu. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka klubu do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z grafikiem zajęć, trenerami, cennikiem i formularzami zapisu od 2 900 zł netto. Wizytówkę Google ustawiam w cenie każdej strony. Jeśli chcesz, mogę też dalej prowadzić wizytówkę i widoczność w Google, od 249 zł miesięcznie, zobacz [pakiety Klienci z Google](/klienci-z-google/).
 
-Orientacyjną cenę przy Twoim zakresie policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Jeśli prowadzisz też inną firmę usługową, podobny plan dla innej branży znajdziesz w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
+Orientacyjną cenę przy Twoim zakresie policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Jeśli prowadzisz też inną firmę usługową, podobny plan dla innej branży znajdziesz w poradnikach [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/) i [reklama gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/).
 
 Chcesz zobaczyć, jak mogłaby wyglądać strona Twojego klubu? [Zamów trzy darmowe warianty makiety](/#zamow).
 

@@ -1,17 +1,19 @@
 ---
-title: "Reklama gabinetu stomatologicznego: co wolno po zmianie Kodeksu Etyki Lekarskiej i jak pozyskać pacjentów"
-seo_title: "Reklama gabinetu stomatologicznego i dentysty — co wolno"
+title: "Reklama gabinetu stomatologicznego: co wolno, ile kosztuje i jak pozyskać pacjentów"
+seo_title: "Reklama gabinetu stomatologicznego: co wolno, ile kosztuje"
 slug: reklama-gabinetu-stomatologicznego
-description: "Reklama gabinetu stomatologicznego po zmianie KEL: co wolno na stronie, w Google i social mediach, czego unikać i lista kontrolna dla gabinetu."
-lead: "Krótka odpowiedź: od 1 stycznia 2025 r. lekarz dentysta może informować o swoich usługach (art. 71 nowego Kodeksu Etyki Lekarskiej), ale gabinet jako podmiot leczniczy nadal nie może się reklamować (art. 14 ustawy o działalności leczniczej). W praktyce wolno rzeczowo informować: zabiegi, ceny, lekarze, godziny, rejestracja. Nie wolno: obietnic efektów, „najlepszy w mieście”, presji czasu i promocji. Niżej masz tabelę, co wolno, a co nie, plan pozyskiwania pacjentów i listę kontrolną."
+description: "Reklama gabinetu stomatologicznego: co wolno według przepisów, od czego zacząć, ile to kosztuje i który kanał wybrać do jakiej usługi."
+lead: "Gabinet stomatologiczny może docierać do pacjentów przez Google, własną stronę, social media i płatne kampanie, ale jego przekaz musi być informacją, a nie reklamą (art. 14 ustawy o działalności leczniczej). Wolno podać zabiegi, ceny, lekarzy i terminy. Nie wolno obiecywać efektów, pisać „najlepszy w mieście” ani kusić rabatem. Zacznij od bezpłatnej wizytówki Google, potem zrób stronę z podstronami zabiegów (u nas od 1 500 zł netto), a płatną kampanię włącz na końcu."
 date: 2026-12-10
-updated: 2026-12-23
+updated: 2026-12-26
 cluster: strony
 akcja: audyt
-keywords: [reklama gabinetu stomatologicznego, reklama gabinetu dentystycznego, jak reklamować gabinet dentystyczny, marketing gabinetu stomatologicznego, czy dentysta może się reklamować, kodeks etyki lekarskiej reklama, jak pozyskać pacjentów do gabinetu stomatologicznego, strona gabinetu stomatologicznego]
+keywords: [reklama gabinetu stomatologicznego, ile kosztuje reklama gabinetu stomatologicznego, reklama gabinetu dentystycznego, jak reklamować gabinet dentystyczny, marketing gabinetu stomatologicznego, czy dentysta może się reklamować, kodeks etyki lekarskiej reklama, jak pozyskać pacjentów do gabinetu stomatologicznego, strona gabinetu stomatologicznego]
 faq:
   - q: "Czy gabinet stomatologiczny może się reklamować?"
     a: "Gabinet jako podmiot wykonujący działalność leczniczą podlega art. 14 ustawy o działalności leczniczej: może i powinien informować o zakresie i rodzajach świadczeń, ale treść i forma tych informacji nie mogą mieć cech reklamy. Zmiana Kodeksu Etyki Lekarskiej z 2025 r. tego przepisu nie uchyliła."
+  - q: "Ile kosztuje reklama gabinetu stomatologicznego?"
+    a: "Wizytówka Google jest bezpłatna, więc zacząć możesz od 0 zł. Strona gabinetu w ODNOVA°studio kosztuje od 1 500 zł netto, prowadzenie wizytówki od 249 zł netto miesięcznie, a pakiet z prowadzeniem kampanii 990 zł netto miesięcznie. Budżet na kliknięcia w Google Ads lub Meta jest osobno i ustalasz go sam."
   - q: "Co zmienił nowy Kodeks Etyki Lekarskiej w sprawie reklamy?"
     a: "Nowy KEL obowiązuje od 1 stycznia 2025 r. Zamiast dawnego zakazu reklamy art. 71 pozwala lekarzowi posługiwać się informacją o oferowanych usługach, jeśli jest zgodna z zasadami etyki. Lekarz odpowiada też za treści publikowane w jego imieniu przez inne osoby, np. agencję marketingową."
   - q: "Czy na stronie gabinetu można podać cennik?"
@@ -21,7 +23,7 @@ faq:
   - q: "Jak odpowiadać na negatywne opinie pacjentów w Google?"
     a: "Spokojnie i ogólnie, bez potwierdzania, że ktoś był pacjentem, i bez szczegółów leczenia, bo obowiązuje tajemnica lekarska. Zaproś do kontaktu telefonicznego lub mailowego i wyjaśnij sprawę poza internetem."
   - q: "Ile kosztuje strona dla gabinetu stomatologicznego?"
-    a: "W ODNOVA°studio strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z opisami zabiegów, cennikiem, zespołem i formularzem od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony."
+    a: "W ODNOVA°studio strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z opisami zabiegów, cennikiem, zespołem i formularzem od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony."
 ---
 
 Reklama gabinetu stomatologicznego to temat, przy którym wielu właścicieli gabinetów woli nic nie robić, niż zrobić coś źle. Efekt jest taki, że strona nie zmienia się od lat, wizytówka Google ma trzy zdjęcia, a pacjenci trafiają do sieciówki, która ma dział marketingu i prawnika. Tymczasem od 2025 roku zasady są jaśniejsze niż wcześniej i rzeczowe informowanie o gabinecie daje sporo miejsca, żeby pacjent wybrał właśnie Ciebie.
@@ -59,7 +61,7 @@ Najważniejsze punkty dla gabinetu:
 
 ## Dlaczego gabinet nadal nie może się „reklamować”
 
-Tu jest pułapka, w którą wpada wiele osób czytających nagłówki „lekarze mogą się już reklamować”. Kodeks etyki dotyczy lekarza. Gabinet, praktyka czy klinika to podmiot wykonujący działalność leczniczą, a jego obowiązuje **art. 14 ustawy o działalności leczniczej**. Ten przepis się nie zmienił: podmiot podaje do wiadomości publicznej informacje o zakresie i rodzajach świadczeń, ale ich treść i forma nie mogą mieć cech reklamy. Dotyczy to także indywidualnej praktyki lekarskiej.
+Tu jest pułapka, w którą wpada wiele osób czytających nagłówki „lekarze mogą się już reklamować”. Kodeks etyki dotyczy lekarza. Gabinet, praktyka czy klinika to podmiot wykonujący działalność leczniczą, a jego obowiązuje **art. 14 ustawy o działalności leczniczej**. Ten przepis się nie zmienił (sprawdzone 26 grudnia 2026 r. w [tekście ustawy, Dz.U. 2026 poz. 156](https://eli.gov.pl/eli/DU/2026/156)): podmiot podaje do wiadomości publicznej informacje o zakresie i rodzajach świadczeń, ale ich treść i forma nie mogą mieć cech reklamy. Dotyczy to także indywidualnej praktyki lekarskiej.
 
 Za naruszenie grożą dwie ścieżki, niezależne od siebie:
 
@@ -168,9 +170,49 @@ Wpisy edukacyjne warto publikować także na stronie, w formie bloga albo sekcji
 
 ## Krok 5. Płatne kampanie: Google Ads i Meta
 
-Kampanie płatne dla gabinetów są możliwe, ale wymagają dwóch rzeczy. Po pierwsze, treść reklamy musi spełniać te same zasady co strona: informacja, nie zachęta. Po drugie, platformy mają własne reguły dla usług zdrowotnych, które mogą ograniczać np. targetowanie czy niektóre treści — sprawdź je przed uruchomieniem kampanii.
+Kampanie płatne dla gabinetów są możliwe, ale wymagają dwóch rzeczy. Po pierwsze, treść reklamy musi spełniać te same zasady co strona: informacja, nie zachęta. Po drugie, platformy mają własne reguły dla tematów zdrowotnych. Google ogranicza kierowanie reklam na podstawie informacji o zdrowiu, więc nie licz na „przypominanie się” osobom, które oglądały podstronę implantów. Meta nie pozwala sugerować, że wie coś o zdrowiu odbiorcy, dlatego hasło „Boli Cię ząb?” może zostać odrzucone.
 
 W praktyce dla małego gabinetu kolejność jest taka: najpierw wizytówka i strona, potem opinie, a kampania płatna dopiero wtedy, gdy wiesz, że strona zamienia odwiedziny na telefony. Inaczej płacisz za kliknięcia, które kończą się na stronie bez cennika i bez telefonu na wierzchu.
+
+## Ile kosztuje reklama gabinetu stomatologicznego
+
+Reklama gabinetu stomatologicznego może zacząć się od 0 zł, bo wizytówka Google jest bezpłatna. Dalej płacisz za trzy różne rzeczy, które warto liczyć osobno: jednorazowo za stronę, co miesiąc za opiekę i osobno za kliknięcia w kampanii. Budżet na kliknięcia ustalasz sam i trafia on do Google albo Mety, a nie do agencji.
+
+| Element | Koszt | Kiedy ma sens |
+|---|---|---|
+| Wizytówka Google ustawiona samodzielnie | 0 zł | zawsze, od pierwszego dnia |
+| Wizytówka Google ustawiona przez ODNOVA°studio | 349 zł netto jednorazowo, przy nowej stronie w cenie | gdy nie masz czasu albo profil jest zaniedbany |
+| Strona gabinetu | od 1 500 zł netto, z podstronami zabiegów od 2 900 zł netto | przed pierwszą płatną kampanią |
+| Prowadzenie wizytówki i opinii | od 249 zł netto miesięcznie | gdy w okolicy jest kilka gabinetów z większą liczbą opinii |
+| Prowadzenie kampanii Google Ads lub Meta | w pakiecie za 990 zł netto miesięcznie, budżet reklam osobno | gdy strona działa i masz wolne terminy |
+| Kliknięcia w kampanii | ustalasz budżet dzienny, cena kliknięcia zależy od miasta i zabiegu | na jedną lub dwie usługi, nie na wszystko |
+
+Ceny z tabeli to nasz cennik, zakres pakietów opisuję na stronie [Klienci z Google](/klienci-z-google/). U innych wykonawców będą inne, ale podział na te same części pomoże Ci porównać oferty.
+
+### Jak policzyć, ile zapłacisz za jednego pacjenta
+
+Sama cena kliknięcia niewiele mówi. Policz całą drogę do fotela. Liczby poniżej są **przykładowe**, podstaw własne:
+
+1. Budżet 1 000 zł przy kliknięciu za 5 zł daje 200 wejść na stronę.
+2. Jeśli kontaktuje się 5 na 100 osób, masz 10 telefonów i formularzy.
+3. Jeśli na wizytę przychodzi co druga, masz 5 nowych pacjentów.
+4. 1 000 zł ÷ 5 = **200 zł za pacjenta**.
+
+Porównaj wynik z tym, ile zostaje gabinetowi po kosztach leczenia, a nie z ceną pierwszej wizyty. Zwróć uwagę na punkt 2: gdy strona zamienia na kontakt 10 osób na 100 zamiast 5, ten sam budżet daje dwa razy więcej pacjentów. Orientacyjne ceny kliknięć dla swojego miasta sprawdzisz w Planerze słów kluczowych na koncie Google Ads.
+
+### Który kanał do jakiej usługi
+
+| Usługa | Od czego zacząć | Dlaczego |
+|---|---|---|
+| Ból zęba, nagłe przypadki | wizytówka Google, potem Google Ads w godzinach pracy rejestracji | pacjent szuka teraz i dzwoni do gabinetu, który odbierze |
+| Przegląd, higienizacja | wizytówka i opinie | liczy się bliskość i wolny termin |
+| Implanty, protetyka | podstrona zabiegu z ceną, potem Google Ads | pacjent porównuje gabinety tygodniami |
+| Ortodoncja | podstrona zabiegu i treści edukacyjne w social mediach | decyzja dojrzewa długo |
+| Stomatologia dziecięca | wizytówka i film o wizycie adaptacyjnej | rodzic chce wiedzieć, jak wygląda wizyta |
+
+### Jak sprawdzić, czy reklama działa
+
+Raz w miesiącu zapisz cztery liczby: połączenia z wizytówki, wyznaczone trasy, zgłoszenia ze strony i nowych pacjentów. Do tego jedno pytanie w rejestracji: „Skąd Pani lub Pan o nas wie?”. Jeśli rosną tylko wejścia na stronę, a telefony stoją w miejscu, popraw stronę, zanim dołożysz budżet.
 
 ## Lista kontrolna dla gabinetu stomatologicznego
 
@@ -226,7 +268,7 @@ Plus: gabinet prowadzi aktywnego bloga i ma prawdziwe zdjęcia gabinetu i zespo�
 
 ## Ile kosztuje strona dla gabinetu stomatologicznego
 
-Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na treściach Twojego gabinetu. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami zabiegów, cennikiem, zespołem i formularzami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne to od 249 zł miesięcznie, bez umowy na rok.
+Jeśli największą luką jest strona, w ODNOVA°studio zaczynamy od trzech darmowych wariantów makiety, przygotowanych od razu na treściach Twojego gabinetu. Płacisz dopiero za zaakceptowany projekt. Strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z podstronami zabiegów, cennikiem, zespołem i formularzami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony, a pozycjonowanie lokalne to od 249 zł miesięcznie, bez umowy na rok.
 
 Orientacyjną cenę policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a o tym, co wpływa na koszt, piszę w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/). Masz już stronę? Sprawdź ją w [darmowym audycie strony](/darmowy-audyt-strony/). Podobne zasady informowania o usługach obowiązują prawników — opisałem je w poradniku [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/).
 

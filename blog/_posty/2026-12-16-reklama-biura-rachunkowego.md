@@ -75,7 +75,7 @@ Biuro rachunkowe nie ma zawodowego zakazu reklamy, jak kiedyś adwokaci czy leka
 
 **6. Tajemnica i RODO.** Nie pokazuj w realizacjach nazw klientów bez ich zgody i nie publikuj zrzutów ekranu z danymi. Biuro rachunkowe sprzedaje dyskrecję, więc wpadka w reklamie kosztuje podwójnie.
 
-Podobne granice dla prawników opisałem w poradniku [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/). Zasada jest ta sama: informuj rzeczowo, nie obiecuj wyniku.
+Podobne granice dla prawników opisałem w poradniku [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/), a dla dentystów w poradniku [reklama gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/). Zasada jest ta sama: informuj rzeczowo, nie obiecuj wyniku.
 
 ## Wizytówka Google: najtańszy kanał, który daje najwięcej
 
