@@ -4,7 +4,7 @@ Zasada: zero wymyślonych cen i zleceń; kwoty tylko od taty."""
 import re,os,json,html
 from PIL import Image
 from tresc import GAL
-O=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki');Z='https://www.dzwigsuwalki.pl';D='2026-12-23';V='20261223b'
+O=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki');Z='https://www.dzwigsuwalki.pl';D='2026-12-23';V='20261226'
 rd=lambda f:open(O+'/'+f,encoding='utf8').read()
 def zap(f,t):
     os.makedirs(os.path.dirname(O+'/'+f) or O,exist_ok=True);open(O+'/'+f,'w',encoding='utf8',newline='\n').write(t)
@@ -34,8 +34,10 @@ def galeria(l):
         f+=f'      <figure class="gallery-item" data-group="portfolio" data-full="/assets/img/webp/{n}.webp">\n        <img src="/assets/img/webp/{n}-s.webp" alt="{html.escape(POD[n])}" loading="lazy" width="{w}" height="{h}">\n        <figcaption>{POD[n]}</figcaption>\n      </figure>\n'
     return '<section class="section section-dark" id="realizacje">\n  <div class="container">\n    <p class="section-kicker">Realizacje</p>\n    <h2 class="section-title">Zdjęcia z naszej pracy</h2>\n    <div class="gallery">\n'+f+'    </div>\n  </div>\n</section>\n\n'
 FIRMA={"@type":"LocalBusiness","@id":Z+"/#firma","name":"Usługi Dźwigowe Andrzej Popiel","telephone":"+48604079734","address":{"@type":"PostalAddress","streetAddress":"Krzywólka 24A","addressLocality":"Suwałki","postalCode":"16-400","addressRegion":"podlaskie","addressCountry":"PL"}}
+DATY={}
 SZ=linki(rd('dzwig-olecko/index.html'))
-def strona(url,title,opis,h1,krotko,kicker,sub,foto,tresc,gal,grupy,graf,okr=(),faq=()):
+def strona(url,title,opis,h1,krotko,kicker,sub,foto,tresc,gal,grupy,graf,okr=(),faq=(),data=None):
+    if data:DATY[url]=data
     s=SZ;u=Z+url;num=foto[1:]
     def r(p,z):
         nonlocal s
@@ -80,6 +82,35 @@ def strona(url,title,opis,h1,krotko,kicker,sub,foto,tresc,gal,grupy,graf,okr=(),
 def lista(*x):return '<ul class="check-list">'+''.join(f'<li>{i}</li>' for i in x)+'</ul>'
 CENA='<a href="/ile-kosztuje-wynajem-dzwigu/">od czego zależy koszt wynajmu dźwigu</a>'
 NOWE=[]
+NOWE.append(strona('/dzwig-augustow/','Dźwig Augustów – wynajem dźwigu 35 t i 70 t | Andrzej Popiel','Wynajem dźwigu z operatorem w Augustowie i powiecie: żurawie Liebherr 35 t i 70 t. Budowy, łodzie, domki, pomoc drogowa. Tel. 604 079 734.','Usługi dźwigowe Augustów','Dźwig Augustów','Augustów • powiat augustowski','Dźwigi samojezdne Liebherr 35&nbsp;t i&nbsp;70&nbsp;t z operatorem dla firm i klientów prywatnych z Augustowa i okolic. Wycenę podajemy przez telefon.','g32',f'''
+<p><strong>Krótko:</strong> dojeżdżamy do Augustowa dźwigiem 35 t albo 70 t, zawsze z operatorem. Baza jest ok. 35 km dalej, pod Suwałkami. Zadzwoń pod <a href="tel:604079734">604 079 734</a> i powiedz, co trzeba podnieść, a podamy termin i całą cenę z dojazdem.</p>
+<h2>Wynajem dźwigu w Augustowie: 35 czy 70 ton</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Żuraw samojezdny</th><th>Kiedy go wybrać</th></tr></thead>
+<tbody>
+<tr><td><strong>Liebherr LTM 1035</strong> (35 t)</td><td>Lżejsze elementy i dobry dojazd blisko miejsca pracy. Jest mniejszy, więc łatwiej wjedzie na ciasną działkę.</td></tr>
+<tr><td><strong>Liebherr LTM 1070</strong> (70 t)</td><td>Cięższe silosy, moduły i konstrukcje albo praca, przy której dźwig musi stać dalej od ładunku, na przykład od brzegu jeziora.</td></tr>
+</tbody></table></div>
+<p>Podane tony to udźwig maksymalny, tuż przy maszynie. Im dalej od niej, tym mniej można podnieść. Wyjaśniamy to w poradniku <a href="/poradnik/dzwig-35-czy-70-ton/">dźwig 35 czy 70 ton</a>.</p>
+<h2>Łodzie, jachty i domki nad jeziorami</h2>
+<p>Augustów to miasto jezior i Kanału Augustowskiego, dlatego dużo pracy jest tu przy łodziach i domkach. <a href="/transport-lodzi-jachtow/">Wodujemy i wyciągamy łodzie oraz jachty</a>, także tam, gdzie nie ma wygodnego zjazdu do wody. <a href="/przenoszenie-domkow-modulowych/">Ustawiamy też domki letniskowe i całoroczne, moduły oraz kontenery</a>.</p>
+<p>Nad wodą najważniejszy jest grunt. Podpory dźwigu mocno naciskają na ziemię, a brzeg bywa podmokły. Wyślij zdjęcie dojazdu i brzegu, wtedy łatwiej ocenić, gdzie dźwig może stanąć.</p>
+<h2>Budowy, firmy i gospodarstwa</h2>
+{lista('<a href="/poradnik/dzwig-na-budowie-domu/">wiązary dachowe, stropy i materiały na budowie domu</a>,','<a href="/montaz-silosow-konstrukcji/">montaż silosów, zbiorników i konstrukcji stalowych</a>,','przeładunek maszyn i materiałów budowlanych,','montaż reklam i konstrukcji na wysokości,','<a href="/pomoc-drogowa-dzwig/">stawianie przewróconych pojazdów i maszyn</a>.')}
+<h2>Co podać przez telefon</h2>
+<ol class="step-list">
+<li>Co podnosimy i ile to waży.</li>
+<li>Na jaką wysokość i jak daleko od miejsca, gdzie może stanąć dźwig.</li>
+<li>Adres oraz informację, jaki jest wjazd i grunt.</li>
+<li>Termin, na którym Ci zależy.</li>
+</ol>
+<h2>Okolice Augustowa</h2>
+<p>Dojeżdżamy także do pobliskich gmin: Bargłów Kościelny, Lipsk, Nowinka, Płaska i Sztabin.</p>
+''',['g02','g01','g25','g41'],[('Usługi',US),('Miejscowości',MI),('Poradnik',[KOSZT]+PO[:2])],["Augustów","powiat augustowski","Bargłów Kościelny","Lipsk","Nowinka","Płaska","Sztabin"],(),[
+('Ile kosztuje wynajem dźwigu w Augustowie?','Cena zależy od wielkości dźwigu, czasu pracy, dojazdu i warunków na miejscu. Do Augustowa mamy ok. 35 km i ten dojazd doliczamy do wyceny. Całą cenę podajemy przed zleceniem.'),
+('Czy dźwig przyjeżdża z operatorem?','Tak, zawsze. Nie musisz szukać osoby z uprawnieniami.'),
+('Czy wynajmujecie też żurawie?','Tak. Dźwig samojezdny i żuraw samojezdny to ta sama maszyna. Mamy dwa: Liebherr 35 t i 70 t.'),
+('Czy możecie zwodować łódź w Augustowie?','Tak, jeśli dźwig ma dojazd i twarde miejsce na podpory blisko wody. Podaj masę i długość łodzi oraz wyślij zdjęcie miejsca.')],data='2026-12-26'))
 NOWE.append(strona('/dzwig-goldap/','Dźwig Gołdap – dźwigi z operatorem, 35 t i 70 t | Andrzej Popiel','Usługi dźwigowe w Gołdapi i powiecie gołdapskim: Dubeninki, Banie Mazurskie. Dźwigi Liebherr 35 t i 70 t z operatorem. Tel. 604 079 734.','Usługi dźwigowe Gołdap','Dźwig Gołdap','Gołdap • powiat gołdapski','Dźwigi samojezdne Liebherr 35&nbsp;t i&nbsp;70&nbsp;t z operatorem dla firm, rolników i klientów prywatnych z Gołdapi i okolic.','g09',f'''
 <h2>Dźwig z operatorem – Gołdap i okolice</h2>
 <p>Potrzebujesz dźwigu w Gołdapi? Nasza baza jest pod Suwałkami, ok. 55 km drogą od Gołdapi. Przyjeżdżamy jednym z dwóch dźwigów: Liebherr LTM 1035 (35 t) albo LTM 1070 (70 t). Operator jest zawsze w komplecie.</p>
@@ -203,7 +234,7 @@ art(PO[1][0],'Dźwig 35 czy 70 ton? Jak dobrać | Dźwig Suwałki','Dlaczego dź
 </tbody></table></div>
 <p>To tylko przybliżenie do rozmowy. Do samego podnoszenia potrzebna jest pewna masa, z dokumentów lub od producenta. Pamiętaj, że w zbiorniku lub łodzi może zostać woda.</p>
 <h2>Nie musisz wybierać sam</h2>
-<p>Zadzwoń i opisz zlecenie, a dobierzemy dźwig. Mamy oba: Liebherr LTM 1035 i LTM 1070.</p>
+<p>Zadzwoń i opisz zlecenie, a dobierzemy dźwig. Mamy oba <a href="/#sprzet">żurawie samojezdne w Suwałkach</a>: Liebherr LTM 1035 i LTM 1070.</p>
 ''',['g07','g13','g22','g37'])
 art(PO[2][0],'Przeniesienie domku letniskowego dźwigiem | Dźwig Suwałki','Jak przenieść domek letniskowy lub moduł dźwigiem: czy konstrukcja to wytrzyma, co przygotować, jak wygląda dzień pracy i od czego zależy koszt.','Przeniesienie domku letniskowego dźwigiem','Przeniesienie domku','Czy się da, co przygotować i jak to wygląda krok po kroku.','g25','''
 <p>Domek nie zawsze trzeba rozbierać. Jeśli ma sztywną konstrukcję i da się do niego dojechać, często można go podnieść w całości, przewieźć i postawić w nowym miejscu.</p>
@@ -265,6 +296,16 @@ art(PO[3][0],'Dźwig na budowie domu: kiedy się przydaje | Dźwig Suwałki','Wi
 OP={PO[0][0]:'Wjazd, grunt, linie energetyczne i zgody. Lista przed przyjazdem.',PO[1][0]:'Dlaczego liczy się nie tylko masa, ale też odległość.',PO[2][0]:'Czy się da, co przygotować i jak wygląda praca.',PO[3][0]:'Wiązary, strop, palety na dach. Jak zmieścić się w jednym przyjeździe.',KOSZT[0]:'Od czego zależy cena i jak nie przepłacić.'}
 sp='<p>Zebraliśmy odpowiedzi na pytania, które warto zadać przed zamówieniem dźwigu. Piszemy prosto, bez żargonu.</p>\n<div class="post-list">'+''.join(f'<a class="post-item" href="{h}"><strong>{t}</strong><span>{OP[h]}</span></a>' for h,t in [KOSZT]+PO)+'</div>\n<h2>Nie ma tu Twojego pytania?</h2>\n<p>Zadzwoń pod 604 079 734. Powiemy, czy zlecenie da się zrobić i jakim dźwigiem.</p>'
 NOWE.append(strona('/poradnik/','Poradnik: wynajem dźwigu bez niespodzianek | Dźwig Suwałki','Praktyczne porady przed zamówieniem dźwigu: koszt wynajmu, wybór 35 czy 70 ton, przygotowanie miejsca, przenoszenie domku i dźwig na budowie domu.','Poradnik: wynajem dźwigu','Poradnik','Dźwig Suwałki','Krótkie i praktyczne odpowiedzi, zanim zamówisz dźwig.','g06',sp,None,[('Usługi',US),('Miejscowości',MI)],None))
+# --- linki w treści (26.12): Augustów i żuraw
+W_TRESCI=[('transport-lodzi-jachtow','wokół Augustowa, Sejn','wokół Augustowa (zobacz: <a href="/dzwig-augustow/">dźwig w Augustowie</a>), Sejn'),
+('montaz-silosow-konstrukcji','Przy wycenie dobierzemy dźwig do konkretnego zlecenia','Oba nasze <a href="/#sprzet">żurawie samojezdne</a> stacjonują pod Suwałkami. Przy wycenie dobierzemy dźwig do konkretnego zlecenia'),
+('przenoszenie-domkow-modulowych','albo przeładować go na transport.</p>','albo przeładować go na transport. Domki ustawiamy w Suwałkach i okolicy, także <a href="/dzwig-augustow/">nad jeziorami koło Augustowa</a>.</p>'),
+('pomoc-drogowa-dzwig','część z nich z zimy, w trudnych warunkach.</p>','część z nich z zimy, w trudnych warunkach. Oprócz Suwałk jeździmy też <a href="/dzwig-augustow/">dźwigiem do Augustowa</a>.</p>')]
+for d,a,b in W_TRESCI:
+    f=d+'/index.html';s=rd(f)
+    if b not in s:
+        assert s.count(a)==1,(d,s.count(a));zap(f,s.replace(a,b))
+    DATY['/'+d+'/']='2026-12-26'
 # --- linki na starych podstronach
 for d in'dzwig-augustow dzwig-olecko dzwig-sejny montaz-silosow-konstrukcji pomoc-drogowa-dzwig przenoszenie-domkow-modulowych transport-lodzi-jachtow'.split():
     f=d+'/index.html';s=linki(rd(f))
@@ -276,4 +317,5 @@ s=linki(rd('404.html'));zap('404.html',s)
 m=rd('sitemap.xml')
 for u in NOWE:
     if f'<loc>{Z}{u}</loc>' not in m:m=m.replace('</urlset>',f'  <url><loc>{Z}{u}</loc><lastmod>{D}</lastmod></url>\n</urlset>')
+for u,d in DATY.items():m=re.sub(rf'({re.escape(Z+u)}</loc><lastmod>)[\d-]+',rf'\g<1>{d}',m)
 zap('sitemap.xml',m);print('ok',len(NOWE),NOWE)

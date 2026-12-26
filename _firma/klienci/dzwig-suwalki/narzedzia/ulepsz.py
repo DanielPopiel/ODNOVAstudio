@@ -3,7 +3,7 @@
 import re,os,html,sys,shutil,glob
 from PIL import Image
 from tresc import GAL,Z
-H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=H+'/oryginal';ZYWO='--na-zywo' in sys.argv;V='20261223b'
+H=os.path.dirname(os.path.abspath(__file__));P=os.path.abspath(H+'/../../../../p');R=H+'/oryginal';ZYWO='--na-zywo' in sys.argv;V='20261226'
 O=os.path.expanduser('~/Documents/GitHub/dzwig-suwalki') if ZYWO else P+'/dzwig-suwalki-w5';os.makedirs(O,exist_ok=True)
 rd=lambda f:open(f,encoding='utf8').read()
 def zap(f,t):open(f'{O}/{f}','w',encoding='utf8',newline='\n').write(t)
@@ -74,6 +74,23 @@ r('''      <a href="#o-firmie">O firmie</a>
 r('<a href="#o-firmie" class="scroll-down"','<a href="#uslugi" class="scroll-down"')
 # --- 6. pasek „Zadzwoń” z numerem na telefonie
 r('<!-- ===== LIGHTBOX ===== -->','<a class="call-bar" href="tel:604079734">'+ik(KI['📞'])+'Zadzwoń: 604 079 734</a>\n\n<!-- ===== LIGHTBOX ===== -->')
+# --- 9. „żuraw Suwałki” (26.12): odpowiedź na początku usług i wyjaśnienie przy sprzęcie
+r('<h2 class="section-title">Usługi dźwigowe w Suwałkach</h2>\n','''<h2 class="section-title">Usługi dźwigowe w Suwałkach</h2>
+    <p class="section-lead">Szukasz żurawia lub dźwigu w Suwałkach? Mamy dwa żurawie samojezdne Liebherr, 35&nbsp;t i&nbsp;70&nbsp;t. Wynajmujemy je zawsze z operatorem. Zadzwoń: <a href="tel:604079734">604&nbsp;079&nbsp;734</a>, a podamy termin i cenę.</p>
+''')
+i=s.index('<!-- ===== O FIRMIE');k=s.rindex('  </div>\n</section>',0,i)
+s=s[:k]+'''    <div class="crane-note">
+      <h3>Żuraw czy dźwig? Chodzi o tę samą maszynę</h3>
+      <div class="crane-note-text">
+        <p>Fachowa nazwa naszych maszyn to <strong>żuraw samojezdny</strong>. Na budowie prawie każdy mówi na nie „dźwig”, a w przepisach dozoru technicznego dźwig to winda. Możesz używać obu nazw, zrozumiemy.</p>
+        <p>Żuraw samojezdny przyjeżdża na własnych kołach, staje na podporach i po pracy odjeżdża. Sprawdza się przy zleceniach na kilka godzin albo dni. Na wielomiesięczną budowę wysokiego budynku wybiera się raczej żuraw wieżowy, a do zdjęcia palet z samochodu często wystarczy HDS.</p>
+        <p><a href="/poradnik/dzwig-35-czy-70-ton/">Jak wybrać żuraw: 35 czy 70 ton</a></p>
+      </div>
+    </div>
+'''+s[k:]
+r('"name": "Wynajem dźwigu samojezdnego 35 t z operatorem"','"name": "Wynajem dźwigu (żurawia samojezdnego) 35 t z operatorem"');r('"name": "Wynajem dźwigu samojezdnego 70 t z operatorem"','"name": "Wynajem dźwigu (żurawia samojezdnego) 70 t z operatorem"')
+s=s.replace('Wynajem dźwigu w Suwałkach: Liebherr 35 t i 70 t z operatorem, firma rodzinna od 2000 r. Montaż, łodzie, domki, pomoc drogowa. Wycena od ręki po telefonie: 604 079 734.','Wynajem dźwigu w Suwałkach: żurawie samojezdne Liebherr 35 t i 70 t z operatorem. Firma rodzinna od 2000 r. Wycena od ręki po telefonie: 604 079 734.');assert s.count('żurawie samojezdne Liebherr 35 t i 70 t z operatorem. Firma')==2
+if ZYWO:r('Regularnie jeździmy też do Augustowa, Sejn i Olecka,','Regularnie jeździmy też <a href="/dzwig-augustow/">dźwigiem do Augustowa</a>, Sejn i Olecka,')
 # --- 8. Gołdap, koszt i poradnik (podstrony.py)
 if ZYWO:
     r('Dźwig Olecko</strong><span>odległość od bazy (ok.)</span></a>','Dźwig Olecko</strong><span>odległość od bazy (ok.)</span></a>\n      <a class="area-card" href="/dzwig-goldap/"><b class="area-km">55 km</b><strong>Dźwig Gołdap</strong><span>odległość od bazy (ok.)</span></a>')
@@ -132,5 +149,5 @@ if ZYWO:
     W=P+'/dzwig-suwalki-w5/'
     for n in('hero.mp4','hero-m.mp4','hero-start.jpg'):shutil.copy(W+n,f'{O}/assets/video/{n}')
     shutil.copy(W+'og.jpg',O+'/assets/img/og.jpg')
-    m=rd(O+'/sitemap.xml');zap('sitemap.xml',re.sub(r'(dzwigsuwalki\.pl/</loc><lastmod>)[\d-]+',r'\g<1>2026-12-23',m))
+    m=rd(O+'/sitemap.xml');zap('sitemap.xml',re.sub(r'(dzwigsuwalki\.pl/</loc><lastmod>)[\d-]+',r'\g<1>2026-12-26',m))
 print('ok',len(G),'zdjęć',os.path.getsize(O+'/index.html')//1024,'KB')
