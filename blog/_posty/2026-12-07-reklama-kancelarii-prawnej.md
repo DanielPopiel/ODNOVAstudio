@@ -3,12 +3,12 @@ title: "Reklama kancelarii prawnej: co wolno na stronie adwokata i radcy prawneg
 seo_title: "Reklama kancelarii prawnej i adwokata — co wolno w 2026"
 slug: reklama-kancelarii-prawnej
 description: "Reklama kancelarii prawnej po zmianach w etyce adwokackiej: co wolno na stronie, czego nie wolno, ceny, opinie klientów, Google Ads i lista kontrolna."
-lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, mogą informować o swoich usługach, także przez stronę, Google Ads i media społecznościowe. Nie wolno porównywać się z innymi, obiecywać wyniku sprawy, używać haseł typu „najlepszy” ani ujawniać tajemnicy klienta. Niżej masz tabelę, różnice między adwokatem a radcą i listę kontrolną do sprawdzenia własnej strony."
+lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, mogą informować o swoich usługach, także przez stronę, Google Ads i media społecznościowe. Nie wolno porównywać się z innymi, obiecywać wyniku sprawy, używać haseł typu „najlepszy” ani ujawniać tajemnicy klienta. Niżej masz tabelę, różnice między adwokatem a radcą, koszty reklamy i listę kontrolną do sprawdzenia własnej strony."
 date: 2026-12-07
-updated: 2026-12-23
+updated: 2026-12-26
 cluster: strony
 akcja: audyt
-keywords: [reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
+keywords: [reklama kancelarii prawnej, ile kosztuje reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
 faq:
   - q: "Czy zakaz reklamy adwokatów nadal obowiązuje?"
     a: "Nie. Całkowity zakaz reklamy adwokatów zniosła uchwała Naczelnej Rady Adwokackiej z 26 maja 2023 r. Zostały zakazy szczegółowe: reklama porównawcza, natarczywa, nierzetelna i taka, która obiecuje wynik sprawy."
@@ -16,6 +16,8 @@ faq:
     a: "Tak. 26 maja 2023 r. Naczelna Rada Adwokacka zmieniła Kodeks Etyki Adwokackiej i uchyliła dawny zakaz reklamy. Adwokat może używać informacji handlowej, o ile jest rzetelna, nieporównawcza, nienatarczywa i nie budzi nieuzasadnionych oczekiwań co do wyniku sprawy."
   - q: "Czy radca prawny może mieć reklamę w Google?"
     a: "Tak. Kodeks Etyki Radcy Prawnego pozwala informować o wykonywaniu zawodu, a samorząd radcowski wskazuje, że płatna pozycja w wyszukiwarce sama w sobie nie jest naruszeniem. Problemem jest treść: obietnice wyniku, presja, porównania i hasła wartościujące."
+  - q: "Ile kosztuje reklama kancelarii prawnej?"
+    a: "Wizytówka Google jest bezpłatna, więc zacząć możesz od 0 zł. Strona kancelarii w ODNOVA°studio kosztuje od 1 500 zł netto, prowadzenie wizytówki od 249 zł netto miesięcznie, a pakiet z prowadzeniem kampanii 990 zł netto miesięcznie. Budżet na kliknięcia w Google Ads lub Meta jest osobno i ustalasz go sam."
   - q: "Czy kancelaria może podać ceny na stronie?"
     a: "Adwokat może podawać stawki i sposób ich liczenia, ale musi jasno napisać, czy kwota obejmuje VAT, wydatki i opłaty. W przypadku radców warto sprawdzić aktualne wytyczne swojej izby; bezpiecznie jest podawać ceny rzeczowo, bez słów „tanio” czy „najtaniej”."
   - q: "Czy wolno publikować opinie klientów na stronie kancelarii?"
@@ -177,6 +179,45 @@ Google Ads dla kancelarii jest dopuszczalne i u adwokatów, i u radców prawnych
 - **rozliczenie z agencją** — płacisz za prowadzenie kampanii, nie prowizję od pozyskanego klienta,
 - **akceptację tekstów** — każdą reklamę czyta prawnik, bo to on odpowiada przed samorządem.
 
+## Ile kosztuje reklama kancelarii prawnej
+
+Reklama kancelarii prawnej może zacząć się od 0 zł, bo wizytówka Google jest bezpłatna, a prośba o opinię po zakończonej sprawie nic nie kosztuje. Dalej są trzy osobne wydatki: jednorazowo strona, co miesiąc opieka i budżet na kliknięcia. Ten ostatni ustalasz sam i trafia on do Google albo Mety, a nie do agencji.
+
+| Element | Koszt | Kiedy ma sens |
+|---|---|---|
+| Wizytówka Google ustawiona samodzielnie | 0 zł | zawsze, od pierwszego dnia |
+| Wizytówka Google ustawiona przez ODNOVA°studio | 349 zł netto jednorazowo, przy nowej stronie w cenie | gdy profil jest pusty albo zaniedbany |
+| Strona kancelarii | od 1 500 zł netto, z podstronami specjalizacji od 2 900 zł netto | przed pierwszą płatną kampanią |
+| Prowadzenie wizytówki i opinii | od 249 zł netto miesięcznie | gdy kancelarie wyżej w Mapach mają dużo więcej opinii |
+| Prowadzenie kampanii Google Ads lub Meta | w pakiecie za 990 zł netto miesięcznie, budżet reklam osobno | gdy strona działa i masz czas na nowe sprawy |
+| Kliknięcia w kampanii | ustalasz budżet dzienny, cena kliknięcia zależy od miasta i rodzaju sprawy | na jedną lub dwie specjalizacje, nie na wszystkie |
+
+To nasz cennik, a zakres pakietów opisuję na stronie [Klienci z Google](/klienci-z-google/). Inne firmy mają inne stawki, ale oferty najłatwiej porównasz, dzieląc je na te same części. Przy kancelarii sprawdź jeszcze jedno: wynagrodzenie agencji powinno być stałą opłatą za pracę, a nie prowizją od pozyskanego klienta.
+
+### Jak policzyć koszt jednej sprawy z reklamy
+
+Cena kliknięcia sama niewiele mówi. Liczby poniżej są **przykładowe**, podstaw własne:
+
+1. Budżet 1 500 zł przy kliknięciu za 10 zł daje 150 wejść na stronę.
+2. Jeśli kontaktują się 4 osoby na 100, masz 6 telefonów i formularzy.
+3. Jeśli co trzecia zleca sprawę, masz 2 nowe sprawy.
+4. 1 500 zł ÷ 2 = **750 zł za jedną sprawę**.
+
+Przy jednorazowej poradzie taki koszt się nie zwróci, przy dłuższej sprawie albo stałej obsłudze firmy może. Dlatego kampanię warto zacząć od jednej specjalizacji, a nie od ogólnego hasła „prawnik”. Orientacyjne ceny kliknięć dla swojego miasta sprawdzisz w Planerze słów kluczowych na koncie Google Ads.
+
+### Który kanał do jakich spraw
+
+| Rodzaj spraw | Od czego zacząć | Dlaczego |
+|---|---|---|
+| Pilne sprawy karne | wizytówka Google z numerem, który ktoś odbiera | liczy się szybki kontakt, a nie długie czytanie |
+| Rozwód, alimenty, podział majątku | podstrona specjalizacji i opinie, potem Google Ads | klient porównuje kilka kancelarii i szuka zaufania |
+| Spadki, nieruchomości | poradniki na stronie i podstrona specjalizacji | klient najpierw szuka odpowiedzi, potem prawnika |
+| Stała obsługa firm | strona, artykuły eksperckie i profil zawodowy na LinkedIn | decyzja zapada po kilku rozmowach, często z polecenia |
+
+### Jak sprawdzić, czy reklama się zwraca
+
+Raz w miesiącu zapisz cztery liczby: połączenia z wizytówki, zgłoszenia ze strony, umówione porady i przyjęte sprawy. Każdego nowego klienta zapytaj, skąd wie o kancelarii. Jeśli rosną wejścia na stronę, a telefonów nie przybywa, popraw stronę, zanim dołożysz budżet.
+
 ## Czego unikać: najczęstsze błędy na stronach kancelarii
 
 To błędy, które widuję na istniejących stronach kancelarii, zanim zaczniemy projekt nowej:
@@ -230,7 +271,7 @@ Jeśli odhaczyłeś mniej niż 13 z 18 punktów, warto zacząć od poprawek tre�
 
 Zasady etyki nie podnoszą ceny strony. Wymagają za to dobrze napisanych tekstów, bo to w tekstach są ryzyka. Orientacyjne widełki rynkowe dla różnych typów stron opisałem w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/), a własny zakres policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/).
 
-W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z osobnymi podstronami specjalizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówkę Google ustawiam w cenie każdej strony. Jak wyglądają przykładowe projekty dla kancelarii, zobaczysz na stronie [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/). Jeśli współpracujesz z biurem rachunkowym przy obsłudze firm, podobny plan pozyskiwania klientów dla księgowych opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
+W ODNOVA°studio strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona z osobnymi podstronami specjalizacji, formularzami i tekstami pisanymi pod klienta i Google od 2 900 zł netto. Wizytówkę Google ustawiam w cenie każdej strony. Jak wyglądają przykładowe projekty dla kancelarii, zobaczysz na stronie [strona internetowa dla kancelarii](/strona-internetowa-dla-kancelarii/). Jeśli współpracujesz z biurem rachunkowym przy obsłudze firm, podobny plan pozyskiwania klientów dla księgowych opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
 
 ## Podsumowanie
 
