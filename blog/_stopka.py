@@ -53,7 +53,7 @@ def srodek(home=False):
     grupy = GRUPY + ([REALIZACJE] if home else [])
     return f"""<div class="ft{' ft-d' if home else ''}">
 <p class="ft-c"><a class="ft-m" href="mailto:{MAIL}">{MAIL}</a><a href="{WA}"{NOWE_OKNO}>WhatsApp: +48 503 511 148</a><a href="{FB}"{NOWE_OKNO}>Facebook</a></p>
-<p class="ft-i">Warszawa · cała Polska zdalnie{' · Odpowiadam w 48 h' if home else ''}</p>
+<p class="ft-i">Warszawa · cała Polska zdalnie{' · Odpowiadam w 24 h' if home else ''}</p>
 <nav class="ft-n" aria-label="Stopka">
 {chr(10).join(grupa(t, l, home) for t, l in grupy)}
 </nav>
