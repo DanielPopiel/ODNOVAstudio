@@ -11,6 +11,7 @@ import html, json, re, sys, datetime as dt
 from pathlib import Path
 import markdown, yaml
 import _nav
+import _stopka
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "blog"
@@ -112,6 +113,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=7">
 <link rel="stylesheet" href="/nav.css?v=1">
+{_stopka.CSS}
 <script src="/odnova.js" defer></script>
 <script src="/nav.js?v=1" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "413acd6c7a474e03884ec30fd05763a9"}}'></script>
@@ -123,13 +125,7 @@ def head(title, desc, url, og_type="website", extra="", current="blog"):
 """
 
 
-FOOT = f"""<footer><div class="wrap">
-<p class="big">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
-<p class="fl"><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a> · <a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Polityka prywatności</a></p>
-<p class="fl fx">Automatyzacje: <a href="/automatyzacje/">automatyzacje dla firm</a> · <a href="/opinie-google/">opinie Google</a> · <a href="/automatyzacje/#wizyty">przypomnienia o wizytach</a> · <a href="/automatyzacje/#recepcja">recepcja AI</a></p>
-<p class="fl fx">Strony dla branż: <a href="/strona-internetowa-dla-kancelarii/">kancelarie</a> · <a href="/strona-internetowa-dla-firmy-budowlanej/">firmy budowlane</a> · <a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">gabinety stomatologiczne</a> · <a href="/strona-internetowa-dla-biura-rachunkowego/">biura rachunkowe</a> · <a href="/strona-internetowa-dla-hotelu/">hotele i pensjonaty</a> · <a href="/strona-internetowa-dla-silowni/">siłownie</a> · <a href="/strony-internetowe-warszawa/">Warszawa</a> · <a href="/tworzenie-stron-internetowych-poznan/">Poznań</a> · <a href="/tworzenie-stron-internetowych-wroclaw/">Wrocław</a> · <a href="/tworzenie-stron-internetowych-krakow/">Kraków</a> · <a href="/tworzenie-stron-internetowych-lodz/">Łódź</a> · <a href="/tworzenie-stron-internetowych-katowice/">Katowice</a> · <a href="/kalkulator-strony-internetowej/">kalkulator ceny</a> · <a href="/darmowy-audyt-strony/">darmowy audyt strony</a></p>
-<p class="fb">© {dt.date.today().year} ODNOVA°studio · Daniel Popiel · NIP 844-234-93-01</p>
-</div></footer>
+FOOT = f"""{_stopka.stopka()}
 </body></html>
 """
 
@@ -625,6 +621,8 @@ def main():
     _nav.inject(ROOT / "index.html", home=True)
     _nav.inject(ROOT / "klienci-z-google" / "index.html", current="oferta")
     _nav.inject(ROOT / "polityka-prywatnosci.html")
+    _stopka.inject(ROOT / "index.html", home=True)
+    _stopka.inject(ROOT / "klienci-z-google" / "index.html")
     posts = load_posts()
     live = {p["slug"] for p in posts}
     for p in posts:

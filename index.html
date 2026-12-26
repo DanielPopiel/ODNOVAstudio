@@ -260,15 +260,6 @@ footer .wrap{padding-top:88px;padding-bottom:32px;text-align:center}
 footer .big{margin-left:auto;margin-right:auto;max-width:980px}
 .big{margin:0 0 16px;font:700 clamp(2rem,4vw,3.5rem)/1.05 var(--display);letter-spacing:-.02em;color:#fff}
 .big .hl{color:#A99BFF}
-.mail{font-size:1.25rem;font-weight:600;color:#fff}.mail:hover{color:#D6D3FF}
-.fcols{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;text-align:left;max-width:1100px;margin-left:auto;margin-right:auto}
-.fh{margin:0 0 12px;font:600 .8rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8C8DA0}
-.fcols a,.fcols span{display:block;color:#D6D3FF;text-decoration:none;font-size:.95rem;padding:4px 0}
-.fcols a:hover{color:#fff}
-.fcols span{color:#A9AABA}
-.fbar{margin-top:48px;text-align:left;padding-top:20px;border-top:1px solid #23253A;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.875rem;color:#8C8DA0}
-.fbar a{color:#D6D3FF}.fbar a:hover{color:#fff}
-.fbar p{margin:0}
 
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
@@ -477,8 +468,6 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
   #omnie .eyebrow{justify-content:center}
   #omnie .about-lead{margin-left:auto;margin-right:auto;max-width:36ch}
   .about-facts li,.offer .of,.faq details{text-align:left}
-  footer .fcols{text-align:center;gap:34px}
-  footer .fbar{text-align:center;justify-content:center;flex-direction:column;align-items:center}
 }
 
 /* WhatsApp — subtelny przycisk kontaktu */
@@ -604,6 +593,7 @@ html:not(.js) .ax{display:block}html:not(.js) .ax-tabs{display:none}html:not(.js
 @media (max-width:900px){.help a{grid-template-columns:minmax(0,1fr) 44px;gap:6px 16px;padding:22px 0}.help h3{grid-column:1}.help p{grid-column:1}.help svg{grid-column:2;grid-row:1/span 3}.help .pr{margin-top:4px}.help .pr b{display:inline;margin-right:6px}#oferta .head p{margin-inline:auto;text-align:center}}
 @media (prefers-reduced-motion:reduce){.help a,.help a::before,.help svg{transition:none}}
 </style>
+<link rel="stylesheet" href="/stopka.css?v=1">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem("odnIntro")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash||/[?&](co|url)=/.test(location.search))document.documentElement.classList.add("no-intro");else document.documentElement.classList.add("intro-on")}catch(e){document.documentElement.classList.add("no-intro")}</script>
@@ -827,14 +817,21 @@ html:not(.js) .ax{display:block}html:not(.js) .ax-tabs{display:none}html:not(.js
 <canvas class="neuro" id="kontaktNeuro" aria-hidden="true" style="-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%)"></canvas>
 <div class="wrap">
 <p class="big rv float">Pokaż mi swoją stronę. <span class="hl">Resztę zobaczysz za&nbsp;3&nbsp;dni.</span></p>
-<a class="mail" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a>
-<div class="fcols">
-<div><p class="fh">Oferta</p><a href="#oferta">Nowa strona</a><a href="#oferta">Wizytówka Google</a><a href="/klienci-z-google/">Klienci z Google</a><a href="#oferta">Marketing</a><a href="/automatyzacje/">Automatyzacje</a><a href="/opinie-google/">Opinie Google</a><a href="/kalkulator-strony-internetowej/">Kalkulator ceny strony</a><a href="/blog/">Blog — poradniki</a></div>
-<div><p class="fh">Strony dla branż</p><a href="/tworzenie-stron-internetowych/">Tworzenie stron dla firm</a><a href="/strona-internetowa-dla-kancelarii/">Kancelarie</a><a href="/strona-internetowa-dla-firmy-budowlanej/">Firmy budowlane</a><a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">Gabinety stomatologiczne</a><a href="/strona-internetowa-dla-biura-rachunkowego/">Biura rachunkowe</a><a href="/strona-internetowa-dla-hotelu/">Hotele i pensjonaty</a><a href="/strona-internetowa-dla-silowni/">Siłownie</a><a href="/strony-internetowe-warszawa/">Strony internetowe Warszawa</a><a href="/tworzenie-stron-internetowych-poznan/">Strony internetowe Poznań</a><a href="/tworzenie-stron-internetowych-wroclaw/">Strony internetowe Wrocław</a><a href="/tworzenie-stron-internetowych-krakow/">Strony internetowe Kraków</a><a href="/tworzenie-stron-internetowych-lodz/">Strony internetowe Łódź</a><a href="/tworzenie-stron-internetowych-katowice/">Strony internetowe Katowice</a></div>
-<div><p class="fh">Realizacje</p><a href="https://www.odnovastudio.com/p/olimpia-fitness-w3/" target="_blank" rel="noopener">Olimpia Fitness Club</a><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Fundacja Drzewieckiego</a><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Dźwigi Popiel</a><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></div>
-<div><p class="fh">Kontakt</p><a href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a><span>Warszawa · cała Polska zdalnie</span><span>Odpowiadam w 48 h</span></div>
+<!-- STOPKA:start -->
+<div class="ft ft-d">
+<p class="ft-c"><a class="ft-m" href="mailto:kontakt@odnovastudio.com">kontakt@odnovastudio.com</a><a href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener">WhatsApp: +48 503 511 148</a><a href="https://www.facebook.com/profile.php?id=61596927902555" target="_blank" rel="noopener">Facebook</a></p>
+<p class="ft-i">Warszawa · cała Polska zdalnie · Odpowiadam w 48 h</p>
+<nav class="ft-n" aria-label="Stopka">
+<details class="ft-g" open><summary>Oferta</summary><ul><li><a href="#oferta">Nowa strona</a></li><li><a href="#oferta">Wizytówka Google</a></li><li><a href="/klienci-z-google/">Klienci z Google</a></li><li><a href="#oferta">Marketing</a></li><li><a href="/automatyzacje/">Automatyzacje dla firm</a></li><li><a href="/opinie-google/">Opinie Google</a></li><li><a href="/automatyzacje/#wizyty">Przypomnienia o wizytach</a></li><li><a href="/automatyzacje/#recepcja">Recepcja AI</a></li></ul></details>
+<details class="ft-g" open><summary>Strony dla branż</summary><ul><li><a href="/tworzenie-stron-internetowych/">Tworzenie stron dla firm</a></li><li><a href="/strona-internetowa-dla-kancelarii/">Kancelarie</a></li><li><a href="/strona-internetowa-dla-firmy-budowlanej/">Firmy budowlane</a></li><li><a href="/strona-internetowa-dla-gabinetu-stomatologicznego/">Gabinety stomatologiczne</a></li><li><a href="/strona-internetowa-dla-biura-rachunkowego/">Biura rachunkowe</a></li><li><a href="/strona-internetowa-dla-hotelu/">Hotele i pensjonaty</a></li><li><a href="/strona-internetowa-dla-silowni/">Siłownie</a></li></ul></details>
+<details class="ft-g" open><summary>Miasta</summary><ul><li><a href="/strony-internetowe-warszawa/">Strony internetowe Warszawa</a></li><li><a href="/tworzenie-stron-internetowych-poznan/">Strony internetowe Poznań</a></li><li><a href="/tworzenie-stron-internetowych-wroclaw/">Strony internetowe Wrocław</a></li><li><a href="/tworzenie-stron-internetowych-krakow/">Strony internetowe Kraków</a></li><li><a href="/tworzenie-stron-internetowych-lodz/">Strony internetowe Łódź</a></li><li><a href="/tworzenie-stron-internetowych-katowice/">Strony internetowe Katowice</a></li></ul></details>
+<details class="ft-g" open><summary>Narzędzia i wiedza</summary><ul><li><a href="/kalkulator-strony-internetowej/">Kalkulator ceny strony</a></li><li><a href="/darmowy-audyt-strony/">Darmowy audyt strony</a></li><li><a href="/blog/">Blog z poradnikami</a></li></ul></details>
+<details class="ft-g" open><summary>Realizacje</summary><ul><li><a href="https://www.odnovastudio.com/p/olimpia-fitness-w3/" target="_blank" rel="noopener">Olimpia Fitness Club</a></li><li><a href="https://www.fundacjadrzewiecki.pl" target="_blank" rel="noopener">Fundacja Drzewieckiego</a></li><li><a href="https://dreamsolution.pl" target="_blank" rel="noopener">Dream Solution</a></li><li><a href="https://www.dzwigsuwalki.pl" target="_blank" rel="noopener">Dźwigi Popiel</a></li><li><a href="https://dobrostanstudio.com" target="_blank" rel="noopener">dobrostanSTUDIO*</a></li></ul></details>
+</nav>
+<div class="ft-b"><p>© 2026 ODNOVA°studio · Daniel Popiel · <span>NIP 844-234-93-01</span></p><p><a href="/polityka-prywatnosci.html">Polityka prywatności</a></p></div>
 </div>
-<div class="fbar"><p>© 2026 ODNOVA°studio · Daniel Popiel · <span style="white-space:nowrap">NIP 844-234-93-01</span></p><p><a href="/polityka-prywatnosci.html">Polityka prywatności</a></p></div>
+<script>(function(){var m=matchMedia('(max-width:760px)'),g=document.querySelectorAll('.ft-g');function f(){g.forEach(function(d){d.open=!m.matches})}f();m.addEventListener('change',f)})()</script>
+<!-- STOPKA:end -->
 </div>
 </footer>
 <a class="wa" id="waBtn" href="https://wa.me/48503511148?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20darmow%C4%85%20makiet%C4%99%20strony%20dla%3A%20" target="_blank" rel="noopener" aria-label="Napisz do mnie na WhatsAppie"><span class="wa-c"><svg class="wa-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.3L3.3 20.7l4.3-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path transform="translate(7.1 7.1) scale(.41)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="#fff"/></svg></span><span class="wa-t">Napisz do mnie</span></a>
