@@ -5,12 +5,15 @@ slug: reklama-silowni
 description: "Reklama siłowni krok po kroku: wizytówka Google, strona z cennikiem, karty sportowe, Meta Ads i plan na styczeń. Lista kontrolna dla klubu fitness."
 lead: "Krótka odpowiedź: reklama siłowni działa najlepiej lokalnie. Nowi klubowicze to prawie zawsze ludzie, którzy mieszkają albo pracują kilka minut od Ciebie i w danym tygodniu wpisują w Google „siłownia” z nazwą dzielnicy. Najpierw ustaw wizytówkę Google i stronę z cennikiem, kartami sportowymi i zapisem na pierwszy trening. Dopiero potem płać za reklamy na Facebooku, Instagramie i w Google, najmocniej w styczniu i we wrześniu. Niżej masz tabelę kanałów, kalendarz kampanii i listę kontrolną."
 date: 2026-12-21
+updated: 2026-12-26
 cluster: strony
 akcja: audyt
-keywords: [reklama siłowni, jak pozyskać klientów na siłownię, marketing klubu fitness, reklama klubu fitness, wizytówka Google siłownia, karty sportowe w klubie]
+keywords: [reklama siłowni, ile kosztuje reklama siłowni, jak pozyskać klientów na siłownię, marketing klubu fitness, reklama klubu fitness, wizytówka Google siłownia, karty sportowe w klubie]
 faq:
   - q: "Jaka reklama siłowni działa najlepiej?"
     a: "Najpierw ta, która łapie ludzi już szukających klubu: wizytówka Google z aktualnymi godzinami, zdjęciami i opiniami oraz strona z cennikiem, kartami sportowymi i zapisem na pierwszy trening. Płatne reklamy na Facebooku, Instagramie i w Google działają dopiero wtedy, gdy mają dokąd kierować ludzi. Najwięcej dają w styczniu i we wrześniu, gdy wiele osób zaczyna treningi."
+  - q: "Ile kosztuje reklama siłowni?"
+    a: "Zacząć możesz od 0 zł, bo wizytówka Google jest bezpłatna. Strona klubu w ODNOVA°studio kosztuje od 1 500 zł netto, prowadzenie wizytówki od 249 zł netto miesięcznie, a pakiet z prowadzeniem kampanii 990 zł netto miesięcznie. Budżet na kliknięcia w Google Ads lub Meta jest osobno i ustalasz go sam."
   - q: "Jak pozyskać klientów na siłownię bez dużego budżetu?"
     a: "Uzupełnij wizytówkę Google i zbieraj opinie po pierwszym miesiącu karnetu. Pokaż na stronie cennik i informację, które karty sportowe honorujesz. Daj jedną prostą ofertę na start, np. darmowy trening próbny z instruktażem. Uruchom program poleceń dla obecnych klubowiczów. Te działania kosztują głównie czas, a pracują przez cały rok."
   - q: "Czy warto honorować karty sportowe?"
@@ -132,6 +135,31 @@ Google Ads ma sens, gdy:
 - masz stronę z ofertą na start i formularzem, który mierzysz.
 
 Ustaw kampanię wąsko: tylko okolica klubu, frazy z nazwą dzielnicy lub „w pobliżu”, wykluczenia typu „praca”, „sprzęt do domu”, „ćwiczenia w domu”. Porównanie płatnych reklam z pozycjonowaniem dla małej firmy opiszę w osobnym poradniku.
+
+## Ile kosztuje reklama siłowni
+
+Reklama siłowni może zacząć się od 0 zł: wizytówka Google, opinie i program poleceń kosztują głównie czas. Płacisz dopiero za stronę, za stałą opiekę i za reklamy, a budżet na reklamy ustalasz sam.
+
+| Element | Koszt | Kiedy ma sens |
+|---|---|---|
+| Wizytówka Google, opinie, polecenia | 0 zł, jeśli robisz to sam | zawsze, przez cały rok |
+| Strona klubu | od 1 500 zł netto, z grafikiem i zapisami od 2 900 zł netto | przed pierwszą kampanią |
+| Prowadzenie wizytówki i opinii | od 249 zł netto miesięcznie | gdy recepcja nie ma na to czasu |
+| Prowadzenie kampanii Meta Ads lub Google Ads | w pakiecie za 990 zł netto miesięcznie, budżet reklam osobno | przed styczniem i wrześniem |
+| Budżet reklam | ustalasz dziennie | najwięcej w sezonie, poza nim mało albo wcale |
+
+Ceny strony i opieki to nasz cennik ([pakiety Klienci z Google](/klienci-z-google/)). U innych wykonawców będą inne.
+
+### Ile kosztuje jeden nowy klubowicz z reklamy
+
+Liczby są **przykładowe**, podstaw własne:
+
+1. Budżet 1 000 zł przy kliknięciu za 2 zł daje 500 wejść na stronę.
+2. Jeśli na trening próbny zapisują się 4 osoby na 100, masz 20 zapisów.
+3. Jeśli przychodzi co druga, masz 10 osób w klubie.
+4. Jeśli 4 z nich kupują karnet, płacisz **250 zł za klubowicza**.
+
+Przy karnecie za 150 zł miesięcznie wpłaty pokrywają ten koszt w drugim miesiącu. Jeśli ktoś odchodzi po pierwszym, reklama się nie zwróciła. Dlatego licz też, ilu nowych klubowiczów zostaje po trzech miesiącach.
 
 ## Kalendarz reklamy siłowni: styczeń, wrzesień i reszta roku
 

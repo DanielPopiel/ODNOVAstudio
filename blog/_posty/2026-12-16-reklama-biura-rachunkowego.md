@@ -5,10 +5,10 @@ slug: reklama-biura-rachunkowego
 description: "Reklama biura rachunkowego krok po kroku: wizytówka Google, strona, Google Ads, polecenia, KSeF 2027. Co wolno, plan na 90 dni i lista kontrolna."
 lead: "Krótka odpowiedź: biuro rachunkowe najczęściej zdobywa klientów z poleceń i z lokalnego wyszukiwania w Google („biuro rachunkowe + miasto”). Dlatego reklamę biura zaczynasz od wizytówki Google z opiniami i strony, na której widać zakres usług, orientacyjne ceny i formularz wyceny. Dopiero potem dokładasz Google Ads i treści. Niżej masz tabelę kanałów, zasady, na które trzeba uważać, plan na 90 dni i listę kontrolną."
 date: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-26
 cluster: strony
 akcja: audyt
-keywords: [reklama biura rachunkowego, jak pozyskać klientów do biura rachunkowego, marketing biura rachunkowego, strona biura rachunkowego, wizytówka Google biuro rachunkowe, Google Ads biuro rachunkowe]
+keywords: [reklama biura rachunkowego, ile kosztuje reklama biura rachunkowego, jak pozyskać klientów do biura rachunkowego, marketing biura rachunkowego, strona biura rachunkowego, wizytówka Google biuro rachunkowe, Google Ads biuro rachunkowe]
 faq:
   - q: "Jak najszybciej pozyskać pierwszych klientów do biura rachunkowego?"
     a: "Najszybciej działają polecenia od znajomych przedsiębiorców i współpracujących firm oraz kompletna wizytówka Google. Równolegle uruchom prostą stronę z zakresem usług, cenami „od” i formularzem wyceny. Kampania Google Ads na frazy lokalne daje telefony od pierwszego dnia, ale kosztuje za każde kliknięcie, więc najpierw przygotuj stronę, na którą będzie kierować."
@@ -136,6 +136,30 @@ Reklama w wyszukiwarce ma jedną dużą zaletę: pokazujesz się dokładnie wted
 - **Rozważ reklamę sezonową.** Jesienią i w grudniu, kiedy firmy szukają biura od nowego roku, oraz przed dużymi zmianami w przepisach.
 
 Jeśli zastanawiasz się, czy lepiej płacić za reklamy, czy inwestować w widoczność organiczną, odpowiedź zwykle brzmi: najpierw strona i wizytówka, potem Ads na start, a pozycjonowanie lokalne równolegle, bo zaczyna działać po kilku miesiącach i nie kosztuje za kliknięcie.
+
+## Ile kosztuje reklama biura rachunkowego
+
+Reklama biura rachunkowego może zacząć się od 0 zł, bo wizytówka Google i polecenia nie wymagają budżetu. Kolejne wydatki to strona, stała opieka i kliknięcia w kampanii, które w tej branży należą do droższych.
+
+| Element | Koszt | Kiedy ma sens |
+|---|---|---|
+| Wizytówka Google i prośby o opinie | 0 zł, jeśli robisz to sam | od pierwszego dnia |
+| Strona biura | od 1 500 zł netto, z podstronami usług od 2 900 zł netto | przed pierwszą kampanią |
+| Prowadzenie wizytówki i opinii | od 249 zł netto miesięcznie | gdy biura wyżej w Mapach mają więcej opinii |
+| Prowadzenie kampanii Google Ads | w pakiecie za 990 zł netto miesięcznie, budżet reklam osobno | gdy masz wolne moce na nowych klientów |
+| Kliknięcia | w dużych miastach ok. 20–30 zł za jedno (szacunek Ubersuggest) | na 2–3 wąskie frazy |
+
+Ceny strony i opieki to nasz cennik ([pakiety Klienci z Google](/klienci-z-google/)). U innych wykonawców będą inne.
+
+### Ile kosztuje jeden klient z Google Ads
+
+Stawka za kliknięcie to szacunek dla Warszawy, a reszta liczb jest **przykładowa**:
+
+1. 50 kliknięć po 24 zł to 1 200 zł.
+2. Jeśli o wycenę pyta 6 osób na 100, masz 3 zapytania.
+3. Jeśli umowę podpisuje jedna z trzech, płacisz **1 200 zł za klienta**.
+
+Klient, który płaci 400 zł netto miesięcznie, pokrywa ten koszt przychodem z trzech miesięcy. To dużo jak na jeden miesiąc i mało jak na współpracę na lata. Wynik najszybciej poprawisz na stronie: widoczne ceny „od” i krótki formularz wyceny zwiększają liczbę zapytań bez dokładania budżetu.
 
 ## Treści, które przyprowadzają klientów: przykład KSeF
 

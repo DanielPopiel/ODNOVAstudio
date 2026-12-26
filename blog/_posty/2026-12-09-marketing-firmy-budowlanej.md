@@ -5,10 +5,10 @@ slug: marketing-firmy-budowlanej
 description: "Marketing firmy budowlanej i remontowej krok po kroku: wizytówka Google, strona z realizacjami, opinie, portale ze zleceniami, reklamy i lista kontrolna."
 lead: "Krótka odpowiedź: firma budowlana najwięcej zleceń z internetu dostaje z trzech miejsc: z wizytówki Google, z własnej strony z realizacjami i z poleceń, które klient sprawdza w sieci. Portale ze zleceniami i reklamy dokładasz dopiero wtedy, gdy te trzy rzeczy działają. Niżej masz kolejność działań, porównanie kanałów w tabeli i listę kontrolną do odhaczenia."
 date: 2026-12-09
-updated: 2026-12-23
+updated: 2026-12-26
 cluster: strony
 akcja: audyt
-keywords: [marketing firmy budowlanej, reklama firmy budowlanej, jak zdobyć zlecenia budowlane, marketing dla firm remontowych, strona firmy budowlanej, wizytówka Google firma budowlana]
+keywords: [marketing firmy budowlanej, reklama firmy budowlanej, ile kosztuje reklama firmy budowlanej, jak zdobyć zlecenia budowlane, marketing dla firm remontowych, strona firmy budowlanej, wizytówka Google firma budowlana]
 faq:
   - q: "Od czego zacząć marketing firmy budowlanej?"
     a: "Od wizytówki Google i prostej strony z realizacjami. To dwa miejsca, które klient sprawdza niemal zawsze, także wtedy, gdy dostał Twój numer z polecenia. Dopiero potem warto płacić za portale ze zleceniami albo reklamy."
@@ -18,6 +18,8 @@ faq:
     a: "Mogą dać pierwsze zlecenia, szczególnie nowej firmie. Pamiętaj jednak, że płacisz za dostęp do zapytań, o które konkuruje kilku wykonawców, a klient i tak sprawdzi Cię w Google. Sprawdź aktualny cennik portalu i licz, ile kosztuje jedno podpisane zlecenie, a nie jedno zapytanie."
   - q: "Jak pokazywać realizacje, żeby przekonywały?"
     a: "Najlepiej jako krótkie opisy: co było do zrobienia, gdzie, w jakim czasie i jaki był efekt, ze zdjęciami przed, w trakcie i po. Zdjęcia z telefonu robione w dobrym świetle są lepsze niż zdjęcia ze stocku."
+  - q: "Ile kosztuje reklama firmy budowlanej?"
+    a: "Zacząć możesz od 0 zł, bo wizytówka Google jest bezpłatna. W ODNOVA°studio prowadzenie wizytówki kosztuje 249 zł netto miesięcznie, wizytówka z nową stroną 549 zł, a pakiet z prowadzeniem reklam 990 zł. Budżet na kliknięcia w Google Ads lub Meta jest osobno i ustalasz go sam."
   - q: "Ile kosztuje strona dla firmy budowlanej?"
     a: "W ODNOVA°studio strona-wizytówka kosztuje od 1 500 zł netto, a rozbudowana strona z galerią realizacji i formularzami od 2 900 zł netto. Wizytówka Google jest w cenie każdej strony."
   - q: "Jak szybko marketing firmy budowlanej daje efekty?"
@@ -131,6 +133,31 @@ Stawki za kliknięcie w usługach budowlanych mocno zależą od miasta, frazy i 
 ### Facebook i Instagram
 
 Media społecznościowe sprawdzają się w budowlance jako dziennik budowy: krótkie filmy z postępów, metamorfozy przed i po, zespół przy pracy. Reklamy na Facebooku pomagają być rozpoznawalnym w okolicy, ale rzadziej trafiają na kogoś, kto akurat dziś szuka wykonawcy. Traktuj je jako dodatek do Google, nie zamiennik.
+
+## Ile kosztuje reklama firmy budowlanej
+
+Reklama firmy budowlanej może zacząć się od 0 zł: wizytówka Google, zdjęcia z budów i prośby o opinie kosztują tylko czas. Dalej płacisz za stronę, za jej prowadzenie i za kliknięcia albo dostęp do zapytań na portalach.
+
+| Element | Koszt | Kiedy ma sens |
+|---|---|---|
+| Wizytówka Google, zdjęcia, opinie | 0 zł, jeśli robisz to sam | od pierwszego dnia |
+| Strona z realizacjami | od 1 500 zł netto, rozbudowana od 2 900 zł netto | zanim zapłacisz za portale i reklamy |
+| Prowadzenie wizytówki i opinii | 249 zł netto miesięcznie | gdy strona już jest, a telefon milczy |
+| Wizytówka i nowa strona w abonamencie | 549 zł netto miesięcznie | gdy nie chcesz płacić za stronę z góry |
+| To samo z prowadzeniem reklam | 990 zł netto miesięcznie, budżet reklam osobno | gdy potrzebujesz telefonów od razu |
+
+Ceny z tabeli to nasz cennik, szczegóły są na stronie [Klienci z Google](/klienci-z-google/). U innych wykonawców będą inne.
+
+### Ile kosztuje jedno zlecenie z reklamy
+
+Liczby są **przykładowe**, podstaw własne:
+
+1. Budżet 1 500 zł przy kliknięciu za 6 zł daje 250 wejść na stronę.
+2. Jeśli dzwonią lub piszą 4 osoby na 100, masz 10 zapytań.
+3. Jeśli podpisujesz co piątą wycenę, masz 2 zlecenia.
+4. 1 500 zł ÷ 2 = **750 zł za zlecenie**.
+
+Tak samo policz portale: miesięczną opłatę podziel przez podpisane zlecenia, a nie przez zapytania. Przy małej naprawie 750 zł zje cały zarobek, przy remoncie łazienki lub dachu zwykle nie. Dlatego reklamuj tylko te usługi, na których zostaje najwięcej.
 
 ## Z praktyki: co znalazłem w audycie firmy budowlanej
 
