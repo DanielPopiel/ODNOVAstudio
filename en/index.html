@@ -1485,6 +1485,8 @@ html.intro-on .top .lang,html.intro-out .top .lang{opacity:0}
     btn.disabled=true;var bt=btn.textContent;btn.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'6e18ef03-ca35-41f0-bdea-045a2fa3e894',subject:'New request (EN) for 3 versions: '+v,from_name:'ODNOVA°studio — mockup form (EN)',replyto:em.value,email:em.value,website:v,message:'Request (English site) for three website versions for: '+v})})
       .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;
+        /* licznik zapytań: odsłona /klik-zapytanie w Cloudflare Web Analytics, bez cookies */
+        try{var p=location.pathname+location.search+location.hash;history.pushState({},'','/klik-zapytanie');setTimeout(function(){history.replaceState({},'',p)},400)}catch(e){}
         f.classList.add('sent');note.textContent='Thank you! I’ll get back to you at '+em.value+' — first versions in 2–3 days.';btn.textContent='Sent ✓'})
       .catch(function(){btn.disabled=false;btn.textContent=bt;note.innerHTML='Sending failed. <a href="'+mail+'">Email me directly</a> or try again.'});
   })});

@@ -1,6 +1,7 @@
 /* ODNOVA°studio — pomiar źródeł zapytań i wspólna obsługa formularzy.
    Bez cookies i bez zapisu w przeglądarce: źródło (strona, z której wysłano zapytanie,
    strona odsyłająca i parametry UTM) trafia tylko do treści zgłoszenia.
+   Wysłane zapytanie liczy Cloudflare Web Analytics jako odsłonę „/klik-zapytanie” (bez cookies i bez treści zgłoszenia).
    Analityka: jeśli na stronie jest gtag / plausible / goatcounter, zdarzenia trafią też tam. */
 (function () {
   var KEY = '6e18ef03-ca35-41f0-bdea-045a2fa3e894';
@@ -18,7 +19,13 @@
     return { zrodlo_strona: location.pathname, zrodlo_wejscie: r || 'bezpośrednio / nieznane', zrodlo_utm: utm.join(' ') || '-' };
   }
 
+  function cel(n) {
+    var p = location.pathname + location.search + location.hash;
+    try { history.pushState({}, '', '/klik-' + n); setTimeout(function () { history.replaceState({}, '', p); }, 400); } catch (e) {}
+  }
+
   function track(name, props) {
+    if (name === 'zapytanie') cel(name);
     props = props || {};
     props.strona = location.pathname;
     try {
