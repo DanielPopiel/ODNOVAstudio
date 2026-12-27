@@ -1,11 +1,11 @@
 ---
 title: "Reklama biura rachunkowego: jak pozyskać klientów? Plan na 90 dni i lista kontrolna"
-seo_title: "Reklama biura rachunkowego — jak pozyskać klientów"
+seo_title: "Reklama biura rachunkowego: sposoby, koszty, plan na 90 dni"
 slug: reklama-biura-rachunkowego
-description: "Reklama biura rachunkowego krok po kroku: wizytówka Google, strona, Google Ads, polecenia, KSeF 2027. Co wolno, plan na 90 dni i lista kontrolna."
+description: "Skąd biuro rachunkowe bierze klientów i ile kosztuje reklama: wizytówka Google, strona, polecenia, Google Ads. Do tego plan na 90 dni."
 lead: "Krótka odpowiedź: biuro rachunkowe najczęściej zdobywa klientów z poleceń i z lokalnego wyszukiwania w Google („biuro rachunkowe + miasto”). Dlatego reklamę biura zaczynasz od wizytówki Google z opiniami i strony, na której widać zakres usług, orientacyjne ceny i formularz wyceny. Dopiero potem dokładasz Google Ads i treści. Niżej masz tabelę kanałów, zasady, na które trzeba uważać, plan na 90 dni i listę kontrolną."
 date: 2026-12-16
-updated: 2026-12-26
+updated: 2026-12-27
 cluster: strony
 akcja: audyt
 keywords: [reklama biura rachunkowego, ile kosztuje reklama biura rachunkowego, jak pozyskać klientów do biura rachunkowego, marketing biura rachunkowego, strona biura rachunkowego, wizytówka Google biuro rachunkowe, Google Ads biuro rachunkowe]

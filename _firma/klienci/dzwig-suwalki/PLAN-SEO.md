@@ -37,3 +37,9 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 
 ## 6. Pomiar
 - Search Console dla dzwigsuwalki.pl podpiąć do Windsor (dziś jest tylko odnovastudio.com). Raz w miesiącu: telefony, pozycje, opinie.
+
+## 7. Zmiany 27.12.2026
+- /pomoc-drogowa-dzwig/: nowy tytuł i opis, krótka odpowiedź, tabela „laweta czy dźwig”, przebieg pracy, 4 pytania. Edytowane ręcznie w repo strony (nie z podstrony.py).
+- Google 27.12: „usługi dźwigowe suwałki” i „pomoc drogowa dźwig suwałki”: 1. miejsce w wynikach. „dźwig augustów”: przed nami Transdźwig i BUD-REM, Google zna jeszcze stary tytuł podstrony.
+- „Wynajem podestów ruchomych” to nie nasza usługa (mamy tylko dwa żurawie), panel już tego nie podpowiada.
+- Do potwierdzenia z tatą: wizytówka Google pokazuje „czynne całą dobę”. Jeśli to prawda, dopisać 24 h na stronie pomocy drogowej.

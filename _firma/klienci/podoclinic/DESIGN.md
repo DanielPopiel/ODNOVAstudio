@@ -112,6 +112,10 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Przy wdrożeniu W7/W8 zachować: tytuł zaczynający się od „Podolog Suwałki”, tę odpowiedź blisko góry i ceny przy problemach. Ceny są teraz na stronie głównej i w page3.html: zmieniać w obu miejscach.
 - Punkt odniesienia (28 dni do 24.12): „podolog suwałki” 312 wyświetleń, 23 kliknięcia, miejsce 3,9; sprawdzić ok. 20.01.
 
+- 27.12.2026: cennik (page3) dostał nagłówek, najważniejsze ceny na górze i 6 pytań o ceny; „O mnie” (page5) nowy tytuł z nazwiskiem, nagłówek i opisy certyfikatów; page2, 3, 5, 6 mają adres kanoniczny, a zapomniana kopia cennika („page3 — kopia.html”) wskazuje na page3. Na „podolog suwałki cennik” główny ma być cennik.
+- Ceny są teraz także w sekcji na górze page3 i w „Pytania o ceny”: przy zmianie poprawić razem z cennikiem i stroną główną.
+- Google 27.12 („podolog suwałki”): mapa: Kożuchowska, PodoClinic (5,0, 83 opinie), Berkane; strony: berkane.pl, potem PodoClinic. Spadek 353 → 202 kończy się 25.12, czyli przed zmianami z 26.12.
+
 ## Do potwierdzenia z Natalią
 - Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.

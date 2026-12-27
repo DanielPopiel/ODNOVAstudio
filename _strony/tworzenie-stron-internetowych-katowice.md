@@ -62,7 +62,7 @@ Kiedy wpiszesz „tworzenie stron internetowych Katowice”, zobaczysz głównie
 
 **Wykonawcy, instalatorzy i firmy remontowe.** Domy jednorodzinne w Mikołowie, Gliwicach czy Tychach, stare kamienice i familoki w Bytomiu, Chorzowie i Siemianowicach, bloki na Osiedlu Tysiąclecia i w Zagłębiu: to trzy różne rodzaje zleceń. Śląsk od lat wymienia stare źródła ciepła i ociepla budynki, więc instalatorzy pomp ciepła, fotowoltaiki i firmy od termomodernizacji mają tu dużą konkurencję. Klient porównuje kilka firm w kilku kartach. Wybiera tę, która pokazała podobną realizację, napisała, w jakich miastach pracuje, i podała orientacyjny koszt.
 
-**Gabinety, kancelarie, biura rachunkowe.** Katowice są ośrodkiem sądowym i akademickim dla całego regionu, a sąsiednie miasta mają własne, silne rynki usług. W tych branżach klient wybiera po zaufaniu: kto pracuje w zespole, w czym się specjalizuje, jak wygląda pierwsze spotkanie. Każda ma też własne zasady informowania o usługach. Opisuję je na podstronach branżowych na dole strony.
+**Gabinety, kancelarie, biura rachunkowe.** Katowice są ośrodkiem sądowym i akademickim dla całego regionu, a sąsiednie miasta mają własne, silne rynki usług. W tych branżach klient wybiera po zaufaniu: kto pracuje w zespole, w czym się specjalizuje, jak wygląda pierwsze spotkanie. Każda ma też własne zasady informowania o usługach. Co wolno w [reklamie kancelarii adwokackiej](/blog/reklama-kancelarii-prawnej/) i jak wygląda [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/), piszę w osobnych poradnikach. Resztę opisuję na podstronach branżowych na dole strony.
 
 ## Co dostajesz w pakiecie
 

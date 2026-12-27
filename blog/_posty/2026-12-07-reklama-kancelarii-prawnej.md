@@ -1,11 +1,11 @@
 ---
 title: "Reklama kancelarii prawnej: co wolno na stronie adwokata i radcy prawnego? Lista kontrolna"
-seo_title: "Reklama kancelarii prawnej i adwokata — co wolno w 2026"
+seo_title: "Reklama kancelarii prawnej i adwokackiej: co wolno, ile kosztuje"
 slug: reklama-kancelarii-prawnej
-description: "Reklama kancelarii prawnej po zmianach w etyce adwokackiej: co wolno na stronie, czego nie wolno, ceny, opinie klientów, Google Ads i lista kontrolna."
+description: "Reklama dla kancelarii adwokackiej i radcy prawnego: co wolno, a czego nie, ile kosztuje i który kanał wybrać. Tabela i lista kontrolna."
 lead: "Krótka odpowiedź: adwokat od maja 2023 roku, a radca prawny od dawna, mogą informować o swoich usługach, także przez stronę, Google Ads i media społecznościowe. Nie wolno porównywać się z innymi, obiecywać wyniku sprawy, używać haseł typu „najlepszy” ani ujawniać tajemnicy klienta. Niżej masz tabelę, różnice między adwokatem a radcą, koszty reklamy i listę kontrolną do sprawdzenia własnej strony."
 date: 2026-12-07
-updated: 2026-12-26
+updated: 2026-12-27
 cluster: strony
 akcja: audyt
 keywords: [reklama kancelarii prawnej, ile kosztuje reklama kancelarii prawnej, zakaz reklamy adwokatów, reklama usług prawniczych, reklama prawnika, strona kancelarii co wolno, reklama adwokata, reklama radcy prawnego, marketing kancelarii prawnej, opinie klientów kancelaria]
@@ -28,7 +28,7 @@ faq:
     a: "Prawnik. Adwokat odpowiada za informację handlową publikowaną w jego imieniu przez osoby trzecie, a radca może być informowany przez innych tylko za swoją wiedzą i zgodą. Dlatego warto samemu zaakceptować każdy tekst na stronie i w reklamach."
 ---
 
-Reklama kancelarii prawnej przez lata kojarzyła się z jednym słowem: „nie wolno”. To się zmieniło. Adwokaci od 2023 roku mogą się reklamować, a radcowie prawni od dawna mogą informować o swojej pracy w internecie. Granice wciąż jednak są, i są ostrzejsze niż w każdej innej branży, dla której projektuję strony.
+Reklama kancelarii prawnej, a zwłaszcza adwokackiej, przez lata kojarzyła się z jednym słowem: „nie wolno”. To się zmieniło. Adwokaci od 2023 roku mogą się reklamować, a radcowie prawni od dawna mogą informować o swojej pracy w internecie. Granice wciąż jednak są, i są ostrzejsze niż w każdej innej branży, dla której projektuję strony.
 
 Ten poradnik jest dla właściciela kancelarii, który chce mieć stronę przynoszącą zapytania, ale bez ryzyka postępowania dyscyplinarnego. Piszę z perspektywy praktyka: projektuję strony dla kancelarii, firm budowlanych, gabinetów i hoteli, i przy kancelariach zawsze przechodzę z klientem przez te same punkty. Prowadzisz gabinet stomatologiczny? Podobne zasady dla lekarzy dentystów opisałem w poradniku [reklama gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/).
 

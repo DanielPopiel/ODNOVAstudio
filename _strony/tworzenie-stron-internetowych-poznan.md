@@ -60,7 +60,7 @@ Poznań i powiat poznański to bardzo różne rynki w promieniu kilkudziesięciu
 - **Firmy z gmin wokół Poznania** (Swarzędz, Luboń, Komorniki, Tarnowo Podgórne, Suchy Las, Dopiewo, Kórnik). Często obsługują całe miasto i okolice. Potrzebują strony, która jasno mówi, gdzie dojeżdżają, i wizytówki Google z ustawionym obszarem działania.
 - **Wykonawcy i dostawcy dla firm** (transport, instalacje, serwis maszyn, sprzątanie obiektów). Wokół Poznania, wzdłuż A2 i S11, działa dużo magazynów i zakładów produkcyjnych. Kupujący po stronie firmy sprawdza stronę przed zapytaniem ofertowym: certyfikaty, flota, zasięg, referencje, szybki formularz. Strona ma wyglądać jak partner, nie jak ogłoszenie.
 - **Firmy żyjące z targów i eventów.** Poznań to miasto targowe. Wystawcy, firmy zabudowy stoisk, catering, noclegi i transport sezonowo dostają zapytania od ludzi spoza miasta i z zagranicy. Tu przydaje się wersja angielska lub niemiecka strony i formularz, który działa dobrze w obu językach.
-- **Gabinety, kancelarie, biura rachunkowe.** Klient wybiera po zaufaniu: zespół, specjalizacje, przejrzyste zasady współpracy. Te branże mają też swoje przepisy dotyczące informowania o usługach. Opisuję je na podstronach branżowych poniżej.
+- **Gabinety, kancelarie, biura rachunkowe.** Klient wybiera po zaufaniu: zespół, specjalizacje, przejrzyste zasady współpracy. Te branże mają też swoje przepisy dotyczące informowania o usługach. Opisuję je na podstronach branżowych poniżej oraz w poradnikach o [reklamie biura rachunkowego](/blog/reklama-biura-rachunkowego/) i [reklamie kancelarii](/blog/reklama-kancelarii-prawnej/).
 
 ## Co dostajesz w pakiecie
 
