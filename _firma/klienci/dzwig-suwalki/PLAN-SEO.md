@@ -43,3 +43,5 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 - Google 27.12: „usługi dźwigowe suwałki” i „pomoc drogowa dźwig suwałki”: 1. miejsce w wynikach. „dźwig augustów”: przed nami Transdźwig i BUD-REM, Google zna jeszcze stary tytuł podstrony.
 - „Wynajem podestów ruchomych” to nie nasza usługa (mamy tylko dwa żurawie), panel już tego nie podpowiada.
 - Do potwierdzenia z tatą: wizytówka Google pokazuje „czynne całą dobę”. Jeśli to prawda, dopisać 24 h na stronie pomocy drogowej.
+
+**Search Console (27.12):** usługa to `https://www.dzwigsuwalki.pl/` (nie sc-domain). Mapa witryny przesłana ponownie: Google widzi 15 podstron (wcześniej 8, odczyt z 20.12). Prośba o indeksowanie przyjęta: pomoc-drogowa-dzwig, dzwig-augustow; ile-kosztuje-wynajem-dzwigu – prawdopodobnie przyjęta, sprawdzić. Limit dzienny (wspólny dla całego konta Google) wyczerpany. Zostało: dzwig-goldap, poradnik/ i 4 artykuły poradnika.

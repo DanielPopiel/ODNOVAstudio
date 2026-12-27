@@ -125,3 +125,5 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 ## Pliki
 - `narzedzia/tresc.py` (cała treść i ceny), `zrodla/` (wygląd), `buduj.py` (budowa), `sprawdz.py` (czy nic nie zginęło), `zdjecia.py`.
 - Wdrożenie: `python -X utf8 _firma/klienci/podoclinic/narzedzia/buduj.py --wdrozenie w2 KATALOG` (sitemap, canonical, przekierowania page2–page6). Zachować CNAME, plik google4e05…html i zliczanie kliknięć Cloudflare z `assets/js/zadzwon.js`.
+
+**Search Console (27.12):** prośba o indeksowanie przyjęta: strona główna, page3 (cennik), page5 (O mnie); mapa witryny przesłana ponownie (5 podstron).
