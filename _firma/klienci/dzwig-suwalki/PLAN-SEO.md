@@ -45,3 +45,5 @@ Stan z Google sprawdzony 23.12 w Chrome Daniela (wynik może być lekko spersona
 - Do potwierdzenia z tatą: wizytówka Google pokazuje „czynne całą dobę”. Jeśli to prawda, dopisać 24 h na stronie pomocy drogowej.
 
 **Search Console (27.12):** usługa to `https://www.dzwigsuwalki.pl/` (nie sc-domain). Mapa witryny przesłana ponownie: Google widzi 15 podstron (wcześniej 8, odczyt z 20.12). Prośba o indeksowanie przyjęta: pomoc-drogowa-dzwig, dzwig-augustow; ile-kosztuje-wynajem-dzwigu – prawdopodobnie przyjęta, sprawdzić. Limit dzienny (wspólny dla całego konta Google) wyczerpany. Zostało: dzwig-goldap, poradnik/ i 4 artykuły poradnika.
+
+**Search Console (28.12):** wszystkie podstrony Dźwigu z listy są już w Google, bez nowych próśb: dzwig-goldap, ile-kosztuje-wynajem-dzwigu, poradnik/ i 4 artykuły poradnika. Poradniki ODNOVA (w Google były w wersji sprzed zmian z 27.12, skanowane 9.12 i 19.12): prośba przyjęta dla blog/reklama-kancelarii-prawnej i blog/reklama-biura-rachunkowego. Nic nie zostało; limit nie został przekroczony.
