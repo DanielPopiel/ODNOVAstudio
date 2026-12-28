@@ -63,7 +63,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 ### Klaster: Google (`cluster: google`)
 - [x] A audyt wizytówki Google — jak sprawdzić i poprawić profil firmy (fraza główna: optymalizacja wizytówki google 170/mies., audyt wizytówki google 30/mies., wizytówka google pozycjonowanie 210/mies.) → `/blog/optymalizacja-wizytowki-google/`
 - [x] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku) → `/blog/jak-zalozyc-wizytowke-google/`
-- [ ] A jak wypozycjonować firmę lokalnie (Mapy Google + strona)
+- [x] A jak wypozycjonować firmę lokalnie (Mapy Google + strona) (fraza główna: pozycjonowanie lokalne 720/mies.) → `/blog/pozycjonowanie-lokalne/`
 - [ ] A ile kosztuje pozycjonowanie strony dla małej firmy
 - [ ] B Google Search Console dla właściciela firmy — 3 raporty, które trzeba sprawdzać
 - [ ] B dlaczego mojej strony nie ma w Google (indeksowanie)

@@ -231,6 +231,8 @@ W panelu Profilu Firmy jest zakładka ze skutecznością: wyświetlenia w wyszuk
 
 Patrz na działania, nie na wyświetlenia. Profil, który ma o połowę mniej wyświetleń, ale więcej połączeń, robi swoją robotę. Jeśli link w wizytówce ma oznaczenie UTM, w statystykach strony zobaczysz też, ile osób z Map wysłało formularz.
 
+Wizytówka to połowa widoczności lokalnej. Drugą połowę, czyli wyniki pod mapą, robi strona z podstronami usług, opinie i linki z okolicy. Całość z planem na 90 dni opisałem w poradniku [pozycjonowanie lokalne krok po kroku](/blog/pozycjonowanie-lokalne/).
+
 Jak to wygląda w konkretnych branżach, piszę w poradnikach [reklama gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/) i [marketing firmy budowlanej](/blog/marketing-firmy-budowlanej/). Wizytówka jest tam pierwszym krokiem przed płatną reklamą.
 
 ## Ile kosztuje optymalizacja wizytówki Google i kiedy ją zlecić

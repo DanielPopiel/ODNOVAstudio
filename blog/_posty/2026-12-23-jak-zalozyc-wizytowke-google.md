@@ -183,6 +183,8 @@ Sama wizytówka jest bezpłatna. Płacisz tylko za czas, swój albo czyjś. Jeś
 
 W ODNOVA°studio wizytówkę Google ustawiam w cenie każdej nowej strony: strona-wizytówka do 4 podstron kosztuje od 1 500 zł netto, a rozbudowana strona od 2 900 zł netto. Osobno, bez strony, założenie i weryfikacja profilu ze zdjęciami i opisem dopasowanym do wyszukiwań kosztuje 349 zł netto. Jeśli chcesz, żeby ktoś stale prowadził wizytówkę, opinie i widoczność w Mapach, zobacz [pakiety Klienci z Google](/klienci-z-google/), od 249 zł netto miesięcznie. Prośby o opinie po każdej wizycie można też zautomatyzować, piszę o tym na stronie [opinie Google](/opinie-google/).
 
+Kiedy wizytówka już działa, następnym krokiem jest [pozycjonowanie lokalne](/blog/pozycjonowanie-lokalne/): podstrony usług z nazwą miasta, opinie, spójne dane w katalogach i linki z okolicy, dzięki którym pokazujesz się nie tylko na mapie, ale i w wynikach pod nią.
+
 Nie wiesz, czy Twoja obecna strona nadąża za wizytówką? Sprawdź ją w [darmowym audycie strony](/darmowy-audyt-strony/), a orientacyjną cenę nowej policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/). Jeśli chcesz zobaczyć, jak mogłaby wyglądać strona, do której będzie prowadzić Twoja wizytówka, [zamów trzy darmowe warianty makiety](/#zamow).
 
 ## Podsumowanie
