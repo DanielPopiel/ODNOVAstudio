@@ -62,7 +62,8 @@ Od czego zacząć u siebie? Napisz „AUDYT” w wiadomości, podpowiem, co da n
 
 #AI #sztucznainteligencja #automatyzacja #małafirma #biznes #MŚP
 
-## 2026-12-28 [ ] karuzela
+## 2026-12-28 [x] karuzela
+media_id: 17963401320272820
 pliki: ig/2026-12/kar-booking/01.jpg … 05.jpg
 podpis:
 Policzyłem jedną rezerwację: 3 noce po 300 zł. Przy Bookingu z rabatem Genius zostaje 688,50 zł. Na własnej stronie, nawet 5% taniej, zostaje 855 zł.
