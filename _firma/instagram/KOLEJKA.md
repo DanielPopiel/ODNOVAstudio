@@ -72,7 +72,8 @@ Pełne wyliczenie i 9 sposobów na rezerwacje bezpośrednie są na blogu odnovas
 
 #booking #pensjonat #apartamenty #hotel #noclegi #rezerwacjebezposrednie
 
-## 2026-12-29 [ ] karuzela
+## 2026-12-29 [x] karuzela
+media_id: 18002610273024836
 pliki: ig/2026-12/kar-ksef/01.jpg … 07.jpg
 podpis:
 Od 1 stycznia KSeF obejmuje też firmy, które wystawiają trzy faktury w miesiącu. Dobra wiadomość: kary pieniężne przesunięto na 2028 rok. Na slajdach: kogo to dotyczy, co z paragonem z NIP i cztery rzeczy do zrobienia przed Sylwestrem.
