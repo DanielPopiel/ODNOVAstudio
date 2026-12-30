@@ -100,7 +100,6 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Marmelad | 1 |
 | Montserrat | 1 |
 | Mrs Saint Delafield | 1 |
-| National Park | 1 |
 | Noto Serif Display | 1 |
 | Nunito | 1 |
 | Oswald | 1 |
@@ -132,4 +131,5 @@ Inter, Space Grotesk, Playfair Display, Cormorant Garamond, Cormorant, DM Serif 
 | Vend Sans | 1 |
 | Wix Madefor Display | 1 |
 | Wix Madefor Text | 1 |
+| Zalando Sans SemiExpanded | 1 |
 <!--/SPIS-->
