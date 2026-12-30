@@ -49,7 +49,7 @@
 - Nie sprawdzone na prawdziwym telefonie, tylko w emulacji 390 i 360 px.
 
 ## Uwagi Daniela i klienta (najnowsze na górze)
-- 2026-12-30 (Daniel): inna czcionka i prawdziwy przyrząd do mierzenia zamiast czerwonego znaczka. Zrobione: Zalando Sans SemiExpanded z mniejszymi rozmiarami nagłówków, tachimetr 3D, nowe plakaty, og.jpg i mail.jpg.
+- 2026-12-30 (Daniel): inna czcionka i prawdziwy przyrząd do mierzenia zamiast czerwonego znaczka. Zrobione: Zalando Sans SemiExpanded z mniejszymi rozmiarami nagłówków, tachimetr 3D, nowe plakaty, og.jpg i mail.jpg. Krój ZATWIERDZONY przez Daniela 30.12 (wybrany z próbnika: Mona Sans, Aleo i Fira Sans Condensed odpadły).
 - 2026-12-26 (Daniel): hero ma mieć lepszą jakość, „a nie jakieś tam piksele”, a dół ma być schludniejszy (zdjęcia, opisy, czcionki). Zrobione: nowa scena bez punktów, jedna siatka i mniej rozmiarów pisma.
 - 2026-12-24: W3 opublikowany.
 
