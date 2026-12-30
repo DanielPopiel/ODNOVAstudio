@@ -587,13 +587,13 @@ body{background:var(--bg)}
 .kd .lbl{position:absolute;left:16px;top:16px;z-index:2;background:var(--acc);color:var(--onacc);font:400 1.2rem/1 var(--disp);text-transform:uppercase;padding:8px 12px;border-radius:4px}
 .kd .kdf figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.95rem;color:#e6e0d2;text-align:left}
 .kd .kiedy img{filter:grayscale(.85) brightness(1.35) contrast(1.05)}.kd .kiedy:hover img{filter:grayscale(.2) brightness(1.25)}
-@media(max-width:760px){.kd .kdf{aspect-ratio:4/3}
+@media(max-width:760px){.kd .kdf{aspect-ratio:4/3}}
 /* „Kiedyś”: powolne przenikanie zdjęć z 2016 + lekki najazd */
 .kd .kiedy.pokaz figure{opacity:0;transition:opacity 1.8s ease}
 .kd .kiedy.pokaz figure.on{opacity:1}
 .kd .kiedy.pokaz figure img{transition:transform 7s linear,filter .6s}
 .kd .kiedy.pokaz figure.on img{transform:scale(1.07)}
-.kd .kiedy.pokaz:hover figure.on img{transform:scale(1.07)}}
+.kd .kiedy.pokaz:hover figure.on img{transform:scale(1.07)}
 /* mozaika: figure = blok obrazka z podpisem */
 .mosaic>figure{position:relative;margin:0;border-radius:var(--rad);overflow:hidden;background:#151515}
 .mosaic>figure img{width:100%;height:100%;object-fit:cover}
