@@ -82,7 +82,8 @@ Wyślij komuś, kto robi faktury w Wordzie. To skrót, nie porada podatkowa, szc
 
 #ksef #faktury #jdg #małafirma #księgowość
 
-## 2026-12-30 [ ] reel
+## 2026-12-30 [x] reel
+media_id: 18125712823746486
 plik: ig/2027-01/rolka-szwagier.mp4
 okladka: ig/2027-01/rolka-szwagier.jpg
 podpis:
