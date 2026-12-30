@@ -5,10 +5,10 @@ slug: reklama-silowni
 description: "Reklama siłowni krok po kroku: wizytówka Google, strona z cennikiem, karty sportowe, Meta Ads i plan na styczeń. Lista kontrolna dla klubu fitness."
 lead: "Krótka odpowiedź: reklama siłowni działa najlepiej lokalnie. Nowi klubowicze to prawie zawsze ludzie, którzy mieszkają albo pracują kilka minut od Ciebie i w danym tygodniu wpisują w Google „siłownia” z nazwą dzielnicy. Najpierw ustaw wizytówkę Google i stronę z cennikiem, kartami sportowymi i zapisem na pierwszy trening. Dopiero potem płać za reklamy na Facebooku, Instagramie i w Google, najmocniej w styczniu i we wrześniu. Niżej masz tabelę kanałów, kalendarz kampanii i listę kontrolną."
 date: 2026-12-21
-updated: 2026-12-26
+updated: 2026-12-30
 cluster: strony
 akcja: audyt
-keywords: [reklama siłowni, ile kosztuje reklama siłowni, jak pozyskać klientów na siłownię, marketing klubu fitness, reklama klubu fitness, wizytówka Google siłownia, karty sportowe w klubie]
+keywords: [reklama siłowni, ile kosztuje reklama siłowni, jak pozyskać klientów na siłownię, marketing klubu fitness, reklama klubu fitness, reklama w klubach fitness, wizytówka Google siłownia, karty sportowe w klubie]
 faq:
   - q: "Jaka reklama siłowni działa najlepiej?"
     a: "Najpierw ta, która łapie ludzi już szukających klubu: wizytówka Google z aktualnymi godzinami, zdjęciami i opiniami oraz strona z cennikiem, kartami sportowymi i zapisem na pierwszy trening. Płatne reklamy na Facebooku, Instagramie i w Google działają dopiero wtedy, gdy mają dokąd kierować ludzi. Najwięcej dają w styczniu i we wrześniu, gdy wiele osób zaczyna treningi."
@@ -211,6 +211,31 @@ W promieniu kilku kilometrów od klubu są firmy, które chcą dać pracownikom 
 - **Współpraca z fizjoterapeutą, dietetykiem albo sklepem sportowym** w okolicy: wzajemne polecenia i wspólne wydarzenia.
 
 Ważne: każdy materiał drukowany niech prowadzi na konkretną podstronę z linkiem z UTM albo krótkim adresem. Inaczej nie dowiesz się, czy zadziałał.
+
+## Reklama w klubie fitness: co pokazać na miejscu i czy sprzedawać powierzchnię
+
+Reklama klubu fitness nie kończy się na drzwiach. Ludzie spędzają w klubie godzinę kilka razy w tygodniu: przy recepcji, w szatni, między seriami, na bieżni przed ekranem. To najtańsze miejsce na komunikaty, bo nie płacisz za zasięg, a odbiorca już Ci zaufał. Jednocześnie to przestrzeń, o którą pytają lokalne firmy i marki, bo trafiają tam do aktywnych, zwykle pracujących dorosłych.
+
+### Co reklamować we własnym klubie
+
+- **Usługi, które podnoszą przychód z jednego klubowicza.** Trening personalny, zajęcia dodatkowe, karnet dla partnera, pakiet dla posiadaczy kart sportowych. Przy każdym podaj cenę i sposób zapisu.
+- **Prośbę o opinię w Google.** Kod QR przy recepcji i w szatni prowadzący prosto do formularza opinii. Opinie wzmacniają wizytówkę, o której piszę wyżej.
+- **Program poleceń.** „Przyprowadź znajomego na pierwszy trening” działa lepiej, gdy klubowicz widzi to przy wyjściu, a nie tylko w mailu.
+- **Najbliższe wydarzenia.** Warsztaty, wyzwania, otwarte treningi. Każdy plakat z jednym adresem lub kodem QR, żeby dało się policzyć efekt.
+
+Zasada: na jednej powierzchni jeden komunikat. Tablica z dziesięcioma kartkami przy recepcji to tapeta, której nikt nie czyta.
+
+### Sprzedaż powierzchni reklamowej w klubie
+
+Ekrany przy cardio, ściana przy recepcji, lustra w szatni, ulotki w strefie oczekiwania: to powierzchnie, za które firmy z okolicy (fizjoterapeuci, dietetycy, sklepy sportowe, gastronomia z ofertą „fit”) mogą chcieć zapłacić albo zrewanżować się wymianą usług. Przy większych sieciach działają też wyspecjalizowani pośrednicy, którzy montują ekrany i sprzedają czas reklamowy markom ogólnopolskim.
+
+Zanim się zgodzisz, ustal trzy rzeczy:
+
+1. **Czy reklama pasuje do klubu.** Fast food albo napoje energetyczne przy strefie cardio mogą zaszkodzić wizerunkowi bardziej, niż zarobisz.
+2. **Ile miejsca oddajesz.** Własne komunikaty (treningi, opinie, polecenia) mają pierwszeństwo, bo zarabiają na Ciebie codziennie.
+3. **Jak partner policzy efekt.** Kod rabatowy albo kod QR dla klubowiczów pozwala obu stronom zobaczyć, czy współpraca ma sens, i ułatwia przedłużenie umowy.
+
+Najlepiej działają partnerstwa, z których korzysta klubowicz: rabat u fizjoterapeuty, zniżka w sklepie z odżywkami, konsultacja dietetyczna w pakiecie. Wtedy reklama w klubie jest dodatkową wartością karnetu, a nie hałasem.
 
 ## Lista kontrolna: reklama siłowni
 

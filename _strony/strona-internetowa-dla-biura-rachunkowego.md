@@ -62,4 +62,4 @@ Podajesz adres obecnej strony biura. Biorę Twój zakres usług, dane i zdjęcia
 
 Widełki dla swojego zakresu sprawdzisz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/), a więcej o kosztach przeczytasz we wpisie [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
 
-Jak zdobywać klientów przez wizytówkę Google, polecenia i Google Ads, co wolno w reklamie biura i jak rozłożyć to na 90 dni, opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/).
+Jak zdobywać klientów przez wizytówkę Google, polecenia i Google Ads, co wolno w reklamie biura i jak rozłożyć to na 90 dni, opisałem w poradniku [reklama biura rachunkowego](/blog/reklama-biura-rachunkowego/). Gotowe przykłady tekstów do Google Ads, wizytówki i na pierwszy ekran strony znajdziesz w części [jak reklamować biuro rachunkowe](/blog/reklama-biura-rachunkowego/#jak-reklamowac-biuro-rachunkowe-co-odroznia-dobra-reklame-od-przecietnej).

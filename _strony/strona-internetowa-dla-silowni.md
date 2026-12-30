@@ -61,4 +61,4 @@ Podajesz adres obecnej strony klubu albo profil na Facebooku lub Instagramie. Bi
 
 Orientacyjną cenę dla swojego klubu policzysz w [kalkulatorze ceny strony](/kalkulator-strony-internetowej/). Więcej o kosztach przeczytasz we wpisie [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa/).
 
-Jak ściągnąć do klubu nowych ludzi, gdy strona już działa (wizytówka Google, karty sportowe, reklamy w styczniu i we wrześniu, lista kontrolna), opisałem w poradniku [reklama siłowni: jak pozyskać klientów do klubu fitness](/blog/reklama-silowni/).
+Jak ściągnąć do klubu nowych ludzi, gdy strona już działa (wizytówka Google, karty sportowe, reklamy w styczniu i we wrześniu, lista kontrolna), opisałem w poradniku [reklama siłowni: jak pozyskać klientów do klubu fitness](/blog/reklama-silowni/). Co pokazać klubowiczom na miejscu i czy sprzedawać powierzchnię lokalnym firmom, piszę w części [reklama w klubie fitness](/blog/reklama-silowni/#reklama-w-klubie-fitness-co-pokazac-na-miejscu-i-czy-sprzedawac-powierzchnie).

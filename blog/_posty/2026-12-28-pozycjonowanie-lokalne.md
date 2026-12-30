@@ -206,8 +206,8 @@ Zasady są te same, ale akcenty się przesuwają:
 - **Gabinety i kliniki**: opinie i podstrony zabiegów z cenami decydują najczęściej. Uważaj na przepisy o informowaniu o usługach medycznych. Więcej w poradniku o [reklamie gabinetu stomatologicznego](/blog/reklama-gabinetu-stomatologicznego/).
 - **Kancelarie**: kategoria główna (adwokat, radca prawny, kancelaria prawna) i podstrony specjalizacji. Zobacz też [reklama kancelarii prawnej](/blog/reklama-kancelarii-prawnej/).
 - **Firmy budowlane i remontowe**: obszar działania zamiast adresu, zdjęcia realizacji podpisane miejscem, podstrony miast, w których pracujecie. Szerzej w [marketingu firmy budowlanej](/blog/marketing-firmy-budowlanej/).
-- **Biura rachunkowe**: fraza z dzielnicą lub miastem plus usługi (księgi, KPiR, kadry), a do tego zaufanie z opinii. Więcej w [reklamie biura rachunkowego](/blog/reklama-biura-rachunkowego/).
-- **Siłownie, salony, gastronomia**: godziny otwarcia i zdjęcia mają tu szczególne znaczenie, bo ludzie szukają „teraz” i „blisko”.
+- **Biura rachunkowe**: fraza z dzielnicą lub miastem plus usługi (księgi, KPiR, kadry), a do tego zaufanie z opinii. Więcej w [reklamie biura rachunkowego](/blog/reklama-biura-rachunkowego/), a przykłady tekstów do wizytówki i reklam w części [jak reklamować biuro rachunkowe](/blog/reklama-biura-rachunkowego/#jak-reklamowac-biuro-rachunkowe-co-odroznia-dobra-reklame-od-przecietnej).
+- **Siłownie, salony, gastronomia**: godziny otwarcia i zdjęcia mają tu szczególne znaczenie, bo ludzie szukają „teraz” i „blisko”. Siłownia może dodatkowo zbierać opinie na miejscu, kodem QR przy recepcji: opisuję to w części [reklama w klubie fitness](/blog/reklama-silowni/#reklama-w-klubie-fitness-co-pokazac-na-miejscu-i-czy-sprzedawac-powierzchnie).
 
 ## Podsumowanie
 

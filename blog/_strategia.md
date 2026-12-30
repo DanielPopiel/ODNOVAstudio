@@ -114,6 +114,9 @@ Zamiast nowego wpisu popraw 1–2 strony, które Google już pokazuje.
 - 23.12.2026 · reklama kancelarii prawnej · poz. 55,1 / 378 wyśw. · sekcja „Płatna reklama usług prawnych”
 - 23.12.2026 · Wrocław · poz. 34,9 / 42 wyśw. · cennik w tytule i H2, sekcje „tania strona” i „WordPress”
 - 23.12.2026 · Kraków poz. 38,8 / 6, Poznań poz. 58,3 / 10, Łódź brak danych · cennik w tytule i H2
+- 30.12.2026 · reklama biura rachunkowego · poz. 15,0 / 16 wyśw. (fraza główna 18,9 / 10; „jak reklamować biuro rachunkowe” 5, „skuteczna reklama…” 17) · sekcja „Jak reklamować biuro rachunkowe: co odróżnia dobrą reklamę od przeciętnej” (tabela słaba/lepsza wersja w 6 kanałach, hasła do unikania), frazy w keywords; linki z podstrony biura, pozycjonowania lokalnego
+- 30.12.2026 · reklama siłowni · poz. 14,3 / 11 wyśw. („reklama klubu fitness” 18 / 3, „reklama w klubach fitness” 29 / 2) · sekcja „Reklama w klubie fitness: co pokazać na miejscu i czy sprzedawać powierzchnię”; linki z podstrony siłowni, pozycjonowania lokalnego, /opinie-google/
+- Do sprawdzenia przy następnym przebiegu: podstrona biura rachunkowego poz. 10,9 / 12 i hotelu poz. 11 / 6 („strona dla pensjonatu” 17,7) — blisko top 10.
 
 ## Pomiar źródeł zapytań
 Każde zgłoszenie z formularzy (strona główna, podstrony usług, kalkulator) ma w mailu z web3forms pola `zrodlo_strona` (skąd wysłano), `zrodlo_wejscie` (strona odsyłająca, np. wpis z bloga albo google.com) i `zrodlo_utm`. Skrypt: `/odnova.js` (bez cookies, nic nie zapisuje w przeglądarce). Kliknięcia WhatsApp/e-mail/telefon i użycie kalkulatora trafiają do analityki, jeśli na stronach zostanie dodany skrypt GA4/Plausible/GoatCounter — kod zdarzeń już jest. Linki do wpisów w postach i mailach zawsze z UTM (wyżej), żeby było widać, który kanał przyprowadził klienta.
