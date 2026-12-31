@@ -150,7 +150,7 @@ Jeśli na któreś pytanie dostajesz wymijającą odpowiedź — to też jest od
 ## Podsumowanie
 
 - Prosta wizytówka: **1 500–3 000 zł netto**, porządna strona firmowa: **3 000–9 000 zł**, sklep i serwisy z integracjami: **od kilkunastu tysięcy**.
-- Co roku licz **ok. 150–500 zł** na domenę i hosting, plus opcjonalną opiekę i pozycjonowanie.
+- Co roku licz **ok. 150–500 zł** na domenę i hosting, plus opcjonalną opiekę i pozycjonowanie (ile kosztuje samo SEO, rozpisałem w poradniku [ile kosztuje pozycjonowanie strony](/blog/ile-kosztuje-pozycjonowanie-strony/)).
 - Porównuj nie ceny, tylko zakres: teksty, mobile, SEO, własność strony.
 - Najtańsza strona to ta, która przynosi klientów — a najdroższa to ta, którą po roku trzeba robić od nowa.
 

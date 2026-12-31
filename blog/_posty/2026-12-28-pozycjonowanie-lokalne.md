@@ -189,7 +189,7 @@ Patrz na trzy źródła:
 
 Możesz zrobić większość sam, płacąc czasem. Wizytówka Google jest bezpłatna, katalogi w większości też. Koszt pojawia się przy stronie, tekstach i stałej opiece.
 
-Porównywarki usług podają na 2026 rok abonamenty za pozycjonowanie w Mapach Google mniej więcej w przedziale 400–1 000 zł miesięcznie, ze średnią w okolicach 700 zł. Różnice wynikają głównie z miasta i konkurencji w branży. Przy porównywaniu ofert pytaj, co dokładnie jest w cenie: sama wizytówka, czy też podstrony usług, opinie i linki, i czy po rozstaniu zostaje Ci pełny dostęp do wszystkiego.
+Porównywarki usług podają na 2026 rok abonamenty za pozycjonowanie w Mapach Google mniej więcej w przedziale 400–1 000 zł miesięcznie, ze średnią w okolicach 700 zł. Różnice wynikają głównie z miasta i konkurencji w branży. Przy porównywaniu ofert pytaj, co dokładnie jest w cenie: sama wizytówka, czy też podstrony usług, opinie i linki, i czy po rozstaniu zostaje Ci pełny dostęp do wszystkiego. Pełne zestawienie cen SEO, modeli rozliczeń i ukrytych kosztów w umowach masz w poradniku [ile kosztuje pozycjonowanie strony](/blog/ile-kosztuje-pozycjonowanie-strony/).
 
 W ODNOVA°studio wygląda to tak:
 

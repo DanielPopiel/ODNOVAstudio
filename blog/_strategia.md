@@ -64,7 +64,7 @@ Priorytet: **A** = intencja zakupowa / blisko oferty, **B** = poradnik, który b
 - [x] A audyt wizytówki Google — jak sprawdzić i poprawić profil firmy (fraza główna: optymalizacja wizytówki google 170/mies., audyt wizytówki google 30/mies., wizytówka google pozycjonowanie 210/mies.) → `/blog/optymalizacja-wizytowki-google/`
 - [x] A wizytówka Google — jak założyć i zweryfikować profil firmy (krok po kroku) → `/blog/jak-zalozyc-wizytowke-google/`
 - [x] A jak wypozycjonować firmę lokalnie (Mapy Google + strona) (fraza główna: pozycjonowanie lokalne 720/mies.) → `/blog/pozycjonowanie-lokalne/`
-- [ ] A ile kosztuje pozycjonowanie strony dla małej firmy
+- [x] A ile kosztuje pozycjonowanie strony dla małej firmy (fraza główna: ile kosztuje pozycjonowanie strony 390/mies.; pozycjonowanie strony cena 1000/mies., pozycjonowanie stron cennik 880/mies.) → `/blog/ile-kosztuje-pozycjonowanie-strony/`
 - [ ] B Google Search Console dla właściciela firmy — 3 raporty, które trzeba sprawdzać
 - [ ] B dlaczego mojej strony nie ma w Google (indeksowanie)
 - [ ] A jak zdobywać opinie Google od klientów legalnie (szablony wiadomości; GSC: „opinie google legalne pozyskiwanie” poz. 18; linkuj do /opinie-google/)
