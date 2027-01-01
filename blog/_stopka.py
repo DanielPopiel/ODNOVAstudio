@@ -28,7 +28,8 @@ GRUPY = [
     ("Miasta", [
         ("/strony-internetowe-warszawa/", "Strony internetowe Warszawa"), ("/tworzenie-stron-internetowych-poznan/", "Strony internetowe Poznań"),
         ("/tworzenie-stron-internetowych-wroclaw/", "Strony internetowe Wrocław"), ("/tworzenie-stron-internetowych-krakow/", "Strony internetowe Kraków"),
-        ("/tworzenie-stron-internetowych-lodz/", "Strony internetowe Łódź"), ("/tworzenie-stron-internetowych-katowice/", "Strony internetowe Katowice")]),
+        ("/tworzenie-stron-internetowych-lodz/", "Strony internetowe Łódź"), ("/tworzenie-stron-internetowych-katowice/", "Strony internetowe Katowice"),
+        ("/tworzenie-stron-internetowych-bydgoszcz/", "Strony internetowe Bydgoszcz i Toruń")]),
     ("Narzędzia i wiedza", [
         ("/kalkulator-strony-internetowej/", "Kalkulator ceny strony"), ("/darmowy-audyt-strony/", "Darmowy audyt strony"), ("/blog/", "Blog z poradnikami")]),
 ]

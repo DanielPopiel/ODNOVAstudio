@@ -34,7 +34,7 @@ Hub `/tworzenie-stron-internetowych/` (fraza 4 400/mies.) linkuje do wszystkich 
 - [x] tworzenie-stron-internetowych-krakow → `/tworzenie-stron-internetowych-krakow/`
 - [x] tworzenie-stron-internetowych-lodz → `/tworzenie-stron-internetowych-lodz/`
 - [x] tworzenie-stron-internetowych-katowice → `/tworzenie-stron-internetowych-katowice/`
-- [ ] tworzenie-stron-internetowych-bydgoszcz (+ Toruń)
+- [x] tworzenie-stron-internetowych-bydgoszcz (+ Toruń) → `/tworzenie-stron-internetowych-bydgoszcz/` (260/mies.; „strony internetowe toruń” 390/mies.)
 - [ ] tworzenie-stron-internetowych-lublin
 - [ ] tworzenie-stron-internetowych-rzeszow
 - [ ] tworzenie-stron-internetowych-siedlce

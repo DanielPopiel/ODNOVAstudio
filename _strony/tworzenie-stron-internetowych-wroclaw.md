@@ -146,6 +146,7 @@ Pracuję też z firmami z innych miast:
 
 [Poznań](/tworzenie-stron-internetowych-poznan/)
 [Warszawa](/strony-internetowe-warszawa/)
+[Bydgoszcz i Toruń](/tworzenie-stron-internetowych-bydgoszcz/)
 {: .oth}
 
 Wszystkie usługi w jednym miejscu:
