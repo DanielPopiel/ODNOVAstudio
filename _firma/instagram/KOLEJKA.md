@@ -93,7 +93,8 @@ Oznacz szwagra. A domenę kup na siebie, zanim będzie za późno.
 
 #małafirma #szwagier #stronainternetowa #humor #własnafirma
 
-## 2027-01-01 [ ] reel
+## 2027-01-01 [x] reel
+media_id: 18166230082507156
 plik: ig/2027-01/rolka-modem.mp4
 okladka: ig/2027-01/rolka-modem.jpg
 podpis:
