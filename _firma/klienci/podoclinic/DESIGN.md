@@ -124,7 +124,7 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Google 27.12 („podolog suwałki”): mapa: Kożuchowska, PodoClinic (5,0, 83 opinie), Berkane; strony: berkane.pl, potem PodoClinic. Spadek 353 → 202 kończy się 25.12, czyli przed zmianami z 26.12.
 
 ## Do potwierdzenia z Natalią
-- ROZSTRZYGNIĘTE 2.01.2027: wizyty mobilne +50% oraz dojazd. Na działającej podoclinicsuwalki.pl nadal stoi też „30% + dojazd” (page3.html).
+- ROZSTRZYGNIĘTE 2.01.2027: wizyty mobilne +50% oraz dojazd. Poprawione też w cenniku działającej podoclinicsuwalki.pl (page3.html), razem z wymazami 220 zł.
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
 - Modzele i pękające pięty: w cenniku jest pozycja „od 130 zł”, a zabiegi podstawowy i rozszerzony kosztują 170 i 210 zł. Którą cenę pokazywać przy dolegliwości?
 - Godziny przyjęć (brak na stronie). Blog (page4) miał same tytuły bez treści, pominięty.
