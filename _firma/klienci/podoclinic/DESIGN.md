@@ -107,6 +107,13 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Mapka: przełącznik Plan / Mapa Google / Satelita pod mapą, Google ładuje się dopiero po kliknięciu. W7 cienka ramka z marginesem jak passe-partout, W8 bez ramki.
 - Płynność: `lekkie.py` (zdjęcia w 2–3 rozmiarach, klatki szałwii z gotową przezroczystością w `img/szalwia/`), `wypal.py` (ryciny stóp jako obrazki zamiast SVG; uruchomić po zmianie `stopy8.py`), potem `buduj.py`. Zdjęcia mają rozmyty podgląd od razu, a dalsze dociągają się w tle po wczytaniu strony. W8 przy procesorze 4× wolniejszym: karuzela z 19 do 50 kl./s, hero z 39 do 59 (pomiar przed i po zmianach w tej rundzie). Nie wracać do filtrów CSS na zdjęciach, `getImageData` w pętli i dużych SVG na ruchomych kartach.
 
+## Runda 6: Natalia wybrała W8 (mail, 2.01.2027)
+- Wybór: szałwia (W8), kolorystyka zostaje. W gabinecie i na wizytówkach ma beż; tło W8 już jest beżowe, więc palety nie ruszamy.
+- Nowa usługa „Pobieranie wymazów mykologicznych”, 220 zł: własna sekcja `#wymaz` ze zdjęciem z gabinetu, cennik, podstrona paznokci zmienionych chorobowo, lista w formularzu.
+- Wizyty mobilne: dopłata 50% (było błędnie 30%). Zostają tylko w cenniku, bo Natalia musi je mieć, ale nie chce, żeby o nie proszono. Usunięte: blok „Zapytaj o dojazd”, wybór „U mnie w domu”, zdania w „O mnie”, opis dla Google. Nie przywracać.
+- 18 nowych kolaży: `efekty/28–45` (`nowe_2027.py`), „przed” zawsze na górze albo z lewej; na /efekty/ idą pierwsze, na głównej tylko łagodne. Zielony paznokieć przyszedł dwa razy, użyty raz. Z kadru wymazu wycięta podpisana szalka. Oryginały: Dysk Google, Podoklinika/Zdjęcia od Natalii 2027-01-02 (nie do repo). Natalia dośle kolejne.
+- `buduj.py w8` buduje tylko W8. W1–W7 nie były przebudowane po zmianie `tresc.py`.
+
 ## Obecna strona (repo podoclinic), 26.12.2026
 - Dodane pod „podolog Suwałki”: sekcja „Podolog w Suwałkach” pod hero, „Z jakim problemem przyjść do podologa?” (6 problemów z cenami), pytanie o cenę w FAQ, tytuł „Podolog Suwałki – PodoClinic…”, linki z podstron (commit c40de2b).
 - Przy wdrożeniu W7/W8 zachować: tytuł zaczynający się od „Podolog Suwałki”, tę odpowiedź blisko góry i ceny przy problemach. Ceny są teraz na stronie głównej i w page3.html: zmieniać w obu miejscach.
@@ -117,7 +124,7 @@ Daniel wskazał integratedpodiatry.com.au (minimalizm) i leandra-isler.ch (efekt
 - Google 27.12 („podolog suwałki”): mapa: Kożuchowska, PodoClinic (5,0, 83 opinie), Berkane; strony: berkane.pl, potem PodoClinic. Spadek 353 → 202 kończy się 25.12, czyli przed zmianami z 26.12.
 
 ## Do potwierdzenia z Natalią
-- Wizyty mobilne: na obecnej stronie jednocześnie „+50% oraz dojazd” i „30% + dojazd”. Przepisane bez zmian.
+- ROZSTRZYGNIĘTE 2.01.2027: wizyty mobilne +50% oraz dojazd. Na działającej podoclinicsuwalki.pl nadal stoi też „30% + dojazd” (page3.html).
 - Nazwisko: strona Złotorzyńska, certyfikaty i profile Popiel.
 - Modzele i pękające pięty: w cenniku jest pozycja „od 130 zł”, a zabiegi podstawowy i rozszerzony kosztują 170 i 210 zł. Którą cenę pokazywać przy dolegliwości?
 - Godziny przyjęć (brak na stronie). Blog (page4) miał same tytuły bez treści, pominięty.

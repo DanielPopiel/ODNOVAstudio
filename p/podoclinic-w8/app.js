@@ -8,7 +8,7 @@ var h=$('.hero,.k0,.pod-h');function sc(){hdr.classList.toggle('zj',scrollY>20);
 // WhatsApp
 function wa(t,x){window.open('https://wa.me/'+t+'?text='+encodeURIComponent(x),'_blank','noopener')}
 A('.wa').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var p=f.p.value,k=f.k.value.trim();
- wa(f.dataset.tel,'Dzień dobry, chcę umówić wizytę '+f.g.value+'.'+(p?' Problem: '+p+'.':'')+(k?' Pasuje mi: '+k+'.':''))})});
+ wa(f.dataset.tel,'Dzień dobry, chcę umówić wizytę'+(f.g?' '+f.g.value:'')+'.'+(p?' Problem: '+p+'.':'')+(k?' Pasuje mi: '+k+'.':''))})});
 // mapa po kliknięciu
 A('.mapa button').forEach(function(b){b.addEventListener('click',function(){var o=b.parentNode,i=d.createElement('iframe');i.src=o.dataset.src;i.title='Mapa dojazdu do gabinetu PodoClinic';i.loading='lazy';o.textContent='';o.appendChild(i)})});
 // W7, W8: plan / mapa Google / satelita (Google ładuje się dopiero po kliknięciu)

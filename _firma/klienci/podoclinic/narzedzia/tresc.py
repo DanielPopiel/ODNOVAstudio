@@ -15,7 +15,7 @@ BIO = [
  'Nazywam się Natalia Złotorzyńska i jestem dyplomowanym podologiem oraz kosmetologiem, a podologia to moja pasja i sposób na życie. Ukończyłam studia na Uniwersytecie Medycznym w Białymstoku, a także szkołę policealną zakończoną egzaminem państwowym, zdobywając tytuł zawodowy podologa.',
  'Na co dzień prowadzę gabinet PodoClinic w Suwałkach, gdzie z zaangażowaniem pomagam pacjentom w terapii dolegliwości stóp. Dbam o komfort, bezpieczeństwo, higienę i przyjazną atmosferę – nawet w trakcie mniej przyjemnych zabiegów.',
  'Stale się rozwijam, ukończyłam wiele kursów doszkalających i regularnie uczestniczę w szkoleniach, by oferować nowoczesne i skuteczne metody terapii.',
- 'Oferuję również wizyty mobilne – z myślą o osobach, które nie mogą dotrzeć do gabinetu z różnych powodów.',
+ 'Oferuję również wizyty mobilne – z myślą o osobach, które nie mogą dotrzeć do gabinetu z różnych powodów.',  # W8 pomija (Natalia 2.01.2027)
  'Z sercem, wiedzą i empatią – zadbam o zdrowie Twoich stóp.',
  'Mój gabinet to miejsce, gdzie Twoje stopy będą traktowane jak królowe. Z doświadczeniem w branży, oferuję kompleksową opiekę podologiczną.',
  'Zapraszam do mojego przytulnego gabinetu, gdzie każdy klient jest traktowany indywidualnie.',
@@ -28,7 +28,6 @@ O_MNIE = [
  'Ogromną wagę przykładam do bezpieczeństwa i higieny pracy – pracuję wyłącznie na sterylnych narzędziach, w pełni zgodnie z procedurami dezynfekcji i sterylizacji. To dla mnie nie tylko standard, ale wyraz szacunku i troski o zdrowie każdej osoby, która powierza mi swoje stopy.',
  'Nieustannie poszerzam swoją wiedzę i rozwijam umiejętności – ukończyłam liczne kursy i szkolenia doszkalające z zakresu podologii i kosmetologii, a uczestnictwo w nowych warsztatach to dla mnie stały element pracy. Uwielbiam się uczyć, śledzę najnowsze rozwiązania w branży i chętnie wdrażam je w codziennej praktyce, by móc jeszcze skuteczniej pomagać swoim pacjentom.',
  'Dbam o to, by każda wizyta w moim gabinecie przebiegała w komfortowej, spokojnej i przyjaznej atmosferze. Wiem, że niektóre zabiegi mogą budzić niepokój lub wstyd, dlatego zawsze staram się stworzyć przestrzeń, w której pacjent czuje się bezpiecznie i swobodnie. Lubię rozmawiać, słuchać i budować relacje – wierzę, że dobra komunikacja to fundament skutecznej terapii.',
- 'Wychodząc naprzeciw potrzebom moich pacjentów, oferuję również wizyty mobilne – dzięki nim mogę dotrzeć do osób, które z różnych powodów (stan zdrowia, ograniczona mobilność, wiek) nie mogą odwiedzić gabinetu. Bo opieka podologiczna powinna być dostępna dla każdego – niezależnie od okoliczności.',
  'Jeśli szukasz specjalisty, który podejdzie do Twojego problemu indywidualnie, z sercem, wiedzą i doświadczeniem – zapraszam Cię do PodoClinic w Suwałkach. Razem zadbamy o zdrowie Twoich stóp.',
 ]
 
@@ -56,6 +55,9 @@ FAQ = [
 ]
 DOJAZD = 'Moja klinika znajduje się na obrzeżu miasta Suwałk przy ulicy Łokietka 51. Na dole jest dostępna mapa z dokładną lokalizacją. Zapewniam również parking dla zmotoryzowanych pacjentów.'
 
+# Uwagi Natalii z 2.01.2027: nowa usługa; wizyty mobilne tylko w cenniku (+50% ceny podstawowej), bez zachęcania do umawiania.
+WYMAZ = 'Usługa obejmuje pobranie oraz wysyłkę. Czas oczekiwania do 6 tygodni.'
+
 # (nazwa, cena, opis)
 CENNIK = [
  ('Zabiegi podologiczne', [
@@ -63,6 +65,7 @@ CENNIK = [
   ('Wizyta kontrolna (kontrola przebiegu terapii)', '80 zł', ''),
   ('Podstawowy zabieg podologiczny', '170 zł', 'Usunięcie podstawowych zrogowaceń oraz zmian w obrębie skóry stóp: modzele, zrogowaciałe pięty, obcięcie i opracowanie paznokci oraz wałów paznokciowych (bez brodawek wirusowych, odcisków i paznokci zmienionych chorobowo), nałożenie preparatów pielęgnacyjnych, edukacja dotycząca pielęgnacji domowej.\nDodatkowo płatne: usunięcie odcisku (1 sztuka) +20 zł, tamponada z opatrunkiem aktywnym (1 palec) +20 zł, pękające pięty +40 zł, pozostałe według cennika.'),
   ('Rozszerzony zabieg podologiczny', '210 zł', ''),
+  ('Pobieranie wymazów mykologicznych', '220 zł', WYMAZ),
  ]),
  ('Terapie paznokci', [
   ('Skrócenie paznokci zdrowych', '50 zł', ''),
@@ -91,7 +94,7 @@ CENNIK = [
   ('Kontrola po metodzie Arkady', '150 zł', ''),
  ]),
  ('Dodatkowe usługi', [
-  ('Wizyty mobilne', '+50% oraz dojazd', 'Usługa wyceniana indywidualnie w zależności od miejsca oraz zabiegów, nie wykonuję malowania hybrydowego z dojazdem, do ceny podstawowej zabiegu należy doliczyć 30% + dojazd.'),
+  ('Wizyty mobilne', '+50% oraz dojazd', 'Usługa wyceniana indywidualnie w zależności od miejsca oraz zabiegów. Do ceny podstawowej zabiegu należy doliczyć 50% oraz dojazd. Nie wykonuję malowania hybrydowego z dojazdem.'),
   ('Nałożenie specjalistycznego opatrunku do zabiegu', '50 zł', ''),
  ]),
 ]
@@ -132,7 +135,7 @@ ZABIEGI = [
   cel='Usunięcie zainfekowanych lub zmienionych części płytki i poprawa jej wyglądu oraz omówienie indywidualnej terapii w celu usunięcia zmiany chorobowej.',
   co='Bezpieczne skrócenie, zeszlifowanie i oczyszczenie paznokcia przy pomocy frezarki.',
   kroki=['Ocena zmian','Omówienie terapii','Skrócenie i opracowanie płytki','Oczyszczenie i usunięcie zmian chorobowych','Nałożenie preparatu przeciwgrzybiczego','Instrukcja pielęgnacji domowej'], extra=[],
-  ceny=['Oczyszczenie paznokcia grzybiczego','Oczyszczenie paznokci grzybiczych','Skrócenie i opracowanie paznokci zmienionych','Skrócenie i doczyszczenie','Skrócenie paznokci dystroficznych'],
+  ceny=['Oczyszczenie paznokcia grzybiczego','Oczyszczenie paznokci grzybiczych','Skrócenie i opracowanie paznokci zmienionych','Skrócenie i doczyszczenie','Skrócenie paznokci dystroficznych','Pobieranie wymazów'],
   title='Grzybica paznokci, podolog Suwałki | Oczyszczanie | PodoClinic', desc='Oczyszczanie paznokci grzybiczych, zgrubiałych i zdeformowanych w Suwałkach. Przebieg zabiegu, dobór terapii i ceny od 140 zł. PodoClinic.'),
  dict(slug='wrastajace-paznokcie', nazwa='Leczenie wrastających paznokci', problem='Wrastający paznokieć', strefa='paznokcie', od='od 250 zł',
   dla='Dla osób z bólem, zaczerwienieniem, opuchlizną wokół paznokcia, stanem zapalnym.',
@@ -165,11 +168,12 @@ CERT = [
  ('Paznokcie zmienione chorobowo, ABA Group','28.05.2023'),('Różnice między klamrą tytanową a Brace M','22.11.2023'),('Rany w podologii, Łódzkie Centrum Podologiczne','10.03.2025'),
 ]
 # zdjęcia efektów: numery plików (img/efekty/NN.webp) pogrupowane tematycznie
-EFEKTY = [('Paznokcie', [1,2,3,4,6,8,9,10,11,12,13,14,15,16,18,20,21,22,27]), ('Skóra stóp i pięty', [5,7,17,19,23,24,25,26])]
+# 28–45: od Natalii 2.01.2027 (nowe_2027.py), pokazywane jako pierwsze
+EFEKTY = [('Paznokcie', [32,28,31,38,36,42,29,39,41,34,30,37,40,35,33,1,2,3,4,6,8,9,10,11,12,13,14,15,16,18,20,21,22,27]), ('Skóra stóp, pięty i dłonie', [44,43,45,5,7,17,19,23,24,25,26])]
 
 # Zdjęcia z sesji w gabinecie (Dysk: Strona Podoklinika/Zdjęcia), pion = kadr pionowy
 GALERIA = [('01','Natalia Złotorzyńska siedzi na białym fotelu zabiegowym w jasnym gabinecie PodoClinic'),('02','Opracowywanie paznokcia frezarką podologiczną, zbliżenie na dłonie w rękawiczkach'),('03','Podolog uśmiecha się podczas zabiegu, obok lampa z lupą i wazon z kwiatami'),('04','Stopy w czarnych skarpetkach w kropki z wetkniętymi kwiatami, na białym fotelu'),('05','Podolog wkłada narzędzia do autoklawu, czyli sterylizatora'),('06','Podolog śmieje się podczas zabiegu na stopie pacjenta'),('07','Natalia Złotorzyńska za ladą recepcji, obok bukiet kwiatów'),('08','Dłonie w różowych rękawiczkach nakładają preparat na paznokieć')]
-PRZEDPO = [(1,'Paznokcie'),(8,'Paznokcie'),(17,'Skóra stopy'),(26,'Pięta')]
+PRZEDPO = [(32,'Paznokcie'),(28,'Paznokcie'),(38,'Paznokcie'),(8,'Paznokcie'),(44,'Skóra stopy'),(43,'Skóra stopy'),(17,'Skóra stopy'),(26,'Pięta')]
 # Opinie z wizytówki Google (odczyt 23.12.2026: 5,0 z 83 opinii). Słowo w słowo, bez emotek, bez rodziny.
 OCENA, ILE_OPINII = '5,0', 83
 OPINIE = [('Emilia K.','Jestem zachwycona wizytą! Stopy są mega gładkie, wyglądają zdrowo i estetycznie. Zabieg wykonany bardzo starannie i delikatnie. Jeśli ktoś szuka ratunku dla swoich stóp, to jest to najlepszy adres. 5 gwiazdek to za mało!'),
